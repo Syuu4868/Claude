@@ -6,6 +6,9 @@ description: 実験レポートや教材用のグラフを matplotlib で作る�
 # 実験グラフの作成
 
 ## 基本
+スクリプトはこのスキルのフォルダの `scripts/plot.py`。下の例のパスはリポジトリに置いた場合のもので、claude.ai などほかの場所に入れたときは読み替える。
+日本語フォントが無い環境（日本語が四角で表示される）では、`apt-get install -y fonts-ipaexfont` か `pip install japanize-matplotlib` で入れ、`rm -rf ~/.cache/matplotlib` してから描き直す。
+
 ```bash
 python3 .claude/skills/jikken-graph/scripts/plot.py data.csv -o fig.pdf \
   --xlabel '電流 $I$' --xunit '\mathrm{A}' \

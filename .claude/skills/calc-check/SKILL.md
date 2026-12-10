@@ -15,7 +15,8 @@ description: 数式計算・誤差伝播・最小二乗フィットを Python（
 | 直線・任意関数へのフィット | `scripts/fit.py` |
 | 微分・積分・方程式・極限・級数 | SymPy をその場で書く（下の例） |
 
-スクリプトのパスはこのファイルからの相対パス（`.claude/skills/calc-check/scripts/`）。
+スクリプトはこのスキルのフォルダの `scripts/` にある。下の例のパスはリポジトリに置いた場合のもので、claude.ai などほかの場所に入れたときは、このスキルのフォルダの `scripts/` に読み替える。
+numpy・scipy・sympy が無ければ `pip install numpy scipy sympy` で入れる。
 
 ### 誤差伝播
 ```bash
