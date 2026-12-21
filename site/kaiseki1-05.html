@@ -1,0 +1,275 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解析学1 第5回ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#f7f8f6; --paper:#ffffff; --fg:#1d2321; --muted:#5c6764; --rule:#d9dfdc;
+  --accent:#1f6f62; --def:#2f5f9e; --fix:#b23a48; --fixbg:#fbeef0; --notebg:#eef4f2;
+  --display:"Zen Old Mincho","Hiragino Mincho ProN",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.85;padding:0 16px}
+main{max-width:46rem;margin:0 auto;padding-block:2rem 4rem}
+header{border-bottom:2px solid var(--fg);padding-bottom:.8rem;margin-bottom:2rem}
+header .meta{color:var(--muted);font-size:.85rem;letter-spacing:.08em}
+h1{font-family:var(--display);font-size:1.9rem;margin:.2rem 0;text-wrap:balance}
+h2{font-family:var(--display);font-size:1.35rem;margin:2.6rem 0 1rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule);text-wrap:balance}
+h3{font-size:1rem;margin:1.6rem 0 .4rem;color:var(--accent);letter-spacing:.04em}
+p{margin:.5rem 0}
+a{color:var(--accent)}
+.toc{font-size:.92rem;margin:0 0 1.5rem}
+.toc ol{margin:.2rem 0}
+.box{background:var(--paper);border-left:4px solid var(--def);padding:.6rem 1rem;margin:.8rem 0;border-radius:2px}
+.box.proc{border-left-color:var(--accent)}
+.box.note{border-left-color:var(--muted);background:var(--notebg)}
+.box .lbl{font-weight:700;font-size:.85rem;color:var(--def);letter-spacing:.05em}
+.box.proc .lbl{color:var(--accent)} .box.note .lbl{color:var(--muted)}
+.eq{overflow-x:auto;overflow-y:hidden;padding:.2rem 0;min-width:0}
+ol,ul{padding-left:1.4rem} li{margin:.35rem 0}
+.ans{border:1.5px solid var(--accent);border-radius:4px;padding:.3rem .8rem;margin:.6rem 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.82rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.3rem;vertical-align:-1px;background:var(--c)}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.9rem}
+.stp{margin:1.2rem 0;padding:.2rem 0 .4rem 1rem;border-left:2px solid var(--rule)}
+.sh{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+mjx-container{color:var(--fg)}
+</style></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>:root{--f-body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;--body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif}</style>
+<style>:root{--r-d:#2f5f9e;--r-db:#eef3fa;--r-t:#2e7d4f;--r-tb:#edf6f0;--r-p:#6b4fa0;--r-pb:#f3effa;--r-n:#b8650f;--r-nb:#fbf3e8;--r-e:#6b7280;--r-eb:#f2f3f4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}}
+:root[data-theme="dark"]{--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}
+.box{border-left-color:var(--r-d)!important;background:var(--r-db)!important}.box .lbl{color:var(--r-d)!important}.box.thm{border-left-color:var(--r-t)!important;background:var(--r-tb)!important}.box.thm .lbl{color:var(--r-t)!important}.box.proc{border-left-color:var(--r-p)!important;background:var(--r-pb)!important}.box.proc .lbl{color:var(--r-p)!important}.box.note{border-left-color:var(--r-n)!important;background:var(--r-nb)!important}.box.note .lbl{color:var(--r-n)!important}.legend span[style*="--r-"]::before{background:var(--c)}</style>
+<main>
+<nav style="font-size:1.25em;font-weight:700;margin:0 0 16px"><a href="index.html" style="text-decoration:none">ホームページへ</a></nav>
+<header>
+  <div class="meta">解析学1 #5　ノート No.18〜21　教科書 6.2 整級数</div>
+  <h1>整級数と収束半径</h1>
+  <div class="legend"><span style="--c:var(--r-d)">定義</span><span style="--c:var(--r-t)">定理・命題</span><span style="--c:var(--r-p)">手順</span><span style="--c:var(--r-n)">注意・解説</span></div>
+</header>
+
+<nav class="toc"><b>目次</b>
+<ol>
+<li><a href="#review">復習　収束半径の定義</a></li>
+<li><a href="#s51">5.1　整級数と収束半径の続き（例・問1）</a></li>
+<li><a href="#s52">5.2　収束半径の性質（定理Ⅰ・定理Ⅱ）</a></li>
+<li><a href="#s53">5.3　収束半径の求め方（定理・問2）</a></li>
+<li><a href="#s54">5.4　項別積分・項別微分</a></li>
+<li><a href="#report">レポート　p.157 問題6.2 1(1)〜(4)</a></li>
+</ol></nav>
+
+<h2 id="review">復習　収束半径の定義</h2>
+<div class="box"><div class="lbl">定義</div>
+整級数 \(\displaystyle\sum a_n x^n\) に対して
+<div class="eq">\[ A = \Bigl\{\, |u| \ \Bigm|\ \sum a_n u^n \ \text{は収束する} \Bigr\} \subset [0,\infty) \]</div>
+とおく。このとき \(\sup A\) を \(\displaystyle\sum a_n x^n\) の<b>収束半径</b>という。</div>
+<p>「どの大きさの \(|u|\) までなら代入して収束するか」の上限が収束半径です。以下の例では、まず収束する \(x\) の範囲を求め、そこから \(A\) を書いて \(\sup\) を取ります。</p>
+
+<h2 id="s51">5.1　整級数と収束半径の続き</h2>
+
+<h3>例1　\(\displaystyle\sum_{n=0}^{\infty} x^n\) の収束半径</h3>
+<div class="stp">
+<p>\(\displaystyle\sum_{n=0}^{\infty} x^n\) は公比 \(x\) の等比級数なので</p>
+<div class="eq">\[ \sum_{n=0}^{\infty} x^n \ \text{が収束する} \iff |x| < 1 \]</div>
+<p>です。よって</p>
+<div class="eq">\[ A = \Bigl\{\, |u| \ \Bigm|\ \sum_{n=0}^{\infty} u^n \ \text{は収束する} \Bigr\} = [0, 1) \]</div>
+<p>となり、収束半径は \(\sup A = \sup\,[0,1) = 1\) です。</p>
+<div class="ans eq">\[ r = 1 \]</div>
+</div>
+
+<h3>例2　\(\displaystyle\sum_{n=0}^{\infty} e^{-2n^2} x^n\) の収束半径</h3>
+<div class="stp">
+<p>\(x \in \mathbb{R}\) を1つ固定します。\(e^{-n} \to 0\) なので、\(n\) が十分大きければ</p>
+<div class="eq">\[ |e^{-n} x| \le 1 \]</div>
+<p>です。このとき \(e^{-2n^2} = e^{-n^2} \cdot e^{-n^2} = e^{-n^2}\,(e^{-n})^n\) と分けると</p>
+<div class="eq">\[ |e^{-2n^2} x^n| = e^{-n^2}\,|e^{-n} x|^n \le e^{-n^2} \qquad (n \ \text{は十分大}) \]</div>
+<p>となります。また \(\displaystyle\sum_{n=0}^{\infty} e^{-n^2} < \infty\) です（\(e^{-n^2} \le e^{-n}\) で、\(\sum e^{-n}\) は公比 \(e^{-1}\) の等比級数なので収束します）。</p>
+<p>よって比較原理より \(\displaystyle\sum |e^{-2n^2} x^n|\) は収束し、\(\displaystyle\sum e^{-2n^2} x^n\) は収束します。\(x\) は任意の実数だったので、</p>
+<div class="eq">\[ A = \Bigl\{\, |u| \ \Bigm|\ \sum_{n=0}^{\infty} e^{-2n^2} u^n \ \text{は収束する} \Bigr\} = [0, \infty) \qquad (\Leftarrow\ -\infty < u < \infty \ \text{で収束}) \]</div>
+<p>となり、収束半径は \(\sup A = \sup\,[0,\infty) = \infty\) です。</p>
+<div class="ans eq">\[ r = \infty \]</div>
+</div>
+
+<h3>問1　\(\displaystyle\sum_{n=0}^{\infty} e^{-n} x^n\) の収束半径</h3>
+<div class="stp">
+<p>\(e^{-n} x^n = (e^{-1} x)^n\) なので、\(t = e^{-1} x\) と置くと \(\sum t^n\) になります。例1より</p>
+<div class="eq">\[ \sum_{n=0}^{\infty} e^{-n} x^n \ \text{が収束する} \iff |t| < 1 \iff |x| < e \]</div>
+<p>です。よって \(A = [0, e)\) となり、収束半径は \(\sup A = e\) です。</p>
+<div class="ans eq">\[ r = e \]</div>
+</div>
+
+<h2 id="s52">5.2　収束半径の性質</h2>
+
+<div class="box thm"><div class="lbl">定理Ⅰ</div>
+<b>仮定</b>　\(\displaystyle\sum_{n=0}^{\infty} a_n u^n\) が収束する（\(u \neq 0\) とする）。<br>
+<b>結論</b>　\(|x| < |u|\) をみたす任意の \(x\) に対して、\(\displaystyle\sum_{n=0}^{\infty} a_n x^n\) は<b>絶対収束</b>する。</div>
+
+<h3>定理Ⅰの証明</h3>
+<div class="stp">
+<p>仮定より \(\sum a_n u^n\) が収束するので、</p>
+<div class="eq">\[ \lim_{n\to\infty} a_n u^n = 0 \]</div>
+<p>が成り立ちます（p.146 Ⅲ。「収束するなら項は0に近づく」で、対偶で考える定理です）。収束する数列は有界なので、\(\{a_n u^n\}_{n=1}^{\infty}\) は有界です。</p>
+<div class="box note"><div class="lbl">有界の定義</div>
+\(\{a_n\}_{n=1}^{\infty}\) が有界 \(\overset{\text{def}}{\iff}\) \(\exists M > 0,\ \forall n \in \mathbb{N}\ \bigl[\,|a_n| \le M\,\bigr]\)</div>
+<p>よって</p>
+<div class="eq">\[ \exists M > 0,\ \forall n \in \mathbb{N}\ \bigl[\,|a_n u^n| \le M\,\bigr] \qquad \cdots (ア) \]</div>
+<p>となります。\(x\) を \(|x| < |u|\) をみたす実数とします（\(\cdots\) (イ)）。このとき</p>
+<div class="eq">\[ |a_n x^n| = |a_n u^n| \left|\frac{x}{u}\right|^n \le M \left|\frac{x}{u}\right|^n = M q^n \qquad \cdots ① \]</div>
+<p>です（不等号は (ア) を使いました。\(q = \left|\dfrac{x}{u}\right|\) とおきます）。(イ) より \(0 \le q < 1\) なので、等比級数</p>
+<div class="eq">\[ \sum_{n=0}^{\infty} M q^n \ \text{は収束する} \qquad \cdots ② \]</div>
+<p>①、②と比較原理より \(\sum |a_n x^n|\) は収束します。よって結論が成り立ちます。</p>
+<p style="color:var(--muted);font-size:.9rem">ノートではこの比を \(r\) と書いていますが、収束半径の \(r\) と区別するため、ここでは \(q\) と書いています。</p>
+</div>
+
+<div class="box thm"><div class="lbl">定理Ⅱ</div>
+\(0 < r < \infty\) とする。このとき (a) と (b) は同値である。
+<p>(a)　\(\displaystyle \sup\Bigl\{\, |u| \ \Bigm|\ \sum_{n=0}^{\infty} a_n u^n \ \text{は収束する} \Bigr\} = r\)</p>
+<p>(b)　次の (b-1) と (b-2) が成り立つ。</p>
+<ul>
+<li>(b-1)　\(|x| > r\) をみたす任意の \(x\) に対して、\(\displaystyle\sum_{n=0}^{\infty} a_n x^n\) は発散する。</li>
+<li>(b-2)　\(|x| < r\) をみたす任意の \(x\) に対して、\(\displaystyle\sum_{n=0}^{\infty} a_n x^n\) は絶対収束する。</li>
+</ul></div>
+
+<div class="box note"><div class="lbl">注</div>
+(1)　定理Ⅱは、収束半径が \(r\) であることの意味を説明している。「\(|x| < r\) なら絶対収束、\(|x| > r\) なら発散」が収束半径の中身である（\(|x| = r\) のときはどちらもありうる）。<br>
+(2)　\(r = \infty\) でも定理は成り立つ（このときは (b-1) が条件として空になり、すべての \(x\) で絶対収束する）。</div>
+
+<h3>定理Ⅱの証明</h3>
+<div class="stp">
+<p><b>(a) ⇒ (b)</b></p>
+<p><b>(b-1) について</b>　\(|x| > r\) をみたす \(x\) で \(\sum a_n x^n\) が収束したとします。すると \(|x| \in A\) なので \(\sup A \ge |x| > r\) となり、(a) に矛盾します。よって発散します。</p>
+<p><b>(b-2) について</b>　\(|x| < r\) とします。\(r = \sup A\) なので、\(|x|\) は \(A\) の上界ではありません。よって \(|x| < u\) となる \(u \in A\) が取れます。\(u \in A\) なので \(\sum a_n u^n\) は収束し（(a) より \(A\) の上限は \(r\) なので \(|x| < u \le r\) です）。すると定理Ⅰより \(\sum a_n x^n\) は絶対収束します。</p>
+<p><b>(b) ⇒ (a)</b>（ノートでは各自）</p>
+<p>(b-1) より、\(|u| > r\) なら \(|u| \notin A\) なので、\(r\) は \(A\) の上界で \(\sup A \le r\) です。(b-2) より \([0, r) \subset A\) なので \(\sup A \ge r\) です。よって \(\sup A = r\) です。</p>
+<p>以上で示せました。</p>
+</div>
+
+<h2 id="s53">5.3　収束半径の求め方</h2>
+<p>以下、\(r\) は \(\displaystyle\sum_{n=0}^{\infty} a_n x^n\) の収束半径を表します。</p>
+
+<div class="box thm"><div class="lbl">定理</div>
+(1)　\(\displaystyle\lim_{n\to\infty} \sqrt[n]{|a_n|} > 0\) が存在する \(\Longrightarrow\) \(\displaystyle r = \Bigl(\lim_{n\to\infty} \sqrt[n]{|a_n|}\Bigr)^{-1}\)
+<br><br>
+(2)　\(\displaystyle\lim_{n\to\infty} \left|\frac{a_{n+1}}{a_n}\right|\) が存在する \(\Longrightarrow\) \(\displaystyle r = \Bigl(\lim_{n\to\infty} \left|\frac{a_{n+1}}{a_n}\right|\Bigr)^{-1}\)
+</div>
+
+<div class="box note"><div class="lbl">注</div>
+\(\displaystyle\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right| = 0\) のとき \(r = \infty\)、\(\displaystyle\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right| = \infty\) のとき \(r = 0\) となる。\(\displaystyle\lim_{n\to\infty}\sqrt[n]{|a_n|}\) も同様。</div>
+
+<h3>定理(2)の証明（(1)はテキスト参照）</h3>
+<div class="stp">
+<p>\(\displaystyle L = \lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|\) とおきます（\(0 < L < \infty\) の場合）。\(\sum |a_n x^n|\) に対してダランベールの判定法を用います。</p>
+<div class="eq">\[ \frac{|a_{n+1} x^{n+1}|}{|a_n x^n|} = \left|\frac{a_{n+1}}{a_n}\right| \cdot |x| \ \xrightarrow[n\to\infty]{}\ L\,|x| \]</div>
+<p>\(L|x| < 1 \iff |x| < L^{-1}\) のとき、\(\sum |a_n x^n|\) は収束します。つまり \(\sum a_n x^n\) は絶対収束します。</p>
+<p>一方、\(L|x| > 1\) のとき \(\sum a_n x^n\) は発散します（ノートでは各自チェック）。このとき \(n\) が十分大きいと \(|a_{n+1} x^{n+1}| > |a_n x^n|\) となり、項の絶対値が増えていくので \(a_n x^n \to 0\) になりません。よって発散します。</p>
+<p>よって定理Ⅱより \(r = L^{-1}\) となります。以上で示せました。</p>
+</div>
+
+<h3>問2　次の整級数の収束半径を求めよ。</h3>
+
+<div class="stp"><div class="sh">(1)　\(\displaystyle\sum_{n=0}^{\infty} 2^n n\, x^n\)</div>
+<div class="eq">\[ \frac{|a_{n+1}|}{|a_n|} = \frac{2^{n+1}(n+1)}{2^n n} = 2\left(1 + \frac{1}{n}\right) \ \xrightarrow[n\to\infty]{}\ 2 \]</div>
+<p>よって定理(2)より</p>
+<div class="ans eq">\[ r = \frac{1}{2} \]</div>
+</div>
+
+<div class="stp"><div class="sh">(2)　\(\displaystyle\sum_{n=0}^{\infty} e^{-n} x^n\)</div>
+<div class="eq">\[ \sqrt[n]{|a_n|} = \sqrt[n]{e^{-n}} = e^{-1} \ \xrightarrow[n\to\infty]{}\ e^{-1} \]</div>
+<p>よって定理(1)より（問1と同じ答えです）</p>
+<div class="ans eq">\[ r = e \]</div>
+</div>
+
+<div class="stp"><div class="sh">(3)　\(\displaystyle\sum_{n=0}^{\infty} e^{-2n^2} x^n\)</div>
+<div class="eq">\[ \sqrt[n]{|a_n|} = \sqrt[n]{e^{-2n^2}} = e^{-2n} \ \xrightarrow[n\to\infty]{}\ 0 \]</div>
+<p>よって定理(1)と注より（例2と同じ答えです）</p>
+<div class="ans eq">\[ r = \infty \]</div>
+</div>
+
+<div class="box note"><div class="lbl">補足</div>
+問2(2)(3)は5.1の問1・例2と同じ整級数です。5.1では \(A\) を求めて \(\sup\) を取りましたが、5.3の定理を使うと係数の計算だけで求められます。</div>
+
+<h2 id="s54">5.4　項別積分・項別微分</h2>
+<p>\(\displaystyle\sum_{n=0}^{\infty} a_n x^n\) の収束半径が \(r > 0\) のとき、</p>
+<div class="eq">\[ f(x) = \sum_{n=0}^{\infty} a_n x^n \qquad (-r < x < r) \]</div>
+<p>とおくと、\(f(x)\) は \(-r < x < r\) 上の連続関数となります。以下この関数の性質をまとめます。</p>
+
+<div class="box thm"><div class="lbl">定理</div>
+\(\displaystyle f(x) = \sum_{n=0}^{\infty} a_n x^n\) とおいて、\(r > 0\) を収束半径とする。
+<p>(1)　\(\displaystyle \int_0^x f(t)\,dt = \sum_{n=0}^{\infty} \frac{a_n}{n+1}\,x^{n+1} \qquad (-r < x < r)\) となる。</p>
+<p>(2)　\(f(x)\) は \(-r < x < r\) で微分可能であり、\(\displaystyle \frac{d}{dx} f(x) = \sum_{n=1}^{\infty} n a_n x^{n-1}\) が成り立つ。</p>
+</div>
+
+<h3>(1) の意味（項別積分）</h3>
+<div class="stp">
+<div class="eq">\[ \int_0^x f(t)\,dt = \int_0^x \sum_{n=0}^{\infty} a_n t^n\,dt = \sum_{n=0}^{\infty} \underbrace{\int_0^x a_n t^n\,dt}_{\frac{a_n}{n+1} x^{n+1}} = \sum_{n=0}^{\infty} \frac{a_n}{n+1}\,x^{n+1} \]</div>
+<p>積分と \(\sum\) の順番を入れ替えて、整級数を各項ごとに積分しているので、<b>項別積分</b>（定理）といいます。</p>
+</div>
+
+<h3>(2) の意味（項別微分）</h3>
+<div class="stp">
+<div class="eq">\[ \frac{d}{dx} f(x) = \frac{d}{dx} \sum_{n=0}^{\infty} a_n x^n = \frac{d}{dx} \sum_{n=1}^{\infty} a_n x^n = \sum_{n=1}^{\infty} \underbrace{\frac{d}{dx}\bigl(a_n x^n\bigr)}_{n a_n x^{n-1}} = \sum_{n=1}^{\infty} n a_n x^{n-1} \]</div>
+<p>\(\sum a_n x^n = a_0 + a_1 x + a_2 x^2 + \cdots\) の定数項 \(a_0\) は微分すると0になるので、2つ目の等号で \(n = 1\) からの和にしています。こちらは各項ごとに微分しているので<b>項別微分</b>といいます。</p>
+</div>
+
+<h2 id="report">レポート　p.157 問題6.2 1(1)〜(4)</h2>
+<p>つぎの整級数の収束半径を求めよ。答えは (1) \(1\)、(2) \(0\)、(3) \(\sqrt{2}\)、(4) \(1/e\) です。(1)(2)(4) は5.3の定理(2)と注、(3) は5.1の問1と同じ置き換えで解きます。</p>
+
+<div class="stp"><div class="sh">(1)　\(\displaystyle\sum_{n=0}^{\infty} n x^n\)</div>
+<p>\(a_n = n\) とおきます（\(a_0 = 0\) の項は収束に影響しないので、\(n \ge 1\) で比を取ります）。</p>
+<div class="eq">\[ \frac{|a_{n+1}|}{|a_n|} = \frac{n+1}{n} = 1 + \frac{1}{n} \ \xrightarrow[n\to\infty]{}\ 1 \]</div>
+<p>よって5.3の定理(2)より</p>
+<div class="ans eq">\[ r = 1^{-1} = 1 \]</div>
+</div>
+
+<div class="stp"><div class="sh">(2)　\(\displaystyle\sum_{n=0}^{\infty} n!\, x^n\)</div>
+<p>\(a_n = n!\) とおきます。</p>
+<div class="eq">\[ \frac{|a_{n+1}|}{|a_n|} = \frac{(n+1)!}{n!} = n + 1 \ \xrightarrow[n\to\infty]{}\ \infty \]</div>
+<p>よって5.3の注より</p>
+<div class="ans eq">\[ r = 0 \]</div>
+<p>\(x = 0\) 以外では発散します。</p>
+</div>
+
+<div class="stp"><div class="sh">(3)　\(\displaystyle\sum_{n=0}^{\infty} \frac{x^{2n}}{2^n}\)</div>
+<p><b>5.3の定理がそのまま使えない理由</b>　\(x^k\) の係数を \(b_k\) とすると、\(b_{2n} = \dfrac{1}{2^n}\)、\(b_{2n+1} = 0\) です。奇数番目の係数が0なので \(\left|\dfrac{b_{k+1}}{b_k}\right|\) は計算できません。また \(\sqrt[k]{|b_k|}\) は \(\dfrac{1}{\sqrt{2}}\) と \(0\) を交互に取るので極限が存在しません。よって定理(1)も(2)も仮定をみたしません。</p>
+<p><b>解き方（問1と同じ流れ）</b>　\(t = \dfrac{x^2}{2}\) と置くと \(\dfrac{x^{2n}}{2^n} = \left(\dfrac{x^2}{2}\right)^n = t^n\) なので、</p>
+<div class="eq">\[ \sum_{n=0}^{\infty} \frac{x^{2n}}{2^n} \ \text{が収束する} \iff \sum_{n=0}^{\infty} t^n \ \text{が収束する} \iff |t| < 1 \iff \frac{x^2}{2} < 1 \iff |x| < \sqrt{2} \]</div>
+<p>です（\(|x| = \sqrt{2}\) では各項が1なので発散します）。よって</p>
+<div class="eq">\[ A = \Bigl\{\, |u| \ \Bigm|\ \sum_{n=0}^{\infty} \frac{u^{2n}}{2^n} \ \text{は収束する} \Bigr\} = [0, \sqrt{2}) \]</div>
+<p>となり、収束半径は \(\sup A = \sup\,[0, \sqrt{2}) = \sqrt{2}\) です。</p>
+<div class="ans eq">\[ r = \sqrt{2} \]</div>
+<div class="box note"><div class="lbl">別解（定理Ⅱを使う）</div>
+5.3の定理(2)の証明と同じように、\(\sum \left|\dfrac{x^{2n}}{2^n}\right|\) にダランベールの判定法を使います。\(x \neq 0\) のとき
+<div class="eq">\[ \frac{\left|x^{2(n+1)}/2^{n+1}\right|}{\left|x^{2n}/2^n\right|} = \frac{|x|^2}{2} \]</div>
+なので、\(|x| < \sqrt{2}\) なら絶対収束、\(|x| > \sqrt{2}\) なら発散します。これは定理Ⅱの (b-1)(b-2) が \(r = \sqrt{2}\) で成り立つということなので、定理Ⅱより \(r = \sqrt{2}\) です。</div>
+</div>
+
+<div class="stp"><div class="sh">(4)　\(\displaystyle\sum_{n=1}^{\infty} \frac{n^n}{n!}\, x^n\)</div>
+<p>\(a_n = \dfrac{n^n}{n!}\) とおきます。\((n+1)! = (n+1)\cdot n!\) を使うと</p>
+<div class="eq">\[ \frac{|a_{n+1}|}{|a_n|} = \frac{(n+1)^{n+1}}{(n+1)!} \cdot \frac{n!}{n^n} = \frac{(n+1)^{n+1}}{(n+1)\,n^n} = \frac{(n+1)^n}{n^n} = \left(1 + \frac{1}{n}\right)^n \ \xrightarrow[n\to\infty]{}\ e \]</div>
+<p>最後は \(e\) の定義 \(\displaystyle\lim_{n\to\infty}\left(1 + \frac{1}{n}\right)^n = e\) です。よって5.3の定理(2)より</p>
+<div class="ans eq">\[ r = e^{-1} = \frac{1}{e} \]</div>
+<p>計算のポイントは、\((n+1)^{n+1}\) を \((n+1)\cdot(n+1)^n\) に分けて \((n+1)!\) の \((n+1)\) と約分することです。</p>
+</div>
+
+<footer>
+レポート：p.157 問題6.2 1(1)〜(4)
+</footer>
+</main>
+
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+
+<style>mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.3rem 0}</style>
+<script>(function(){function fit(){document.querySelectorAll('mjx-container:not([display="true"])').forEach(function(m){m.classList.remove("wide");var s=m.firstElementChild,p=m.parentElement;if(s&&p&&p.clientWidth>0&&s.getBoundingClientRect().width>p.clientWidth)m.classList.add("wide");});}function go(){fit();addEventListener("resize",fit);document.addEventListener("toggle",fit,true);}if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(go);else if(document.readyState!=="loading")go();else addEventListener("DOMContentLoaded",go);})();</script>
+</body></html>

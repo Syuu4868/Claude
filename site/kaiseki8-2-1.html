@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解析学 2.1 級数</title>
+<meta name="claude:search" content="講義ノート第2章2.1「級数」の解説ページ。級数と部分和の定義、級数の線形性、等比級数の収束条件、例題の解答と答案の書き方を数式つきでまとめた講義ノート。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@600;700&display=swap">
+<style>
+/* VOICE: 講義ノートの清書。IDEA: ルーズリーフの写し。PICTURE: 数式。COLOUR and TYPE: 1章の各節ページと同じ。LAYOUT: 1段組 */
+:root{
+  --bg:#f7f8f6; --paper:#ffffff; --fg:#1d2321; --muted:#5c6764; --rule:#d9dfdc;
+  --accent:#1f6f62; --def:#2f5f9e; --fix:#b23a48; --fixbg:#fbeef0; --notebg:#eef4f2;
+  --display:"Zen Old Mincho","Hiragino Mincho ProN",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.85;padding:0 16px;overflow-x:clip}
+main{max-width:46rem;margin:0 auto;padding-block:2rem 4rem}
+header{border-bottom:2px solid var(--fg);padding-bottom:.8rem;margin-bottom:1.5rem}
+header .meta{color:var(--muted);font-size:.85rem;letter-spacing:.08em}
+h1{font-family:var(--display);font-size:1.9rem;margin:.2rem 0;text-wrap:balance}
+h2{font-family:var(--display);font-size:1.3rem;margin:2.4rem 0 .8rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule);text-wrap:balance}
+h3{font-size:1.02rem;margin:1.8rem 0 .4rem;color:var(--accent);letter-spacing:.04em}
+p{margin:.5rem 0}
+.box{background:var(--paper);border-left:4px solid var(--def);padding:.6rem 1rem;margin:.8rem 0;border-radius:2px}
+.box.proc{border-left-color:var(--accent)}
+.box.note{border-left-color:var(--muted);background:var(--notebg)}
+.box .lbl{font-weight:700;font-size:.85rem;color:var(--def);letter-spacing:.05em}
+.box.proc .lbl{color:var(--accent)} .box.note .lbl{color:var(--muted)}
+.eq{overflow-x:auto;overflow-y:hidden;padding:.2rem 0;min-width:0}
+ol,ul{padding-left:1.4rem} li{margin:.35rem 0}
+.ans{border:1.5px solid var(--accent);border-radius:4px;padding:.3rem .8rem;margin:.6rem 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.82rem;color:var(--muted);margin-top:.4rem}
+.legend span::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.3rem;vertical-align:-1px;background:var(--c)}
+.stp{margin:1.1rem 0;padding:.2rem 0 .4rem 1rem;border-left:2px solid var(--rule)}
+.sh{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.tip{color:var(--fix);font-size:.92rem}
+.hw{margin-top:1.2rem;padding:.5rem 1rem;border:1px dashed var(--rule);color:var(--muted);font-size:.92rem}
+.sub{color:var(--muted);font-size:.92rem}
+a{color:var(--accent)}
+mjx-container{color:var(--fg)}
+</style></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>:root{--f-body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;--body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif}</style>
+<style>:root{--r-d:#2f5f9e;--r-db:#eef3fa;--r-t:#2e7d4f;--r-tb:#edf6f0;--r-p:#6b4fa0;--r-pb:#f3effa;--r-n:#b8650f;--r-nb:#fbf3e8;--r-e:#6b7280;--r-eb:#f2f3f4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}}
+:root[data-theme="dark"]{--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}
+.box{border-left-color:var(--r-d)!important;background:var(--r-db)!important}.box .lbl{color:var(--r-d)!important}.box.thm{border-left-color:var(--r-t)!important;background:var(--r-tb)!important}.box.thm .lbl{color:var(--r-t)!important}.box.proc{border-left-color:var(--r-p)!important;background:var(--r-pb)!important}.box.proc .lbl{color:var(--r-p)!important}.box.note{border-left-color:var(--r-n)!important;background:var(--r-nb)!important}.box.note .lbl{color:var(--r-n)!important}.legend span[style*="--r-"]::before{background:var(--c)}</style>
+<main>
+<p class="homebar-x" style="font-size:1.25em;font-weight:700;margin:0 0 16px;line-height:1.5"><a href="index.html">ホームページへ</a></p>
+<header>
+  <div class="meta">解析学 第2章　2.1　（#8　11/27（金））</div>
+  <h1>2.1　級数</h1>
+  <div class="legend"><span style="--c:var(--r-d)">定義</span><span style="--c:var(--r-t)">定理・命題</span><span style="--c:var(--r-p)">手順</span><span style="--c:var(--r-n)">注意・解説</span></div>
+</header>
+<p>解析学では、級数がよく使われる。この章では、\(\{a_n\}_{n=1}^{\infty},\ \{b_n\}_{n=1}^{\infty}\) を数列とし、添え字の範囲は省略する。</p>
+
+<div class="box"><div class="lbl">定義 2.1.1</div>
+数列 \(\Bigl\{\displaystyle\sum_{k=1}^{n} a_k\Bigr\}\) を、数列 \(\{a_n\}\) の<b>級数</b>と呼ぶ。級数の第 \(n\) 項 \(\displaystyle\sum_{k=1}^{n} a_k\) を、第 \(n\) <b>部分和</b>と呼ぶ。
+<p><b>級数の極限</b>　\(\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n} a_k\) を</p>
+<div class="eq">\[ \sum_{n=1}^{\infty} a_n \quad\text{または}\quad a_1 + a_2 + \cdots + a_n + \cdots \]</div>
+<p>と書く。</p></div>
+
+<div class="box note"><div class="lbl">注意 2.1.2</div>級数の極限 \(\displaystyle\sum_{n=1}^{\infty} a_n\) も<b>級数</b>と呼んでしまっている。</div>
+
+<div class="box thm"><div class="lbl">命題 2.1.3</div>
+\(\lambda,\ \mu \in \mathbb{R}\) とする。\(\displaystyle\sum_{n=1}^{\infty} a_n,\ \sum_{n=1}^{\infty} b_n\) が収束するとする。このとき、\(\displaystyle\sum_{n=1}^{\infty} (\lambda a_n + \mu b_n)\) は収束し、その値は
+<div class="eq">\[ \sum_{n=1}^{\infty} (\lambda a_n + \mu b_n) = \lambda\sum_{n=1}^{\infty} a_n + \mu\sum_{n=1}^{\infty} b_n \]</div>
+である。</div>
+<div class="stp"><div class="sh">証明</div>
+<p class="sub">（授業内で証明したもの。今後テスト等で自明のものとして扱ってよい。）</p>
+<p>各 \(n \in \mathbb{N}\) にたいして、\(\displaystyle A_n = \sum_{k=1}^{n} a_k,\ B_n = \sum_{k=1}^{n} b_k\) と置く。\(\{\lambda a_n + \mu b_n\}\) の第 \(n\) 部分和は</p>
+<div class="eq">\[ \sum_{k=1}^{n} (\lambda a_k + \mu b_k) = \lambda\sum_{k=1}^{n} a_k + \mu\sum_{k=1}^{n} b_k = \lambda A_n + \mu B_n \]</div>
+<p>である。\(\{A_n\},\ \{B_n\}\) が収束するので、数列 \(\{\lambda A_n + \mu B_n\}\) は収束する（収束する数列の和と定数倍は収束する）。したがって、\(\{\lambda a_n + \mu b_n\}\) の級数は収束する。</p>
+<div class="eq">\[ \begin{aligned}
+\sum_{n=1}^{\infty} (\lambda a_n + \mu b_n) &= \lim_{n\to\infty}\sum_{k=1}^{n} (\lambda a_k + \mu b_k)\\
+&= \lim_{n\to\infty}\Bigl(\lambda\sum_{k=1}^{n} a_k + \mu\sum_{k=1}^{n} b_k\Bigr)\\
+&= \lambda\lim_{n\to\infty}\sum_{k=1}^{n} a_k + \mu\lim_{n\to\infty}\sum_{k=1}^{n} b_k\\
+&= \lambda\sum_{n=1}^{\infty} a_n + \mu\sum_{n=1}^{\infty} b_n
+\end{aligned} \]</div>
+<p>である。\(\square\)</p>
+</div>
+
+<div class="box thm"><div class="lbl">命題 2.1.4（等比級数）</div>
+\(a \neq 0,\ r \in \mathbb{R}\) とする。等比数列 \(\{a r^{n-1}\}\) の級数は \(|r| \geq 1\) で発散する。\(|r| &lt; 1\) で収束し、その極限は
+<div class="eq">\[ \sum_{n=1}^{\infty} a r^{n-1} = \frac{a}{1-r} \]</div>
+である。</div>
+<div class="box note"><div class="lbl">補足（ノートに証明はなし）</div>
+<p>\(r \neq 1\) のとき、等比数列の和の公式より第 \(n\) 部分和は</p>
+<div class="eq">\[ \sum_{k=1}^{n} a r^{k-1} = \frac{a(1-r^{n})}{1-r} \]</div>
+<p>です。\(|r| &lt; 1\) なら \(r^n \to 0\) なので、極限は \(\dfrac{a}{1-r}\) になります。\(|r| \geq 1\) なら \(|a r^{n-1}| \geq |a| &gt; 0\) で、足していく項が0に近づかないので、級数は収束しません（\(r = 1\) のときの部分和は \(na\) で、これも発散します）。</p></div>
+
+<div class="box note"><div class="lbl">解説 2.1.5</div>この章で扱う多くの級数は計算できない。命題2.1.4は、その計算できない級数の収束性を判定するときの基準になる。</div>
+
+<h3>例題 2.1.6</h3>
+<p>つぎを計算せよ。</p>
+<div class="eq">\[ (1)\ \sum_{n=1}^{\infty} \frac{3}{2^n} \qquad (2)\ \sum_{n=1}^{\infty} \frac{1}{n(n+1)} \]</div>
+<div class="stp"><div class="sh">解答 (1)</div>
+<p>初項 \(\dfrac{3}{2}\)、公比 \(\dfrac{1}{2}\) の等比級数なので、命題2.1.4より</p>
+<div class="ans eq">\[ \sum_{n=1}^{\infty} \frac{3}{2^n} = \frac{\frac{3}{2}}{1-\frac{1}{2}} = 3 \]</div>
+<p class="tip">余計なことは書かない。（公式に代入した式と答えだけを書きます。）</p>
+</div>
+<div class="stp"><div class="sh">解答 (2)</div>
+<p>部分分数に分けると \(\dfrac{1}{n(n+1)} = \dfrac{1}{n} - \dfrac{1}{n+1}\) なので、部分和は隣どうしが打ち消し合って \(1 - \dfrac{1}{n+1}\) だけが残ります。</p>
+<div class="eq">\[ \begin{aligned}
+\sum_{n=1}^{\infty} \frac{1}{n(n+1)} &= \sum_{n=1}^{\infty} \Bigl(\frac{1}{n} - \frac{1}{n+1}\Bigr)\\
+&= \lim_{n\to\infty}\Bigl(1 - \frac{1}{n+1}\Bigr)\\
+&= 1
+\end{aligned} \]</div>
+<p class="tip">極限を取る直前の式 \(\displaystyle\lim_{n\to\infty}\Bigl(1 - \frac{1}{n+1}\Bigr)\) を書く。末項 \(\dfrac{1}{n+1}\) をごまかさない。</p>
+</div>
+<div class="hw">例題 2.1.7 をやる。</div>
+</main>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+<style>mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.3rem 0}</style>
+<script>(function(){function fit(){document.querySelectorAll('mjx-container:not([display="true"])').forEach(function(m){m.classList.remove("wide");var s=m.firstElementChild,p=m.parentElement;if(s&&p&&p.clientWidth>0&&s.getBoundingClientRect().width>p.clientWidth)m.classList.add("wide");});}function go(){fit();addEventListener("resize",fit);document.addEventListener("toggle",fit,true);}if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(go);else if(document.readyState!=="loading")go();else addEventListener("DOMContentLoaded",go);})();</script>
+</body></html>

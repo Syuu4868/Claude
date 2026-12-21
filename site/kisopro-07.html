@@ -1,0 +1,2370 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>基礎プログラミング 第7回ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* 講義ノート型。白地に黒、差し色は紺だけ。読みやすさのための区切り（薄い地色、罫線）は残す。 */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --sunken:#F2F4F7; --ink:#1B1F27; --muted:#535B67; --line:#D7DBE2;
+  --accent:#23406B; --err:#9B2D2D;
+  --code-bg:#F6F7F9; --code-fg:#1B1F27; --code-dim:#646B76; --code-acc:#23406B; --code-str:#3E6B3A; --code-num:#7A4A12; --code-line:#DDE1E7;
+  --bit-s:#EADCDC; --bit-e:#DCE3EE; --bit-m:#E2EADF;
+  --f-head:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --f-mono:"BIZ UDGothic","Menlo","Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  --bit-s:#4A3434; --bit-e:#2F3A4C; --bit-m:#33402F;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  --bit-s:#4A3434; --bit-e:#2F3A4C; --bit-m:#33402F;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.95;letter-spacing:.02em;margin:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px;padding-block:32px 80px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:56px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-inline:16px}}
+@media (max-width:640px){body{font-size:16px;line-height:1.9}h3{margin-top:52px}}
+main{min-width:0;max-width:720px}
+
+/* 目次 */
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 28px);align-self:start;font-family:var(--f-head);font-size:13px;line-height:1.6}
+nav.toc .label{font-weight:700;color:var(--muted);margin-bottom:8px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{color:var(--muted);text-decoration:none;display:block;padding:3px 0}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);text-decoration:underline}
+nav.toc .part{color:var(--ink);font-weight:700;margin-top:12px}
+@media (max-width:860px){nav.toc{display:none}}
+/* スマホ用の目次（860px 以下だけ） */
+nav.toc-m{display:none}
+@media (max-width:860px){nav.toc-m{display:block;margin:-8px 0 20px;border-bottom:1px solid var(--line);font-family:var(--f-head)}}
+nav.toc-m summary{list-style:none;cursor:pointer;font-size:14.5px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:10px}
+nav.toc-m summary::-webkit-details-marker{display:none}
+nav.toc-m summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+nav.toc-m details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+nav.toc-m summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.toc-m ol{list-style:none;margin:0 0 12px;padding:0;font-size:14.5px;line-height:1.5}
+nav.toc-m li{margin:0}
+nav.toc-m a{display:block;padding:8px 0;color:var(--ink);text-decoration:none}
+nav.toc-m a.part{font-weight:700;margin-top:6px}
+nav.toc-m a:not(.part){color:var(--muted)}
+nav.toc li.sub,nav.toc-m li.sub{padding-left:1em}
+nav.toc-m a:hover,nav.toc-m a:focus-visible{color:var(--ink);text-decoration:underline}
+
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.45;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:26px}
+@media (max-width:640px){h2{font-size:23px}}
+p{text-wrap:pretty}
+h3{font-size:20px;margin-top:64px;margin-bottom:18px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;scroll-margin-top:16px}
+h3 .sec{font-family:var(--f-head);font-size:12px;color:var(--muted);font-weight:400;margin-left:auto}
+h4{font-size:17px;margin-top:34px;margin-bottom:10px;scroll-margin-top:16px}
+p{margin:0 0 18px}
+ul,ol{margin:0 0 18px;padding-left:1.5em}
+li{margin-bottom:6px}
+a{color:var(--accent)}
+strong{font-weight:700}
+sup{line-height:0}
+code{font-family:var(--f-mono);font-size:.95em}
+.ex{display:inline-block;font-family:var(--f-mono);font-size:11px;font-weight:400;color:var(--muted);border:1px solid var(--muted);border-radius:2px;padding:0 4px;line-height:1.5;vertical-align:2px}
+
+/* 表題 */
+header.hero{padding-bottom:20px;border-bottom:1px solid var(--ink);margin-bottom:24px}
+.hero .course{font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.hero h1{font-size:clamp(24px,4vw,30px);margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
+/* 冒頭の近道（文字リンクだけ） */
+.hero .quick{margin:8px 0 0;font-family:var(--f-head);font-size:14px;line-height:1.6}
+.hero .quick a{display:inline-block;padding:9px 0;margin-right:.6em;text-underline-offset:3px}
+.hero .quick~.toplink{display:none}
+.hero .src{margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+.lead{font-size:14.5px;color:var(--muted)}
+
+/* 部の扉 */
+.part-head{margin-top:64px;padding-top:14px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.part-head p{margin-top:8px}
+
+/* コード */
+pre{font-family:var(--f-mono);font-size:14px;line-height:1.75;letter-spacing:0;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:3px;padding:14px 16px;margin:0 0 20px;overflow-x:auto;tab-size:2}
+pre .c{color:var(--code-dim)} pre .k{color:var(--code-acc)} pre .s{color:var(--code-str)} pre .n{color:var(--code-num)} pre .p{color:var(--code-dim);user-select:none}
+pre .o{color:var(--code-fg)} pre .er{color:var(--code-fg)}
+/* 横にスクロールできるときだけ、右端（左端）に薄い影を出す。端まで送ると消える。 */
+pre,.tbl{background-repeat:no-repeat;background-size:28px 100%,28px 100%,12px 100%,12px 100%;background-position:left center,right center,left center,right center;background-attachment:local,local,scroll,scroll}
+pre{background-image:linear-gradient(to right,var(--code-bg) 40%,transparent),linear-gradient(to left,var(--code-bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 16%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 16%,transparent),transparent)}
+.tbl{background-color:var(--bg);background-image:linear-gradient(to right,var(--bg) 40%,transparent),linear-gradient(to left,var(--bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 14%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 14%,transparent),transparent)}
+/* スマホでは irb の実行例と実行結果だけ折り返して、エラー名や値が画面の外に出ないようにする */
+@media (max-width:640px){pre:has(.p),.try-out{white-space:pre-wrap;overflow-wrap:break-word}}
+/* スマホでは実行例の行末コメントを次の行に回し、字下げして読む */
+@media (max-width:640px){pre:has(.p) .c{display:inline-block;width:100%;box-sizing:border-box;padding-left:2em}}
+
+/* 表 */
+.tbl{overflow-x:auto;margin-bottom:22px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7;letter-spacing:0}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--f-head);font-weight:700;font-size:13px;white-space:nowrap;border-bottom:1px solid var(--ink);background:var(--sunken)}
+td.mono,td code{font-family:var(--f-mono)}
+@media (min-width:641px){td.mono{white-space:nowrap}}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--f-mono);white-space:nowrap}
+.bad{color:var(--err);font-weight:700;text-decoration:underline 1px;text-underline-offset:3px}
+.good{color:inherit}
+td code{white-space:nowrap}
+td:first-child{min-width:4.5em}
+/* スマホでは table.stack を1行ずつ縦に積む（JS が各 td に data-th を入れる） */
+@media (max-width:640px){
+  table.stack thead,table.stack tr:has(>th){display:none}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:auto}
+  table.stack tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{border:0;padding:1px 0;min-width:0}
+  table.stack td::before{content:attr(data-th);display:block;font-family:var(--f-head);font-size:12px;font-weight:400;color:var(--muted);line-height:1.5;margin-top:4px;letter-spacing:.02em}
+  table.stack td:first-child::before{margin-top:0}
+  table.stack td:not([data-th])::before,table.stack td[data-th=""]::before{content:none}
+  table.stack td:first-child:not([data-th]){font-family:var(--f-head);font-weight:700}
+  table.stack td.num{white-space:normal;overflow-wrap:normal}
+}
+
+/* 64ビット図 */
+.bits{margin-block:10px 8px}
+.bits .bar{display:flex;height:38px;border:1px solid var(--ink);font-family:var(--f-mono);font-size:12px}
+.bits .bar div{display:grid;place-items:center;color:var(--ink);min-width:0;white-space:nowrap;overflow:hidden}
+.bits .s{flex:1 1 0;background:var(--bit-s);min-width:22px!important}
+.bits .e{flex:11 1 0;background:var(--bit-e);border-left:1px solid var(--ink)}
+.bits .m{flex:52 1 0;background:var(--bit-m);border-left:1px solid var(--ink)}
+.bits .scale{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:4px}
+
+/* 補足（注意・ヒントを1種類にまとめた控えめな書き方） */
+.aside{font-size:15.5px;line-height:1.85;color:var(--ink);background:var(--sunken);border-left:3px solid var(--accent);padding:12px 16px;margin:0 0 20px}
+.aside ul{margin-bottom:0}
+.small{font-size:14px;color:var(--muted)}
+
+/* 小さな例 */
+.demo{font-family:var(--f-mono);font-size:14px;line-height:1.7;margin:-8px 0 20px;padding-left:14px;white-space:pre;overflow-x:auto;color:var(--ink)}
+
+/* 演習 */
+details.exr{border-top:1px solid var(--line)}
+details.exr:last-of-type,details.exr:has(+h4.exg){border-bottom:1px solid var(--line)}
+details.exr>summary{list-style:none;cursor:pointer;padding:14px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:baseline}
+details.exr>summary::-webkit-details-marker{display:none}
+details.exr>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.exr>summary:hover{background:var(--sunken)}
+.exr .no{font-family:var(--f-head);font-weight:700;font-size:16px;color:var(--accent);white-space:nowrap;min-width:4.2em}
+.exr .tt{font-family:var(--f-head);font-weight:700;font-size:16px;line-height:1.55}
+.exr .tt small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
+.exr .tt{text-wrap:balance}
+.exr .done{align-self:center}
+/* 開いている演習の見出し行は、読み進めても上に残す */
+details.exr[open]>summary{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+details.exr[open]>summary:hover{background:var(--sunken)}
+@media (max-width:640px){
+  details.exr>summary{grid-template-columns:minmax(0,1fr) auto auto;gap:0 10px;padding:10px 4px 12px}
+  .exr .no{grid-column:1;grid-row:1;font-size:13.5px;min-width:0;line-height:1.5}
+  .exr .tt{grid-column:1;grid-row:2}
+  .exr .done{grid-column:2;grid-row:1/3}
+  .exr .chev{grid-column:3;grid-row:1/3}
+}
+/* 大問の見出し（3a・4a・5a・6a の前に1回だけ） */
+h4.exg{font-size:17px;margin:48px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;scroll-margin-top:16px}
+h4.exg span{font-size:12.5px;font-weight:400;color:var(--muted)}
+p.rel{margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+p.rel a{color:var(--muted);text-underline-offset:3px}
+p.rel a:hover,p.rel a:focus-visible{color:var(--ink)}
+@media (pointer:coarse){p.rel a{display:inline-block;padding:12px 0;margin:-12px 0}}
+/* 演習の最後の「閉じる」（JS が入れる） */
+.exr-close{display:inline-flex;align-items:center;min-height:44px;margin:20px 0 -12px;padding:0 4px;font-family:var(--f-head);font-size:13.5px;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.exr-close:hover{color:var(--ink)}
+.exr-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.exr .chev{width:16px;height:16px;transition:transform .2s;color:var(--muted);align-self:center}
+details.exr[open] .chev{transform:rotate(180deg)}
+.exr .body{padding:4px 8px 32px}
+.lbl{font-family:var(--f-head);font-weight:700;font-size:14.5px;margin:30px 0 10px;padding-left:8px;border-left:3px solid var(--ink);line-height:1.3}
+.kaisetsu,.kousatsu{font-size:16px}
+/* 字下げ: 演習の中は「コード例」「解説」などのラベルを左端に置き、その中身を1段下げる */
+:root{--ind:18px}
+@media (max-width:640px){:root{--ind:10px}}
+.exr .body>:is(pre,.codewrap,.pic,.kaisetsu,.tbl,.aside,.try,.demo,ul,ol,p:not(.cond):not(.rel)),
+.exr .body>details.ks>.kousatsu{margin-left:var(--ind)}
+.kaisetsu ul,.kaisetsu ol,.kousatsu ul,.kousatsu ol{padding-left:1.3em}
+.kousatsu{background:var(--sunken);padding:16px 18px}
+/* 考察は畳んでおく（.lbl と同じ格の小見出し。開くと .kousatsu） */
+details.ks{margin:30px 0 0}
+details.ks>summary{list-style:none;cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;min-height:44px;padding:4px 0 4px 11px;font-family:var(--f-head);font-weight:700;font-size:14.5px;line-height:1.3;background:linear-gradient(var(--ink),var(--ink)) left center/3px 1.3em no-repeat}
+details.ks>summary::-webkit-details-marker{display:none}
+details.ks>summary span{font-weight:400;font-size:12.5px;color:var(--muted)}
+details.ks>summary::after{content:"";width:6px;height:6px;margin-left:2px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+details.ks[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+details.ks>summary:hover span{color:var(--ink)}
+details.ks>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.ks>.kousatsu{margin-top:6px}
+.kousatsu p:last-child{margin-bottom:0}
+.kousatsu .tbl{background-color:var(--bg)}
+.kaisetsu h4{font-size:15px}
+.mondai{border:1px solid var(--line);border-left:3px solid var(--ink);padding:14px 18px;margin:8px 0 6px;font-size:15.5px;line-height:1.9}
+.mondai .mh{font-family:var(--f-head);font-weight:700;font-size:13px;margin-bottom:2px}
+.mondai .mh span{font-weight:400;color:var(--muted);margin-left:8px}
+.mondai p{margin:0 0 6px}.mondai p:last-child{margin:0}
+.mondai .stem{font-size:14px}
+/* 小問の文は「a.」をぶら下げて、折り返しても本文の頭がそろうようにする */
+.mondai p.item{padding-left:2.5em;text-indent:-1.5em}
+.mondai .fn{font-size:13px;color:var(--muted)}
+.mondai .mpre{font-family:var(--f-mono);font-size:13px;background:none;border:0;color:var(--ink);padding:4px 0 0 1em;margin:0;white-space:pre;overflow-x:auto}
+.cond{font-size:14px;color:var(--muted);margin:10px 0 0}
+
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== 追加機能 ===== */
+/* コピー */
+.codewrap{position:relative;margin:0 0 16px;min-width:0}
+.codewrap>pre{margin:0}
+.copybtn{position:absolute;top:6px;right:6px;font-family:var(--f-head);font-size:11.5px;line-height:1;padding:5px 8px;border-radius:2px;border:1px solid var(--code-line);background:var(--code-bg);color:var(--code-dim);cursor:pointer}
+.copybtn:hover,.copybtn:focus-visible{color:var(--code-fg);border-color:var(--code-dim)}
+.copybtn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+/* 本文欄が 720px より狭くなる幅では、ボタンをコード欄の上に出し、1行目と重ねない */
+@media (max-width:1020px){
+  .codewrap{display:flex;flex-direction:column}
+  .codewrap>pre{order:2}
+  .copybtn{position:static;order:1;align-self:flex-end;min-height:40px;padding:0 12px;margin:0 0 4px;font-size:12.5px;background:var(--bg);border-color:var(--line)}
+}
+
+/* ページ上で実行 */
+.try{margin:-8px 0 16px}
+.try-open{font-family:var(--f-head);font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--accent);border-radius:3px;background:var(--bg);color:var(--accent);cursor:pointer}
+.try-open:hover{background:var(--sunken)}
+.try-open:focus-visible,.try-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.try-open svg{flex:none;width:11px;height:11px}
+.try-panel{border:1px solid var(--line);padding:12px 14px;margin-top:6px;display:flex;flex-direction:column;gap:8px}
+.try-panel[hidden],.try-out[hidden]{display:none!important}
+.try-panel label{font-family:var(--f-head);font-size:12.5px;color:var(--muted)}
+.try-panel textarea{width:100%;font-family:var(--f-mono);font-size:13.5px;line-height:1.6;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:2px;padding:8px 10px;resize:vertical;tab-size:2;white-space:pre;overflow-x:auto}
+.try-panel textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.try-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.try-btn{font-family:var(--f-head);font-size:13px;padding:5px 14px;border-radius:2px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.try-btn.run{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.try-btn:disabled{opacity:.55;cursor:default}
+.try-status{font-size:13px;color:var(--muted)}
+.try-out{margin:0;max-height:24em;overflow:auto}
+.try-out .p{color:var(--code-dim)}
+.try-out .e{color:var(--err)}
+.try-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:0}
+@media (hover:none){.kbd-hint{display:none}}
+
+/* 実数の中身を見る */
+.fx{border:1px solid var(--line);padding:14px 16px;margin-bottom:18px;display:flex;flex-direction:column;gap:12px}
+.fx-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fx-in label{font-family:var(--f-head);font-size:14px}
+.fx-in input{flex:1 1 220px;min-width:0;font-family:var(--f-mono);font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink)}
+.fx-in input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.fx-chips{display:flex;flex-wrap:wrap;gap:4px 12px}
+.fx-chips button{font-family:var(--f-mono);font-size:12.5px;padding:2px 8px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);cursor:pointer}
+.fx-chips button:hover{border-color:var(--accent);color:var(--accent)}
+.fx-chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fx-bits{font-family:var(--f-mono);font-size:13px;line-height:1.7;word-break:break-all;letter-spacing:.04em;background:var(--code-bg);padding:8px 10px}
+.fx-bits .bs{background:var(--bit-s)}
+.fx-bits .be{background:var(--bit-e)}
+.fx-bits .bm{background:var(--bit-m)}
+.fx-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted)}
+.fx-legend i{display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px;border:1px solid var(--line)}
+.fx dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0;font-size:14.5px;line-height:1.6}
+.fx dt{font-family:var(--f-head);color:var(--muted);font-size:13px;padding-top:1px}
+.fx dd{margin:0;min-width:0;font-family:var(--f-mono);font-size:13.5px;word-break:break-all}
+.fx dd .d{color:var(--err)}
+.fx dd .note2{font-family:var(--f-body);font-size:13.5px;word-break:normal}
+@media (max-width:520px){.fx dl{grid-template-columns:minmax(0,1fr)}.fx dt{padding-top:6px}}
+.fx-verdict{font-size:14.5px;line-height:1.7;border-left:2px solid var(--line);padding-left:12px}
+.fx-verdict.n{border-left-color:var(--err)}
+
+@media (max-width:640px){.try-panel textarea{font-size:16px}}
+/* 指で押す場所を広げる（見た目の大きさはほぼそのまま） */
+@media (max-width:640px),(pointer:coarse){
+  .try-open{min-height:44px;padding:8px 14px}
+  .try-btn{min-height:44px;padding:8px 16px}
+  .fx-chips{gap:8px 10px}
+  .fx-chips button{min-height:40px;padding:6px 10px}
+  .done{padding:12px 10px;margin:-12px -10px}
+  .done input{width:18px;height:18px}
+  .copybtn{min-height:40px}
+}
+.nw{white-space:nowrap}
+/* 用語 */
+.term{border-bottom:1px dotted var(--muted);cursor:help}
+.term:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gpop{position:absolute;z-index:20;max-width:min(320px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--ink);font-size:13.5px;line-height:1.7;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.gpop b{display:block;font-family:var(--f-head);font-size:13.5px;margin-bottom:2px}
+
+/* 済 */
+.done{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-head);font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none}
+.done input{width:14px;height:14px;margin:0;accent-color:var(--accent);cursor:pointer}
+.done:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+details.exr.is-done>summary .tt{color:var(--muted)}
+.prog{display:flex;align-items:center;gap:12px;margin:4px 0 16px;font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.prog .bar{flex:1 1 auto;height:6px;background:var(--line);overflow:hidden;max-width:240px}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.prog b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums}
+
+/* 全15回の一覧 */
+.rounds td:first-child{white-space:nowrap}
+.rounds td.yet{color:var(--muted)}
+.rounds tr.cur td{background:var(--sunken)}
+.rounds .lang{font-size:12px;color:var(--muted);margin-left:6px;white-space:nowrap;display:inline-block}
+.toplink{font-family:var(--f-head);font-size:13.5px;margin:10px 0 0}
+.homelink{font-family:var(--f-head);font-size:13.5px;margin:0 0 6px}
+@media print{.homelink{display:none!important}}
+@media (max-width:640px){.rounds thead{display:none}.rounds tr{display:block;border-bottom:1px solid var(--line);padding:8px 10px}.rounds tr:last-child{border-bottom:0}.rounds td{display:block;border:0;padding:0}.rounds td:first-child{min-width:0;font-size:13px;color:var(--muted)}.rounds td:nth-child(3){font-size:14px}}
+
+/* 印刷 */
+@media print{
+  html:root:not([data-theme="none"]){--bg:#fff;--surface:#fff;--sunken:#F2F2F2;--ink:#000;--muted:#333;--line:#BBB;--accent:#23406B;--err:#9B2D2D;--code-bg:#fff;--code-fg:#000;--code-dim:#555;--code-acc:#000;--code-str:#000;--code-num:#000;--code-line:#BBB;--bit-s:#EADCDC;--bit-e:#DCE3EE;--bit-m:#E2EADF;color-scheme:light}
+  body{font-size:10.5pt;line-height:1.7}
+  .wrap{display:block;padding:0;max-width:none}
+  main{max-width:none}
+  #s-rounds,.rounds-wrap,.toplink{display:none!important}
+  nav.toc,nav.toc-m,.hero .quick,.copybtn,.try,.done,.prog,.fx-chips,.gpop,.exr-close,.kbd-hint,.screen-only{display:none!important}
+  pre{white-space:pre-wrap;word-break:break-all}
+  pre,.tbl{background-image:none}
+  .try-out{max-height:none;overflow:visible}
+  /* 1ページ目が白紙にならないよう、大きな塊は途中で分けてよい。行と小さな枠だけ分けない */
+  .mondai,pre,tr{break-inside:avoid}
+  h2,h3,h4,.lbl,.mondai .mh,details.exr>summary,details.ks>summary{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  details.exr>summary .chev{display:none}
+  details.exr[open]>summary{position:static;border-bottom:0}
+  details.ks>summary{min-height:0;padding:0 0 0 8px;margin-bottom:10px;background:none;border-left:3px solid var(--ink)}
+  details.ks>summary span,details.ks>summary::after{display:none}
+  .term{border-bottom:0}
+  #tasks.part-head{break-before:page}
+}
+/* beforeprint が来ない経路でも、印刷では演習と考察の中身を出す（対応ブラウザのみ） */
+@media print{details.exr::details-content,details.ks::details-content{content-visibility:visible}}
+
+/* ===== 見やすさの調整（Version 22。refactoring-ui の考え方: 見出しの段差、余白の段階、ラベルは控えめ、値ははっきり） ===== */
+/* 見出しの段差をはっきりさせる（28 / 21 / 18 / 本文16.5） */
+h2{font-size:28px;letter-spacing:.01em}
+h3{font-size:21px;margin-top:72px;margin-bottom:20px;padding-bottom:8px}
+h4{font-size:18px;margin-top:40px;margin-bottom:8px}
+.kaisetsu h4{font-size:16px;margin-top:28px}
+@media (max-width:640px){h2{font-size:24px}h3{font-size:19.5px;margin-top:56px}h4{font-size:17px;margin-top:32px}}
+/* 部の扉は前とのあいだを広く取る */
+.part-head{margin-top:96px;padding-top:20px}
+.part-head p{color:var(--muted);font-size:15.5px}
+@media (max-width:640px){.part-head{margin-top:72px}}
+/* 表題まわり: 区切りは薄い線にし、導入文は本文に近い濃さで読めるように */
+header.hero{border-bottom-color:var(--line);padding-bottom:24px;margin-bottom:28px}
+.lead{font-size:15px;color:var(--ink);line-height:1.9}
+/* 本文中のコード（code）は薄い地色で本文と区別する */
+:where(p,li,td,dd,.aside,.mondai,.cond) code{background:var(--sunken);border-radius:3px;padding:.08em .38em;font-size:.92em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.aside code,.kousatsu code,th code,tr:has(>th) code{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+/* 表: 見出しは小さく薄く、値ははっきり。行の文字の高さをそろえる */
+th{color:var(--muted);font-size:12.5px;letter-spacing:.04em;padding-block:8px}
+th,td{vertical-align:baseline}
+td{padding-block:10px}
+/* コード欄: 行間を少し詰めて1行ずつ追いやすく */
+pre{line-height:1.7;padding:16px 18px}
+@media (max-width:640px){pre{padding:14px 14px;font-size:13.5px}}
+/* 演習の一覧: 番号と題名のすき間を詰め、開いた演習の中身との間をあける */
+details.exr>summary{gap:12px;padding-block:16px}
+.exr .body{padding-top:8px;padding-bottom:40px}
+.lbl{margin-top:36px}
+details.ks{margin-top:36px}
+/* 目次: いま読んでいる節を示す */
+nav.toc a{border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+nav.toc a.is-cur{color:var(--ink);border-left-color:var(--accent);font-weight:700}
+nav.toc li.sub a{padding-left:10px}
+/* スマホで縦に積んだ表は、1件ごとの区切りをはっきり */
+@media (max-width:640px){table.stack tr{padding:14px 12px}table.stack td::before{color:var(--muted)}}
+
+/* ===== 用語と説明（Version 23）=====
+   用語は左の欄に太字で置き、説明は右の欄にまとめる（用語集の「ぶら下げ」の組み方）。
+   1語ごとに罫線で区切り、説明の左には縦の線を引いて、どこまでがその用語の説明かを目で追えるようにする。 */
+.tdefs{margin:8px 0 28px;border-top:1px solid var(--line)}
+.tdef{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:0 24px;padding:20px 0 6px;border-bottom:1px solid var(--line)}
+.tdef-h{margin:0;font-size:17px;line-height:1.5;color:var(--accent);padding-top:2px}
+.tdef-h span{display:block;margin-top:2px;font-family:var(--f-body);font-weight:400;font-size:12.5px;letter-spacing:.02em;color:var(--muted)}
+.tdef-d{min-width:0;border-left:2px solid var(--line);padding-left:18px}
+.tdef-d>:last-child{margin-bottom:14px}
+.tdef-d .demo{margin-top:-6px}
+@media (max-width:640px){
+  .tdef{grid-template-columns:minmax(0,1fr);padding-top:16px}
+  .tdef-h{margin-bottom:8px}
+  .tdef-h span{display:inline;margin-left:.6em}
+  .tdef-d{padding-left:12px}
+}
+
+/* ===== 見分けやすさ（Version 24） ===== */
+/* コード例の行番号（解説の「1行目」と対応） */
+pre.lnum{counter-reset:ln;padding-left:12px}
+pre.lnum .ln{counter-increment:ln}
+pre.lnum .ln::before{content:counter(ln);display:inline-block;width:1.6em;margin-right:14px;text-align:right;color:var(--code-dim);opacity:.75;user-select:none;-webkit-user-select:none}
+/* 実行例: 自分で打つ行は濃く、返ってきた行は一段下げる */
+pre.io .io-in{font-weight:700}
+pre.io .io-in .p{font-weight:400}
+pre.io .io-out{display:inline-block;padding-left:2ch;color:var(--code-fg)}
+pre.io .io-out .c{font-weight:400}
+@media (max-width:640px){pre.io .io-out{display:inline;padding-left:0}pre.io .io-out::before{content:"  "}}
+/* 本文で初めて出る用語 */
+strong.def{font-weight:700;color:var(--ink)}
+/* 用語欄の詰めた形（記号や短い説明用） */
+.tdefs.compact .tdef{grid-template-columns:7em minmax(0,1fr);padding:14px 0 2px}
+.tdefs.compact .tdef-h{font-size:15.5px}
+.tdefs.compact .tdef-h code{background:none;padding:0;font-size:16px;color:var(--accent)}
+.tdefs.compact .tdef-d>:last-child{margin-bottom:12px}
+@media (max-width:640px){.tdefs.compact .tdef{grid-template-columns:minmax(0,1fr)}.tdefs.compact .tdef-h br{display:none}}
+/* 提出物の中の小見出し（書くこと・アンケート） */
+.tdef-d .sub-h{font-family:var(--f-head);font-weight:700;font-size:13.5px;color:var(--muted);margin:16px 0 4px;letter-spacing:.04em}
+.tdef-d ul,.tdef-d ol{margin-bottom:8px}
+.tdef-d li{margin-bottom:2px}
+.prog small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.prog b{white-space:nowrap}
+pre.io .io-in .c{font-weight:400}
+@media (max-width:640px){.prog{flex-wrap:wrap;row-gap:6px}.prog>span:first-child{flex-basis:100%}.prog .bar{max-width:none}}
+/* ===== 見出し番号と演算子の表（Version 25） ===== */
+h4 .hn{color:var(--accent);margin-right:.65em;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+table.op td{vertical-align:middle;padding-block:12px}
+table.op td:first-child{width:2.2em;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+table.op td:nth-child(2) code{font-size:16px;font-weight:700;padding:2px 8px;margin-right:6px}
+table.op td small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);font-family:var(--f-body)}
+table.op td:nth-child(3){white-space:nowrap}
+table.op .op-s{display:block;color:var(--muted)}
+@media (max-width:640px){table.op th,table.op td{padding-inline:6px}table.op td:nth-child(2) code{font-size:15px;padding:1px 6px;margin-right:4px}table.op td.mono{font-size:14px}table.op td:first-child{width:1.4em;padding-inline:4px}table.op .op-s{white-space:nowrap;font-size:13px}}
+/* ===== 第7回で追加 ===== */
+pre.long{max-height:24em;overflow:auto}
+.mondai .fn{margin-top:4px;font-size:14px;color:var(--muted)}
+.cap{font-size:13.5px;color:var(--muted);margin:-10px 0 20px}
+/* 整列を1手ずつ追う */
+.st{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin:8px 0 22px;display:flex;flex-direction:column;gap:12px}
+.st-in{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.st-in label{font-family:var(--f-head);font-size:14px}
+.st-in select,.st-in input{font-family:var(--f-mono);font-size:15px;padding:5px 8px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink)}
+.st-in input{flex:1 1 200px;min-width:0}
+.st-in select:focus-visible,.st-in input:focus-visible,.st button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.st button{font-family:var(--f-head);font-size:14px;padding:5px 12px;border:1px solid var(--accent);border-radius:2px;background:var(--bg);color:var(--accent);cursor:pointer}
+.st button:disabled{opacity:.4;cursor:default}
+.st-row{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;min-height:62px}
+.st-c{display:inline-flex;flex-direction:column;align-items:center;gap:2px}
+.st-c b{display:inline-grid;place-items:center;min-width:40px;height:36px;padding:0 4px;border:1px solid var(--line);border-radius:2px;background:var(--bg);font-family:var(--f-mono);font-size:16px;font-weight:700;color:var(--ink)}
+.st-c i{font-style:normal;font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+.st-c.st-fix b{background:var(--sunken)}
+.st-c.st-out b{opacity:.35}
+.st-c.st-cmp b{border:2px solid var(--accent)}
+.st-c.st-hit b{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.st-c.st-hole b{border:2px dashed var(--accent);background:transparent}
+.st-x{font-family:var(--f-mono);font-size:15px;color:var(--accent);font-weight:700;margin-left:6px;align-self:center}
+.st-msg{margin:0;min-height:3.6em;font-size:15.5px;line-height:1.8}
+.st-btns{display:flex;flex-wrap:wrap;gap:8px}
+.st-count{margin:0;font-family:var(--f-mono);font-size:13.5px;color:var(--muted)}
+@media (max-width:640px){.st-c b{min-width:34px;height:32px;font-size:15px}.st-in select,.st-in input{font-size:16px}}
+@media print{.st{display:none}}
+.homebar{font-family:var(--f-head);font-size:1.25em;font-weight:bold;padding:0 0 12px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.homebar a{text-decoration:none}.homebar a:hover{text-decoration:underline}
+@media print{.homebar{display:none!important}}
+</style>
+<div class="wrap">
+<nav class="toc" aria-label="目次">
+  <div class="label">目次</div>
+  <ol>
+    <li><a class="part" href="#lesson">第1部　授業内容</a></li>
+    <li><a href="#s-sort">1. 整列とは</a></li>
+    <li><a href="#s-bubble">2. 交換とバブルソート</a></li>
+    <li><a href="#s-select">3. 選択ソート</a></li>
+    <li><a href="#s-insert">4. 挿入ソート</a></li>
+    <li><a href="#s-step">5. 整列を1手ずつ追う</a></li>
+    <li><a href="#s-bench">6. 時間の計測</a></li>
+    <li><a href="#s-time">7. 基本的な整列の実行時間</a></li>
+    <li><a href="#s-merge">8. マージソート</a></li>
+    <li><a href="#s-quick">9. クイックソート</a></li>
+    <li><a href="#s-bin">10. ビンソート</a></li>
+    <li><a href="#s-radix">11. 基数ソート</a></li>
+    <li><a class="part" href="#tasks">第2部　課題のやり方</a></li>
+    <li><a href="#s-submit">1. 提出物の条件</a></li>
+    <li><a href="#s-ex">2. 演習0〜9</a></li>
+    <li class="sub"><a href="#ex-g0">演習0</a></li>
+    <li class="sub"><a href="#ex-g1">演習1</a></li>
+    <li class="sub"><a href="#ex-g2">演習2</a></li>
+    <li class="sub"><a href="#ex-g3">演習3</a></li>
+    <li class="sub"><a href="#ex-g4">演習4</a></li>
+    <li class="sub"><a href="#ex-g5">演習5</a></li>
+    <li class="sub"><a href="#ex-g6">演習6</a></li>
+    <li class="sub"><a href="#ex-g7">演習7</a></li>
+    <li class="sub"><a href="#ex-g8">演習8</a></li>
+    <li class="sub"><a href="#ex-g9">演習9</a></li>
+  </ol>
+</nav>
+
+<main>
+<div class="homebar"><a href="index.html">ホームページへ</a></div>
+<header class="hero">
+  <div class="course">基礎プログラミングおよび演習　第7回</div>
+  <h1>整列アルゴリズムと<wbr>時間計測</h1>
+  <p class="src">教科書：基本編 p.53–59、完全編 p.141–144、解説編 p.223–225、演習ガイド #07。言語は Ruby。</p>
+  <p class="quick"><a href="#s-submit">提出物の条件</a>　<a href="#s-ex">演習0〜9</a></p>
+</header>
+
+<nav class="toc-m" aria-label="目次"><details><summary>目次</summary><ol>
+    <li><a class="part" href="#lesson">第1部　授業内容</a></li>
+    <li><a href="#s-sort">1. 整列とは</a></li>
+    <li><a href="#s-bubble">2. 交換とバブルソート</a></li>
+    <li><a href="#s-select">3. 選択ソート</a></li>
+    <li><a href="#s-insert">4. 挿入ソート</a></li>
+    <li><a href="#s-step">5. 整列を1手ずつ追う</a></li>
+    <li><a href="#s-bench">6. 時間の計測</a></li>
+    <li><a href="#s-time">7. 基本的な整列の実行時間</a></li>
+    <li><a href="#s-merge">8. マージソート</a></li>
+    <li><a href="#s-quick">9. クイックソート</a></li>
+    <li><a href="#s-bin">10. ビンソート</a></li>
+    <li><a href="#s-radix">11. 基数ソート</a></li>
+    <li><a class="part" href="#tasks">第2部　課題のやり方</a></li>
+    <li><a href="#s-submit">1. 提出物の条件</a></li>
+    <li><a href="#s-ex">2. 演習0〜9</a></li>
+    <li class="sub"><a href="#ex-g0">演習0</a></li>
+    <li class="sub"><a href="#ex-g1">演習1</a></li>
+    <li class="sub"><a href="#ex-g2">演習2</a></li>
+    <li class="sub"><a href="#ex-g3">演習3</a></li>
+    <li class="sub"><a href="#ex-g4">演習4</a></li>
+    <li class="sub"><a href="#ex-g5">演習5</a></li>
+    <li class="sub"><a href="#ex-g6">演習6</a></li>
+    <li class="sub"><a href="#ex-g7">演習7</a></li>
+    <li class="sub"><a href="#ex-g8">演習8</a></li>
+    <li class="sub"><a href="#ex-g9">演習9</a></li>
+</ol></details></nav>
+
+<p class="lead">第1部が授業の内容、第2部が課題（演習0〜9）のやり方です。見出しに <span class="ex">ex</span> とある節は、教科書で「特に重要な必須内容（試験範囲など）」とされている部分です。教科書は、基本編ではバブルソート、選択ソート、マージソートだけを扱い、完全編にも ex の付いた節があるので少なくともそこは学習しておくように、としています。<span class="screen-only">点線の下線が付いた用語は、触れると説明が出ます。実行例の下の「このページ上で実行してみる」を押すと、その場で Ruby が動き、値を変えて試せます。</span></p>
+
+<!-- ======================= 第1部 ======================= -->
+<section class="part-head" id="lesson">
+  <h2>第1部　授業内容</h2>
+  <p>基本編の順に沿って進め、完全編の挿入ソートは選択ソートのすぐ後に、クイックソート・ビンソート・基数ソートはマージソートの後に入れました。</p>
+</section>
+
+<h3 id="s-sort">1. 整列とは <span class="sec">基本編 7.1.1</span></h3>
+<p>数の並びを受け取り、小さい順（<strong class="def">昇順</strong>、ascending order）や大きい順（<strong class="def">降順</strong>、descending order）に並べ換えることを<strong class="def">整列</strong>（sorting）といいます。問題ははっきりしているのに解き方がたくさんあるので、アルゴリズムの効率を考える題材に向いています。この回の目標は、いろいろな整列のプログラムを書けるようになることと、時間の計り方を知って整列にかかる時間を実際に測ることの2つです。</p>
+<p>教科書はプログラムに入る前に、数字を書いたカードを自分ならどう並べるかを試させます。そのときの決まりは次の3つです。</p>
+<div class="tdefs compact">
+<div class="tdef"><h4 class="tdef-h">並べ方</h4><div class="tdef-d"><p>カードは列にきっちり（間をあけずに左から詰めて）並べる。配列に対応する。</p></div></div>
+<div class="tdef"><h4 class="tdef-h">動かし方</h4><div class="tdef-d"><p>2本の人差指だけでカードを指して動かす。コンピュータが一時に操作できるデータは本当は1個だが、それでは不自由すぎるので2本にしている。</p></div></div>
+<div class="tdef"><h4 class="tdef-h">読み方</h4><div class="tdef-d"><p>カードの数値を読んだり比べたりするときは、2本の指のどちらかでそのカードを指す。</p></div></div>
+</div>
+<p>この決まりの下で並べようとすると、「隣どうしを比べて入れ換える」「一番小さいものを探して前に持ってくる」といった、この回で出てくるアルゴリズムを自然に使うことになります。演習0がこの作業です。</p>
+
+<h3 id="s-bubble">2. 交換とバブルソート <span class="ex">ex</span> <span class="sec">基本編 7.1.2</span></h3>
+<p>最初のアルゴリズムは、隣り合う2つを比べて、順番が逆なら入れ換えることを繰り返すものです。教科書の擬似コードは次の通りです。</p>
+<pre><span class="c">•</span> bubsort(a): 配列a を昇順に整列
+<span class="c">•</span>   done ←偽。
+<span class="c">•</span>   done でない間繰り返し、
+<span class="c">•</span>     done ←真。
+<span class="c">•</span>     i を0 からa.length-2 まで変えながら繰り返し、
+<span class="c">•</span>       もしa[i] とa[i+1] の順番が逆なら、
+<span class="c">•</span>         {a[i] とa[i+1] の値を交換。}
+<span class="c">•</span>         done ←偽。
+<span class="c">•</span>       枝分かれ終わり。
+<span class="c">•</span>     繰り返し終わり。
+<span class="c">•</span>   繰り返し終わり。</pre>
+<h4><span class="hn">2.1</span>交換（swap）</h4>
+<p>「a[i] と a[i+1] を交換」という命令は Ruby にはないので、メソッドとして作ります。</p>
+<pre><span class="k">def</span> swap(a, i, j)
+  x = a[i]; a[i] = a[j]; a[j] = x
+<span class="k">end</span></pre>
+<p>いきなり <code>a[i] = a[j]</code> とすると、もとの a[i] の値が消えてしまいます。そこで先に a[i] を作業用の変数 x に移しておき、a[i] に a[j] を入れてから、x にとっておいた値を a[j] に入れます。中身の入ったコップ2つを入れ換えるには空のコップが1つ要る、というのと同じです。</p>
+<pre><span class="p">irb&gt; </span>a = [<span class="n">5</span>, <span class="n">8</span>, <span class="n">3</span>]
+<span class="o">=&gt; [5, 8, 3]</span>
+<span class="p">irb&gt; </span>swap(a, <span class="n">0</span>, <span class="n">2</span>)
+<span class="o">=&gt; 5</span>
+<span class="p">irb&gt; </span>a
+<span class="o">=&gt; [3, 8, 5]</span>            <span class="c"># 0番と2番が入れ換わった</span></pre>
+<div class="try" data-run="0"></div>
+<p>swap は配列の中身を書き換えるだけで、最後の文 <code>a[j] = x</code> の値が戻り値として表示されます。教科書の脚注によると、この程度ならメソッドにせず直接書いてもよく、Ruby では <code>a[i], a[j] = a[j], a[i]</code> という書き方もできます。ここでは「交換」の場所に swap と書いてあると読みやすいのでメソッドにし、中身はほかの言語でも使える「作業変数を介す」書き方にしています。</p>
+<h4><span class="hn">2.2</span>バブルソートのコード</h4>
+<pre><span class="k">def</span> bubblesort(a)
+  done = <span class="k">false</span>
+  <span class="k">while</span> !done <span class="k">do</span>
+    done = <span class="k">true</span>
+    <span class="n">0</span>.step(a.length-<span class="n">2</span>) <span class="k">do</span> |i|
+      <span class="k">if</span> a[i] &gt; a[i+<span class="n">1</span>] <span class="k">then</span> swap(a, i, i+<span class="n">1</span>); done = <span class="k">false</span> <span class="k">end</span>
+    <span class="k">end</span>
+  <span class="k">end</span>
+<span class="k">end</span></pre>
+<p>内側のループ（<code>0.step(a.length-2) do |i|</code>）は、i を 0 から a.length-2 まで1ずつ変えながら、a[i] と a[i+1] を比べていきます。a[i+1] まで見るので、i の最後は a.length-2 です。ここを a.length-1 にすると、最後に存在しない a[a.length] と比べることになります。</p>
+<p>外側の while は、終わってよいかを旗 <code>done</code> で判断します。<code>!</code> は論理否定なので、条件は「done が true でない間」です。ループに入るとすぐ done を true にし、配列を左から右へ見ていく途中で1回でも交換が起きたら false に戻します。見終わって while の条件を調べるときにまだ true なら、交換が1回もなかった、つまり逆順のところが1か所もなかったということなので、整列は終わっています。</p>
+<p>図7.1 の並び [10, 15, 20, 12, 13, 14] で、1巡（左から右へ1回見ること）ごとの様子を見ます。各巡で交換した組を矢印の左に、その巡が終わった後の並びを矢印の右に書いています。</p>
+<div class="demo">はじめ   10  15  20  12  13  14
+1巡目   20 と 12、20 と 13、20 と 14 を交換 → 10  15  12  13  14  20   最大の 20 が右端へ
+2巡目   15 と 12、15 と 13、15 と 14 を交換 → 10  12  13  14  15  20   次に大きい 15 がその左へ
+3巡目   交換なし（done は true のまま）       → 整列が完了</div>
+<p>大きい値が右へ右へと移っていく様子が、水中から泡が浮かんでくるのに似ているので、<strong class="def">バブルソート</strong>（bubble sort）と呼ばれます。1巡ごとに、残りの中で最大のものが右端に確定します。</p>
+<h4><span class="hn">2.3</span>動かしてみる</h4>
+<pre><span class="p">irb&gt; </span>a = [<span class="n">1</span>, <span class="n">9</span>, <span class="n">5</span>, <span class="n">4</span>, <span class="n">2</span>]
+<span class="o">=&gt; [1, 9, 5, 4, 2]</span>
+<span class="p">irb&gt; </span>bubblesort(a)
+<span class="o">=&gt; nil</span>                  <span class="c"># 値は返さない</span>
+<span class="p">irb&gt; </span>a
+<span class="o">=&gt; [1, 2, 4, 5, 9]</span>      <span class="c"># a の中身が並んでいる</span></pre>
+<div class="try" data-run="1"></div>
+<p>bubblesort は値を返さず、渡された配列 a の中身を書き換えるだけです。そのため、まず配列 a を用意し、bubblesort で整列させ、最後に a を打って並びを確かめます。<code>bubblesort(a)</code> の行に出る <code>nil</code> は、while 文の値です。bubblesort を動かすときは swap も同じファイルに入れておく必要があります（演習ガイド）。</p>
+
+<h3 id="s-select">3. 選択ソート <span class="ex">ex</span> <span class="sec">基本編 7.1.3</span></h3>
+<p>バブルソートは「求める状態になっていない間、少しでもそれに近づける操作をずっと繰り返す」型で、コンピュータではよくある考え方ですが、人間はあまりこうは並べません。もう少し自然なのが次の方法です。</p>
+<p class="aside">数の並びから最小値を取り出してはその並びから取り除くことを繰り返していく。その取り出したものを順に並べると昇順の整列結果になっている。（基本編 p.55）</p>
+<p>最小の要素を次々に選ぶので、<strong class="def">選択ソート</strong>（selection sort）または単純選択法と呼びます。作るときは、「配列 a の i 番目から j 番目までの中で最も小さい要素が何番目にあるか」を返す下請けメソッドを用意しておくと楽です。それがあるとして、アルゴリズムは次のようになります。</p>
+<pre><span class="c">•</span> selectionsort(a): 配列a を単純選択法で整列
+<span class="c">•</span>   i を0 からa.length-2 まで変化させながら繰り返し、
+<span class="c">•</span>     k ←{a のi 番以後の最小要素の番号。}
+<span class="c">•</span>     {a[i] とa[k] の内容を交換。}
+<span class="c">•</span>   繰り返し終わり。</pre>
+<p>選んだ最小の要素を先頭に置くには、先頭の要素と最小の要素を交換するのが合理的です。その後も、残りの中から最小のものを選んではその範囲の先頭と交換していけば、配列1つだけで全部の作業ができます。i が a.length-2 で止まるのは、残りが1個になればそれが最大で、もう位置が決まっているからです。図7.2 の並びで追うと、次のようになります（角かっこが交換した2つ）。</p>
+<div class="demo">はじめ          18  13  20  12  15  14
+i=0  最小は 3番  [12] 13  20 [18] 15  14
+i=1  最小は 1番   12 [13] 20  18  15  14    自分自身と交換（変化なし）
+i=2  最小は 5番   12  13 [14] 18  15 [20]
+i=3  最小は 4番   12  13  14 [15][18] 20
+i=4  最小は 4番   12  13  14  15 [18] 20    完了</div>
+<p>左から「整列ずみの範囲」が1つずつ伸びていきます。コードは<a href="#ex-g1">演習1</a>で作ります。</p>
+
+<h3 id="s-insert">4. 挿入ソート <span class="ex">ex</span> <span class="sec">完全編 7.1</span></h3>
+<p>選択ソートは数を1つずつ処理し、「取り出す」ときに正しい順になるようにする方法でした。人間にとって自然なもう1つのやり方は、取り出すのは最初に並んでいる順で、入れるときに正しい位置に入れる、というものです。</p>
+<p class="aside">数の並びから順に数を取り出し、それを新しい列に加えるが、その際に「順番として正しい」位置に挿入する（その後ろにある要素は全て1個ぶんずつずらす）。（完全編 p.141）</p>
+<p>各要素を順にあるべき位置へ挿入していくので、<strong class="def">挿入ソート</strong>（insertion sort）または単純挿入法と呼びます。トランプの手札を並べるときの動きに近い方法です。下請けとして「配列 a の i 番目が空いているものとして、x より大きい要素を1つずつ詰めていき、最後に空いた位置を返す」メソッドを作ると、本体は次のように書けます。</p>
+<pre><span class="c">•</span> insertionsort(a): 配列a を挿入ソートで整列
+<span class="c">•</span>   i を1 からa.length-1 まで変化させながら繰り返し、
+<span class="c">•</span>     x ←a[i]。
+<span class="c">•</span>     k ←{a のi 番目以前でx より大な値をずらして
+<span class="c">•</span>         いき、最終的にx が入る位置を返す。}
+<span class="c">•</span>     a[k] ←x。
+<span class="c">•</span>   繰り返し終わり。</pre>
+<p>i が 1 から始まるのは、0番目1つだけなら、それだけで「並んでいる」からです。a[i] を x に取り出すと i 番が空き、そこへ左隣から大きい値を順に詰めていきます。この方法も元の配列からデータを取り出しながら先頭側に整列ずみの部分を作っていくので、配列は1つで済みます。</p>
+<div class="demo">はじめ               13  18  12  15  20  14
+i=1  x=18  入る位置 1   13 [18] 12  15  20  14    ずらすものなし
+i=2  x=12  入る位置 0  [12] 13  18  15  20  14    18、13 の順に右へずらした
+i=3  x=15  入る位置 2   12  13 [15] 18  20  14
+i=4  x=20  入る位置 4   12  13  15  18 [20] 14
+i=5  x=14  入る位置 2   12  13 [14] 15  18  20    完了</div>
+<p>ずらすときは、右（後ろ）から順にコピーしないと値が壊れます（図7.2）。たとえば [12, 13, 18, _] の 13 と 18 を1つ右へずらすとき、先に 13 を右へコピーすると 18 の上に 13 が書かれ、18 が消えてしまいます。空いている側の隣から、つまり 18 から先に動かせば何も失われません。コードは<a href="#ex-g4">演習4</a>で作ります。</p>
+
+<h3 id="s-step">5. 整列を1手ずつ追う <span class="sec">このノートの道具</span></h3>
+<p>ここまでの3つと、8節のマージソートを、比較1回ごとに止めながら見られるようにしました。並べる数は書き換えられます。下の「比較」「交換」の回数は、コードの <code>if</code> で大小を比べた回数と、値を動かした回数です。</p>
+<div class="st" id="st">
+  <div class="st-in">
+    <label for="st-alg">方法</label>
+    <select id="st-alg">
+      <option value="bubble">バブルソート</option>
+      <option value="select">選択ソート</option>
+      <option value="insert">挿入ソート</option>
+      <option value="merge">マージソート</option>
+    </select>
+    <label for="st-data">数</label>
+    <input id="st-data" type="text" value="10 15 20 12 13 14" autocomplete="off" spellcheck="false">
+    <button type="button" id="st-rand">ランダムに8個</button>
+  </div>
+  <div class="st-row" id="st-row" aria-live="polite"></div>
+  <p class="st-msg" id="st-msg"></p>
+  <div class="st-btns">
+    <button type="button" id="st-first">最初へ</button>
+    <button type="button" id="st-prev">1手戻る</button>
+    <button type="button" id="st-next">1手進む</button>
+    <button type="button" id="st-last">最後へ</button>
+  </div>
+  <p class="st-count" id="st-count"></p>
+</div>
+<p>同じ数で方法を切り替えて最後まで進めると、比較の回数がかなり違います。ランダムな8個では、選択ソートはいつも35回です（演習1のコードは i 番自身とも比べるので、8 + 7 + … + 2 回）。バブルソートは40回前後になることが多く、挿入ソートは20回前後、マージソートは17回を超えません。</p>
+
+<h3 id="s-bench">6. 時間の計測 <span class="ex">ex</span> <span class="sec">基本編 7.1.4</span></h3>
+<p>次は、整列プログラムの時間を測ります。データの個数を変えながら測るので、まず個数を指定してランダムな配列を作るメソッドを用意します。</p>
+<pre><span class="k">def</span> randarray(n)
+  <span class="k">return</span> Array.new(n) <span class="k">do</span> rand(<span class="n">10000</span>) <span class="k">end</span>
+<span class="k">end</span></pre>
+<p><code>rand</code> は乱数を作るメソッドです。パラメタなしなら区間 [0, 1) の<strong class="def">一様乱数</strong>（uniform random number）を実数で返し、整数 N を渡すと 0 以上 N 未満の整数の一様乱数を返します。<code>Array.new(n) do ... end</code> は、ブロックの値を n 個並べた配列を作るので、randarray(n) は 0〜9999 の整数を n 個並べた配列になります。</p>
+<pre><span class="p">irb&gt; </span>randarray <span class="n">10</span>
+<span class="o">=&gt; [9687, 832, 4118, 3509, 2291, 5638, 2550, 3256, 8199, 1916]</span>  <span class="c"># 実行するたびに違う</span></pre>
+<div class="try" data-run="2"></div>
+<p>次に、時間を測るためのメソッドです。測りたい処理をブロックとして受け取り、「<code>bench do 測りたい処理 end</code>」のように使います。</p>
+<pre><span class="k">def</span> bench
+  t1 = Process.times.utime    <span class="c"># (1)</span>
+  yield                       <span class="c"># (2)</span>
+  t2 = Process.times.utime    <span class="c"># (3)</span>
+  <span class="k">return</span> t2-t1                <span class="c"># (4)</span>
+<span class="k">end</span></pre>
+<p>(1) の <code>Process.times.utime</code> は、Ruby 処理系がその時点までに使った <strong class="def">CPU 時間</strong>（秒）です。(2) の <code>yield</code> は「このメソッドに渡されてきたブロック（do … end）の中身を実行する」という意味で、ここで測りたい処理が走ります。(3) でもう一度 CPU 時間を調べ、(4) で両者の差、つまりブロックの中身にかかった CPU 時間を返します。bench 自身は何を測るかを知らず、呼ぶ側が do … end で中身を差し込む仕組みです。</p>
+<p>randarray で多めの配列を作り、bench の中で整列させます。1行にまとめると次のようになります。</p>
+<pre><span class="p">irb&gt; </span>a = randarray(<span class="n">1000</span>); bench <span class="k">do</span> bubblesort(a) <span class="k">end</span>
+<span class="o">=&gt; 0.052551</span>             <span class="c"># 秒。測るたびに少し違う</span></pre>
+<div class="try" data-run="3"></div>
+<p>教科書の環境では 1.21875 秒、このノートの環境では上の値でした。同じプログラムでも、マシンや、その時ほかに何が動いているかで値は変わります。処理が短すぎると 0.0 になって測れないので、そのときはデータ数を増やします。</p>
+<p class="aside">このページ上の実行パネルはブラウザの中で Ruby を動かしているので、演習室のマシンより数倍遅くなります。また8秒で打ち切るので、パネルで試すときはバブルソートなら 2000 個くらいまでにしてください。ブラウザ版の Ruby では <code>Process.times.utime</code> の値が正しく取れないため、ページ上の実行に限り、bench は CPU 時間の代わりに経過時間を測っています。</p>
+
+<h3 id="s-time">7. 基本的な整列の実行時間 <span class="sec">基本編 7.1.5</span></h3>
+<p>表7.1 は、教科書の筆者のマシンで、バブルソート、単純選択法、単純挿入法の時間を測った結果です。</p>
+<div class="tbl"><table>
+  <thead><tr><th>データ数</th><th>1,000</th><th>2,000</th><th>3,000</th></tr></thead>
+  <tbody>
+    <tr><td>バブルソート</td><td class="num">1,219</td><td class="num">4,945</td><td class="num">11,117</td></tr>
+    <tr><td>単純選択法</td><td class="num">305</td><td class="num">1,242</td><td class="num">2,766</td></tr>
+    <tr><td>単純挿入法</td><td class="num">375</td><td class="num">1,531</td><td class="num">3,445</td></tr>
+  </tbody>
+</table></div>
+<p class="cap">表7.1：所要時間（ミリ秒、基本編 p.57）</p>
+<p>バブルソートが飛び抜けて遅く、残りの2つにはそれほど差がありません。バブルソートはすべての要素を隣と1個ぶんずつ交換して動かすので手間が多いのに対し、ほかの2つは「1個データを選んで、それを適切な位置に置く」ことの繰り返しなので、手間がそれだけ少ないからです。</p>
+<p>次に、データ数が2倍、3倍になったときを見ると、どの方法でも時間がほぼ4倍、9倍になっています。4 = 2<sup>2</sup>、9 = 3<sup>2</sup> なので、どの方法も「所要時間はデータ数の2乗に比例する」と言えます。選択ソートで数えてみると、1回目は残り N 個の中から最小を探すので N−1 回比べ、2回目は N−2 回、…と続き、合計は (N−1) + (N−2) + … + 1 = N(N−1)/2 回です。これは N が大きいとほぼ N<sup>2</sup>/2 で、N の2乗に比例します。</p>
+<p>この調子だと、データ数が 100,000（100倍）になったときは時間が 10,000 倍になり、単純選択法でも 0.3 × 10,000 = 3000 秒 = 50 分かかります。終わるまで待つのはあまり嬉しくありません。</p>
+
+<h3 id="s-merge">8. マージソート <span class="ex">ex</span> <span class="sec">基本編 7.2</span></h3>
+<p>もっと速い整列として、<strong class="def">マージソート</strong>（merge sort）を見ます。<strong class="def">マージ</strong>（merge、併合）とは、整列ずみの2つの列を「あわせて」1つの整列ずみの列にすることです。2つの列のそれぞれ先頭だけを比べ、小さいほうを取り出していけばよいので、効率よくできます。</p>
+<div class="demo">列1  8  15  22  23        列2  1  4  19  20
+先頭どうしを比べて小さいほうを取り出す:
+  8 と 1  → 1       8 と 4  → 4       8 と 19 → 8      15 と 19 → 15
+ 22 と 19 → 19     22 と 20 → 20     列2が空 → 22, 23
+結果  1  4  8  15  19  20  22  23</div>
+<h4><span class="hn">8.1</span>マージソートの本体</h4>
+<p>マージソートは <code>mergesort(a, i, j)</code> のように呼ぶと、配列 a の i 番から j 番の範囲だけを整列します。</p>
+<pre><span class="k">def</span> mergesort(a, i = <span class="n">0</span>, j = a.length-<span class="n">1</span>)
+  <span class="k">if</span> j &lt;= i
+    <span class="c"># do nothing</span>
+  <span class="k">else</span>
+    k = (i + j) / <span class="n">2</span>
+    mergesort(a, i, k); mergesort(a, k+<span class="n">1</span>, j)
+    b = merge(a, i, k, a, k+<span class="n">1</span>, j)
+    b.length.times <span class="k">do</span> |m| a[i+m] = b[m] <span class="k">end</span>
+  <span class="k">end</span>
+<span class="k">end</span></pre>
+<p>パラメタのところに <code>i = 0</code> のような代入が書いてあるのは<strong class="def">デフォルト引数</strong>で、i と j を指定しなければ 0番目から a.length-1 番目まで、つまり配列全体が整列されます。</p>
+<p>短いコードですが、自分自身を呼んでいる（<strong class="def">再帰</strong>）ので読み方にコツが要ります。整列する範囲の長さが1以下なら、もう並んでいることになるので何もしません。そうでなければ範囲の中間位置 k を計算して2つに分け、中間までと、それより後ろを、それぞれ自分自身を呼んで整列します。自分自身を呼べば整列できる「はず」と信じて読むのがコツです。両方が整列できたら、その2つの範囲をマージし、マージした結果の配列 b を元の配列 a の i 番から j 番に書き戻します。<code>(i + j) / 2</code> は整数どうしの割り算なので、小数点以下は切り捨てです。</p>
+<p>[38, 27, 43, 3, 9, 82, 10] を整列するときの、分割とマージの順番は次の通りです。字下げが深いほど、再帰の奥での呼び出しです。</p>
+<div class="demo">[38 27 43 3 9 82 10] を 0〜3 と 4〜6 に分割
+  [38 27 43 3] を 0〜1 と 2〜3 に分割
+    [38 27] を分割してマージ → [27 38]
+    [43 3]  を分割してマージ → [3 43]
+  [27 38] と [3 43] をマージ → [3 27 38 43]
+  [9 82 10] を 4〜5 と 6〜6 に分割
+    [9 82]  を分割してマージ → [9 82]
+  [9 82] と [10] をマージ   → [9 10 82]
+[3 27 38 43] と [9 10 82] をマージ → [3 9 10 27 38 43 82]</div>
+<h4><span class="hn">8.2</span>下請けのマージ</h4>
+<pre><span class="k">def</span> merge(a1, i1, j1, a2, i2, j2)
+  b = []
+  <span class="k">while</span> i1 &lt;= j1 || i2 &lt;= j2 <span class="k">do</span>
+    <span class="k">if</span> i1 &gt; j1 <span class="k">then</span>            b.push(a2[i2]); i2 = i2 + <span class="n">1</span>
+    <span class="k">elsif</span> i2 &gt; j2 <span class="k">then</span>         b.push(a1[i1]); i1 = i1 + <span class="n">1</span>
+    <span class="k">elsif</span> a1[i1] &gt; a2[i2] <span class="k">then</span> b.push(a2[i2]); i2 = i2 + <span class="n">1</span>
+    <span class="k">else</span>                       b.push(a1[i1]); i1 = i1 + <span class="n">1</span>
+    <span class="k">end</span>
+  <span class="k">end</span>
+  <span class="k">return</span> b
+<span class="k">end</span></pre>
+<p>a1 の i1〜j1 番と、a2 の i2〜j2 番が、マージする2つの列です。どちらかの列に値が残っている間（<code>i1 &lt;= j1 || i2 &lt;= j2</code>）繰り返し、片方しか残っていなければそちらから、両方残っていれば先頭の値の小さいほうから1つ取り出して配列 b に追加します。<code>b.push(x)</code> は b の末尾に x を加えるメソッドです。取り出した列は先頭位置（i1 か i2）を1つ進めるので、その列が1つ短くなります（図7.5）。</p>
+<pre><span class="p">irb&gt; </span>a = [<span class="n">8</span>, <span class="n">15</span>, <span class="n">22</span>, <span class="n">23</span>, <span class="n">1</span>, <span class="n">4</span>, <span class="n">19</span>, <span class="n">20</span>]
+<span class="o">=&gt; [8, 15, 22, 23, 1, 4, 19, 20]</span>
+<span class="p">irb&gt; </span>merge(a, <span class="n">0</span>, <span class="n">3</span>, a, <span class="n">4</span>, <span class="n">7</span>)
+<span class="o">=&gt; [1, 4, 8, 15, 19, 20, 22, 23]</span>  <span class="c"># 前半と後半をマージした新しい配列</span>
+<span class="p">irb&gt; </span>b = [<span class="n">38</span>, <span class="n">27</span>, <span class="n">43</span>, <span class="n">3</span>, <span class="n">9</span>, <span class="n">82</span>, <span class="n">10</span>]
+<span class="o">=&gt; [38, 27, 43, 3, 9, 82, 10]</span>
+<span class="p">irb&gt; </span>mergesort(b)
+<span class="o">=&gt; 7</span>
+<span class="p">irb&gt; </span>b
+<span class="o">=&gt; [3, 9, 10, 27, 38, 43, 82]</span></pre>
+<div class="try" data-run="4"></div>
+<p>半分に分けることを繰り返すので、分割の段数はおよそ log<sub>2</sub> N 段です。どの段でも、マージで扱う数は合わせて N 個です。そのため全体の手間は N × log<sub>2</sub> N 程度になり、N<sup>2</sup> よりずっと小さくなります。N = 1000 なら N<sup>2</sup> は 1,000,000、N log<sub>2</sub> N は約 10,000 です。時間の測り方と結果は<a href="#ex-3">演習3</a>で扱います。</p>
+
+<h3 id="s-quick">9. クイックソート <span class="sec">完全編 7.2</span></h3>
+<p>もう1つの速い整列が<strong class="def">クイックソート</strong>（quicksort）です。教科書はいきなり Ruby のコードで示しています。</p>
+<pre><span class="k">def</span> quicksort(a, i = <span class="n">0</span>, j = a.length-<span class="n">1</span>)
+  <span class="k">if</span> j &lt;= i
+    <span class="c"># do nothing</span>
+  <span class="k">else</span>
+    pivot = a[j]; s = i
+    i.step(j-<span class="n">1</span>) <span class="k">do</span> |k|
+      <span class="k">if</span> a[k] &lt;= pivot <span class="k">then</span> swap(a, s, k); s = s + <span class="n">1</span> <span class="k">end</span>
+    <span class="k">end</span>
+    swap(a, j, s); quicksort(a, i, s-<span class="n">1</span>); quicksort(a, s+<span class="n">1</span>, j)
+  <span class="k">end</span>
+<span class="k">end</span></pre>
+<p>長さ1以下なら何もしないのはマージソートと同じです。マージソートと同様に列を2つに分けますが、分け方が違います。<strong class="def">ピボット</strong>（pivot）と呼ぶ値 p を1つ選び、「左側は p 以下、続いて p、右側は p より大きい」という状態にしてから、左側と右側をそれぞれ自分自身を呼んで整列します。そうすると「p 以下の整列された列」「p」「p より大きい整列された列」が並ぶので、全体の整列が終わります。</p>
+<p>p は列をちょうど半分ずつに分ける値が理想ですが、そんな値は分からないので適当に選ぶことにし、このコードでは右端（j 番目）の値を p にしています。変数 s は、「この番号の1つ手前までは p 以下のものを詰めてあるので、次に p 以下のものが見つかったらこの位置に入れる」という番号です。k を i から j-1 まで左から順に調べ（j 番はピボットが入っているので保留します）、a[k] が p 以下ならそれを s 番目と交換して s を増やします。分け終わったら、最後に j 番と s 番を交換して、保留していたピボットを境目に置きます。ピボットの位置はこれで確定なので、i〜s-1 と s+1〜j について自分自身を呼びます。</p>
+<div class="demo">[3 7 1 5 4]  ピボットは右端の 4、s = 0
+  k=0  3 は 4 以下 → 0番と0番を交換、s = 1    [3 7 1 5 4]
+  k=1  7 は 4 より大きい → そのまま           [3 7 1 5 4]
+  k=2  1 は 4 以下 → 1番と2番を交換、s = 2    [3 1 7 5 4]
+  k=3  5 は 4 より大きい → そのまま           [3 1 7 5 4]
+  最後に 4番（ピボット）と s=2番を交換        [3 1 4 5 7]
+  左の [3 1] と右の [5 7] を、同じやり方で整列 → [1 3 4 5 7]</div>
+<pre><span class="p">irb&gt; </span>a = [<span class="n">3</span>, <span class="n">7</span>, <span class="n">1</span>, <span class="n">5</span>, <span class="n">4</span>]
+<span class="o">=&gt; [3, 7, 1, 5, 4]</span>
+<span class="p">irb&gt; </span>quicksort(a)
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>a
+<span class="o">=&gt; [1, 3, 4, 5, 7]</span></pre>
+<div class="try" data-run="5"></div>
+<p>ピボットに右端を使うと、すでに並んでいる配列を渡されたときに毎回「1個とそれ以外」にしか分かれず、遅くなります。これを確かめて直すのが<a href="#ex-6">演習6</a>です。</p>
+
+<h3 id="s-bin">10. ビンソート <span class="ex">ex</span> <span class="sec">完全編 7.3.1</span></h3>
+<p>ここまでとは考え方がまったく違う整列が、<strong class="def">ビンソート</strong>（bin sort）またはバケットソート（bucket sort）です。整列する値が整数で、その範囲があまり広くない場合に使えます。値どうしを比べることはしません。</p>
+<p>たとえば値が 0〜3 の整数だけだったとします（データの個数は1万でも2万でも構いません）。まず 0、1、2、3 のそれぞれが何回現れるかを数えます。次に「0 を2回、1 を3回、…」と、数えた個数ずつその値を繰り返して並べれば、元のデータを並べ換えたのと同じことになります（図7.4）。</p>
+<div class="demo">データ   2  0  3  1  0  2  1  1
+数える   0 が2個、1 が3個、2 が2個、3 が1個
+並べる   0  0  1  1  1  2  2  3</div>
+<p>0〜3 ではあまり役に立ちませんが、コンピュータのメモリは沢山あるので、0〜9999 くらいの範囲でもまったく問題ありません。6節の randarray が作るデータもこの範囲の整数で、教科書はわざとそうしています。コードは<a href="#ex-g7">演習7</a>で作ります。</p>
+
+<h3 id="s-radix">11. 基数ソート <span class="sec">完全編 7.3.2</span></h3>
+<p>ビンソートの弱点は、値の範囲が広すぎると（100万とか1000万とか）巨大な配列が必要になり、効率も悪くなることです。そこで、値が整数である必要はあるものの、範囲の広さに強い<strong class="def">基数ソート</strong>（radix sort）を見ます。簡単のため、負の値はないものとします。</p>
+<h4><span class="hn">11.1</span>ビット毎 and で1つの桁を調べる</h4>
+<p>基数ソートでは、値を2進数で表したときに「下から i ビット目が 1 かどうか」を調べます。2<sup>i</sup> は2進数で「下から i ビット目だけが 1 の数」です。たとえば 2<sup>0</sup> = 1 = 1<sub>(2)</sub>、2<sup>1</sup> = 2 = 10<sub>(2)</sub>、2<sup>2</sup> = 4 = 100<sub>(2)</sub>、2<sup>3</sup> = 8 = 1000<sub>(2)</sub> です。Ruby では 2<sup>i</sup> を <code>2**i</code> と書きます。</p>
+<p>演算子 <code>&amp;</code> は<strong class="def">ビット毎 and</strong>（bitwise and）で、2つの数を2進数で並べ、両方とも 1 の桁だけを 1、ほかを 0 にした数を返します。52 は 110100<sub>(2)</sub>、29 は 011101<sub>(2)</sub> なので、両方 1 の桁だけ残すと 010100<sub>(2)</sub> = 20 です（図7.5）。データの i ビット目が 0 か 1 かは、データと 2<sup>i</sup> のビット毎 and が 0 かどうかで分かります。</p>
+<pre><span class="p">irb&gt; </span><span class="n">52</span> &amp; <span class="n">29</span>
+<span class="o">=&gt; 20</span>
+<span class="p">irb&gt; </span><span class="n">2</span>**<span class="n">3</span>
+<span class="o">=&gt; 8</span>
+<span class="p">irb&gt; </span><span class="n">13</span> &amp; <span class="n">2</span>**<span class="n">2</span>
+<span class="o">=&gt; 4</span>                    <span class="c"># 13 は 1101、4の位（2**2 のビット）は 1</span>
+<span class="p">irb&gt; </span><span class="n">13</span> &amp; <span class="n">2</span>**<span class="n">1</span>
+<span class="o">=&gt; 0</span>                    <span class="c"># 2の位（2**1 のビット）は 0</span></pre>
+<div class="try" data-run="6"></div>
+<p>条件の「かつ」は <code>&amp;&amp;</code> でしたが、アンド記号が1個だとまったく別の意味になります。ちなみに <code>|</code> はビット毎 or、<code>~</code> はビット毎反転の演算子です。</p>
+<h4><span class="hn">11.2</span>下の桁から順に振り分ける</h4>
+<p>最初は最下位のビット、次は下から2番目のビット、次は3番目、…について、そのビットが 0 のものを左、1 のものを右に振り分けます（図7.6）。最上位のビットまでやり終えると、すべての数が小さい順に並んでいます。振り分けるときは、それぞれのグループの中で元の順番を崩しません。</p>
+<div class="demo">はじめ          5(101)  2(010)  7(111)  1(001)
+1ビット目で分ける  2(010) | 5(101)  7(111)  1(001)
+2ビット目で分ける  5(101)  1(001) | 2(010)  7(111)
+3ビット目で分ける  1(001)  2(010) | 5(101)  7(111)   完了</div>
+<p>なぜ並ぶかというと、2回目に下から2ビット目で振り分けても、1回目の振り分けの順序は崩れないからです。2ビット目が 0 のものの中でも、1 のものの中でも、1ビット目が 0 のもの、1 のものの順が保たれています。3ビット目、4ビット目でも、それより下のビットの順序は保たれるので、最後まで来たときには完全に並んでいます。</p>
+<p class="aside">教科書の本文（完全編 p.144）は「1回目では一番下のビットが1のものが左、0のものが右」と書いていますが、図7.6 と解説編のコードはどちらも 0 のものを左（前）にしています。0 を左にしないと小さい順になりません。</p>
+<p>コードは<a href="#ex-8">演習8</a>で作ります。</p>
+
+<!-- ======================= 第2部 ======================= -->
+<section class="part-head" id="tasks">
+  <h2>第2部　課題のやり方</h2>
+  <p>提出物の条件を確かめてから、演習0〜9に進みます。演習は見出しを開くと、小問ごとの問題文と解き方が読めます。演習4〜9は完全編の演習で、演習ガイドでは演習7以降は「チャレンジ課題ですので、自由に取り組んでください」とされています。</p>
+</section>
+
+<h3 id="s-submit">1. 提出物の条件</h3>
+<div class="tdefs">
+<div class="tdef"><h4 class="tdef-h">7A<span>締め切り：授業中</span></h4><div class="tdef-d">
+<p>「演習1」または「演習3」のプログラムを作り、時間計測もおこなって結果を提出する。</p>
+<p class="sub-h">書くこと</p>
+<ul><li>プログラム</li><li>簡単な説明</li><li>複数のサイズでの計測結果</li></ul>
+<p class="sub-h">アンケート</p>
+<ol>
+  <li>整列アルゴリズムを少なくとも1つは理解しましたか。</li>
+  <li>時間を計測してみてどう思いましたか。</li>
+  <li>リフレクション（今回の課題で分かったこと）・感想・要望をどうぞ。</li>
+</ol>
+</div></div>
+<div class="tdef"><h4 class="tdef-h">7B<span>締め切り：次回の授業まで</span></h4><div class="tdef-d">
+<p>「演習1〜9」の（小）課題から選択して1つ以上プログラムを作って動かし、レポートを提出する。演習4〜9は完全編にある。</p>
+<p class="sub-h">書くこと</p>
+<ul><li>プログラムと実行例</li><li>説明</li><li>課題に対する結果の報告</li><li>考察（やってみた結果新たに分かったことの記述）</li><li>解説を読んでやった場合はそのこと（このページを見た場合も）</li></ul>
+<p class="sub-h">アンケート</p>
+<ol>
+  <li>整列アルゴリズムをいくつ理解しましたか。</li>
+  <li>アルゴリズムの違いによる所要時間の違いをどう考えますか。</li>
+  <li>リフレクション（今回の課題で分かったこと）・感想・要望をどうぞ。</li>
+</ol>
+</div></div>
+</div>
+<p>7Aは、どちらを選んでも「複数のサイズでの計測結果」が要ります。<a href="#ex-g1">演習1</a>なら選択ソートを作り、<a href="#ex-2">演習2</a>の手順で N を 1000、2000、3000 と変えて測れば条件を満たします。<a href="#ex-3">演習3</a>はコードが教科書と演習ガイドにそのまま載っているので、打ち込んで測るだけで済みます。7Bは、<a href="#ex-2">演習2</a>で N<sup>2</sup> に比例するもの（選択・挿入）と速いもの（マージ・クイック）を並べて測り、<a href="#ex-6">演習6</a>でクイックソートの弱点まで確かめると、数値をもとにした考察が書きやすくなります。</p>
+
+<h3 id="s-ex">2. 演習0〜9の解き方</h3>
+<p>小問ごとに問題文、コード例と解説、実行例、考察（閉じてあります）を載せています。コードは1つのファイル（例：<code>ensyu7.rb</code>）にまとめて書いて構いません。swap、randarray、bench はほとんどの演習で使うので、最初にファイルの先頭へ書いておくと楽です。</p>
+<p class="aside">コードは解き方の一例です。まず自分で書き、自分で打ち込んで動かしたプログラムと結果、それをもとに自分の言葉で書いた考察を提出します。実行例は Ruby 3.3 の結果で、演習室ではエラー文の言い回しが少し違うことがあります。時間はマシンによって変わるので、レポートには自分で測った値を書いてください。</p>
+<div class="zipdl" id="zipdl" data-zip="fp07.zip" data-src="fp07-code.json" style="border:1px solid var(--line);background:var(--surface);padding:12px 14px;margin:8px 0 18px;font-size:14px">
+<p style="margin:0 0 6px"><b>この回の演習のコードをまとめた zip（fp07.zip、13ファイル）</b></p>
+<p style="margin:0 0 8px;color:var(--muted)">下の演習のコード例を、演習ごとに1ファイルにしたものです。irb で load "ファイル名" してから呼んで確かめられます。中身: 7-0b.rb、7-1a.rb、7-1b.rb、7-2.rb、7-3.rb、7-4a.rb、7-4b.rb、7-5.rb、7-6.rb、7-7a.rb、7-7b.rb、7-8.rb、7-9.rb</p>
+<button type="button" id="zipdl-btn" hidden style="font:inherit;font-size:14px;padding:6px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:3px;cursor:pointer">fp07.zip をダウンロード</button> <span id="zipdl-msg" style="color:var(--muted);font-size:13px"></span>
+</div>
+<script src="zipdl.js"></script>
+<div class="prog" id="prog"><span>「済」にした演習<small class="screen-only">（見出しの右で付けられます。この端末だけに残ります）</small></span><span class="bar"><i></i></span><b>0 / 14</b></div>
+
+<h4 class="exg" id="ex-g0">演習0　紙カードで整列する<span>基本編 p.53、p.55</span></h4>
+<details class="exr" id="ex-0a">
+  <summary><span class="no">演習0a</span><span class="tt">自分のやり方で並べる</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 基本編 p.53</span></div><p>演習0a 数字のカード（10 枚くらい）をよく切って机上に 1 列に並べ、上の条件を守って昇順に並べ替えなさい。他の人とペアを組んでペアで互いに観察し、相手のアルゴリズムを推察するとよい。</p></div>
+    <p class="cond">演習ガイドでは、演習0は授業時間外に実施するものとされています。カードは印刷して切り取り、10枚程度を用意します。</p>
+    <p class="rel">関連: <a href="#s-sort">第1部 1. 整列とは</a></p>
+    <div class="lbl">進め方</div>
+<div class="kaisetsu"><p>「上の条件」は第1部1節の3つです。カードは隙間なく1列に並べ、動かすのは2本の人差指だけ、数を読んだり比べたりするときはその指でカードを指します。指が2本しかないので、一度に見られるのは2枚までです。</p>
+<p>並べ終わったら、自分がどういう手順で動かしたかを、擬似コードのように一言ずつ書き出してみます。「左から順に見て、一番小さいカードを探して先頭と入れ換える。次は2枚目から…」と書けたなら、それは3節の選択ソートです。「左から1枚ずつ取り、左側の並んだ部分の正しい位置まで滑らせる」なら4節の挿入ソートです。ペアの相手の手つきを見て、どちらに近いかを当て合うのがこの演習の狙いです。</p></div>
+<div class="lbl">例</div>
+<div class="demo">はじめ    7  3  9  1  5
+1回目    1  3  9  7  5    一番小さい 1 を探し、先頭の 7 と入れ換えた
+2回目    1  3  9  7  5    2枚目以降で一番小さいのは 3 自身
+3回目    1  3  5  7  9    3枚目以降で一番小さい 5 を、9 と入れ換えた
+4回目    1  3  5  7  9    残り2枚は並んでいる → 完了</div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>指2本という決まりを守ると、「全体を眺めて一度に正しい位置に置く」ことができません。一番小さいカードを探すだけでも、1枚を指で押さえたまま、もう1本の指で残りを1枚ずつ指して比べることになります。人間が無意識にやっている「一目で最小を見つける」は、実際には残り全部との比較の積み重ねで、コンピュータではその1回1回に時間がかかります。</p>
+<p>10枚を選択ソートのやり方で並べると、比べる回数は 9 + 8 + … + 1 = 45 回になります。カードが2倍の20枚なら 190 回で、4倍以上に増えます。7節の「データ数の2乗に比例する」は、この手作業の段階ですでに感じ取れます。</p></div></details>
+  </div>
+</details>
+<details class="exr" id="ex-0b">
+  <summary><span class="no">演習0b</span><span class="tt">紙カードでバブルソート</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 基本編 p.55</span></div><p>演習0b 紙カードでバブルソートを実行しなさい。旗 done を表すため、何か縦／横にできるものを机上に置き、縦にしてから配列をスキャンし、カードを交換する際に横にする（一巡した後縦のままなら終了）。納得したらコードを動かし動作を確認する。以後のアルゴリズムも、紙カードでできるようになってからコードに進むこと。（紙カードでできないのにコードを理解したり作ったりするのは無理なので念のため。）</p></div>
+    <p class="cond">演習ガイドの指示は「バブルソートのプログラムを動かし、理解できたら紙カードを並べて実際にやってみる」です。コードと紙カードのどちらを先にしても構いませんが、両方やります。</p>
+    <p class="rel">関連: <a href="#s-bubble">第1部 2. 交換とバブルソート</a>、<a href="#s-step">5. 整列を1手ずつ追う</a></p>
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> swap(a, i, j)
+  x = a[i]; a[i] = a[j]; a[j] = x
+<span class="k">end</span>
+
+<span class="k">def</span> bubblesort(a)
+  done = <span class="k">false</span>
+  <span class="k">while</span> !done <span class="k">do</span>
+    done = <span class="k">true</span>
+    <span class="n">0</span>.step(a.length-<span class="n">2</span>) <span class="k">do</span> |i|
+      <span class="k">if</span> a[i] &gt; a[i+<span class="n">1</span>] <span class="k">then</span> swap(a, i, i+<span class="n">1</span>); done = <span class="k">false</span> <span class="k">end</span>
+    <span class="k">end</span>
+  <span class="k">end</span>
+<span class="k">end</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>コードは第1部2節と同じです。bubblesort は中で swap を呼ぶので、2つとも同じファイルに書きます（演習ガイドの注意）。swap を書き忘れると、交換が必要になった時点で <code>undefined method `swap'</code> の NoMethodError が出ます。</p>
+<p>紙カードでは、消しゴムなど縦横を変えられるものを旗 done にします。対応は次の通りです。</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>コード</th><th>紙カードでの動作</th></tr></thead>
+<tbody>
+<tr><td><code>done = true</code></td><td>巡の始めに旗を縦にする</td></tr>
+<tr><td><code>0.step(a.length-2) do |i|</code></td><td>左の指を左端から1枚ずつ右へ動かす。右の指はいつもその隣</td></tr>
+<tr><td><code>if a[i] &gt; a[i+1]</code></td><td>2本の指のカードを比べる</td></tr>
+<tr><td><code>swap(a, i, i+1); done = false</code></td><td>2枚を入れ換え、旗を横に倒す</td></tr>
+<tr><td><code>while !done</code></td><td>右端まで見終わって旗が横なら、もう1巡。縦のままなら終わり</td></tr>
+</tbody></table></div></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"ensyu7.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>a = [<span class="n">1</span>, <span class="n">9</span>, <span class="n">5</span>, <span class="n">4</span>, <span class="n">2</span>]
+<span class="o">=&gt; [1, 9, 5, 4, 2]</span>
+<span class="p">irb&gt; </span>bubblesort(a)
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>a
+<span class="o">=&gt; [1, 2, 4, 5, 9]</span>      <span class="c"># 整列されているかは a で確かめる</span>
+<span class="p">irb&gt; </span>b = [<span class="n">10</span>, <span class="n">15</span>, <span class="n">20</span>, <span class="n">12</span>, <span class="n">13</span>, <span class="n">14</span>]
+<span class="o">=&gt; [10, 15, 20, 12, 13, 14]</span>
+<span class="p">irb&gt; </span>bubblesort(b); b
+<span class="o">=&gt; [10, 12, 13, 14, 15, 20]</span></pre>
+<div class="try" data-run="7"></div>
+<p class="aside">演習ガイドの例は、1行目の入力が <code>[1, 9, 5, 4, 2]</code> なのに、その下の表示が <code>[9, 1, 2, 4, 7]</code> になっています。入力と表示が食い違う誤植で、実際には入力した配列がそのまま表示されます。</p>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>[10, 15, 20, 12, 13, 14] で紙カードを動かすと、1巡目で 20 が3回交換されて右端へ行き、2巡目で 15 が3回交換されて 20 の左に来ます。3巡目は1回も交換が起きず、旗が縦のまま残って終わりました。最後の巡は「並んでいることを確かめるだけ」の1巡で、整列済みでもこの1巡は省けません。</p>
+<p>旗を倒すのは交換のときだけなので、巡の途中で並べ終わっていても、その巡で交換があれば旗は横になり、もう1巡します。done は「この巡で交換があったか」を覚えておく変数で、「整列が終わったか」を直接調べているわけではありません。</p></div></details>
+  </div>
+</details>
+
+<h4 class="exg" id="ex-g1">演習1　単純選択法のプログラムを作る<span>基本編 p.55</span></h4>
+<details class="exr" id="ex-1a">
+  <summary><span class="no">演習1a</span><span class="tt">最小要素の番号を返す arrayminrange</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 基本編 p.55</span></div><p class="stem">演習1 次の手順で単純選択法のプログラムを作成しなさい。</p><p class="item">a. まず、「配列 a の i 番～j 番の中での最小要素の番号を返す」メソッド arrayminrange(a, i, j) を作成する。正しく動作することを確認すること。</p></div>
+    <p class="rel">関連: <a href="#s-select">第1部 3. 選択ソート</a></p>
+    <div class="lbl">進め方（演習ガイドより）</div>
+<div class="kaisetsu"><p>いきなり全部を考えるのは難しいので、演習ガイドは3段階で作ることを勧めています。最初に配列全体の「最小値」を返すメソッド min(a) を作ります。以前の回で作った「最大値」を参考に、不等号の向きを変えれば作れます。</p></div>
+<pre><span class="k">def</span> min(a)
+  min = a[<span class="n">0</span>]
+  a.each_index <span class="k">do</span> |i|
+    <span class="k">if</span> a[i] &lt; min <span class="k">then</span> min = a[i] <span class="k">end</span>
+  <span class="k">end</span>
+  <span class="k">return</span> min
+<span class="k">end</span>
+
+<span class="p">irb&gt; </span>a = [<span class="n">5</span>, <span class="n">9</span>, <span class="n">1</span>, <span class="n">4</span>, <span class="n">2</span>]
+<span class="o">=&gt; [5, 9, 1, 4, 2]</span>
+<span class="p">irb&gt; </span>min(a)
+<span class="o">=&gt; 1</span></pre>
+<div class="try" data-run="8"></div>
+<div class="kaisetsu"><p>次に、値ではなく「最小要素の番号」を返すように直します。最小値 min と一緒に、その番号 pos も覚えておき、pos を返します。</p></div>
+<pre><span class="k">def</span> minpos(a)
+  min = a[<span class="n">0</span>]; pos = <span class="n">0</span>
+  a.each_index <span class="k">do</span> |i|
+    <span class="k">if</span> a[i] &lt; min <span class="k">then</span> min = a[i]; pos = i <span class="k">end</span>
+  <span class="k">end</span>
+  <span class="k">return</span> pos
+<span class="k">end</span>
+
+<span class="p">irb&gt; </span>a = [<span class="n">5</span>, <span class="n">9</span>, <span class="n">1</span>, <span class="n">4</span>, <span class="n">2</span>]
+<span class="o">=&gt; [5, 9, 1, 4, 2]</span>
+<span class="p">irb&gt; </span>minpos(a)
+<span class="o">=&gt; 2</span>                    <span class="c"># a[2] が最小の 1</span></pre>
+<div class="try" data-run="9"></div>
+<div class="kaisetsu"><p>最後に、調べる範囲を i 番〜j 番に限ります。ループは <code>a.each_index do |i|</code> ではなく <code>i.step(j) do |k|</code> にします。外側で i をパラメタとして使ってしまっているので、ループの変数は k にし、ループの中も k に統一します。</p></div>
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> arrayminrange(a, i, j)
+  min = a[i]; pos = i
+  i.step(j) <span class="k">do</span> |k|
+    <span class="k">if</span> a[k] &lt; min <span class="k">then</span> min = a[k]; pos = k <span class="k">end</span>
+  <span class="k">end</span>
+  <span class="k">return</span> pos
+<span class="k">end</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>1行目で、範囲の先頭 a[i] を「今のところの最小」とし、その番号 i を pos に入れます。2行目からのループで k を i から j まで動かし、a[k] がそれまでの最小 min より小さければ、min と pos を両方とも更新します。ループが終わったとき、pos には範囲の中で最小の要素の番号が入っているので、それを返します。</p>
+<p>返すのは値ではなく番号です。選択ソートでは、見つけた最小の要素を先頭と「交換」するので、どこにあるかが分からないと使えません。等しい値が複数あるときは <code>&lt;</code> で比べているので、最初に見つかったものの番号が返ります。</p></div>
+    <div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>a = [<span class="n">5</span>, <span class="n">9</span>, <span class="n">1</span>, <span class="n">4</span>, <span class="n">2</span>]
+<span class="o">=&gt; [5, 9, 1, 4, 2]</span>
+<span class="p">irb&gt; </span>arrayminrange(a, <span class="n">1</span>, <span class="n">3</span>)
+<span class="o">=&gt; 2</span>                    <span class="c"># 1〜3番の最小 1 は 2番にある</span>
+<span class="p">irb&gt; </span>arrayminrange(a, <span class="n">3</span>, <span class="n">4</span>)
+<span class="o">=&gt; 4</span>                    <span class="c"># 3〜4番では 2（4番）が最小</span>
+<span class="p">irb&gt; </span>arrayminrange(a, <span class="n">0</span>, <span class="n">1</span>)
+<span class="o">=&gt; 0</span>                    <span class="c"># 0〜1番では 5（0番）が最小</span></pre>
+<div class="try" data-run="10"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>範囲を変えると、同じ配列でも返る番号が変わります。<code>arrayminrange(a, 3, 4)</code> は 4 で、配列全体の最小（2番の 1）は範囲の外なので見ていません。返る番号は範囲の中での何番目かではなく、配列全体での番号です。</p>
+<p>minpos から直すときに、初期値を <code>min = a[0]; pos = 0</code> のまま残すと、範囲の外の番号を返すことがあります。この配列なら <code>arrayminrange(a, 1, 1)</code> で、a[1] の 9 は a[0] の 5 より小さくないので pos が 0 のまま残り、範囲（1番だけ）の外の 0 が返ります。初期値を範囲の先頭 a[i] と i にするのは、そのためです。</p></div></details>
+  </div>
+</details>
+<details class="exr" id="ex-1b">
+  <summary><span class="no">演習1b</span><span class="tt">selectionsort を作る</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 基本編 p.55</span></div><p class="stem">演習1 次の手順で単純選択法のプログラムを作成しなさい。</p><p class="item">b. 続いて、それと swap(a, i, j) を呼び出しながら配列を整列する単純選択法のメソッド selectionsort(a) を作成する。正しく動作することを確認すること。</p></div>
+    <p class="rel">関連: <a href="#s-select">第1部 3. 選択ソート</a>、<a href="#s-bubble">2. 交換とバブルソート</a></p>
+    <div class="lbl">進め方（演習ガイドより）</div>
+<div class="kaisetsu"><p>swap はバブルソートで作ったものをそのまま使います。次に selectionsort の外枠だけを作り、交換はせずに「i 番以後の最小要素の番号」を printf で表示させて、arrayminrange が正しく呼べているかを確かめます。</p></div>
+<pre><span class="k">def</span> selectionsort(a)
+  <span class="n">0</span>.step(a.length-<span class="n">2</span>) <span class="k">do</span> |i|
+    printf(<span class="s">"a の %d 番以後の最小要素の番号は %d 番 \n"</span>, i, arrayminrange(a, i, a.length-<span class="n">1</span>))
+  <span class="k">end</span>
+<span class="k">end</span>
+
+<span class="p">irb&gt; </span>a = [<span class="n">1</span>, <span class="n">9</span>, <span class="n">5</span>, <span class="n">4</span>, <span class="n">2</span>]
+<span class="o">=&gt; [1, 9, 5, 4, 2]</span>
+<span class="p">irb&gt; </span>selectionsort(a)
+a の 0 番以後の最小要素の番号は 0 番 
+a の 1 番以後の最小要素の番号は 4 番 
+a の 2 番以後の最小要素の番号は 4 番 
+a の 3 番以後の最小要素の番号は 4 番 
+<span class="o">=&gt; 0</span></pre>
+<div class="try" data-run="11"></div>
+<div class="kaisetsu"><p>まだ交換していないので、1番以後も2番以後も3番以後も、最小は同じ 4番（値 2）です。ここまで確かめてから、表示の代わりに交換を入れて完成させます。</p></div>
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> selectionsort(a)
+  <span class="n">0</span>.step(a.length-<span class="n">2</span>) <span class="k">do</span> |i|
+    k = arrayminrange(a, i, a.length-<span class="n">1</span>)
+    swap(a, i, k)
+  <span class="k">end</span>
+<span class="k">end</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>i を 0 から a.length-2 まで動かします。毎回、i 番から最後（a.length-1 番）までの中で最小の要素の番号を arrayminrange で求めて k に入れ、a[i] と a[k] を交換します。これで i 番には、i 番以後で最小の値が来ます。i が1つ進むたびに左端から1つずつ値が確定していき、残りが1個（a.length-1 番）になったところで終わります。</p>
+<p>k が i と同じとき（i 番自身が最小のとき）も swap を呼びますが、同じ場所どうしの交換なので何も変わりません。</p></div>
+    <div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>a = [<span class="n">1</span>, <span class="n">9</span>, <span class="n">5</span>, <span class="n">4</span>, <span class="n">2</span>]
+<span class="o">=&gt; [1, 9, 5, 4, 2]</span>
+<span class="p">irb&gt; </span>selectionsort(a) ; a
+<span class="o">=&gt; [1, 2, 4, 5, 9]</span>
+<span class="p">irb&gt; </span>b = [<span class="n">18</span>, <span class="n">13</span>, <span class="n">20</span>, <span class="n">12</span>, <span class="n">15</span>, <span class="n">14</span>]
+<span class="o">=&gt; [18, 13, 20, 12, 15, 14]</span>
+<span class="p">irb&gt; </span>selectionsort(b) ; b
+<span class="o">=&gt; [12, 13, 14, 15, 18, 20]</span>
+<span class="p">irb&gt; </span>c = randarray(<span class="n">10</span>)
+<span class="o">=&gt; [4799, 2737, 5536, 5377, 5767, 1509, 19, 6448, 3754, 5045]</span>
+<span class="p">irb&gt; </span>selectionsort(c) ; c
+<span class="o">=&gt; [19, 1509, 2737, 3754, 4799, 5045, 5377, 5536, 5767, 6448]</span></pre>
+<div class="try" data-run="12"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>どの配列でも昇順に並びました。<code>selectionsort(a) ; a</code> のように <code>;</code> で続けて書くと、整列と確認が1行で済みます。selectionsort 自体の値は step の値（0）で、整列結果ではありません。</p>
+<p>選択ソートの交換は、外側のループ1回につき1回だけで、全部で a.length-1 回です。バブルソートは隣どうしの交換を何度も繰り返すので、同じ配列でも交換の回数がずっと多くなります。5節の道具で [18, 13, 20, 12, 15, 14] を両方の方法で進めると、交換・移動は選択ソートが5回、バブルソートが9回でした。</p></div></details>
+    <div class="lbl">別解（解説編 7.1 より）</div>
+    <div class="kaisetsu">
+<p>解説編の arrayminrange は、最小値の変数を後ろに置き、不等号を逆向きに書いています。動作は同じです。</p>
+<pre><span class="k">def</span> arrayminrange(a, i, j)
+  p = i; min = a[p]
+  i.step(j) <span class="k">do</span> |k|
+    <span class="k">if</span> min &gt; a[k] <span class="k">then</span> p = k; min = a[k] <span class="k">end</span>
+  <span class="k">end</span>
+  <span class="k">return</span> p
+<span class="k">end</span></pre>
+<p>番号を入れる変数が p になっています。Ruby には値を表示するメソッド <code>p</code> もありますが、メソッドの中で <code>p = i</code> と代入した後は、p はその変数を指します。</p>
+    </div>
+  </div>
+</details>
+
+<h4 class="exg" id="ex-g2">演習2　N と所要時間の関係を調べる<span>基本編 p.56</span></h4>
+<details class="exr" id="ex-2">
+  <summary><span class="no">演習2</span><span class="tt">N と所要時間の関係を調べる</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 基本編 p.56</span></div><p>演習2 さまざまな整列アルゴリズムについて、データ数 N を変化させて「N と所要時間の関係」を検討しなさい。なるべく自分で作成したプログラムを 1 つ以上含めること。</p></div>
+    <p class="rel">関連: <a href="#s-bench">第1部 6. 時間の計測</a>、<a href="#s-time">7. 基本的な整列の実行時間</a></p>
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> randarray(n)
+  <span class="k">return</span> Array.new(n) <span class="k">do</span> rand(<span class="n">10000</span>) <span class="k">end</span>
+<span class="k">end</span>
+
+<span class="k">def</span> bench
+  t1 = Process.times.utime
+  yield
+  t2 = Process.times.utime
+  <span class="k">return</span> t2-t1
+<span class="k">end</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>randarray(n) は 0〜9999 の整数を n 個並べた配列を作り、bench は do … end で渡された処理にかかった CPU 時間を秒で返します（第1部6節）。整列のメソッドは、ここまでに作ったものと、マージソート（演習3）、完全編のもの（演習4〜8）を使います。</p>
+<p>演習ガイドの手順は次の通りです。まずバブルソートについて N を 1000、2000、3000、…と変えながら測り、結果をテキストエディタにコピーしてメモしておきます。続いて選択ソートでも同じことをします。さらに、マージソート、挿入ソート、クイックソート、ビンソート、基数ソート（または独自に考えたソート）から、できれば2つ以上を作って同じように測ります。最後に、結果を教科書の表7.1 のような形に整理し、考察を書きます。</p>
+<p>測るたびに <code>a = randarray(…)</code> で新しい配列を作り直すことに注意します。一度整列した配列をもう一度整列させると、「すでに並んでいる配列」を測ることになり、方法によっては時間が大きく変わります（演習6）。</p></div>
+    <div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>a = randarray(<span class="n">1000</span>); bench <span class="k">do</span> bubblesort(a) <span class="k">end</span>
+<span class="o">=&gt; 0.07155500000000001</span>
+<span class="p">irb&gt; </span>a = randarray(<span class="n">2000</span>); bench <span class="k">do</span> bubblesort(a) <span class="k">end</span>
+<span class="o">=&gt; 0.233238</span></pre>
+<div class="try" data-run="13"></div>
+<pre><span class="p">irb&gt; </span>a = randarray(<span class="n">1000</span>); bench <span class="k">do</span> selectionsort(a) <span class="k">end</span>
+<span class="o">=&gt; 0.015058000000000002</span>
+<span class="p">irb&gt; </span>a = randarray(<span class="n">2000</span>); bench <span class="k">do</span> selectionsort(a) <span class="k">end</span>
+<span class="o">=&gt; 0.058725</span>
+<span class="p">irb&gt; </span>a = randarray(<span class="n">3000</span>); bench <span class="k">do</span> selectionsort(a) <span class="k">end</span>
+<span class="o">=&gt; 0.13494099999999998</span></pre>
+<div class="try" data-run="14"></div>
+<p>演習ガイドは、Ruby の配列に用意されている <code>sort</code> メソッドの時間と比べるのもよい考察材料になる、としています。<code>a.sort</code> は a を並べた新しい配列を返すメソッドです。</p>
+<pre><span class="p">irb&gt; </span>a = randarray(<span class="n">10000</span>); bench <span class="k">do</span> a.sort <span class="k">end</span>
+<span class="o">=&gt; 0.0007539999999999977</span>
+<span class="p">irb&gt; </span>a = randarray(<span class="n">10000</span>); bench <span class="k">do</span> mergesort(a) <span class="k">end</span>
+<span class="o">=&gt; 0.02654</span></pre>
+<div class="try" data-run="15"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>このノートの環境で、それぞれ5回測った中央値です（ミリ秒）。</p>
+<div class="tbl"><table>
+<thead><tr><th>N</th><th>1,000</th><th>2,000</th><th>3,000</th><th>4,000</th></tr></thead>
+<tbody>
+<tr><td>バブルソート</td><td class="num">79</td><td class="num">316</td><td class="num">770</td><td class="num">1,354</td></tr>
+<tr><td>選択ソート</td><td class="num">24</td><td class="num">95</td><td class="num">234</td><td class="num">401</td></tr>
+<tr><td>挿入ソート</td><td class="num">14</td><td class="num">55</td><td class="num">122</td><td class="num">219</td></tr>
+</tbody></table></div>
+<p>3つとも、N が2倍で約4倍、3倍で約9倍（8.7〜9.8倍）、4倍で約16倍（15.6〜17.1倍）になりました。N<sup>2</sup> に比例すると考えたときの 4、9、16 倍に近い値です。この3つはどれも、外側のループで1個ずつ処理しながら、内側のループで残りを順に見ていく二重ループになっています。</p>
+<div class="tbl"><table>
+<thead><tr><th>N</th><th>10,000</th><th>20,000</th><th>40,000</th><th>80,000</th></tr></thead>
+<tbody>
+<tr><td>マージソート</td><td class="num">23</td><td class="num">49</td><td class="num">104</td><td class="num">236</td></tr>
+<tr><td>クイックソート</td><td class="num">17</td><td class="num">34</td><td class="num">77</td><td class="num">175</td></tr>
+<tr><td>基数ソート</td><td class="num">20</td><td class="num">38</td><td class="num">77</td><td class="num">156</td></tr>
+<tr><td><code>a.sort</code></td><td class="num">1.1</td><td class="num">2.3</td><td class="num">4.8</td><td class="num">10.1</td></tr>
+</tbody></table></div>
+<p>こちらは N が2倍になると時間も2倍強で、N に近い増え方です。80,000 個のマージソート（236 ミリ秒）は、4,000 個のバブルソート（1,354 ミリ秒）より速く終わりました。選択ソートで 80,000 個を整列すると、表から N<sup>2</sup> で見積もって 401 × 20<sup>2</sup> ≒ 160,000 ミリ秒、約2分40秒かかります。</p>
+<p><code>a.sort</code> はマージソートの20分の1ほどの時間でした。Ruby の内部で、C 言語で書かれた整列が動いているためで、増え方はマージソートと同じく2倍強です。速さの違いは書いている言語によるもので、増え方はアルゴリズムで決まる、と分けて見ることができます。</p></div></details>
+  </div>
+</details>
+
+<h4 class="exg" id="ex-g3">演習3　マージソートの時間を測る<span>基本編 p.58</span></h4>
+<details class="exr" id="ex-3">
+  <summary><span class="no">演習3</span><span class="tt">マージソートの時間を測る</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 基本編 p.58</span></div><p>演習3 mergesort を動かしてみなさい。データ数 N を何通りかに変化させて時間も測ること（N を大きくしないと 0.0 となり測れません）。N と所要時間の関係を検討すること。</p></div>
+    <p class="rel">関連: <a href="#s-merge">第1部 8. マージソート</a>、<a href="#s-bench">6. 時間の計測</a></p>
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> mergesort(a, i = <span class="n">0</span>, j = a.length-<span class="n">1</span>)
+  <span class="k">if</span> j &lt;= i
+    <span class="c"># do nothing</span>
+  <span class="k">else</span>
+    k = (i + j) / <span class="n">2</span>
+    mergesort(a, i, k); mergesort(a, k+<span class="n">1</span>, j)
+    b = merge(a, i, k, a, k+<span class="n">1</span>, j)
+    b.length.times <span class="k">do</span> |m| a[i+m] = b[m] <span class="k">end</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+
+<span class="k">def</span> merge(a1, i1, j1, a2, i2, j2)
+  b = []
+  <span class="k">while</span> i1 &lt;= j1 || i2 &lt;= j2 <span class="k">do</span>
+    <span class="k">if</span> i1 &gt; j1 <span class="k">then</span>            b.push(a2[i2]); i2 = i2 + <span class="n">1</span>
+    <span class="k">elsif</span> i2 &gt; j2 <span class="k">then</span>         b.push(a1[i1]); i1 = i1 + <span class="n">1</span>
+    <span class="k">elsif</span> a1[i1] &gt; a2[i2] <span class="k">then</span> b.push(a2[i2]); i2 = i2 + <span class="n">1</span>
+    <span class="k">else</span>                       b.push(a1[i1]); i1 = i1 + <span class="n">1</span>
+    <span class="k">end</span>
+  <span class="k">end</span>
+  <span class="k">return</span> b
+<span class="k">end</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>コードは第1部8節と同じで、演習ガイドにも全文が載っています。mergesort は範囲を半分に分けてそれぞれを自分自身で整列し、merge で1本にまとめて a に書き戻します。merge は、2つの範囲の先頭どうしを比べて小さいほうを b に加えることを、両方の範囲が空になるまで繰り返します。</p>
+<p>i と j を省略すると配列全体が整列されるので、使い方は <code>mergesort(a)</code> だけで済みます。時間を測るときは、randarray と bench（演習2）も同じファイルに書いておきます。マージソートは速いので、N が数千では 0.0 に近い値になります。N を 10,000 以上にして測ります。</p></div>
+    <div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>a = randarray(<span class="n">15</span>); mergesort(a); a
+<span class="o">=&gt; [599, 1957, 2276, 2885, 4473, 5190, 6548, 8440, 8823, 8921, 9092, 9333, 9388, 9808, 9815]</span>  <span class="c"># まず正しく並ぶか確かめる</span>
+<span class="p">irb&gt; </span>a = randarray(<span class="n">10000</span>); bench <span class="k">do</span> mergesort(a) <span class="k">end</span>
+<span class="o">=&gt; 0.017973999999999997</span>
+<span class="p">irb&gt; </span>a = randarray(<span class="n">20000</span>); bench <span class="k">do</span> mergesort(a) <span class="k">end</span>
+<span class="o">=&gt; 0.038064</span>
+<span class="p">irb&gt; </span>a = randarray(<span class="n">40000</span>); bench <span class="k">do</span> mergesort(a) <span class="k">end</span>
+<span class="o">=&gt; 0.079966</span></pre>
+<div class="try" data-run="16"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>5回ずつ測った中央値では、10,000 個で 23 ミリ秒、20,000 個で 49、40,000 個で 104、80,000 個で 236 ミリ秒でした。N が2倍になるたびに時間は2.1〜2.3倍で、バブルソートや選択ソートのように4倍にはなりません。</p>
+<p>N log<sub>2</sub> N で考えると、N を2倍にしたときの比は 2 × log<sub>2</sub>(2N) / log<sub>2</sub> N です。N = 10,000 なら 2 × 14.3 / 13.3 で約2.15倍になり、測った値に近くなります。2倍より少し多いぶんは、分割の段数が1段増えることによるものです。</p>
+<p>教科書の表では、マージソートで 50,000 個が 2,055 ミリ秒でした。このノートの環境ではそれより一桁速く、マシンによって値は大きく変わりますが、2倍で2倍強という増え方は同じです。</p></div></details>
+  </div>
+</details>
+
+<h4 class="exg" id="ex-g4">演習4　単純挿入法のプログラムを作る<span>完全編 p.141</span></h4>
+<details class="exr" id="ex-4a">
+  <summary><span class="no">演習4a</span><span class="tt">大きい要素を詰める shiftlarger</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 完全編 p.141</span></div><p class="stem">演習4 次の手順で単純挿入法のプログラムを作成しなさい。</p><p class="item">a. 配列 a の位置 i が空いているものとして、位置 i より前にある x より大きい要素を（位置 i を埋めるように）1 つずつ後ろに詰めて行き、最終的な空きの位置を返すメソッド shiftlarger(a, i, x) を作りなさい（すべての値が x より大きければ全部詰めて位置 0 番が空くので 0 を返す）。正しく動作することを確認すること。</p></div>
+    <p class="rel">関連: <a href="#s-insert">第1部 4. 挿入ソート</a></p>
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> shiftlarger(a, i, x)
+  <span class="k">while</span> i &gt; <span class="n">0</span> &amp;&amp; a[i-<span class="n">1</span>] &gt; x <span class="k">do</span>
+    a[i] = a[i-<span class="n">1</span>]
+    i = i - <span class="n">1</span>
+  <span class="k">end</span>
+  <span class="k">return</span> i
+<span class="k">end</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>演習ガイドのヒントは、shiftlarger は「i 番から前に向かって1つずつ後ろにずらすが、指定した x 以下のものはずらさない。先頭まで来たらそれ以上はずらさない」もので、止まったところの番号を返す、というものです。骨組みも示されていて、空欄の「適切な条件」を埋めれば完成します。</p>
+<p>ずらしてよいのは、「まだ先頭まで来ていない（<code>i &gt; 0</code>）」かつ「空きのすぐ前の値が x より大きい（<code>a[i-1] &gt; x</code>）」ときです。ずらすときは <code>a[i] = a[i-1]</code> で空きのすぐ前の値を空きに移し、<code>i = i - 1</code> で空きの位置を1つ前にします。条件が成り立たなくなった時点の i が、x を入れる位置です。</p>
+<p>2つの条件の順番には意味があります。<code>&amp;&amp;</code> は左が偽なら右を調べないので、i が 0 のときは <code>a[i-1]</code>（つまり a[-1]）を見ずに止まります。Ruby では a[-1] が配列の最後の要素を指すので、この順番でないと、先頭まで来たのに最後の要素と比べてしまいます。後ろから順にずらしているので、第1部4節で見た「値が壊れる」問題も起きません。</p></div>
+    <div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>a = [<span class="n">12</span>, <span class="n">13</span>, <span class="n">18</span>, <span class="n">15</span>]
+<span class="o">=&gt; [12, 13, 18, 15]</span>
+<span class="p">irb&gt; </span>shiftlarger(a, <span class="n">3</span>, <span class="n">15</span>)
+<span class="o">=&gt; 2</span>                    <span class="c"># 3番が空きとして、15 より大きい 18 をずらした</span>
+<span class="p">irb&gt; </span>a
+<span class="o">=&gt; [12, 13, 18, 18]</span>     <span class="c"># 2番が空き（18 が残っているが、ここに 15 を入れる）</span>
+<span class="p">irb&gt; </span>b = [<span class="n">20</span>, <span class="n">30</span>, <span class="n">40</span>, <span class="n">5</span>]
+<span class="o">=&gt; [20, 30, 40, 5]</span>
+<span class="p">irb&gt; </span>shiftlarger(b, <span class="n">3</span>, <span class="n">5</span>)
+<span class="o">=&gt; 0</span>                    <span class="c"># 全部 5 より大きいので 0 を返す</span>
+<span class="p">irb&gt; </span>b
+<span class="o">=&gt; [20, 20, 30, 40]</span></pre>
+<div class="try" data-run="17"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>shiftlarger が終わった直後の配列には、空いたはずの位置に古い値が残っています。[12, 13, 18, 15] では 2番に 18 が残り、[12, 13, 18, 18] になりました。「空き」は値が入っていない場所ではなく、次に上書きしてよい場所という意味です。もとの 15 は呼び出し側が x として持っているので、消えても困りません。</p>
+<p>全部が x より大きい [20, 30, 40, 5] では、3つともずれて 0 が返りました。問題文の「全部詰めて位置 0 番が空くので 0 を返す」の通りです。</p></div></details>
+  </div>
+</details>
+<details class="exr" id="ex-4b">
+  <summary><span class="no">演習4b</span><span class="tt">insertionsort を作る</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 完全編 p.141</span></div><p class="stem">演習4 次の手順で単純挿入法のプログラムを作成しなさい。</p><p class="item">b. 上記を呼び出しながら単純挿入法で配列を整列するメソッド insertionsort(a) を書きなさい。正しく動作することを確認すること。</p></div>
+    <p class="rel">関連: <a href="#s-insert">第1部 4. 挿入ソート</a>、<a href="#s-step">5. 整列を1手ずつ追う</a></p>
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> insertionsort(a)
+  <span class="n">1</span>.step(a.length-<span class="n">1</span>) <span class="k">do</span> |i|
+    x = a[i]
+    k = shiftlarger(a, i, x)
+    a[k] = x
+  <span class="k">end</span>
+<span class="k">end</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>第1部4節の擬似コードをそのまま Ruby にしたものです。i を 1 から a.length-1 まで動かし、a[i] を x に取り出します。これで i 番が「空き」になるので、shiftlarger(a, i, x) で x より大きい値を後ろへ詰め、返ってきた空きの位置 k に x を入れます。i 番より前は、いつも整列ずみになっています。</p>
+<p>演習ガイドは、insertionsort は自分で考えるようにとしたうえで、アルゴリズムの動きを見せる動画を見ることを勧めています。このページでは5節の道具で、1手ずつの動きを見られます。</p></div>
+    <div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>a = [<span class="n">13</span>, <span class="n">18</span>, <span class="n">12</span>, <span class="n">15</span>, <span class="n">20</span>, <span class="n">14</span>]
+<span class="o">=&gt; [13, 18, 12, 15, 20, 14]</span>
+<span class="p">irb&gt; </span>insertionsort(a) ; a
+<span class="o">=&gt; [12, 13, 14, 15, 18, 20]</span>
+<span class="p">irb&gt; </span>b = randarray(<span class="n">10</span>)
+<span class="o">=&gt; [3770, 40, 2934, 8362, 8337, 8515, 9613, 8109, 4423, 812]</span>
+<span class="p">irb&gt; </span>insertionsort(b) ; b
+<span class="o">=&gt; [40, 812, 2934, 3770, 4423, 8109, 8337, 8362, 8515, 9613]</span>
+<span class="p">irb&gt; </span>a = randarray(<span class="n">2000</span>); bench <span class="k">do</span> insertionsort(a) <span class="k">end</span>
+<span class="o">=&gt; 0.04539100000000001</span></pre>
+<div class="try" data-run="18"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>時間は N = 1,000、2,000、3,000、4,000 で 14、55、122、219 ミリ秒（5回の中央値）で、選択ソートと同じく N<sup>2</sup> に比例して増えました。値そのものは選択ソートの半分強（5〜6割）です。</p>
+<p>選択ソートは、どんな配列でも残り全部と比べるので比較の回数が決まっています。挿入ソートは x 以下の値に当たったところで止まるので、比べる回数が配列の並び方で変わります。すでに並んでいる配列なら、どの i でもすぐ止まります。</p>
+<pre><span class="p">irb&gt; </span>a = randarray(<span class="n">2000</span>); insertionsort(a); bench <span class="k">do</span> insertionsort(a) <span class="k">end</span>
+<span class="o">=&gt; 0.00015600000000000336</span>  <span class="c"># 並んだ配列をもう一度</span></pre>
+<div class="try" data-run="19"></div>
+<p>ランダムな配列では数十ミリ秒かかった 2,000 個が、並んだ配列では 0 に近い値になりました。</p></div></details>
+  </div>
+</details>
+
+<h4 class="exg" id="ex-g5">演習5　クイックソートの時間を測る<span>完全編 p.143</span></h4>
+<details class="exr" id="ex-5">
+  <summary><span class="no">演習5</span><span class="tt">クイックソートの時間を測る</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 完全編 p.143</span></div><p>演習5 quicksort を動かしてみなさい。データ数 N を何通りかに変化させて時間も測ること（N を大きくしないと 0.0 となり測れません）。N と所要時間の関係を検討すること。</p></div>
+    <p class="rel">関連: <a href="#s-quick">第1部 9. クイックソート</a></p>
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> quicksort(a, i = <span class="n">0</span>, j = a.length-<span class="n">1</span>)
+  <span class="k">if</span> j &lt;= i
+    <span class="c"># do nothing</span>
+  <span class="k">else</span>
+    pivot = a[j]; s = i
+    i.step(j-<span class="n">1</span>) <span class="k">do</span> |k|
+      <span class="k">if</span> a[k] &lt;= pivot <span class="k">then</span> swap(a, s, k); s = s + <span class="n">1</span> <span class="k">end</span>
+    <span class="k">end</span>
+    swap(a, j, s); quicksort(a, i, s-<span class="n">1</span>); quicksort(a, s+<span class="n">1</span>, j)
+  <span class="k">end</span>
+<span class="k">end</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>コードは第1部9節と同じで、演習ガイドにも全文が載っています。中で swap を使うので、swap も同じファイルに書いておきます。範囲の右端をピボットにし、ピボット以下のものを左へ集めてから、ピボットを境目 s に置き、左右をそれぞれ自分自身で整列します。演習ガイドの指示は、プログラムを作ってから演習2と同じように時間を測ることです。</p></div>
+    <div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>a = randarray(<span class="n">15</span>); quicksort(a); a
+<span class="o">=&gt; [1778, 1912, 2217, 2282, 3260, 3510, 4316, 5011, 5022, 5170, 6359, 6722, 7190, 8639, 9368]</span>
+<span class="p">irb&gt; </span>a = randarray(<span class="n">10000</span>); bench <span class="k">do</span> quicksort(a) <span class="k">end</span>
+<span class="o">=&gt; 0.011753</span>
+<span class="p">irb&gt; </span>a = randarray(<span class="n">20000</span>); bench <span class="k">do</span> quicksort(a) <span class="k">end</span>
+<span class="o">=&gt; 0.023193000000000005</span>
+<span class="p">irb&gt; </span>a = randarray(<span class="n">40000</span>); bench <span class="k">do</span> quicksort(a) <span class="k">end</span>
+<span class="o">=&gt; 0.05570199999999999</span></pre>
+<div class="try" data-run="20"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><div class="tbl"><table>
+<thead><tr><th>N</th><th>10,000</th><th>20,000</th><th>40,000</th><th>80,000</th></tr></thead>
+<tbody>
+<tr><td>クイックソート</td><td class="num">17</td><td class="num">34</td><td class="num">77</td><td class="num">175</td></tr>
+<tr><td>マージソート</td><td class="num">23</td><td class="num">49</td><td class="num">104</td><td class="num">236</td></tr>
+</tbody></table></div>
+<p>5回の中央値（ミリ秒）です。クイックソートもマージソートと同じく、N が2倍で時間が2倍強になり、値はマージソートの7割ほどでした。マージソートはマージのたびに新しい配列 b を作って書き戻しますが、クイックソートは配列の中で交換するだけなので、そのぶんの手間がかかりません。教科書の表（N = 50,000 で、マージ 2,055、クイック 1,492 ミリ秒）でも、クイックソートが速くなっています。</p></div></details>
+  </div>
+</details>
+
+<h4 class="exg" id="ex-g6">演習6　クイックソートの弱点<span>完全編 p.143</span></h4>
+<details class="exr" id="ex-6">
+  <summary><span class="no">演習6</span><span class="tt">クイックソートの弱点</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 完全編 p.143</span></div><p>演習6 quicksort に既に並んでいる配列を与えると最初の方で学んだアルゴリズムと同様「N<sup>2</sup> に比例する」時間が掛かり遅くなってしまうことを計測で確認しなさい。また、この弱点を解消する工夫を考えて実現しなさい。</p></div>
+    <p class="rel">関連: <a href="#s-quick">第1部 9. クイックソート</a></p>
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> test(n)
+  a = randarray(n)
+  x = bench <span class="k">do</span> quicksort(a) <span class="k">end</span>; y = bench <span class="k">do</span> quicksort(a) <span class="k">end</span>
+  <span class="k">return</span> [x, y]
+<span class="k">end</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>整列ずみの配列で遅いことを示すには、同じ配列を2回続けて整列すればよい、というのが解説編の方法です。1回目でランダムな配列が並ぶので、2回目は「すでに並んでいる配列」を整列することになります。test(n) は、n 個のランダムな配列で1回目と2回目の時間を測り、2つを配列にして返します。</p></div>
+    <div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>test(<span class="n">1000</span>)
+<span class="o">=&gt; [0.0005840000000000012, 0.045309999999999996]</span>  <span class="c"># [1回目, 2回目]（秒）</span>
+<span class="p">irb&gt; </span>test(<span class="n">2000</span>)
+<span class="o">=&gt; [0.0021599999999999953, 0.17926599999999998]</span></pre>
+<div class="try" data-run="21"></div>
+    <div class="lbl">弱点を解消する工夫</div>
+<div class="kaisetsu"><p>遅くなる原因は、ピボットをいつも右端から取ることです。並んだ配列では右端が範囲の最大値なので、分割が毎回「ピボットより小さい残り全部」と「空」になり、範囲が1つずつしか縮みません。そこで、端から取る代わりにピボットをランダムに選びます。i〜j の範囲の整数 p を1つランダムに選んで a[p] と a[j] を交換し、あとはこれまで通りに処理します。追加は1行（<code># ***</code> の行）だけです。</p></div>
+<pre><span class="k">def</span> quicksort2(a, i = <span class="n">0</span>, j = a.length-<span class="n">1</span>)
+  <span class="k">if</span> j &lt;= i
+    <span class="c"># do nothing</span>
+  <span class="k">else</span>
+    p = i + rand(j-i+<span class="n">1</span>); swap(a, p, j)   <span class="c"># ***</span>
+    pivot = a[j]; s = i
+    i.step(j-<span class="n">1</span>) <span class="k">do</span> |k|
+      <span class="k">if</span> a[k] &lt;= pivot <span class="k">then</span> swap(a, s, k); s = s + <span class="n">1</span> <span class="k">end</span>
+    <span class="k">end</span>
+    swap(a, j, s); quicksort2(a, i, s-<span class="n">1</span>); quicksort2(a, s+<span class="n">1</span>, j)
+  <span class="k">end</span>
+<span class="k">end</span>
+
+<span class="k">def</span> test2(n)
+  a = randarray(n)
+  x = bench <span class="k">do</span> quicksort2(a) <span class="k">end</span>; y = bench <span class="k">do</span> quicksort2(a) <span class="k">end</span>
+  <span class="k">return</span> [x, y]
+<span class="k">end</span></pre>
+<div class="kaisetsu"><p><code>rand(j-i+1)</code> は 0 以上 j-i+1 未満の整数なので、<code>i + rand(j-i+1)</code> は i 以上 j 以下のどれかになります。元のメソッドと並べて比べられるように、名前を quicksort2 にし、中の再帰呼び出しも quicksort2 に変えています。</p></div>
+<pre><span class="p">irb&gt; </span>test2(<span class="n">1000</span>)
+<span class="o">=&gt; [0.000677000000000004, 0.0006229999999999986]</span>
+<span class="p">irb&gt; </span>test2(<span class="n">2000</span>)
+<span class="o">=&gt; [0.002269, 0.0020630000000000023]</span></pre>
+<div class="try" data-run="22"></div>
+<p class="aside">演習ガイドは、降順（1000000, 999999, …, 0）に並んだ配列を quicksort に渡して時間を確かめることも勧めています。ただ、工夫する前の quicksort に降順の配列を渡すと、並んだ配列と同じく範囲が1つずつしか縮まないので、再帰の深さが N 段近くになります。このノートの環境では 5,000 個までは動きましたが（1.05 秒）、10,000 個で <code>stack level too deep (SystemStackError)</code> になって止まりました。試すときは数千個から始めてください。quicksort2 なら 1,000,001 個の降順の配列も 2.6 秒で整列できました。</p>
+<pre><span class="p">irb&gt; </span>a = Array.new(<span class="n">2000</span>) <span class="k">do</span> |i| <span class="n">2000</span> - i <span class="k">end</span> ; a[<span class="n">0</span>..<span class="n">4</span>]
+<span class="o">=&gt; [2000, 1999, 1998, 1997, 1996]</span>  <span class="c"># 2000, 1999, … と降順</span>
+<span class="p">irb&gt; </span>bench <span class="k">do</span> quicksort(a) <span class="k">end</span>
+<span class="o">=&gt; 0.12412700000000002</span></pre>
+<div class="try" data-run="23"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>5回の中央値（ミリ秒）です。</p>
+<div class="tbl"><table>
+<thead><tr><th>N</th><th>1,000</th><th>2,000</th><th>3,000</th><th>4,000</th></tr></thead>
+<tbody>
+<tr><td>quicksort 1回目（ランダム）</td><td class="num">1</td><td class="num">3</td><td class="num">4</td><td class="num">6</td></tr>
+<tr><td>quicksort 2回目（並んだ配列）</td><td class="num">62</td><td class="num">250</td><td class="num">556</td><td class="num">1,027</td></tr>
+<tr><td>quicksort2 1回目</td><td class="num">1</td><td class="num">3</td><td class="num">5</td><td class="num">7</td></tr>
+<tr><td>quicksort2 2回目</td><td class="num">1</td><td class="num">3</td><td class="num">4</td><td class="num">8</td></tr>
+</tbody></table></div>
+<p>quicksort の2回目は、N が2倍で4.0倍、3倍で9.0倍、4倍で16.6倍で、N<sup>2</sup> に比例しています。2,000 個で1回目の80倍以上かかりました。教科書の表でも、3,000 個で1回目 63、2回目 8,859 ミリ秒です。</p>
+<p>並んだ配列では、右端のピボットが範囲の最大値なので、k を左から動かすと全部の a[k] がピボット以下になり、s はいつも k と同じ値で進みます。交換は自分自身との交換ばかりで、分割の結果は「残り全部」と「空」です。1回の呼び出しで範囲が1つしか縮まないので、比べる回数は (N−1) + (N−2) + … + 1 で、選択ソートと同じ N<sup>2</sup> の形になります。クイックソートは分割で半分くらいずつに分かれることをあてにしているので、それが成り立たないと遅くなります。</p>
+<p>ピボットをランダムに選ぶ quicksort2 では、1回目も2回目もほぼ同じ時間で終わりました。並んだ配列でも、ランダムに選んだ値が範囲の端の値になることはまれなので、分割がほぼ半分ずつに戻ります。</p></div></details>
+    <div class="lbl">別解（解説編 7.6 より）</div>
+    <div class="kaisetsu">
+<p>解説編の答えは、元の quicksort に <code># ***</code> の1行を足したもので、名前は quicksort のままです。ただし先頭が <code>def quicksort(a, i, j)</code> でデフォルト引数がないので、呼ぶときは <code>quicksort(a, 0, a.length-1)</code> のように範囲を書く必要があります。test のように <code>quicksort(a)</code> と呼ぶと、引数の数が足りないという ArgumentError になります。</p>
+<pre><span class="k">def</span> quicksort(a, i, j)
+  <span class="k">if</span> j &lt;= i <span class="k">then</span>
+    <span class="c"># do nothing</span>
+  <span class="k">else</span>
+    p = i + rand(j-i+<span class="n">1</span>); swap(a, p, j) <span class="c"># ***</span>
+    pivot = a[j]; s = i
+    i.step(j-<span class="n">1</span>) <span class="k">do</span> |k|
+      <span class="k">if</span> a[k] &lt;= pivot <span class="k">then</span> swap(a, s, k); s = s + <span class="n">1</span> <span class="k">end</span>
+    <span class="k">end</span>
+    swap(a, j, s); quicksort(a, i, s-<span class="n">1</span>); quicksort(a, s+<span class="n">1</span>, j)
+  <span class="k">end</span>
+<span class="k">end</span></pre>
+    </div>
+  </div>
+</details>
+
+<h4 class="exg" id="ex-g7">演習7　ビンソートのプログラムを作る<span>完全編 p.143</span></h4>
+<details class="exr" id="ex-7a">
+  <summary><span class="no">演習7a</span><span class="tt">出現回数を数える makebin</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 完全編 p.143</span></div><p class="stem">演習7 次の段階を踏んでビンソートのプログラムを作成しなさい。動くことを確認すること。そのあと、N を何通りかに変化させて時間も測ること（データ数を少し大きくしないと 0.0 となり測れません）。N と所要時間の関係を検討すること。</p><p class="item">a. 配列 a の中に 0～9999 の値がそれぞれ何回現れるかを集計するメソッド makebin(a) を作る。その中ではまず 10000 要素の初期値 0 の配列 b を作る。<sup>3</sup>続いて、a に入っている値 x を順に取り出し、それぞれについて b[x] の値を 1 増やす。最後に値として b を返す。</p><p class="fn">3 N 要素の配列で初期値を 0 とするのは Array.new(N, 0) でできるのでしたね。</p></div>
+    <p class="rel">関連: <a href="#s-bin">第1部 10. ビンソート</a></p>
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> makebin(a)
+  b = Array.new(<span class="n">10000</span>, <span class="n">0</span>)
+  a.each <span class="k">do</span> |x| b[x] = b[x] + <span class="n">1</span> <span class="k">end</span>
+  <span class="k">return</span> b
+<span class="k">end</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p><code>Array.new(10000, 0)</code> で、0番〜9999番の10000個がすべて 0 の配列 b を作ります。b[x] は「値 x が何回現れたか」を数える欄です。<code>a.each do |x|</code> で a の要素を1つずつ x に取り出し、b[x] を1増やします。たとえば a の中に 321 が10回現れれば、b[321] は合計10回1増やされて 10 になります。</p></div>
+    <div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>a = [<span class="n">3</span>, <span class="n">0</span>, <span class="n">9999</span>, <span class="n">3</span>, <span class="n">5</span>, <span class="n">3</span>]
+<span class="o">=&gt; [3, 0, 9999, 3, 5, 3]</span>
+<span class="p">irb&gt; </span>b = makebin(a) ; b.length
+<span class="o">=&gt; 10000</span>
+<span class="p">irb&gt; </span>[b[<span class="n">0</span>], b[<span class="n">1</span>], b[<span class="n">3</span>], b[<span class="n">5</span>], b[<span class="n">9999</span>]]
+<span class="o">=&gt; [1, 0, 3, 1, 1]</span>      <span class="c"># 0 が1回、1 が0回、3 が3回…</span></pre>
+<div class="try" data-run="24"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>b の長さは a の長さに関係なく、いつも 10000 です。a が6個でも 10000 個の欄を用意し、そのほとんどは 0 のままでした。値の範囲（0〜9999）が決まっているから作れる配列で、10000 以上の値や負の値が a に入っていると、b[x] が範囲の外を指して正しく数えられません。</p></div></details>
+  </div>
+</details>
+<details class="exr" id="ex-7b">
+  <summary><span class="no">演習7b</span><span class="tt">binsort を作る</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 完全編 p.143</span></div><p class="stem">演習7 次の段階を踏んでビンソートのプログラムを作成しなさい。動くことを確認すること。そのあと、N を何通りかに変化させて時間も測ること（データ数を少し大きくしないと 0.0 となり測れません）。N と所要時間の関係を検討すること。</p><p class="item">b. 配列 a を受け取り、ビンソートにより整列するメソッド binsort(a) を作る。中では makebin(a) を呼び出し、結果を配列 b として受け取る。次に、i を 0～9999 の範囲で変化させながら、a の先頭から「0 を b[0] 個、1 を b[1] 個、…、i を b[i] 個」入れてゆく。<sup>4</sup></p><p class="fn">4 まず変数 k を 0 に初期化してからループに入り、それぞれの i に対して「a[k] に i を入れてから k を 1 増やす」ことを b[i] 回行なえばよい。</p></div>
+    <p class="rel">関連: <a href="#s-bin">第1部 10. ビンソート</a></p>
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> binsort(a)
+  b = makebin(a); k = <span class="n">0</span>
+  b.each_index <span class="k">do</span> |i|
+    b[i].times <span class="k">do</span> a[k] = i; k = k + <span class="n">1</span> <span class="k">end</span>
+  <span class="k">end</span>
+<span class="k">end</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>makebin で出現回数の配列 b を受け取り、k を 0 にします。k は「a の何番目に次の値を書くか」です。<code>b.each_index do |i|</code> で i を 0 から 9999 まで動かし、それぞれの i について、<code>b[i].times</code> で b[i] 回だけ「a[k] に i を入れて k を1増やす」を繰り返します。0 から順に、現れた回数ぶんだけその値を並べていくので、最後には a が昇順になっています。</p>
+<p>a の中身は上書きされますが、何がいくつあったかは b に記録してあるので、元の値は失われません。</p></div>
+    <div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>a = [<span class="n">3</span>, <span class="n">0</span>, <span class="n">9999</span>, <span class="n">3</span>, <span class="n">5</span>, <span class="n">3</span>]
+<span class="o">=&gt; [3, 0, 9999, 3, 5, 3]</span>
+<span class="p">irb&gt; </span>binsort(a) ; a
+<span class="o">=&gt; [0, 3, 3, 3, 5, 9999]</span>
+<span class="p">irb&gt; </span>a = randarray(<span class="n">100000</span>); bench <span class="k">do</span> binsort(a) <span class="k">end</span>
+<span class="o">=&gt; 0.008675999999999996</span>
+<span class="p">irb&gt; </span>a = randarray(<span class="n">200000</span>); bench <span class="k">do</span> binsort(a) <span class="k">end</span>
+<span class="o">=&gt; 0.016485000000000014</span>
+<span class="p">irb&gt; </span>a = randarray(<span class="n">400000</span>); bench <span class="k">do</span> binsort(a) <span class="k">end</span>
+<span class="o">=&gt; 0.033757999999999996</span></pre>
+<div class="try" data-run="25"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>7回の中央値（ミリ秒）です。ほかの方法より大きい N で測っています。</p>
+<div class="tbl"><table>
+<thead><tr><th>N</th><th>10,000</th><th>100,000</th><th>200,000</th><th>400,000</th><th>800,000</th></tr></thead>
+<tbody><tr><td>ビンソート</td><td class="num">4</td><td class="num">13</td><td class="num">24</td><td class="num">48</td><td class="num">96</td></tr></tbody>
+</table></div>
+<p>100,000 個から先は、N が2倍で時間がほぼ2倍（200,000 個から先はちょうど2倍）になっていて、N に比例しています。makebin で a を1回見て、binsort で a に1回書き戻すだけで、値どうしの比較を一度もしないからです。800,000 個でも 0.1 秒かからず、40,000 個で 0.1 秒かかるマージソートより桁違いに速くなりました。</p>
+<p>10,000 個でも 4 ミリ秒かかるのは、N に関係なく 10000 個の欄を作って全部見るぶんの時間があるからです。値の範囲が 0〜9999 から 0〜999 万に広がれば、この固定の手間も 1000 倍になります。範囲が狭い整数でないと使えないのは、この点です。</p></div></details>
+  </div>
+</details>
+
+<h4 class="exg" id="ex-g8">演習8　基数ソートを作る<span>完全編 p.144</span></h4>
+<details class="exr" id="ex-8">
+  <summary><span class="no">演習8</span><span class="tt">基数ソートを作る</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 完全編 p.144</span></div><p>演習8 基数ソートのプログラムを作成しなさい。データ量と所要時間の関係を検討すること。</p></div>
+    <p class="rel">関連: <a href="#s-radix">第1部 11. 基数ソート</a></p>
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> radixsort(a, bits=<span class="n">14</span>)
+  b = Array.new(a.length); c = Array.new(a.length)
+  bits.times <span class="k">do</span> |pos|
+    mask = <span class="n">2</span>**pos; bc = <span class="n">0</span>; cc = <span class="n">0</span>
+    a.length.times <span class="k">do</span> |i|
+      <span class="k">if</span> (a[i] &amp; mask) == <span class="n">0</span> <span class="k">then</span>
+        b[bc] = a[i]; bc = bc + <span class="n">1</span>
+      <span class="k">else</span>
+        c[cc] = a[i]; cc = cc + <span class="n">1</span>
+      <span class="k">end</span>
+    <span class="k">end</span>
+    bc.times <span class="k">do</span> |i| a[i] = b[i] <span class="k">end</span>
+    cc.times <span class="k">do</span> |i| a[bc+i] = c[i] <span class="k">end</span>
+  <span class="k">end</span>
+<span class="k">end</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>解説編のコードです。整列する値のビット数を bits で指定します。10000 未満の値は 14 ビット（2<sup>14</sup> = 16384）で表せるので、省略したときは 14 にしています。</p>
+<p>外側のループで pos を 0 から bits-1 まで動かし、<code>mask = 2**pos</code> で「下から pos ビット目だけが 1 の数」を作ります。内側のループで a の値を前から順に見て、<code>a[i] &amp; mask</code> が 0（そのビットが 0）なら配列 b に、そうでなければ配列 c に入れます。bc と cc は、b と c にそれぞれ何個入れたかの数です。振り分け終わったら、b の bc 個を a の前のほうに、続けて c の cc 個をその後ろにコピーし戻します。前から順に見て順に入れているので、b と c の中では元の順番が保たれます。これを最上位のビットまで繰り返します。</p></div>
+    <div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>a = [<span class="n">5</span>, <span class="n">2</span>, <span class="n">7</span>, <span class="n">1</span>]
+<span class="o">=&gt; [5, 2, 7, 1]</span>
+<span class="p">irb&gt; </span>radixsort(a, <span class="n">3</span>) ; a
+<span class="o">=&gt; [1, 2, 5, 7]</span>         <span class="c"># 3ビットあれば 7 まで表せる</span>
+<span class="p">irb&gt; </span>a = randarray(<span class="n">15</span>); radixsort(a); a
+<span class="o">=&gt; [498, 546, 566, 1267, 1309, 2475, 2496, 2586, 2825, 2883, 3520, 4561, 5988, 8029, 8421]</span>
+<span class="p">irb&gt; </span>a = randarray(<span class="n">10000</span>); bench <span class="k">do</span> radixsort(a) <span class="k">end</span>
+<span class="o">=&gt; 0.014924</span>
+<span class="p">irb&gt; </span>a = randarray(<span class="n">20000</span>); bench <span class="k">do</span> radixsort(a) <span class="k">end</span>
+<span class="o">=&gt; 0.029341999999999993</span></pre>
+<div class="try" data-run="26"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>10,000、20,000、40,000、80,000 個で、20、38、77、156 ミリ秒（7回の中央値）でした。N が2倍でほぼちょうど2倍で、N に比例しています。手間は「ビット数 × N」で、ビット数は値の範囲だけで決まり、データの個数では変わりません。教科書の表（N = 50,000 で基数 1,402、クイック 1,492 ミリ秒）と同じく、N が大きいところではクイックソートと同じくらいの速さです。教科書の表では N が小さいと基数ソートのほうが遅く、このノートの環境でも 10,000 個ではクイックソート（17 ミリ秒）より少し遅くなりました。</p>
+<p>bits を小さくしすぎると整列しきれません。<code>radixsort(a, 2)</code> で [5, 2, 7, 1] を整列すると、下の2ビットしか見ないので 5（101）と 1（001）が同じ扱いになり、[5, 1, 2, 7] で止まります。</p></div></details>
+  </div>
+</details>
+
+<h4 class="exg" id="ex-g9">演習9　ほかの整列アルゴリズム<span>完全編 p.144</span></h4>
+<details class="exr" id="ex-9">
+  <summary><span class="no">演習9</span><span class="tt">ほかの整列アルゴリズム</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 完全編 p.144</span></div><p>演習9 ここで説明した以外の整列アルゴリズムを実装しなさい。独自に考えても調べてもよい。</p></div>
+    <p class="cond">教科書にない方法を使う課題なので、以下はその一例です。調べて作った場合は、何を参考にしたかもレポートに書きます。</p>
+    <p class="rel">関連: <a href="#s-insert">第1部 4. 挿入ソート</a></p>
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> shellsort(a)
+  h = a.length / <span class="n">2</span>
+  <span class="k">while</span> h &gt; <span class="n">0</span> <span class="k">do</span>
+    h.step(a.length-<span class="n">1</span>) <span class="k">do</span> |i|
+      x = a[i]; k = i
+      <span class="k">while</span> k &gt;= h &amp;&amp; a[k-h] &gt; x <span class="k">do</span> a[k] = a[k-h]; k = k - h <span class="k">end</span>
+      a[k] = x
+    <span class="k">end</span>
+    h = h / <span class="n">2</span>
+  <span class="k">end</span>
+<span class="k">end</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>挿入ソートを改良したシェルソート（Shell sort、考案者 D. L. Shell の名前から）です。挿入ソートは隣どうしで1つずつずらすので、遠くにある値を動かすのに手間がかかります。シェルソートは、まず h 個おきの要素だけを取り出した列で挿入ソートをし、h をだんだん小さくしていきます。最後は h = 1 で、普通の挿入ソートと同じになります。</p>
+<p>コードの内側（<code>x = a[i]; k = i</code> からの3行）は、演習4の shiftlarger と insertionsort を1つにまとめ、「1つ前」を「h 個前」に変えたものです。h は a.length の半分から始め、1周ごとに半分にしています（整数の割り算なので最後は 1 になり、その次の 0 で終わります）。最後の h = 1 の段階に入るときには、離れた値がすでにおおよその位置まで運ばれているので、ずらす回数が少なくて済みます。</p></div>
+    <div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>a = [<span class="n">13</span>, <span class="n">18</span>, <span class="n">12</span>, <span class="n">15</span>, <span class="n">20</span>, <span class="n">14</span>]
+<span class="o">=&gt; [13, 18, 12, 15, 20, 14]</span>
+<span class="p">irb&gt; </span>shellsort(a) ; a
+<span class="o">=&gt; [12, 13, 14, 15, 18, 20]</span>
+<span class="p">irb&gt; </span>a = randarray(<span class="n">2000</span>); bench <span class="k">do</span> shellsort(a) <span class="k">end</span>
+<span class="o">=&gt; 0.0018680000000000016</span>
+<span class="p">irb&gt; </span>a = randarray(<span class="n">2000</span>); bench <span class="k">do</span> insertionsort(a) <span class="k">end</span>
+<span class="o">=&gt; 0.04537600000000001</span></pre>
+<div class="try" data-run="27"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>2,000 個の挿入ソートが数十ミリ秒かかるのに対し、シェルソートは数ミリ秒で終わりました。10,000、20,000、40,000、80,000 個では 30、47、110、304 ミリ秒（7回の中央値）で、マージソートやクイックソートに近い速さです。</p>
+<p>やっていることは挿入ソートと同じ「大きい値を後ろへずらす」だけで、ずらす幅を最初は大きく、最後は1にしただけです。それでも、N<sup>2</sup> に比例する挿入ソートとは増え方がまるで違いました。ただ、h を半分ずつにするこの決め方では、2倍で2倍強という増え方にはならず、80,000 個では 2.8 倍になっています。h の決め方にはほかにも工夫があり、選び方で速さが変わると言われています。</p></div></details>
+  </div>
+</details>
+<footer>出典：『基礎プログラミングおよび演習』（久野靖・電気通信大学 情報部会、2026.02.21改訂）＃7、FP演習ガイド#07、Rubyの書き方の簡単なまとめ。実行結果は Ruby 3.3 で確認。</footer>
+</main>
+</div>
+
+<script type="application/json" id="run-data">[{"p": "def swap(a, i, j)\n  x = a[i]; a[i] = a[j]; a[j] = x\nend", "l": "a = [5, 8, 3]\nswap(a, 0, 2)\na"}, {"p": "def swap(a, i, j)\n  x = a[i]; a[i] = a[j]; a[j] = x\nend\n\ndef bubblesort(a)\n  done = false\n  while !done do\n    done = true\n    0.step(a.length-2) do |i|\n      if a[i] > a[i+1] then swap(a, i, i+1); done = false end\n    end\n  end\nend", "l": "a = [1, 9, 5, 4, 2]\nbubblesort(a)\na"}, {"p": "def randarray(n)\n  return Array.new(n) do rand(10000) end\nend", "l": "randarray 10"}, {"p": "def swap(a, i, j)\n  x = a[i]; a[i] = a[j]; a[j] = x\nend\n\ndef bubblesort(a)\n  done = false\n  while !done do\n    done = true\n    0.step(a.length-2) do |i|\n      if a[i] > a[i+1] then swap(a, i, i+1); done = false end\n    end\n  end\nend\n\ndef randarray(n)\n  return Array.new(n) do rand(10000) end\nend\n\ndef bench\n  t1 = Process.times.utime    # (1)\n  yield                       # (2)\n  t2 = Process.times.utime    # (3)\n  return t2-t1                # (4)\nend", "l": "a = randarray(1000); bench do bubblesort(a) end"}, {"p": "def mergesort(a, i = 0, j = a.length-1)\n  if j <= i\n    # do nothing\n  else\n    k = (i + j) / 2\n    mergesort(a, i, k); mergesort(a, k+1, j)\n    b = merge(a, i, k, a, k+1, j)\n    b.length.times do |m| a[i+m] = b[m] end\n  end\nend\n\ndef merge(a1, i1, j1, a2, i2, j2)\n  b = []\n  while i1 <= j1 || i2 <= j2 do\n    if i1 > j1 then            b.push(a2[i2]); i2 = i2 + 1\n    elsif i2 > j2 then         b.push(a1[i1]); i1 = i1 + 1\n    elsif a1[i1] > a2[i2] then b.push(a2[i2]); i2 = i2 + 1\n    else                       b.push(a1[i1]); i1 = i1 + 1\n    end\n  end\n  return b\nend", "l": "a = [8, 15, 22, 23, 1, 4, 19, 20]\nmerge(a, 0, 3, a, 4, 7)\nb = [38, 27, 43, 3, 9, 82, 10]\nmergesort(b)\nb"}, {"p": "def swap(a, i, j)\n  x = a[i]; a[i] = a[j]; a[j] = x\nend\n\ndef quicksort(a, i = 0, j = a.length-1)\n  if j <= i\n    # do nothing\n  else\n    pivot = a[j]; s = i\n    i.step(j-1) do |k|\n      if a[k] <= pivot then swap(a, s, k); s = s + 1 end\n    end\n    swap(a, j, s); quicksort(a, i, s-1); quicksort(a, s+1, j)\n  end\nend", "l": "a = [3, 7, 1, 5, 4]\nquicksort(a)\na"}, {"p": "", "l": "52 & 29\n2**3\n13 & 2**2\n13 & 2**1"}, {"p": "def swap(a, i, j)\n  x = a[i]; a[i] = a[j]; a[j] = x\nend\n\ndef bubblesort(a)\n  done = false\n  while !done do\n    done = true\n    0.step(a.length-2) do |i|\n      if a[i] > a[i+1] then swap(a, i, i+1); done = false end\n    end\n  end\nend", "l": "a = [1, 9, 5, 4, 2]\nbubblesort(a)\na\nb = [10, 15, 20, 12, 13, 14]\nbubblesort(b); b"}, {"p": "def min(a)\n  min = a[0]\n  a.each_index do |i|\n    if a[i] < min then min = a[i] end\n  end\n  return min\nend", "l": "a = [5, 9, 1, 4, 2]\nmin(a)"}, {"p": "def min(a)\n  min = a[0]\n  a.each_index do |i|\n    if a[i] < min then min = a[i] end\n  end\n  return min\nend\n\ndef minpos(a)\n  min = a[0]; pos = 0\n  a.each_index do |i|\n    if a[i] < min then min = a[i]; pos = i end\n  end\n  return pos\nend", "l": "a = [5, 9, 1, 4, 2]\nminpos(a)"}, {"p": "def min(a)\n  min = a[0]\n  a.each_index do |i|\n    if a[i] < min then min = a[i] end\n  end\n  return min\nend\n\ndef minpos(a)\n  min = a[0]; pos = 0\n  a.each_index do |i|\n    if a[i] < min then min = a[i]; pos = i end\n  end\n  return pos\nend\n\ndef arrayminrange(a, i, j)\n  min = a[i]; pos = i\n  i.step(j) do |k|\n    if a[k] < min then min = a[k]; pos = k end\n  end\n  return pos\nend", "l": "a = [5, 9, 1, 4, 2]\narrayminrange(a, 1, 3)\narrayminrange(a, 3, 4)\narrayminrange(a, 0, 1)"}, {"p": "def min(a)\n  min = a[0]\n  a.each_index do |i|\n    if a[i] < min then min = a[i] end\n  end\n  return min\nend\n\ndef arrayminrange(a, i, j)\n  min = a[i]; pos = i\n  i.step(j) do |k|\n    if a[k] < min then min = a[k]; pos = k end\n  end\n  return pos\nend\n\ndef selectionsort(a)\n  0.step(a.length-2) do |i|\n    printf(\"a の %d 番以後の最小要素の番号は %d 番 \\n\", i, arrayminrange(a, i, a.length-1))\n  end\nend", "l": "a = [1, 9, 5, 4, 2]\nselectionsort(a)"}, {"p": "def min(a)\n  min = a[0]\n  a.each_index do |i|\n    if a[i] < min then min = a[i] end\n  end\n  return min\nend\n\ndef arrayminrange(a, i, j)\n  min = a[i]; pos = i\n  i.step(j) do |k|\n    if a[k] < min then min = a[k]; pos = k end\n  end\n  return pos\nend\n\ndef randarray(n)\n  return Array.new(n) do rand(10000) end\nend\n\ndef swap(a, i, j)\n  x = a[i]; a[i] = a[j]; a[j] = x\nend\n\ndef selectionsort(a)\n  0.step(a.length-2) do |i|\n    k = arrayminrange(a, i, a.length-1)\n    swap(a, i, k)\n  end\nend", "l": "a = [1, 9, 5, 4, 2]\nselectionsort(a) ; a\nb = [18, 13, 20, 12, 15, 14]\nselectionsort(b) ; b\nc = randarray(10)\nselectionsort(c) ; c"}, {"p": "def swap(a, i, j)\n  x = a[i]; a[i] = a[j]; a[j] = x\nend\n\ndef bubblesort(a)\n  done = false\n  while !done do\n    done = true\n    0.step(a.length-2) do |i|\n      if a[i] > a[i+1] then swap(a, i, i+1); done = false end\n    end\n  end\nend\n\ndef randarray(n)\n  return Array.new(n) do rand(10000) end\nend\n\ndef bench\n  t1 = Process.times.utime\n  yield\n  t2 = Process.times.utime\n  return t2-t1\nend", "l": "a = randarray(1000); bench do bubblesort(a) end\na = randarray(2000); bench do bubblesort(a) end"}, {"p": "def min(a)\n  min = a[0]\n  a.each_index do |i|\n    if a[i] < min then min = a[i] end\n  end\n  return min\nend\n\ndef arrayminrange(a, i, j)\n  p = i; min = a[p]\n  i.step(j) do |k|\n    if min > a[k] then p = k; min = a[k] end\n  end\n  return p\nend\n\ndef swap(a, i, j)\n  x = a[i]; a[i] = a[j]; a[j] = x\nend\n\ndef selectionsort(a)\n  0.step(a.length-2) do |i|\n    k = arrayminrange(a, i, a.length-1)\n    swap(a, i, k)\n  end\nend\n\ndef randarray(n)\n  return Array.new(n) do rand(10000) end\nend\n\ndef bench\n  t1 = Process.times.utime\n  yield\n  t2 = Process.times.utime\n  return t2-t1\nend", "l": "a = randarray(1000); bench do selectionsort(a) end\na = randarray(2000); bench do selectionsort(a) end\na = randarray(3000); bench do selectionsort(a) end"}, {"p": "def merge(a1, i1, j1, a2, i2, j2)\n  b = []\n  while i1 <= j1 || i2 <= j2 do\n    if i1 > j1 then            b.push(a2[i2]); i2 = i2 + 1\n    elsif i2 > j2 then         b.push(a1[i1]); i1 = i1 + 1\n    elsif a1[i1] > a2[i2] then b.push(a2[i2]); i2 = i2 + 1\n    else                       b.push(a1[i1]); i1 = i1 + 1\n    end\n  end\n  return b\nend\n\ndef mergesort(a, i = 0, j = a.length-1)\n  if j <= i\n    # do nothing\n  else\n    k = (i + j) / 2\n    mergesort(a, i, k); mergesort(a, k+1, j)\n    b = merge(a, i, k, a, k+1, j)\n    b.length.times do |m| a[i+m] = b[m] end\n  end\nend\n\ndef randarray(n)\n  return Array.new(n) do rand(10000) end\nend\n\ndef bench\n  t1 = Process.times.utime\n  yield\n  t2 = Process.times.utime\n  return t2-t1\nend", "l": "a = randarray(10000); bench do a.sort end\na = randarray(10000); bench do mergesort(a) end"}, {"p": "def bench\n  t1 = Process.times.utime\n  yield\n  t2 = Process.times.utime\n  return t2-t1\nend\n\ndef randarray(n)\n  return Array.new(n) do rand(10000) end\nend\n\ndef mergesort(a, i = 0, j = a.length-1)\n  if j <= i\n    # do nothing\n  else\n    k = (i + j) / 2\n    mergesort(a, i, k); mergesort(a, k+1, j)\n    b = merge(a, i, k, a, k+1, j)\n    b.length.times do |m| a[i+m] = b[m] end\n  end\nend\n\ndef merge(a1, i1, j1, a2, i2, j2)\n  b = []\n  while i1 <= j1 || i2 <= j2 do\n    if i1 > j1 then            b.push(a2[i2]); i2 = i2 + 1\n    elsif i2 > j2 then         b.push(a1[i1]); i1 = i1 + 1\n    elsif a1[i1] > a2[i2] then b.push(a2[i2]); i2 = i2 + 1\n    else                       b.push(a1[i1]); i1 = i1 + 1\n    end\n  end\n  return b\nend", "l": "a = randarray(15); mergesort(a); a\na = randarray(10000); bench do mergesort(a) end\na = randarray(20000); bench do mergesort(a) end\na = randarray(40000); bench do mergesort(a) end"}, {"p": "def shiftlarger(a, i, x)\n  while i > 0 && a[i-1] > x do\n    a[i] = a[i-1]\n    i = i - 1\n  end\n  return i\nend", "l": "a = [12, 13, 18, 15]\nshiftlarger(a, 3, 15)\na\nb = [20, 30, 40, 5]\nshiftlarger(b, 3, 5)\nb"}, {"p": "def bench\n  t1 = Process.times.utime\n  yield\n  t2 = Process.times.utime\n  return t2-t1\nend\n\ndef randarray(n)\n  return Array.new(n) do rand(10000) end\nend\n\ndef shiftlarger(a, i, x)\n  while i > 0 && a[i-1] > x do\n    a[i] = a[i-1]\n    i = i - 1\n  end\n  return i\nend\n\ndef insertionsort(a)\n  1.step(a.length-1) do |i|\n    x = a[i]\n    k = shiftlarger(a, i, x)\n    a[k] = x\n  end\nend", "l": "a = [13, 18, 12, 15, 20, 14]\ninsertionsort(a) ; a\nb = randarray(10)\ninsertionsort(b) ; b\na = randarray(2000); bench do insertionsort(a) end"}, {"p": "def bench\n  t1 = Process.times.utime\n  yield\n  t2 = Process.times.utime\n  return t2-t1\nend\n\ndef randarray(n)\n  return Array.new(n) do rand(10000) end\nend\n\ndef shiftlarger(a, i, x)\n  while i > 0 && a[i-1] > x do\n    a[i] = a[i-1]\n    i = i - 1\n  end\n  return i\nend\n\ndef insertionsort(a)\n  1.step(a.length-1) do |i|\n    x = a[i]\n    k = shiftlarger(a, i, x)\n    a[k] = x\n  end\nend", "l": "a = randarray(2000); insertionsort(a); bench do insertionsort(a) end"}, {"p": "def bench\n  t1 = Process.times.utime\n  yield\n  t2 = Process.times.utime\n  return t2-t1\nend\n\ndef randarray(n)\n  return Array.new(n) do rand(10000) end\nend\n\ndef swap(a, i, j)\n  x = a[i]; a[i] = a[j]; a[j] = x\nend\n\ndef quicksort(a, i = 0, j = a.length-1)\n  if j <= i\n    # do nothing\n  else\n    pivot = a[j]; s = i\n    i.step(j-1) do |k|\n      if a[k] <= pivot then swap(a, s, k); s = s + 1 end\n    end\n    swap(a, j, s); quicksort(a, i, s-1); quicksort(a, s+1, j)\n  end\nend", "l": "a = randarray(15); quicksort(a); a\na = randarray(10000); bench do quicksort(a) end\na = randarray(20000); bench do quicksort(a) end\na = randarray(40000); bench do quicksort(a) end"}, {"p": "def swap(a, i, j)\n  x = a[i]; a[i] = a[j]; a[j] = x\nend\n\ndef bench\n  t1 = Process.times.utime\n  yield\n  t2 = Process.times.utime\n  return t2-t1\nend\n\ndef quicksort(a, i = 0, j = a.length-1)\n  if j <= i\n    # do nothing\n  else\n    pivot = a[j]; s = i\n    i.step(j-1) do |k|\n      if a[k] <= pivot then swap(a, s, k); s = s + 1 end\n    end\n    swap(a, j, s); quicksort(a, i, s-1); quicksort(a, s+1, j)\n  end\nend\n\ndef randarray(n)\n  return Array.new(n) do rand(10000) end\nend\n\ndef test(n)\n  a = randarray(n)\n  x = bench do quicksort(a) end; y = bench do quicksort(a) end\n  return [x, y]\nend", "l": "test(1000)\ntest(2000)"}, {"p": "def bench\n  t1 = Process.times.utime\n  yield\n  t2 = Process.times.utime\n  return t2-t1\nend\n\ndef quicksort(a, i = 0, j = a.length-1)\n  if j <= i\n    # do nothing\n  else\n    pivot = a[j]; s = i\n    i.step(j-1) do |k|\n      if a[k] <= pivot then swap(a, s, k); s = s + 1 end\n    end\n    swap(a, j, s); quicksort(a, i, s-1); quicksort(a, s+1, j)\n  end\nend\n\ndef randarray(n)\n  return Array.new(n) do rand(10000) end\nend\n\ndef swap(a, i, j)\n  x = a[i]; a[i] = a[j]; a[j] = x\nend\n\ndef test(n)\n  a = randarray(n)\n  x = bench do quicksort(a) end; y = bench do quicksort(a) end\n  return [x, y]\nend\n\ndef quicksort2(a, i = 0, j = a.length-1)\n  if j <= i\n    # do nothing\n  else\n    p = i + rand(j-i+1); swap(a, p, j)   # ***\n    pivot = a[j]; s = i\n    i.step(j-1) do |k|\n      if a[k] <= pivot then swap(a, s, k); s = s + 1 end\n    end\n    swap(a, j, s); quicksort2(a, i, s-1); quicksort2(a, s+1, j)\n  end\nend\n\ndef test2(n)\n  a = randarray(n)\n  x = bench do quicksort2(a) end; y = bench do quicksort2(a) end\n  return [x, y]\nend", "l": "test2(1000)\ntest2(2000)"}, {"p": "def bench\n  t1 = Process.times.utime\n  yield\n  t2 = Process.times.utime\n  return t2-t1\nend\n\ndef quicksort(a, i = 0, j = a.length-1)\n  if j <= i\n    # do nothing\n  else\n    pivot = a[j]; s = i\n    i.step(j-1) do |k|\n      if a[k] <= pivot then swap(a, s, k); s = s + 1 end\n    end\n    swap(a, j, s); quicksort(a, i, s-1); quicksort(a, s+1, j)\n  end\nend\n\ndef randarray(n)\n  return Array.new(n) do rand(10000) end\nend\n\ndef swap(a, i, j)\n  x = a[i]; a[i] = a[j]; a[j] = x\nend\n\ndef test(n)\n  a = randarray(n)\n  x = bench do quicksort(a) end; y = bench do quicksort(a) end\n  return [x, y]\nend\n\ndef quicksort2(a, i = 0, j = a.length-1)\n  if j <= i\n    # do nothing\n  else\n    p = i + rand(j-i+1); swap(a, p, j)   # ***\n    pivot = a[j]; s = i\n    i.step(j-1) do |k|\n      if a[k] <= pivot then swap(a, s, k); s = s + 1 end\n    end\n    swap(a, j, s); quicksort2(a, i, s-1); quicksort2(a, s+1, j)\n  end\nend\n\ndef test2(n)\n  a = randarray(n)\n  x = bench do quicksort2(a) end; y = bench do quicksort2(a) end\n  return [x, y]\nend", "l": "a = Array.new(2000) do |i| 2000 - i end ; a[0..4]\nbench do quicksort(a) end"}, {"p": "def makebin(a)\n  b = Array.new(10000, 0)\n  a.each do |x| b[x] = b[x] + 1 end\n  return b\nend", "l": "a = [3, 0, 9999, 3, 5, 3]\nb = makebin(a) ; b.length\n[b[0], b[1], b[3], b[5], b[9999]]"}, {"p": "def bench\n  t1 = Process.times.utime\n  yield\n  t2 = Process.times.utime\n  return t2-t1\nend\n\ndef randarray(n)\n  return Array.new(n) do rand(10000) end\nend\n\ndef makebin(a)\n  b = Array.new(10000, 0)\n  a.each do |x| b[x] = b[x] + 1 end\n  return b\nend\n\ndef binsort(a)\n  b = makebin(a); k = 0\n  b.each_index do |i|\n    b[i].times do a[k] = i; k = k + 1 end\n  end\nend", "l": "a = [3, 0, 9999, 3, 5, 3]\nbinsort(a) ; a\na = randarray(100000); bench do binsort(a) end\na = randarray(200000); bench do binsort(a) end\na = randarray(400000); bench do binsort(a) end"}, {"p": "def bench\n  t1 = Process.times.utime\n  yield\n  t2 = Process.times.utime\n  return t2-t1\nend\n\ndef randarray(n)\n  return Array.new(n) do rand(10000) end\nend\n\ndef radixsort(a, bits=14)\n  b = Array.new(a.length); c = Array.new(a.length)\n  bits.times do |pos|\n    mask = 2**pos; bc = 0; cc = 0\n    a.length.times do |i|\n      if (a[i] & mask) == 0 then\n        b[bc] = a[i]; bc = bc + 1\n      else\n        c[cc] = a[i]; cc = cc + 1\n      end\n    end\n    bc.times do |i| a[i] = b[i] end\n    cc.times do |i| a[bc+i] = c[i] end\n  end\nend", "l": "a = [5, 2, 7, 1]\nradixsort(a, 3) ; a\na = randarray(15); radixsort(a); a\na = randarray(10000); bench do radixsort(a) end\na = randarray(20000); bench do radixsort(a) end"}, {"p": "def shiftlarger(a, i, x)\n  while i > 0 && a[i-1] > x do\n    a[i] = a[i-1]\n    i = i - 1\n  end\n  return i\nend\n\ndef bench\n  t1 = Process.times.utime\n  yield\n  t2 = Process.times.utime\n  return t2-t1\nend\n\ndef insertionsort(a)\n  1.step(a.length-1) do |i|\n    x = a[i]\n    k = shiftlarger(a, i, x)\n    a[k] = x\n  end\nend\n\ndef randarray(n)\n  return Array.new(n) do rand(10000) end\nend\n\ndef shellsort(a)\n  h = a.length / 2\n  while h > 0 do\n    h.step(a.length-1) do |i|\n      x = a[i]; k = i\n      while k >= h && a[k-h] > x do a[k] = a[k-h]; k = k - h end\n      a[k] = x\n    end\n    h = h / 2\n  end\nend", "l": "a = [13, 18, 12, 15, 20, 14]\nshellsort(a) ; a\na = randarray(2000); bench do shellsort(a) end\na = randarray(2000); bench do insertionsort(a) end"}]</script>
+<script type="text/plain" id="runner-rb"># 第7回: wasm 版の Process.times.utime は値が桁あふれして差が負になることがあるので、ページ上では経過時間（CLOCK_MONOTONIC）で代用する
+if RUBY_PLATFORM.include?("wasm") then module Process; def self.times; Process::Tms.new(Process.clock_gettime(Process::CLOCK_MONOTONIC), 0.0, 0.0, 0.0); end; end end
+require "js"
+class FpOut
+  def initialize; @s = +""; end
+  def write(*a); a.each { |x| @s << x.to_s }; a.sum { |x| x.to_s.bytesize }; end
+  def <<(x); write(x); self; end
+  def print(*a); a.each { |x| write(x) }; nil; end
+  def puts(*a)
+    if a.empty?
+      write("\n")
+    else
+      a.flatten.each { |x| s = x.nil? ? "" : x.to_s; write(s); write("\n") unless s.end_with?("\n") }
+    end
+    nil
+  end
+  def printf(*a); write(format(*a)) unless a.empty?; nil; end
+  def flush; self; end
+  def sync; true; end
+  def sync=(v); end
+  def fileno; 1; end
+  def tty?; false; end
+  def take; s = @s; @s = +""; s; end
+end
+$fp_out = FpOut.new
+$stdout = $fp_out
+$stderr = $fp_out
+def __fp_err(e)
+  "#{e.message} (#{e.class})"
+end
+FP_QUIT = "（ここで irb を終了しました）\n"
+def __fp_run(prog, lines, file = "ensyu7.rb")
+  out = +""
+  unless prog.strip.empty?
+    out << "irb> load \"#{file}\"\n"
+    begin
+      eval(prog, TOPLEVEL_BINDING, file, 1)
+      out << $fp_out.take << "=> true\n"
+    rescue SystemExit
+      return out << $fp_out.take << FP_QUIT
+    rescue StandardError, ScriptError, SystemStackError => e
+      out << $fp_out.take << __fp_err(e) << "\n"
+      return out
+    end
+  end
+  buf = +""
+  lines.each_line do |l|
+    l = l.chomp
+    next if buf.empty? && l.strip.empty?
+    if buf.empty?
+      t = l.strip
+      if t.match?(/\Aload[\s(]/)
+        out << "irb> " << l << "\n" << "=> true\n"
+        next
+      end
+      if t.match?(/\A(quit|exit)(!|\b)/)
+        out << "irb> " << l << "\n" << FP_QUIT
+        return out
+      end
+    end
+    out << (buf.empty? ? "irb> " : "irb* ") << l << "\n"
+    buf << l << "\n"
+    begin
+      RubyVM::InstructionSequence.compile(buf)
+    rescue SyntaxError => e
+      next if e.message.include?("end-of-input")
+    end
+    code = buf
+    buf = +""
+    begin
+      r = eval(code, TOPLEVEL_BINDING, "(irb)", 1)
+      out << $fp_out.take << "=> " << r.inspect << "\n"
+    rescue SystemExit
+      return out << $fp_out.take << FP_QUIT
+    rescue StandardError, ScriptError, SystemStackError => e
+      out << $fp_out.take << __fp_err(e) << "\n"
+    end
+  end
+  out << "（入力が途中で終わっています。end が足りないかもしれません）\n" unless buf.empty?
+  out
+end
+def __fp_run_js
+  f = JS.global[:__fpFile]
+  f = f.typeof == "string" ? f.to_s : "ensyu7.rb"
+  __fp_run(JS.global[:__fpProg].to_s, JS.global[:__fpLines].to_s, f)
+end
+</script>
+<script>
+(function(){
+"use strict";
+var main=document.querySelector('main');
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+
+/* ---------- 1. コピーボタン ---------- */
+/* # から行末までのメモ（コメント）はコピーしない。文字列の中の # と #{ } は残す。コメントだけの行は行ごと外す */
+function stripComment(l){
+  var q=null,st=[];
+  for(var i=0;i<l.length;i++){
+    var ch=l[i];
+    if(q){
+      if(ch==='\\'){i++;continue;}
+      if(q==='"'&&ch==='#'&&l[i+1]==='{'){st.push('"');q=null;i++;continue;}
+      if(ch===q)q=null;
+      continue;
+    }
+    if(ch==='"'||ch==="'"){q=ch;continue;}
+    if(ch==='{'){st.push('{');continue;}
+    if(ch==='}'){if(st.pop()==='"')q='"';continue;}
+    if(ch==='#')return {s:l.slice(0,i).replace(/\s+$/,''),c:true};
+  }
+  return {s:l.replace(/\s+$/,''),c:false};
+}
+function stripLines(lines){
+  var out=[];
+  lines.forEach(function(l){var r=stripComment(l);if(r.c&&!r.s.trim())return;out.push(r.s);});
+  return out;
+}
+function copyText(pre){
+  var hasPrompt=!!pre.querySelector('.p');
+  var c=pre.cloneNode(true);
+  c.querySelectorAll('.badge').forEach(function(b){b.remove();});
+  var lines=c.textContent.split('\n');
+  if(!hasPrompt)return stripLines(lines).join('\n').replace(/\s+$/,'')+'\n';
+  var out=[],inDef=false;
+  lines.forEach(function(l){
+    if(/^def /.test(l))inDef=true;
+    if(inDef){out.push(l);if(/^end/.test(l)){inDef=false;out.push('');}return;}
+    var m=l.match(/^irb[>*] (.*)$/);
+    if(m)out.push(m[1]);
+  });
+  return stripLines(out).join('\n').replace(/\n+$/,'')+'\n';
+}
+function fallbackSelect(pre){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);}
+main.querySelectorAll('pre').forEach(function(pre){
+  if(pre.classList.contains('mpre')||pre.classList.contains('try-out'))return;
+  var w=el('div','codewrap');pre.parentNode.insertBefore(w,pre);w.appendChild(pre);
+  var hasPrompt=!!pre.querySelector('.p');
+  var label=hasPrompt?'入力をコピー':'コピー';
+  var b=el('button','copybtn',label);b.type='button';
+  b.setAttribute('aria-label',hasPrompt?'irb に打ち込む行とプログラムをコピー':'このコードをコピー');
+  b.addEventListener('click',function(){
+    var t=copyText(pre);
+    var done=function(){b.textContent='コピーしました';setTimeout(function(){b.textContent=label;},1600);};
+    try{navigator.clipboard.writeText(t).then(done,function(){fallbackSelect(pre);b.textContent='選択しました';setTimeout(function(){b.textContent=label;},1600);});}
+    catch(e){fallbackSelect(pre);}
+  });
+  w.appendChild(b);
+});
+
+/* ---------- 2. ページ上で実行（ruby.wasm） ---------- */
+var RUNS=JSON.parse(document.getElementById('run-data').textContent);
+var RUNNER=document.getElementById('runner-rb').textContent;
+var LIB='https://cdn.jsdelivr.net/npm/@ruby/wasm-wasi@2.10.1/dist/browser.umd.js';
+var TIMEOUT=8000;
+var wasmModule=null,engine=null,bootP=null;
+
+function loadModule(onStatus){
+  if(wasmModule)return Promise.resolve(wasmModule);
+  onStatus('Ruby を読み込んでいます（初回のみ、約5MB）…');
+  return fetch('ruby33-gz.wasm').then(function(r){
+    if(!r.ok)throw new Error('ruby33-gz.wasm '+r.status);
+    return r.arrayBuffer();
+  }).then(function(ab){
+    var u=new Uint8Array(ab);
+    if(u[0]===0x1f&&u[1]===0x8b){
+      var s=new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'));
+      return new Response(s).arrayBuffer();
+    }
+    return ab;
+  }).then(function(ab){return WebAssembly.compile(ab);}).then(function(m){wasmModule=m;return m;});
+}
+/* 実行のたびに新しい VM を使う（前の実行の定義を持ち越さない）。コンパイル済みの wasm モジュールを使い回し、次の VM は実行のあとで先に用意しておく */
+var WORKER_SRC='importScripts('+JSON.stringify(LIB)+');var mod,runner,vmP;'+
+ 'function fresh(){var p=self["ruby-wasm-wasi"].DefaultRubyVM(mod,{consolePrint:false}).then(function(r){r.vm.eval(runner);return r.vm;});p.catch(function(){});return p;}'+
+ 'function msg(err){return String(err&&err.message||err);}'+
+ 'self.onmessage=function(e){var d=e.data;'+
+ 'if(d.type==="init"){mod=d.module;runner=d.runner;vmP=fresh();vmP.then(function(){postMessage({type:"ready"});},function(err){postMessage({type:"fail",message:msg(err)});});}'+
+ 'else if(d.type==="run"){var p=vmP;vmP=null;p.then(function(vm){self.__fpProg=d.prog;self.__fpLines=d.lines;self.__fpFile=d.file;var t;try{t=vm.eval("__fp_run_js").toString();}catch(err){t=msg(err);}return t;},msg).then(function(t){postMessage({type:"result",id:d.id,text:t});vmP=fresh();});}};';
+function workerEngine(mod){
+  return new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(new Blob([WORKER_SRC],{type:'text/javascript'}));
+    var w;try{w=new Worker(url);}catch(e){reject(e);return;}
+    var ok=false;
+    w.onerror=function(ev){if(!ok){ev.preventDefault&&ev.preventDefault();w.terminate();reject(new Error('worker'));}};
+    w.onmessage=function(e){
+      if(e.data.type==='ready'){ok=true;resolve(makeWorkerApi(w));}
+      else if(e.data.type==='fail'){w.terminate();reject(new Error(e.data.message));}
+    };
+    w.postMessage({type:'init',module:mod,runner:RUNNER});
+  });
+}
+function makeWorkerApi(w){
+  var seq=0,chain=Promise.resolve(),dead=false;
+  function one(prog,lines,file){
+    return new Promise(function(resolve){
+      if(dead){resolve(null);return;}
+      var id=++seq,timer;
+      w.onmessage=function(e){if(e.data.type==='result'&&e.data.id===id){clearTimeout(timer);resolve(e.data.text);}};
+      timer=setTimeout(function(){
+        dead=true;w.terminate();if(engine===api){engine=null;bootP=null;}
+        resolve('（'+(TIMEOUT/1000)+'秒たっても終わらなかったので止めました。終わらない繰り返しになっていないか確認してください）\n');
+      },TIMEOUT);
+      w.postMessage({type:'run',id:id,prog:prog,lines:lines,file:file});
+    });
+  }
+  var api={kind:'worker',run:function(prog,lines,file){
+    /* 1つずつ順に実行する（同時に押されたときに取り違えないように） */
+    var r=chain.then(function(){return one(prog,lines,file);});
+    chain=r.then(function(){},function(){});
+    return r.then(function(t){
+      if(t!==null)return t;
+      /* 前の実行が止められて VM ごと作り直したときは、新しい VM でやり直す */
+      return boot(function(){}).then(function(e){return e.run(prog,lines,file);});
+    });
+  }};
+  return api;
+}
+function mainEngine(mod){
+  return new Promise(function(resolve,reject){
+    var lib;
+    function fresh(){var p=lib.DefaultRubyVM(mod,{consolePrint:false}).then(function(r){r.vm.eval(RUNNER);return r.vm;});p.catch(function(){});return p;}
+    var go=function(){
+      lib=self["ruby-wasm-wasi"];
+      var vmP=fresh();
+      vmP.then(function(){
+        var chain=Promise.resolve();
+        resolve({kind:'main',run:function(prog,lines,file){
+          var r=chain.then(function(){return vmP;}).then(function(vm){
+            window.__fpProg=prog;window.__fpLines=lines;window.__fpFile=file;
+            try{return vm.eval('__fp_run_js').toString();}catch(err){return String(err&&err.message||err);}
+          },function(err){return String(err&&err.message||err);}).then(function(t){vmP=fresh();return t;});
+          chain=r.then(function(){},function(){});
+          return r;
+        }});
+      },reject);
+    };
+    if(self["ruby-wasm-wasi"])return go();
+    var s=document.createElement('script');s.src=LIB;s.onload=go;s.onerror=function(){reject(new Error('script'));};document.head.appendChild(s);
+  });
+}
+function boot(onStatus){
+  if(engine)return Promise.resolve(engine);
+  if(bootP)return bootP;
+  bootP=loadModule(onStatus).then(function(mod){
+    onStatus('Ruby を起動しています…');
+    return workerEngine(mod).catch(function(){return mainEngine(mod);});
+  }).then(function(e){engine=e;return e;});
+  bootP.catch(function(){bootP=null;});
+  return bootP;
+}
+function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+function renderOut(pre,text){
+  pre.innerHTML=text.replace(/\n$/,'').split('\n').map(function(l){
+    var m=l.match(/^(irb[>*] )(.*)$/);
+    if(m)return '<span class="p">'+m[1]+'</span>'+esc(m[2]);
+    if(/^=&gt; |^=> /.test(l))return '<span class="o">'+esc(l)+'</span>';
+    if(/\((\w+Error|\w+Exception|SyntaxError)\)$/.test(l))return '<span class="e">'+esc(l)+'</span>';
+    return esc(l);
+  }).join('\n');
+}
+var PLAY='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
+/* hidden 属性だけだと CSS の display 指定に負けることがあるので、style でも確実に隠す */
+function setShown(e,on){e.hidden=!on;e.style.display=on?'':'none';}
+var HOVER=!!(window.matchMedia&&matchMedia('(hover: hover)').matches);
+document.querySelectorAll('.try').forEach(function(box){
+  var i=+box.getAttribute('data-run'),R=RUNS[i];
+  /* 約束9: 演習（details.exr）の中なら ensyu7.rb、それ以外（第1部）は sample7.rb */
+  var file=box.closest('details.exr')?'ensyu7.rb':'sample7.rb';
+  var open=el('button','try-open');open.type='button';open.setAttribute('aria-expanded','false');
+  open.innerHTML=PLAY+'<span>このページ上で実行してみる</span>';open.title='初回だけ Ruby（約5MB）を読み込みます';
+  box.appendChild(open);
+  var panel=null;
+  open.addEventListener('click',function(){
+    if(!panel){panel=buildPanel(box,R,i,file);open.setAttribute('aria-controls',panel.id);setShown(panel,true);}
+    else setShown(panel,panel.hidden);
+    var shown=!panel.hidden;
+    open.setAttribute('aria-expanded',String(shown));
+    open.querySelector('span').textContent=shown?'実行パネルを閉じる':'このページ上で実行してみる';
+  });
+});
+function rows(s){return Math.min(14,Math.max(2,s.split('\n').length+1));}
+function buildPanel(box,R,i,file){
+  var p=el('div','try-panel');p.id='try-panel-'+i;
+  var l1=el('label',null,'プログラム（'+file+' の中身）');l1.htmlFor='try-prog-'+i;
+  var t1=el('textarea');t1.id='try-prog-'+i;t1.value=R.p;t1.rows=rows(R.p);t1.spellcheck=false;
+  var l2=el('label',null,'irb に打ち込む行（1行に1つ。値を変えて試せます）');l2.htmlFor='try-lines-'+i;
+  var t2=el('textarea');t2.id='try-lines-'+i;t2.value=R.l;t2.rows=rows(R.l);t2.spellcheck=false;
+  /* Tab は字下げに使わず、ふつうどおり次の欄へ移る（キーボードで抜けられるように） */
+  [t1,t2].forEach(function(t){t.setAttribute('autocapitalize','off');t.setAttribute('autocomplete','off');
+    t.addEventListener('keydown',function(e){
+      if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();go();}
+    });});
+  var row=el('div','try-row');
+  var run=el('button','try-btn run','実行');run.type='button';
+  var reset=el('button','try-btn','元に戻す');reset.type='button';
+  var st=el('span','try-status');st.setAttribute('aria-live','polite');
+  row.append(run,reset,st);
+  var out=el('pre','try-out');setShown(out,false);
+  var note=el('p','try-note','Ruby 3.3 をこのブラウザの中で動かしています。'+file+' を load したあと、下の行を1行ずつ irb に打ち込んだのと同じ結果が出ます。実行するたびに新しく起動するので、前に実行した定義は残りません。'+(HOVER?'Ctrl+Enter でも実行できます。':''));
+  p.append(l1,t1,l2,t2,row,out,note);
+  box.appendChild(p);
+  function go(){
+    if(run.disabled)return;
+    run.disabled=true;st.textContent='';
+    boot(function(m){st.textContent=m;}).then(function(e){
+      st.textContent='実行しています…';
+      return e.run(t1.value,t2.value,file);
+    }).then(function(text){
+      renderOut(out,text);setShown(out,true);st.textContent='';
+    },function(){
+      st.textContent='この閲覧環境では Ruby を読み込めませんでした。別のブラウザで開くか、自分の irb で試してください。';
+    }).then(function(){run.disabled=false;});
+  }
+  run.addEventListener('click',go);
+  reset.addEventListener('click',function(){t1.value=R.p;t2.value=R.l;setShown(out,false);st.textContent='';});
+  return p;
+}
+
+/* ---------- 3. 実数の中身を見る ---------- */
+(function(){
+  var root=document.getElementById('fx');if(!root)return;
+  var inp=document.getElementById('fx-input'),bitsEl=document.getElementById('fx-bits'),dl=document.getElementById('fx-dl'),vd=document.getElementById('fx-verdict');
+  var NUM=/^[+-]?(\d+(\.\d+)?)([eE][+-]?\d+)?$/;
+  function pow(b,e){var r=1n;b=BigInt(b);while(e>0){if(e&1)r*=b;b*=b;e>>=1;}return r;}
+  function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){var t=a%b;a=b;b=t;}return a;}
+  function rat(n,d){if(d<0n){n=-n;d=-d;}var g=gcd(n,d)||1n;return {n:n/g,d:d/g};}
+  function decRat(s){ // 10進の文字列 → 有理数
+    var m=s.match(NUM);var sign=s[0]==='-'?-1n:1n;var ip=m[1].split('.');var frac=ip[1]||'';
+    var n=BigInt(ip[0]+frac)*sign,e=(m[3]?parseInt(m[3].slice(1),10):0)-frac.length;
+    return e>=0?rat(n*pow(10,e),1n):rat(n,pow(10,-e));
+  }
+  function dblParts(x){
+    var dv=new DataView(new ArrayBuffer(8));dv.setFloat64(0,x);
+    var hi=dv.getUint32(0),lo=dv.getUint32(4);
+    var bits=hi.toString(2).padStart(32,'0')+lo.toString(2).padStart(32,'0');
+    var s=+bits[0],E=parseInt(bits.slice(1,12),2),F=BigInt('0b'+bits.slice(12));
+    return {bits:bits,s:s,E:E,F:F};
+  }
+  function dblRat(x){
+    var p=dblParts(x),m,e;
+    if(p.E===0){m=p.F;e=-1074;}else{m=p.F+(1n<<52n);e=p.E-1075;}
+    if(p.s)m=-m;
+    return e>=0?rat(m*pow(2,e),1n):rat(m,pow(2,-e));
+  }
+  function ratStr(r,maxFrac){ // 有理数 → 10進表記（割り切れなければ maxFrac 桁で打ち切り）
+    var neg=r.n<0n,n=neg?-r.n:r.n,d=r.d;var ip=n/d,rem=n%d,fr='';
+    while(rem&&fr.length<maxFrac){rem*=10n;fr+=(rem/d).toString();rem%=d;}
+    return (neg?'-':'')+ip.toString()+(fr?'.'+fr:'')+(rem?'…':'');
+  }
+  function rubyInspect(x){
+    if(isNaN(x))return 'NaN';if(x===Infinity)return 'Infinity';if(x===-Infinity)return '-Infinity';
+    if(x===0)return Object.is(x,-0)?'-0.0':'0.0';
+    var t=Math.abs(x).toExponential(),m=t.split('e'),dg=m[0].replace('.',''),ex=parseInt(m[1],10),decpt=ex+1,sg=x<0?'-':'',s;
+    if(decpt<-3||decpt>16||(decpt>=dg.length&&decpt>15)){s=dg[0]+'.'+(dg.slice(1)||'0')+'e'+(ex<0?'-':'+')+String(Math.abs(ex)).padStart(2,'0');}
+    else if(decpt<=0){s='0.'+'0'.repeat(-decpt)+dg;}
+    else if(decpt>=dg.length){s=dg+'0'.repeat(decpt-dg.length)+'.0';}
+    else{s=dg.slice(0,decpt)+'.'+dg.slice(decpt);}
+    return sg+s;
+  }
+  function g20(x){ // printf("%.20g")
+    if(!isFinite(x))return isNaN(x)?'NaN':(x>0?'Inf':'-Inf');
+    if(x===0)return Object.is(x,-0)?'-0':'0';
+    var r=dblRat(x),neg=r.n<0n,n=neg?-r.n:r.n,d=r.d,P=20;
+    // 10進の指数 k: 10^k <= |x| < 10^(k+1)
+    var k=Math.floor(Math.log10(Math.abs(x)));
+    var cmp=function(k){return k>=0?n>=d*pow(10,k):n*pow(10,-k)>=d;};
+    while(!cmp(k))k--;while(cmp(k+1))k++;
+    var sh=P-1-k,num=sh>=0?n*pow(10,sh):n,den=sh>=0?d:d*pow(10,-sh);
+    var q=num/den,rm=num%den;
+    if(rm*2n>den||(rm*2n===den&&(q&1n)))q+=1n;
+    var ds=q.toString();if(ds.length>P){k++;ds=ds.slice(0,P);}
+    var s;
+    if(k<-4||k>=P){var mt=strip(ds[0]+'.'+ds.slice(1));s=mt+'e'+(k<0?'-':'+')+String(Math.abs(k)).padStart(2,'0');}
+    else if(k>=0){s=strip(ds.slice(0,k+1)+'.'+ds.slice(k+1));}
+    else{s=strip('0.'+'0'.repeat(-k-1)+ds);}
+    return (neg?'-':'')+s;
+  }
+  function strip(x){return x.indexOf('.')<0?x:x.replace(/0+$/,'').replace(/\.$/,'');}
+  function ratEq(a,b){return a.n*b.d===b.n*a.d;}
+  function dd(t,html){var a=el('dt',null,t),b=el('dd');b.innerHTML=html;dl.append(a,b);}
+  function digits(x){return (x<0n?-x:x).toString().length;}
+  function ratSci(r){ // 有理数 → 「1.23e-17」（Number に直すと 0 や Infinity になる大きさでも指数で出す）
+    var n=r.n<0n?-r.n:r.n,d=r.d;if(n===0n)return '0';
+    var k=digits(n)-digits(d); // 10^k <= n/d < 10^(k+1) になるよう調整
+    var ge=function(k){return k>=0?n>=d*pow(10,k):n*pow(10,-k)>=d;};
+    while(!ge(k))k--;while(ge(k+1))k++;
+    var sh=2-k,num=sh>=0?n*pow(10,sh):n,den=sh>=0?d:d*pow(10,-sh);
+    var q=num/den,rm=num%den;if(rm*2n>=den)q+=1n;
+    if(q>=1000n){q=q/10n;k++;}
+    var ds=q.toString();
+    return (r.n<0n?'-':'')+ds[0]+'.'+ds.slice(1)+'e'+(k<0?'-':'+')+String(Math.abs(k)).padStart(2,'0');
+  }
+  var INT=/^[+-]?\d+$/;
+  function norm(v){ // 全角の数字・記号を半角に（NFKC）。マイナス記号・×・÷ も演算子にそろえる
+    v=String(v);try{v=v.normalize('NFKC');}catch(e){}
+    return v.replace(/[−‒–—﹣]/g,'-').replace(/×/g,'*').replace(/÷/g,'/').trim().replace(/\s+/g,' ');
+  }
+  function showInt(src,m){ // 整数どうしの式: Ruby と同じく Integer として計算
+    bitsEl.textContent='';
+    var A=BigInt(m?m[1]:src),B=m?BigInt(m[3]):null,op=m?m[2]:null,r=null,err=null;
+    if(!m)r=A;
+    else if(op==='+')r=A+B;else if(op==='-')r=A-B;else if(op==='*')r=A*B;
+    else if(B===0n)err='divided by 0 (ZeroDivisionError)';
+    else{r=A/B;if(A%B!==0n&&((A<0n)!==(B<0n)))r-=1n;} // Ruby は小さいほうへ切り捨てる
+    dd('Ruby での表示',err?'<span class="d">'+esc(err)+'</span>':esc(r.toString()));
+    vd.hidden=false;
+    if(err){vd.classList.add('n');vd.textContent='整数を 0 で割ったので、Ruby ではエラー（ZeroDivisionError）になります。実数の 1.0 / 0 なら Infinity です。';return;}
+    if(op==='/'&&A%B!==0n){
+      dd('数学での答え',esc(ratStr(rat(A,B),60)));
+      vd.classList.add('n');
+      vd.textContent='整数どうしの割り算なので、小数点以下を切り捨てた '+r.toString()+' になります（負の数では小さいほうへ切り捨て）。実数で計算するには '+m[1]+'.0 '+op+' '+m[3]+' のように書きます。';
+      return;
+    }
+    vd.classList.add('y');
+    vd.textContent=(m?'整数どうしの計算なので、Ruby では整数（Integer）として計算します。':'小数点のない数は、Ruby では整数（Integer）です。')+'整数は桁数に関係なく正確に記録されるので、誤差はありません。'+(m?'':'実数として記録した中身を見るには '+src+'.0 と入力してください。');
+  }
+  function show(){
+    var src=norm(inp.value);
+    dl.innerHTML='';vd.className='fx-verdict';vd.hidden=false;
+    var m=src.match(/^([+-]?[\d.eE+-]+?) ?([+\-*\/]) ?([+-]?[\d.eE+-]+)$/),x,exact=null,label;
+    if(INT.test(src)){showInt(src,null);return;}
+    if(m&&INT.test(m[1])&&INT.test(m[3])){showInt(src,m);return;}
+    if(NUM.test(src)){x=parseFloat(src);exact=decRat(src);label='入力した数';}
+    else if(m&&NUM.test(m[1])&&NUM.test(m[3])){
+      var a=parseFloat(m[1]),b=parseFloat(m[3]),A=decRat(m[1]),B=decRat(m[3]);
+      x=m[2]==='+'?a+b:m[2]==='-'?a-b:m[2]==='*'?a*b:a/b;
+      if(m[2]==='+')exact=rat(A.n*B.d+B.n*A.d,A.d*B.d);
+      else if(m[2]==='-')exact=rat(A.n*B.d-B.n*A.d,A.d*B.d);
+      else if(m[2]==='*')exact=rat(A.n*B.n,A.d*B.d);
+      else if(B.n!==0n)exact=rat(A.n*B.d,A.d*B.n);
+      label='数学での答え';
+    } else {
+      bitsEl.textContent='';vd.classList.add('n');
+      vd.textContent='「0.1」のような数か、「1.12345 - 1.0」のような「数 演算子 数」の形で入力してください（小数点の前後には数字が必要です）。';return;
+    }
+    var p=dblParts(x);
+    bitsEl.innerHTML='<span class="bs">'+p.bits[0]+'</span> <span class="be">'+p.bits.slice(1,12)+'</span> <span class="bm">'+p.bits.slice(12)+'</span>';
+    dd('Ruby での表示',esc(rubyInspect(x)));
+    if(!isFinite(x)){dd('説明','<span class="note2">指数部がすべて1のときは特別な値（Infinity や NaN）を表します。</span>');vd.hidden=true;return;}
+    var e=p.E===0?-1022:p.E-1023;
+    var mant=(p.E===0?'0.':'1.')+(p.bits.slice(12).replace(/0+$/,'')||'0');
+    var expNote=p.E===0
+      ?'指数部がすべて0のときは特別に、指数を −1022、仮数の先頭を「0.」として扱います（0 やとても小さい数）。'
+      :'指数部 '+p.bits.slice(1,12)+' は '+p.E+'。そこから 1023 を引いた '+e+' が指数です（1023 を引くのは、負の指数も表せるようにするための決まり）。仮数の先頭の「1.」は記録せず、いつも 1 とみなします。';
+    dd('内訳',(p.s?'−':'+')+' '+mant+'<sub>(2)</sub> <span class="nw">× 2<sup>'+e+'</sup></span><br><span class="note2">'+expNote+'</span>');
+    var R=dblRat(x);
+    dd('記録されている正確な値',esc(ratStr(R,1100)));
+    dd('printf("%.20g")',esc(g20(x)));
+    if(exact){
+      var rs=ratStr(exact,60);dd(label,esc(/^-?0\.0+…?$/.test(rs)&&exact.n!==0n?ratSci(exact)+'（0 の後に 60 桁以上 0 が続く）':rs));
+      if(ratEq(R,exact)){vd.classList.add('y');vd.textContent=label==='入力した数'?'この数は2進数でぴったり表せるので、誤差はありません。':'この計算結果は、数学での答えと完全に一致しています。';}
+      else{
+        var diff=rat(R.n*exact.d-exact.n*R.d,R.d*exact.d);
+        vd.classList.add('n');
+        vd.textContent=(label==='入力した数'?'この数は2進数でぴったり表せません。「記録されている正確な値」との差が丸め誤差です':'数学での答えとずれています。これが実数計算の誤差です')+'（差はおよそ '+ratSci(diff)+'）。';
+      }
+    } else vd.hidden=true;
+  }
+  inp.addEventListener('input',show);
+  root.querySelectorAll('.fx-chips button').forEach(function(b){b.addEventListener('click',function(){inp.value=b.getAttribute('data-v');show();});});
+  show();
+  window.__fxTest={rubyInspect:rubyInspect,g20:g20,ratStr:ratStr,dblRat:dblRat};
+})();
+
+/* ---------- 第7回: 整列を1手ずつ追う ---------- */
+(function(){
+  var root=document.getElementById('st'); if(!root) return;
+  var alg=root.querySelector('#st-alg'), inp=root.querySelector('#st-data'), row=root.querySelector('#st-row'),
+      msg=root.querySelector('#st-msg'), cnt=root.querySelector('#st-count');
+  var steps=[], pos=0;
+  function parse(){
+    var t=(inp.value||'').normalize('NFKC').split(/[\s,、]+/).filter(function(x){return x!=='';});
+    var a=[]; for(var i=0;i<t.length&&a.length<16;i++){var v=parseInt(t[i],10); if(!isNaN(v)) a.push(v);}
+    return a;
+  }
+  /* 各手: {a:配列の写し, cmp:[比べている位置], hit:[動いた位置], fix:[確定した位置], hole:空き位置, rng:[i,j], m:説明, c:比較回数, s:交換・移動回数} */
+  function build(name,a0){
+    var a=a0.slice(), out=[], c=0, s=0, fix={};
+    function fx(){return Object.keys(fix).map(Number);}
+    function push(o){o.a=a.slice(); o.c=c; o.s=s; o.fix=o.fix||fx(); out.push(o);}
+    function sw(i,j){var x=a[i];a[i]=a[j];a[j]=x;}
+    push({m:'はじめの並びです。「1手進む」で進めます。'});
+    if(a.length<2){push({m:'2個以上ないと整列する必要がありません。'});return out;}
+    if(name==='bubble'){
+      var done=false, pass=0;
+      while(!done){
+        done=true; pass++;
+        for(var i=0;i<=a.length-2;i++){
+          c++;
+          if(a[i]>a[i+1]){ var p=a[i],q=a[i+1]; sw(i,i+1); s++; done=false;
+            push({cmp:[i,i+1],hit:[i,i+1],m:pass+'巡目 i='+i+'：a['+i+']='+p+' > a['+(i+1)+']='+q+' なので交換し、done を偽にする。'}); }
+          else push({cmp:[i,i+1],m:pass+'巡目 i='+i+'：a['+i+']='+a[i]+' ≦ a['+(i+1)+']='+a[i+1]+' なのでそのまま。'});
+        }
+        push({m:pass+'巡目が終わり、done は'+(done?'真のまま。交換が1回もなかったので終了。':'偽。交換があったので、もう1巡する。')});
+      }
+      for(var z=0;z<a.length;z++)fix[z]=1; push({m:'整列が終わりました。'});
+    }else if(name==='select'){
+      for(var i=0;i<=a.length-2;i++){
+        var min=a[i], k=i;
+        for(var j=i;j<=a.length-1;j++){
+          c++;
+          if(a[j]<min){min=a[j];k=j; push({cmp:[j],hit:[k],rng:[i,a.length-1],m:'i='+i+'：a['+j+']='+a[j]+' がそれまでの最小より小さいので、最小の番号を '+k+' にする。'});}
+          else push({cmp:[j],hit:[k],rng:[i,a.length-1],m:'i='+i+'：a['+j+']='+a[j]+' を今の最小 '+min+'（'+k+'番）と比べる。'});
+        }
+        sw(i,k); s++; fix[i]=1;
+        push({hit:[i,k],m:'i='+i+'：'+i+'番以後の最小は '+k+'番。a['+i+'] と a['+k+'] を交換'+(i===k?'（同じ位置なので変化なし）':'')+'。'});
+      }
+      fix[a.length-1]=1; push({m:'残りが1個になったので、それが最大で、整列が終わりました。'});
+    }else if(name==='insert'){
+      for(var i=1;i<=a.length-1;i++){
+        var x=a[i], k=i;
+        push({hole:k,m:'i='+i+'：x ← a['+i+']='+x+' を取り出す（'+i+'番が空く）。',hole_v:x});
+        while(k>0){
+          c++;
+          if(a[k-1]>x){a[k]=a[k-1]; s++; push({cmp:[k-1],hit:[k],hole:k-1,hole_v:x,m:'a['+(k-1)+']='+a[k-1]+' > x='+x+' なので、右の空きへずらす。'}); k--; a[k]=null;}
+          else {push({cmp:[k-1],hole:k,hole_v:x,m:'a['+(k-1)+']='+a[k-1]+' ≦ x='+x+' なので止まる。'}); break;}
+        }
+        a[k]=x; s++;
+        push({hit:[k],m:'空いた '+k+'番に x='+x+' を入れる。'});
+      }
+      for(var z=0;z<a.length;z++)fix[z]=1; push({m:'整列が終わりました。'});
+    }else{
+      (function ms(i,j){
+        if(j<=i) return;
+        var k=Math.floor((i+j)/2);
+        push({rng:[i,j],m:i+'〜'+j+'番を、'+i+'〜'+k+'番と '+(k+1)+'〜'+j+'番に分ける。'});
+        ms(i,k); ms(k+1,j);
+        var b=[], i1=i, i2=k+1;
+        while(i1<=k||i2<=j){
+          if(i1>k){b.push(a[i2]);i2++;}
+          else if(i2>j){b.push(a[i1]);i1++;}
+          else { c++;
+            if(a[i1]>a[i2]){push({cmp:[i1,i2],rng:[i,j],m:'マージ：a['+i1+']='+a[i1]+' と a['+i2+']='+a[i2]+' を比べ、小さい '+a[i2]+' を b に加える。　b = ['+b.concat([a[i2]]).join(', ')+']'}); b.push(a[i2]);i2++;}
+            else {push({cmp:[i1,i2],rng:[i,j],m:'マージ：a['+i1+']='+a[i1]+' と a['+i2+']='+a[i2]+' を比べ、'+a[i1]+' を b に加える。　b = ['+b.concat([a[i1]]).join(', ')+']'}); b.push(a[i1]);i1++;}
+          }
+        }
+        var h=[]; for(var m=0;m<b.length;m++){a[i+m]=b[m]; s++; h.push(i+m);}
+        push({hit:h,rng:[i,j],m:'残りも b に加え、b = ['+b.join(', ')+'] を '+i+'〜'+j+'番に書き戻す。'});
+      })(0,a.length-1);
+      for(var z=0;z<a.length;z++)fix[z]=1; push({m:'整列が終わりました。'});
+    }
+    return out;
+  }
+  function draw(){
+    var st=steps[pos]; if(!st) return;
+    var h='', fixs={}; (st.fix||[]).forEach(function(i){fixs[i]=1;});
+    for(var i=0;i<st.a.length;i++){
+      var cl='st-c';
+      if(st.rng&&(i<st.rng[0]||i>st.rng[1])) cl+=' st-out';
+      if(fixs[i]) cl+=' st-fix';
+      if(st.cmp&&st.cmp.indexOf(i)>=0) cl+=' st-cmp';
+      if(st.hit&&st.hit.indexOf(i)>=0) cl+=' st-hit';
+      var v=st.a[i];
+      if(st.hole===i){cl+=' st-hole'; v='';}
+      h+='<span class="'+cl+'"><b>'+(v===null?'':v)+'</b><i>'+i+'</i></span>';
+    }
+    if(st.hole_v!==undefined&&st.hole!==undefined) h+='<span class="st-x">x = '+st.hole_v+'</span>';
+    row.innerHTML=h;
+    msg.textContent=st.m;
+    cnt.textContent=(pos)+' / '+(steps.length-1)+' 手目　比較 '+st.c+' 回　交換・移動 '+st.s+' 回';
+    root.querySelector('#st-prev').disabled=pos===0; root.querySelector('#st-first').disabled=pos===0;
+    root.querySelector('#st-next').disabled=pos===steps.length-1; root.querySelector('#st-last').disabled=pos===steps.length-1;
+  }
+  function reset(){steps=build(alg.value,parse()); pos=0; draw();}
+  alg.addEventListener('change',reset); inp.addEventListener('input',reset);
+  root.querySelector('#st-rand').addEventListener('click',function(){
+    var a=[]; for(var i=0;i<8;i++) a.push(Math.floor(Math.random()*90)+10); inp.value=a.join(' '); reset();});
+  root.querySelector('#st-first').addEventListener('click',function(){pos=0;draw();});
+  root.querySelector('#st-prev').addEventListener('click',function(){if(pos>0)pos--;draw();});
+  root.querySelector('#st-next').addEventListener('click',function(){if(pos<steps.length-1)pos++;draw();});
+  root.querySelector('#st-last').addEventListener('click',function(){pos=steps.length-1;draw();});
+  reset();
+  window.__stTest={build:build};
+})();
+
+/* ---------- 4. 用語の説明 ---------- */
+var GLOSS={
+ '整列':'数の並びを、小さい順（昇順）や大きい順（降順）に並べ換えること。ソート（sorting）とも言う。',
+ '昇順':'小さいものから大きいものへの順。ascending order。',
+ '降順':'大きいものから小さいものへの順。descending order。',
+ 'バブルソート':'隣り合う2つを比べ、順番が逆なら交換することを、交換が起きなくなるまで繰り返す整列方法。',
+ '選択ソート':'残りの中から最小の要素を選び、残りの先頭と交換することを繰り返す整列方法。単純選択法とも言う。',
+ '挿入ソート':'前から順に要素を取り出し、それより前の整列ずみの部分の正しい位置に挿入していく整列方法。単純挿入法とも言う。',
+ 'マージソート':'範囲を半分に分けてそれぞれを再帰的に整列し、2つをマージして1つにする整列方法。',
+ 'マージ':'整列ずみの2つの列を、先頭どうしを比べながら1つの整列ずみの列にまとめること。併合とも言う。',
+ 'クイックソート':'ピボットを選び、ピボット以下と、より大きいものに分けてから、それぞれを再帰的に整列する方法。',
+ 'ピボット':'クイックソートで、列を2つに分ける基準にする値。',
+ 'ビンソート':'値が狭い範囲の整数のとき、各値の出現回数を数え、小さい値から回数ぶん並べ直す整列方法。バケットソートとも言う。',
+ '基数ソート':'値を2進数で見て、下のビットから順に、0のものを前、1のものを後ろへ振り分けることを繰り返す整列方法。',
+ 'ビット毎 and':'2つの数を2進数で並べ、両方とも1の桁だけを1にした数を求める演算。Ruby では &。',
+ '一様乱数':'範囲の中のどの値も同じ確からしさで出てくる乱数。',
+ 'CPU 時間':'プログラムが実際に CPU を使って計算していた時間。Process.times.utime で調べられる。',
+ 'デフォルト引数':'パラメタに「= 値」と書いておき、呼び出しで省略されたときにその値を使うもの。',
+ '再帰':'メソッドが自分自身を呼び出すこと。範囲が小さくなって止まる条件が必要。',
+ '旗':'最初に「真」にしておき、条件に当たったら「偽」に変えることで、そのことが起きたかを記録する変数。フラグ（flag）とも言う。',
+ 'ブロック':'do 〜 end で囲んだ処理のまとまり。times や each などに渡して繰り返させる。メソッドの中から yield で実行させることもできる。',
+ '添字':'配列の何番目の要素かを指定する番号。a[i] の i。先頭は 0 番。',
+ 'アルゴリズム':'計算の手順。有限の長さで書かれ、どの段階にも曖昧さがなく、必ず停止して答えを出すもの。',
+ '抽象化':'具体的な数字などを取り除いて、手順だけを取り出すこと。取り出したものをモデルと呼ぶ。',
+ '擬似コード':'アルゴリズムを、プログラミング言語ではなく日本語などの箇条書きで書いたもの。',
+ '変数':'値をしまっておく、名前の付いた箱（メモリ上の場所）。',
+ '代入':'右辺を計算した結果を、左辺の変数に入れる動作。Ruby では「=」と書く。数学の「等しい」とは意味が違う。',
+ '手続き型計算モデル':'式の計算と代入を順番に実行して計算を進める考え方。Ruby も C 言語もこの型。',
+ 'メソッド':'一連の処理に名前を付けたもの。def ～ end で定義する。他の言語の「関数」にあたる。',
+ 'パラメタ':'メソッドが受け取る値を入れる変数。引数とも言う。呼び出すたびに違う値を渡せる。',
+ '戻り値':'メソッドが return で呼び出し元に返す値。irb では「=>」の後ろに表示される。',
+ 'コメント':'# から行末までの部分。プログラムの説明のために書き、実行はされない。',
+ 'プロンプト':'irb が入力を待っていることを示す印。irb(main):001:0> のように表示される。',
+ '整数除算':'整数どうしの割り算。小数点以下が切り捨てられ、商だけが得られる。Ruby では小さいほうへ切り捨てる（-7 / 2 は -4）。',
+ '剰余':'割り算の余り。演算子 % で求める。Ruby では余りの符号は割る数と同じになる。',
+ '浮動小数点':'実数を「仮数 × 2の指数乗」の形で記録する方式。指数によって小数点の位置が動く。',
+ '仮数部':'浮動小数点の、有効数字を表す部分。64ビットのうち52ビットで、先頭の1を含めて53ビット分あり、10進数でおよそ16桁の精度。',
+ '指数部':'浮動小数点の、桁（2の何乗か）を表す部分。64ビットのうち11ビット。',
+ '丸め誤差':'入りきらない桁を丸めるときに生じる誤差。0.1 のように2進数でぴったり表せない数で必ず生じる。',
+ '情報落ち':'大きさが極端に違う数を足し引きするとき、小さいほうの数の下の桁が捨てられること。',
+ '桁落ち':'ほぼ等しい数どうしを引き算したとき、上の桁が打ち消し合い、有効数字が大きく減ること。',
+ '有効数字':'数のうち、意味のある（信頼できる）桁。',
+ '解と係数の関係':'2次方程式 ax² + bx + c = 0 の2つの解 α、β について、α + β = −b/a、αβ = c/a が成り立つこと。',
+ '配列':'複数の値を [ ] の中にカンマで並べて1つにまとめたもの。0番目、1番目と番号で取り出せる。'
+};
+(function(){
+  var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
+  var re=new RegExp(keys.join('|'),'g');
+  var SKIP={PRE:1,CODE:1,H1:1,H2:1,H3:1,H4:1,SUMMARY:1,BUTTON:1,LABEL:1,TEXTAREA:1,A:1,NAV:1,FOOTER:1,TH:1,SCRIPT:1,STYLE:1,DT:1,DD:1};
+  var SKIPCLS=['rounds-wrap','st','mondai','term','fx','jump','tag','lbl','badge','nm','en','try','hero','codewrap','sec','k','h'];
+  var scope='top',used={},items=[];
+  function exrScope(d){var no=d.querySelector('.no');return 'det:'+(d.id||(no?no.textContent:'')||Math.random());}
+  var w=document.createTreeWalker(main,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    if(n.nodeType===1){
+      if(n.tagName==='H3'){scope='h3:'+(n.id||Math.random());return NodeFilter.FILTER_REJECT;}
+      /* 約束10: scope を切り替えるのは演習（details.exr）だけ。考察の details.ks などには .no がない */
+      if(n.tagName==='DETAILS'&&n.classList.contains('exr'))scope=exrScope(n);
+      if(SKIP[n.tagName])return NodeFilter.FILTER_REJECT;
+      for(var i=0;i<SKIPCLS.length;i++)if(n.classList.contains(SKIPCLS[i]))return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_SKIP;
+    }
+    var d=n.parentElement&&n.parentElement.closest('details.exr');
+    items.push({node:n,scope:d?exrScope(d):scope});
+    return NodeFilter.FILTER_ACCEPT;
+  }});
+  while(w.nextNode()){}
+  items.forEach(function(it){
+    var t=it.node.nodeValue;if(!re.test(t)){re.lastIndex=0;return;}re.lastIndex=0;
+    var u=used[it.scope]||(used[it.scope]={}),frag=document.createDocumentFragment(),last=0,m,any=false;
+    while((m=re.exec(t))){
+      if(u[m[0]])continue;u[m[0]]=1;any=true;
+      frag.appendChild(document.createTextNode(t.slice(last,m.index)));
+      var s=el('span','term',m[0]);s.tabIndex=0;s.setAttribute('data-term',m[0]);s.setAttribute('role','button');s.setAttribute('aria-label',m[0]+'（用語の説明を表示）');
+      frag.appendChild(s);last=m.index+m[0].length;
+    }
+    if(!any)return;
+    frag.appendChild(document.createTextNode(t.slice(last)));
+    it.node.parentNode.replaceChild(frag,it.node);
+  });
+  var pop=el('div','gpop');pop.hidden=true;pop.setAttribute('role','tooltip');pop.id='gpop';document.body.appendChild(pop);
+  var cur=null;
+  var hideTimer=0;
+  function showT(t){
+    clearTimeout(hideTimer);
+    if(cur&&cur!==t)hideT();
+    cur=t;t.setAttribute('aria-expanded','true');var k=t.getAttribute('data-term');
+    pop.innerHTML='';pop.append(el('b',null,k),document.createTextNode(GLOSS[k]));pop.hidden=false;
+    t.setAttribute('aria-describedby','gpop');
+    var r=t.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+    var left=Math.min(Math.max(16,r.left+window.scrollX),window.scrollX+document.documentElement.clientWidth-pw-16);
+    var top=r.bottom+window.scrollY+6;
+    if(r.bottom+ph+12>window.innerHeight&&r.top>ph+12)top=r.top+window.scrollY-ph-6;
+    pop.style.left=left+'px';pop.style.top=top+'px';
+  }
+  function hideT(){clearTimeout(hideTimer);if(cur){cur.removeAttribute('aria-describedby');cur.setAttribute('aria-expanded','false');}cur=null;pop.hidden=true;}
+  function isOpen(t){return cur===t&&!pop.hidden;}
+  function termOf(e){return e.target&&e.target.closest?e.target.closest('.term'):null;}
+  main.querySelectorAll('.term').forEach(function(t){t.setAttribute('aria-expanded','false');});
+  /* マウスは乗せると出て、外すと消える。タッチやペンでは hover 系に反応せず、タップ（click）で開閉する */
+  var down=null; // 直前の pointerdown: {t: 押した用語, type: pointerType, was: 押す前に開いていたか}
+  document.addEventListener('pointerdown',function(e){var t=termOf(e);down=t?{t:t,type:e.pointerType,was:isOpen(t),at:Date.now()}:null;},true);
+  main.addEventListener('pointerover',function(e){if(e.pointerType!=='mouse')return;var t=termOf(e);if(t){if(isOpen(t))clearTimeout(hideTimer);else showT(t);}});
+  pop.addEventListener('pointerover',function(e){if(e.pointerType==='mouse')clearTimeout(hideTimer);});
+  function leave(e){
+    if(e.pointerType!=='mouse'||!cur)return;
+    var to=e.relatedTarget;
+    if(to&&(pop.contains(to)||cur.contains(to)))return; // 用語から説明の上へ、またはその逆へ動かしたときは消さない
+    if(cur===document.activeElement)return; // キーボードで開いているときは残す
+    clearTimeout(hideTimer);hideTimer=setTimeout(hideT,250); // 用語と説明のあいだのすき間を通るあいだは待つ
+  }
+  main.addEventListener('pointerout',function(e){if(termOf(e))leave(e);});
+  pop.addEventListener('pointerout',function(e){if(!pop.contains(e.relatedTarget))leave(e);});
+  main.addEventListener('focusin',function(e){
+    var t=e.target;if(!t.classList||!t.classList.contains('term'))return;
+    if(down&&down.t===t&&Date.now()-down.at<1500)return; // 押したことによる focus は click 側で扱う（二重に開閉しないように）
+    showT(t);
+  });
+  main.addEventListener('focusout',function(e){if(e.target.classList&&e.target.classList.contains('term')&&!pop.contains(e.relatedTarget))hideT();});
+  main.addEventListener('click',function(e){
+    var t=termOf(e);if(!t)return;
+    var d=down;down=null;
+    if(d&&d.t===t&&d.type!=='mouse'){if(d.was)hideT();else showT(t);} // タッチ・ペン: 押す前の状態で開閉を切り替える
+    else showT(t); // マウス: 乗せた時点で開いているので、押しても閉じない
+  });
+  main.addEventListener('keydown',function(e){
+    var t=termOf(e);if(!t||e.target!==t)return;
+    if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();if(isOpen(t))hideT();else showT(t);}
+  });
+  document.addEventListener('click',function(e){if(!termOf(e)&&!pop.contains(e.target))hideT();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hideT();});
+  window.addEventListener('resize',hideT);
+})();
+
+/* ---------- 5. 取り組み済みの印 ---------- */
+(function(){
+  var KEY='fp07-done',done={};
+  try{done=JSON.parse(store(KEY)||'{}')||{};}catch(e){done={};}
+  var all=[].slice.call(document.querySelectorAll('details.exr'));
+  var prog=document.getElementById('prog');
+  function update(){
+    var n=all.filter(function(d){return d.classList.contains('is-done');}).length;
+    if(prog){prog.querySelector('b').textContent=n+' / '+all.length;prog.querySelector('.bar i').style.width=(100*n/all.length)+'%';}
+  }
+  all.forEach(function(d){
+    var id=d.querySelector('.no').textContent.trim();
+    var lab=el('label','done'),cb=el('input');cb.type='checkbox';cb.id='done-'+id;
+    cb.setAttribute('aria-label',id+' に取り組んだ');
+    lab.append(cb,el('span',null,'済'));
+    var chev=d.querySelector('summary .chev');chev.parentNode.insertBefore(lab,chev);
+    if(done[id]){cb.checked=true;d.classList.add('is-done');}
+    lab.addEventListener('click',function(e){e.stopPropagation();});
+    cb.addEventListener('change',function(){
+      d.classList.toggle('is-done',cb.checked);
+      if(cb.checked)done[id]=1;else delete done[id];
+      store(KEY,JSON.stringify(done));update();
+    });
+  });
+  update();
+})();
+
+/* ---------- 6. 印刷のときは演習と考察を全部開く（印刷後は元に戻す。元から開いていたものは開いたまま） ---------- */
+(function(){
+  var opened=[];
+  window.addEventListener('beforeprint',function(){
+    opened=[];
+    document.querySelectorAll('details.exr, details.ks').forEach(function(d){if(!d.open){d.open=true;opened.push(d);}});
+  });
+  window.addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false;});opened=[];});
+})();
+
+/* ---------- 7. スマホで縦に積む表: 各 td に列名（data-th）を入れる（約束4） ---------- */
+document.querySelectorAll('table.stack').forEach(function(tb){
+  var hr=tb.querySelector('thead tr')||tb.querySelector('tr');if(!hr)return;
+  var names=[];
+  [].forEach.call(hr.children,function(c){var n=+(c.getAttribute('colspan')||1);for(var k=0;k<n;k++)names.push(c.textContent.replace(/\s+/g,' ').trim());});
+  tb.querySelectorAll('tr').forEach(function(tr){
+    if(tr===hr)return;
+    var col=0;
+    [].forEach.call(tr.children,function(c){
+      if(c.tagName==='TD'&&!c.hasAttribute('data-th')&&names[col])c.setAttribute('data-th',names[col]);
+      col+=+(c.getAttribute('colspan')||1);
+    });
+  });
+});
+
+/* ---------- 8. 各演習の末尾に「この演習を閉じる」（約束8） ---------- */
+var REDUCE=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+document.querySelectorAll('details.exr').forEach(function(d){
+  var sum=d.querySelector('summary');
+  var b=el('button','exr-close','この演習を閉じる');b.type='button';
+  var no=d.querySelector('.no');if(no)b.setAttribute('aria-label',no.textContent.trim()+' を閉じる');
+  b.addEventListener('click',function(){
+    d.open=false;
+    if(!sum)return;
+    var r=sum.getBoundingClientRect();
+    if(r.top<0||r.top>window.innerHeight)sum.scrollIntoView({block:'start',behavior:REDUCE?'auto':'smooth'});
+    try{sum.focus({preventScroll:true});}catch(e){sum.focus();}
+  });
+  (d.querySelector(':scope > .body')||d).appendChild(b);
+});
+
+/* ---------- 9. URL の #ex-… で演習を開く（約束2）。大問の見出し（#ex-g3 など）は何もしない ---------- */
+(function(){
+  function openFromHash(scroll){
+    var h=location.hash;if(!/^#ex-/.test(h))return;
+    var id;try{id=decodeURIComponent(h.slice(1));}catch(e){id=h.slice(1);}
+    var d=document.getElementById(id);
+    if(!d||!d.matches('details.exr'))return;
+    d.open=true;
+    if(scroll)requestAnimationFrame(function(){d.scrollIntoView({block:'start'});});
+  }
+  openFromHash(true);
+  window.addEventListener('hashchange',function(){openFromHash(true);});
+  /* 同じ # のリンクをもう一度押したときは hashchange が来ないので、ここでも開く */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#ex-"]');
+    if(!a||a.getAttribute('href')!==location.hash)return;
+    var d=document.getElementById(a.getAttribute('href').slice(1));
+    if(d&&d.matches('details.exr'))d.open=true;
+  });
+})();
+})();
+</script>
+<script>
+/* 目次で、いま読んでいる節に印を付ける */
+(function(){
+  var toc=document.querySelector('nav.toc');if(!toc||!('IntersectionObserver' in window))return;
+  var links={};toc.querySelectorAll('a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var heads=[].slice.call(document.querySelectorAll('h3[id],h4.exg[id],.part-head[id],details.exr[id]')).filter(function(h){return links[h.id];});
+  var cur=null;
+  function pick(){
+    var y=window.innerHeight*0.25,best=null;
+    heads.forEach(function(h){if(h.getBoundingClientRect().top<=y)best=h;});
+    var a=best?links[best.id]:null;if(a===cur)return;
+    if(cur)cur.classList.remove('is-cur'),cur.removeAttribute('aria-current');
+    cur=a;if(cur){cur.classList.add('is-cur');cur.setAttribute('aria-current','location');}
+  }
+  var io=new IntersectionObserver(pick,{rootMargin:'0px 0px -60% 0px'});heads.forEach(function(h){io.observe(h);});
+  window.addEventListener('scroll',function(){window.requestAnimationFrame(pick);},{passive:true});pick();
+})();
+</script>
+<script>
+/* コード例には行番号、irb の実行例には「打つ行」と「返ってきた行」の区別を付ける（表示だけ。コピーされる文字は変わらない） */
+(function(){
+  function bal(l){return (l.match(/<span\b/g)||[]).length===(l.match(/<\/span>/g)||[]).length;}
+  document.querySelectorAll('main pre').forEach(function(pre){
+    if(pre.classList.contains('mpre')||pre.classList.contains('try-out')||pre.closest('.try'))return;
+    var html=pre.innerHTML.replace(/\n$/,''),lines=html.split('\n');
+    if(!lines.every(bal))return;
+    var txt=pre.textContent;
+    if(pre.querySelector('.p')||/^\$ /.test(txt)){
+      var inDef=false;
+      pre.innerHTML=lines.map(function(l){
+        var plain=l.replace(/<[^>]+>/g,'').replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&amp;/g,'&');
+        if(/^def /.test(plain))inDef=true;
+        var cls=inDef?'io-code':(/^(irb[>*] |\$ )/.test(plain)?'io-in':(plain.trim()?'io-out':''));
+        if(inDef&&/^end\b/.test(plain))inDef=false;
+        return cls?'<span class="'+cls+'">'+l+'</span>':l;
+      }).join('\n');
+      pre.classList.add('io');
+    }else if(lines.length>=3&&/^(def |[a-z_]+\(|\s)/.test(txt)&&!/^<span class="c">•/.test(html)){
+      pre.innerHTML=lines.map(function(l){return '<span class="ln">'+l+'</span>';}).join('\n');
+      pre.classList.add('lnum');
+    }
+  });
+})();
+</script>
+
+</body></html>

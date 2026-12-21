@@ -1,0 +1,226 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解析学1 第2回ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#f7f8f6; --paper:#ffffff; --fg:#1d2321; --muted:#5c6764; --rule:#d9dfdc;
+  --accent:#1f6f62; --def:#2f5f9e; --fix:#b23a48; --fixbg:#fbeef0; --notebg:#eef4f2;
+  --display:"Zen Old Mincho","Hiragino Mincho ProN",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.85;padding:0 16px}
+main{max-width:46rem;margin:0 auto;padding-block:2rem 4rem}
+header{border-bottom:2px solid var(--fg);padding-bottom:.8rem;margin-bottom:2rem}
+header .meta{color:var(--muted);font-size:.85rem;letter-spacing:.08em}
+h1{font-family:var(--display);font-size:1.9rem;margin:.2rem 0;text-wrap:balance}
+h2{font-family:var(--display);font-size:1.35rem;margin:2.6rem 0 1rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule);text-wrap:balance}
+h3{font-size:1rem;margin:1.6rem 0 .4rem;color:var(--accent);letter-spacing:.04em}
+p{margin:.5rem 0}
+a{color:var(--accent)}
+.toc{font-size:.92rem;margin:0 0 1.5rem}
+.toc ol{margin:.2rem 0}
+.box{background:var(--paper);border-left:4px solid var(--def);padding:.6rem 1rem;margin:.8rem 0;border-radius:2px}
+.box.proc{border-left-color:var(--accent)}
+.box.note{border-left-color:var(--muted);background:var(--notebg)}
+.box .lbl{font-weight:700;font-size:.85rem;color:var(--def);letter-spacing:.05em}
+.box.proc .lbl{color:var(--accent)} .box.note .lbl{color:var(--muted)}
+.eq{overflow-x:auto;overflow-y:hidden;padding:.2rem 0;min-width:0}
+ol,ul{padding-left:1.4rem} li{margin:.35rem 0}
+.ans{border:1.5px solid var(--accent);border-radius:4px;padding:.3rem .8rem;margin:.6rem 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.82rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.3rem;vertical-align:-1px;background:var(--c)}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.9rem}
+.stp{margin:1.2rem 0;padding:.2rem 0 .4rem 1rem;border-left:2px solid var(--rule)}
+.sh{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.fix{background:var(--fixbg);border-left:4px solid var(--fix);padding:.5rem 1rem;margin:.6rem 0;border-radius:2px;font-size:.95rem}
+.fix b{color:var(--fix)}
+mjx-container{color:var(--fg)}
+</style></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>:root{--f-body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;--body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif}</style>
+<style>:root{--r-d:#2f5f9e;--r-db:#eef3fa;--r-t:#2e7d4f;--r-tb:#edf6f0;--r-p:#6b4fa0;--r-pb:#f3effa;--r-n:#b8650f;--r-nb:#fbf3e8;--r-e:#6b7280;--r-eb:#f2f3f4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}}
+:root[data-theme="dark"]{--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}
+.box{border-left-color:var(--r-d)!important;background:var(--r-db)!important}.box .lbl{color:var(--r-d)!important}.box.thm{border-left-color:var(--r-t)!important;background:var(--r-tb)!important}.box.thm .lbl{color:var(--r-t)!important}.box.proc{border-left-color:var(--r-p)!important;background:var(--r-pb)!important}.box.proc .lbl{color:var(--r-p)!important}.box.note{border-left-color:var(--r-n)!important;background:var(--r-nb)!important}.box.note .lbl{color:var(--r-n)!important}.legend span[style*="--r-"]::before{background:var(--c)}</style>
+<main>
+<nav style="font-size:1.25em;font-weight:700;margin:0 0 16px"><a href="index.html" style="text-decoration:none">ホームページへ</a></nav>
+<header>
+  <div class="meta">解析学1 #2　ノート No.6〜11</div>
+  <h1>級数と正項級数</h1>
+  <div class="legend"><span style="--c:var(--r-d)">定義</span><span style="--c:var(--r-t)">定理・命題</span><span style="--c:var(--r-p)">手順</span><span style="--c:var(--r-n)">注意・解説</span></div>
+</header>
+
+<nav class="toc"><b>目次</b>
+<ol>
+<li><a href="#review">復習</a></li>
+<li><a href="#s21">2.1　級数（問1・問2）</a></li>
+<li><a href="#s22">2.2　正項級数（問3・項の並べかえ）</a></li>
+<li><a href="#report">レポート　p.146 問題6.1 5 と 並べかえの問</a></li>
+</ol></nav>
+
+<h2 id="review">復習</h2>
+<div class="box note"><div class="lbl">ε論法</div>
+<div class="eq">\[ \lim_{n\to\infty} a_n = \alpha \ \overset{\text{def}}{\iff}\ \forall \varepsilon > 0,\ \exists n_0 \in \mathbb{N},\ \forall n \ge n_0\ \bigl[\, |a_n - \alpha| < \varepsilon \,\bigr] \]</div>
+<p style="font-size:.9rem;margin-top:.3rem">（ノートの復習欄では不等号が \(>\) になっていますが、正しくは \(<\) です。）</p></div>
+<div class="box note"><div class="lbl">上に有界な単調増加数列</div>
+上に有界：\(\exists M \in \mathbb{R},\ \forall n \in \mathbb{N}\ [\, a_n \le M \,]\)　　単調増加：\(\forall n \in \mathbb{N}\ [\, a_n \le a_{n+1} \,]\)<br>
+この2つをみたす数列は収束する（第1回 p.3 の定理）。</div>
+
+<h2 id="s21">2.1　級数</h2>
+<p>\(\displaystyle A_n = \sum_{k=1}^{n} a_k\) の形をした数列 \(\{A_n\}\) を考えます。つまり</p>
+<div class="eq">\[ A_1 = a_1,\quad A_2 = \sum_{k=1}^{2} a_k = a_1 + a_2,\quad \ldots,\quad A_n = \sum_{k=1}^{n} a_k = a_1 + a_2 + \cdots + a_n \]</div>
+<p>です。\(A_n\) を<b>第 \(n\) 部分和</b>ともいいます。このような形をした数列 \(\{A_n\}\) を<b>級数</b>と呼び、級数 \(\{A_n\}\) のことを \(\displaystyle\sum_{n=1}^{\infty} a_n\)、\(\sum a_n\)、\(a_1 + a_2 + \cdots + a_n + \cdots\) などと表します。</p>
+
+<div class="box"><div class="lbl">定義（級数の和・収束・発散）</div>
+級数 \(\displaystyle\sum_{n=1}^{\infty} a_n\) に極限 \(\alpha \in \mathbb{R}\) が存在するとき（\(\displaystyle\lim_{n\to\infty} A_n = \alpha\) のとき）、\(\alpha\) を<b>級数の和</b>といい、\(\alpha\) のことを \(\displaystyle\sum_{n=1}^{\infty} a_n\) と表す。<br>
+極限 \(\alpha \in \mathbb{R}\) が存在するとき、級数は<b>収束する</b>といい、そうでないとき（極限 \(\alpha \in \mathbb{R}\) が存在しないとき）、<b>発散する</b>という。</div>
+
+<div class="box note"><div class="lbl">注（記号の2つの意味）</div>
+\(\displaystyle\sum_{n=1}^{\infty} a_n\) は、級数（つまり数列 \(\{A_n\}\)）を表すときと、級数の和（つまり極限 \(\lim A_n\)）を表すときがある。</div>
+
+<h3>問1</h3>
+<div class="stp"><div class="sh">(1)　\(\displaystyle\sum_{n=1}^{\infty} \frac{2}{n(n+1)(n+2)}\) の第 \(n\) 部分和を求めよ。</div>
+<p>部分分数分解します。</p>
+<div class="eq">\[ \frac{2}{n(n+1)(n+2)} = \frac{A}{n(n+1)} - \frac{B}{(n+1)(n+2)} = \frac{A(n+2) - Bn}{n(n+1)(n+2)} \]</div>
+<p>分子を比べると \((A - B)n + 2A = 2\) なので、\(A - B = 0\)、\(2A = 2\) より \(A = 1,\ B = 1\) です。</p>
+<div class="eq">\[ \frac{2}{n(n+1)(n+2)} = \frac{1}{n(n+1)} - \frac{1}{(n+1)(n+2)} \]</div>
+<p>よって隣どうしが打ち消し合います。</p>
+<div class="eq">\[ \begin{aligned} A_n &= \sum_{k=1}^{n} \left( \frac{1}{k(k+1)} - \frac{1}{(k+1)(k+2)} \right) \\ &= \left( \frac{1}{1\cdot 2} - \frac{1}{2\cdot 3} \right) + \left( \frac{1}{2\cdot 3} - \frac{1}{3\cdot 4} \right) + \cdots + \left( \frac{1}{n(n+1)} - \frac{1}{(n+1)(n+2)} \right) \end{aligned} \]</div>
+<div class="ans eq">\[ A_n = \frac{1}{2} - \frac{1}{(n+1)(n+2)} \]</div>
+</div>
+
+<div class="stp"><div class="sh">(2)　\(\displaystyle\sum_{n=1}^{\infty} \frac{2}{n(n+1)(n+2)}\) を求めよ。</div>
+<p>(1) の記号は「級数（数列）」、(2) の記号は「級数の和（極限）」を表しています。</p>
+<div class="eq">\[ \sum_{n=1}^{\infty} \frac{2}{n(n+1)(n+2)} = \lim_{n\to\infty} A_n = \lim_{n\to\infty} \left( \frac{1}{2} - \frac{1}{(n+1)(n+2)} \right) = \frac{1}{2} - 0 \]</div>
+<div class="ans eq">\[ \sum_{n=1}^{\infty} \frac{2}{n(n+1)(n+2)} = \frac{1}{2} \]</div>
+</div>
+
+<h3>問2　\(\displaystyle\sum_{n=1}^{\infty} \frac{1}{n}\) が発散することを示せ。</h3>
+<div class="stp">
+<p>\(y = \dfrac{1}{x}\) は減少関数なので、\(k \le x \le k+1\) では \(\dfrac{1}{x} \le \dfrac{1}{k}\) です。区間 \([k, k+1]\) で積分すると、面積の比較（曲線の下の面積 \(\le\) 高さ \(\frac{1}{k}\)・幅1 の長方形）から</p>
+<div class="eq">\[ \int_k^{k+1} \frac{dx}{x} \le \frac{1}{k} \qquad (k = 1, 2, \ldots, n) \qquad \cdots (ア) \]</div>
+<p>となります。(ア) の両辺を \(k = 1, 2, \ldots, n\) で足し合わせると</p>
+<div class="eq">\[ \underbrace{\int_1^2 \frac{dx}{x} + \cdots + \int_n^{n+1} \frac{dx}{x}}_{(イ)} \le \underbrace{\sum_{k=1}^{n} \frac{1}{k}}_{A_n} \]</div>
+<p>です。ここで</p>
+<div class="eq">\[ (イ) = \int_1^{n+1} \frac{dx}{x} = \Bigl[\log x\Bigr]_1^{n+1} = \log(n+1) \]</div>
+<p>なので \(\log(n+1) \le A_n\) となります。\(\displaystyle\lim_{n\to\infty} \log(n+1) = \infty\) なので \(\displaystyle\lim_{n\to\infty} A_n = \infty\) となり、発散します。</p>
+</div>
+
+<h3>収束する級数の和と定数倍</h3>
+<div class="box thm"><div class="lbl">定理 6.1.1（p.142）</div>
+\(\sum a_n,\ \sum b_n\) が収束していれば
+<div class="eq">\[ \sum (a_n \pm b_n) = \sum a_n \pm \sum b_n, \qquad \sum (c\,a_n) = c \sum a_n \]</div>
+が成り立つ（\(c\) は定数）。</div>
+
+<h2 id="s22">2.2　正項級数</h2>
+<div class="box"><div class="lbl">定義（正項級数）</div>
+\(\displaystyle\sum_{n=1}^{\infty} a_n\) は<b>正項級数</b>である \(\overset{\text{def}}{\iff}\) \(\forall n \in \mathbb{N}\ \bigl[\, a_n \ge 0 \,\bigr]\)</div>
+<p>例：\(\displaystyle\sum_{n=1}^{\infty} \frac{1}{n(n+1)(n+2)}\)、\(\displaystyle\sum_{n=1}^{\infty} \frac{1}{n}\) は正項級数です。\(\displaystyle\sum_{n=1}^{\infty} \sin(n)\) は正項級数ではありません（\(\sin(4) < 0\) など）。</p>
+
+<div class="box thm"><div class="lbl">定理</div>
+<b>仮定</b>　次の (A1) と (A2) をみたす。<br>
+　(A1)　\(\displaystyle\sum_{n=1}^{\infty} a_n\) は正項級数。<br>
+　(A2)　\(\displaystyle\sum_{n=1}^{\infty} a_n\) は上に有界である（部分和の数列 \(\{A_n\}\) が上に有界）。<br>
+<b>結論</b>　\(\displaystyle\sum_{n=1}^{\infty} a_n\) は収束する。</div>
+
+<h3>定理の証明</h3>
+<div class="stp">
+<p>\(\displaystyle A_n = \sum_{k=1}^{n} a_k\) とおきます。\(\{A_n\}\) が収束することを示せばよいです。</p>
+<p>(A2) より \(\{A_n\}\) は上に有界です。次に \(\{A_n\}\) が単調増加であることを示します。</p>
+<div class="eq">\[ A_n = \sum_{k=1}^{n} a_k \le \left(\sum_{k=1}^{n} a_k\right) + a_{n+1} = \sum_{k=1}^{n+1} a_k = A_{n+1} \]</div>
+<p>（不等号は (A1) より \(a_{n+1} \ge 0\) だからです。）よって \(\forall n \in \mathbb{N}\ [\, A_n \le A_{n+1} \,]\)、つまり \(\{A_n\}\) は単調増加です。</p>
+<p>よって \(\{A_n\}\) は上に有界かつ単調増加なので、収束します（第1回 p.3 の定理）。</p>
+</div>
+
+<h3>問3　いまの定理を使って \(\displaystyle\sum_{n=1}^{\infty} \frac{1}{n^2}\) が収束することを示せ。</h3>
+<p style="color:var(--muted);font-size:.92rem">ヒント：(A1) は明らか。(A2) は \(\forall n \in \mathbb{N}\ [\, A_n \le M \,]\)（\(\displaystyle A_n = \sum_{k=1}^{n} \frac{1}{k^2}\)）となる \(M\) を求める。</p>
+<div class="stp">
+<p>\(y = \dfrac{1}{x^2}\) は減少関数なので、\(k \le x \le k+1\) では \(\dfrac{1}{(k+1)^2} \le \dfrac{1}{x^2}\) です。高さ \(\dfrac{1}{(k+1)^2}\)・幅1 の長方形は曲線の下に入るので</p>
+<div class="eq">\[ \frac{1}{(k+1)^2} \le \int_k^{k+1} \frac{dx}{x^2} \qquad (k = 1, 2, \ldots, n) \]</div>
+<p>です。この式を \(k = 1, 2, \ldots, n\) として辺々を加えます。</p>
+<div class="eq">\[ \sum_{k=1}^{n} \frac{1}{(k+1)^2} \le \int_1^2 \frac{dx}{x^2} + \cdots + \int_n^{n+1} \frac{dx}{x^2} \qquad \cdots (ア) \]</div>
+<p>(ア) の左辺は \(m = k + 1\) とおくと \(\displaystyle\sum_{m=2}^{n+1} \frac{1}{m^2}\) です。(ア) の右辺は</p>
+<div class="eq">\[ \int_1^{n+1} \frac{dx}{x^2} \le \int_1^{\infty} \frac{dx}{x^2} = \Bigl[-x^{-1}\Bigr]_1^{\infty} = 1 \]</div>
+<p>です（広義積分を使わなくても、\(\displaystyle\int_1^{n+1} \frac{dx}{x^2} = 1 - \frac{1}{n+1} \le 1\) と直接計算して同じ評価が得られます）。よって \(\displaystyle\sum_{k=2}^{n+1} \frac{1}{k^2} \le 1\) となり、これより</p>
+<div class="eq">\[ A_n = \sum_{k=1}^{n} \frac{1}{k^2} = 1 + \sum_{k=2}^{n} \frac{1}{k^2} \le 1 + \sum_{k=2}^{n+1} \frac{1}{k^2} \le 1 + 1 = 2 \]</div>
+<p>よって \(\forall n \in \mathbb{N}\ [\, A_n \le 2 \,]\) が言えました（\(M = 2\)）。正項級数であることは明らかなので、\(\{A_n\}\) は定理の仮定 (A1) と (A2) をみたします。よって \(\displaystyle\sum \frac{1}{n^2}\) は収束します。</p>
+</div>
+
+<h3>項の並べかえ</h3>
+<p>\(\mathbb{N}\) から \(\mathbb{N}\) 全体への1対1対応 \(\sigma\)（シグマ）を次で定めます。</p>
+<div class="eq">\[ \sigma(n) = \begin{cases} 2k - 1 & (n = 2k,\ k \in \mathbb{N}) \\ 2k & (n = 2k - 1,\ k \in \mathbb{N}) \end{cases} \]</div>
+<p>つまり \(\sigma(1) = 2,\ \sigma(2) = 1\)、\(\sigma(3) = 4,\ \sigma(4) = 3\)、\(\sigma(5) = 6,\ \ldots\) です。このとき \(\displaystyle\sum_{n=1}^{\infty} a_n = a_1 + a_2 + a_3 + \cdots\) に対して、項の順序を入れかえた級数</p>
+<div class="eq">\[ \sum_{n=1}^{\infty} a_{\sigma(n)} = a_{\sigma(1)} + a_{\sigma(2)} + a_{\sigma(3)} + \cdots = a_2 + a_1 + a_4 + a_3 + \cdots \]</div>
+<p>を考えることができます。この例では偶数と奇数の順番を入れかえていますが、一般には無数の入れかえが存在します。</p>
+
+<div class="box note"><div class="lbl">Q&amp;A</div>
+<b>Q.</b>　元の級数 \(\sum a_n\) と、項の順序を入れかえた \(\sum a_{\sigma(n)}\) の収束と発散は一致するか。またともに収束するならば、それらの値は一致するのか。<br>
+<b>A.</b>　一般には No（一致しない）。正項級数以外の場合。</div>
+
+<div class="box thm"><div class="lbl">定理</div>
+<b>仮定</b>　次の (B1) と (B2) をみたす。<br>
+　(B1)　\(\displaystyle\sum_{n=1}^{\infty} a_n\) は正項級数である。<br>
+　(B2)　\(\displaystyle\sum_{n=1}^{\infty} a_n\) は収束する。<br>
+<b>結論</b>　どのように項の順序を入れかえても収束し、その極限は \(\displaystyle\sum_{n=1}^{\infty} a_n\) に一致する。<br>
+（証明はテキスト p.142）</div>
+
+<h2 id="report">レポート</h2>
+<p>p.146 問題6.1 の 5 と、次の問。</p>
+
+<div class="stp"><div class="sh">5 (1)　\(f(x) \ge 0\) が区間 \([1, \infty)\) で単調減少のとき、\(\displaystyle\sum_{n=1}^{\infty} f(n)\) が収束する必要十分条件は、広義積分 \(\displaystyle\int_1^{\infty} f(x)\,dx\) が収束することであることを示せ。</div>
+<p>\(\displaystyle S(n) = \sum_{k=1}^{n} f(k)\)、\(\displaystyle F(t) = \int_1^{t} f(x)\,dx\) とします。\(f(x)\) は単調なので、各区間で積分できます。</p>
+<p>\(k \le x \le k+1\) では、単調減少より \(f(k+1) \le f(x) \le f(k)\) です。これを区間 \([k, k+1]\) で積分すると</p>
+<div class="eq">\[ f(k+1) \le \int_k^{k+1} f(x)\,dx \le f(k) \]</div>
+<p>です。\(k = 1, 2, \ldots, n\) で辺々を足すと、次が得られます。</p>
+<div class="eq">\[ S(n+1) - f(1) \le F(n+1) \le S(n) \qquad \cdots ① \]</div>
+<p>また \(f(x) \ge 0\) なので、\(S(n)\) は \(n\) について単調増加、\(F(t)\) は \(t\) について単調増加です。</p>
+<p><b>(積分が収束 ⇒ 級数が収束)</b>　\(\displaystyle\int_1^{\infty} f(x)\,dx = I\) とおきます。\(F(t)\) は増加しながら \(I\) に近づくので \(F(t) \le I\) です。① の左側から \(S(n+1) \le f(1) + I\) となり、\(\{S(n)\}\) は上に有界です。単調増加かつ上に有界なので、\(\sum f(n)\) は収束します。</p>
+<p><b>(級数が収束 ⇒ 積分が収束)</b>　\(\displaystyle\sum_{n=1}^{\infty} f(n) = S\) とおきます。\(S(n)\) は増加しながら \(S\) に近づくので \(S(n) \le S\) です。① の右側から \(F(n+1) \le S(n) \le S\) です。任意の \(t \ge 1\) に対して \(t \le n + 1\) となる \(n\) をとると、\(F\) は単調増加なので \(F(t) \le F(n+1) \le S\) です。よって \(F(t)\) は単調増加かつ上に有界なので、\(t \to \infty\) で収束します。つまり \(\displaystyle\int_1^{\infty} f(x)\,dx\) は収束します。</p>
+<p>以上より、\(\sum f(n)\) が収束することと \(\displaystyle\int_1^{\infty} f(x)\,dx\) が収束することは同値です。</p>
+</div>
+<div class="fix"><b>書くときの注意</b>　「必要十分条件」なので、両方向を示す必要があります。「積分が収束 ⇒ 級数が収束」だけで終わらせず、逆向きも ① の右側を使って書きます。</div>
+
+<div class="stp"><div class="sh">5 (2)　(1) を用いて、\(\displaystyle\sum_{n=1}^{\infty} \frac{1}{n^a}\)（\(a\)：実数）が収束する必要十分条件は \(a > 1\) であることを示せ。</div>
+<p>\(f(x) = \dfrac{1}{x^a}\) とします。</p>
+<p><b>\(a \le 0\) のとき</b>　\(\dfrac{1}{n^a} = n^{-a} \ge 1\) なので、\(\dfrac{1}{n^a}\) は 0 に収束しません。よって級数は発散します。ここでは「\(\displaystyle\sum a_n\) が収束するならば \(\displaystyle\lim_{n\to\infty} a_n = 0\)」という定理を使っています（\(a_n = A_n - A_{n-1} \to S - S = 0\) からすぐ分かります）。この対偶「\(a_n\) が 0 に収束しなければ \(\displaystyle\sum a_n\) は発散する」を当てはめました。</p>
+<p><b>\(a > 0\) のとき</b>　\(f(x) > 0\) で、</p>
+<div class="eq">\[ \frac{d}{dx} f(x) = -\frac{a}{x^{a+1}} < 0 \]</div>
+<p>なので、\([1, \infty)\) で単調減少です。よって (1) が使えます。</p>
+<ul>
+<li>\(a \ne 1\) のとき：\(\displaystyle F(t) = \left[\frac{x^{1-a}}{1-a}\right]_1^{t} = \frac{t^{1-a} - 1}{1 - a}\)
+  <ul>
+  <li>\(a > 1\) なら \(t^{1-a} \to 0\) なので、\(F(t) \to \dfrac{1}{a-1}\) と収束します。</li>
+  <li>\(0 < a < 1\) なら \(t^{1-a} \to \infty\) なので、\(F(t) \to \infty\) と発散します。</li>
+  </ul></li>
+<li>\(a = 1\) のとき：\(F(t) = \log t \to \infty\) と発散します。</li>
+</ul>
+<p>よって (1) より、\(\displaystyle\sum \frac{1}{n^a}\) が収束する必要十分条件は \(a > 1\) です。</p>
+</div>
+
+<div class="stp"><div class="sh">問　\(a_n = \dfrac{2}{n(n+1)(n+2)}\) のとき、\(\displaystyle\sum_{n=1}^{\infty} a_{\sigma(n)}\) を求めよ（\(\sigma\) は偶数と奇数の入れかえ）。</div>
+<p>任意の \(n\) で \(a_n > 0\) なので、\(\sum a_n\) は正項級数です。</p>
+<p>部分和は問1(1) より \(A_n = \dfrac{1}{2} - \dfrac{1}{(n+1)(n+2)}\) なので、\(n \to \infty\) のとき \(\dfrac{1}{2}\) に収束します。</p>
+<p>正項級数で収束するので、定理（(B1)(B2)）より、項をどのように並べかえても級数は収束し、和は元と同じ \(\dfrac{1}{2}\) になります。</p>
+<div class="ans eq">\[ \sum_{n=1}^{\infty} a_{\sigma(n)} = \frac{1}{2} \]</div>
+</div>
+
+<footer>個人用のまとめです。答えや説明に間違いがあるかもしれません。</footer>
+</main>
+
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+
+<style>mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.3rem 0}</style>
+<script>(function(){function fit(){document.querySelectorAll('mjx-container:not([display="true"])').forEach(function(m){m.classList.remove("wide");var s=m.firstElementChild,p=m.parentElement;if(s&&p&&p.clientWidth>0&&s.getBoundingClientRect().width>p.clientWidth)m.classList.add("wide");});}function go(){fit();addEventListener("resize",fit);document.addEventListener("toggle",fit,true);}if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(go);else if(document.readyState!=="loading")go();else addEventListener("DOMContentLoaded",go);})();</script>
+</body></html>

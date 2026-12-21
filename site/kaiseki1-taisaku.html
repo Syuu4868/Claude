@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解析学1 中間テスト対策</title>
+<meta name="claude:search" content="解析学1の中間テスト対策ページ。級数の収束判定、収束半径、マクローリン展開の要点まとめと、過去問全問の模範解答と解説を載せた学習ノート。数式はMathJaxで表示し、定義は青、解き方と答えは緑の枠で示す。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#f7f8f6; --paper:#ffffff; --fg:#1d2321; --muted:#5c6764; --rule:#d9dfdc;
+  --accent:#1f6f62; --def:#2f5f9e; --notebg:#eef4f2;
+  --display:"Zen Old Mincho","Hiragino Mincho ProN",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --notebg:#1f2a27; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --notebg:#1f2a27; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.85;padding:0 16px;overflow-x:clip}
+main{max-width:46rem;margin:0 auto;padding-block:2rem 4rem}
+header{border-bottom:2px solid var(--fg);padding-bottom:.8rem;margin-bottom:2rem}
+header .meta{color:var(--muted);font-size:.85rem;letter-spacing:.08em}
+h1{font-family:var(--display);font-size:1.9rem;margin:.2rem 0;text-wrap:balance}
+h2{font-family:var(--display);font-size:1.35rem;margin:2.6rem 0 1rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule);text-wrap:balance}
+h3{font-size:1rem;margin:1.6rem 0 .4rem;color:var(--accent);letter-spacing:.04em}
+p{margin:.5rem 0}
+a{color:var(--accent)}
+.toc{font-size:.92rem;margin:0 0 1.5rem}
+.toc ol{margin:.2rem 0}
+.box{background:var(--paper);border-left:4px solid var(--def);padding:.6rem 1rem;margin:.8rem 0;border-radius:2px}
+.box.proc{border-left-color:var(--accent)}
+.box.note{border-left-color:var(--muted);background:var(--notebg)}
+.box .lbl{font-weight:700;font-size:.85rem;color:var(--def);letter-spacing:.05em}
+.box.proc .lbl{color:var(--accent)} .box.note .lbl{color:var(--muted)}
+.eq{overflow-x:auto;overflow-y:hidden;padding:.2rem 0;min-width:0}
+ol,ul{padding-left:1.4rem} li{margin:.35rem 0}
+.ans{border:1.5px solid var(--accent);border-radius:4px;padding:.3rem .8rem;margin:.6rem 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.82rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.3rem;vertical-align:-1px;background:var(--c)}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.9rem}
+.stp{margin:1.2rem 0;padding:.2rem 0 .4rem 1rem;border-left:2px solid var(--rule)}
+.sh{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.pts{color:var(--muted);font-size:.85rem;font-weight:400}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+td,th{border-bottom:1px solid var(--rule);padding:.35rem .4rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:700;font-size:.85rem}
+.scroll{overflow-x:auto}
+.jp{text-align:center;margin:-.2rem 0 .6rem;font-size:.95rem}
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--rule);margin:0 0 1.5rem}
+.tabs a{flex:1;text-align:center;padding:.7rem .5rem;min-height:44px;text-decoration:none;font-weight:700;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs a[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+details.sol{margin:.6rem 0}
+details.sol>summary{display:inline-block;cursor:pointer;padding:.35rem 1rem;min-height:44px;line-height:1.9;border:1.5px solid var(--accent);border-radius:4px;color:var(--accent);font-weight:700;font-size:.92rem;list-style:none}
+details.sol>summary::-webkit-details-marker{display:none}
+details.sol[open]>summary{background:var(--accent);color:var(--paper)}
+details.sol>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+mjx-container{color:var(--fg)}
+</style></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>:root{--f-body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;--body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif}</style>
+<style>:root{--r-d:#2f5f9e;--r-db:#eef3fa;--r-t:#2e7d4f;--r-tb:#edf6f0;--r-p:#6b4fa0;--r-pb:#f3effa;--r-n:#b8650f;--r-nb:#fbf3e8;--r-e:#6b7280;--r-eb:#f2f3f4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}}
+:root[data-theme="dark"]{--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}
+.box{border-left-color:var(--r-d)!important;background:var(--r-db)!important}.box .lbl{color:var(--r-d)!important}.box.thm{border-left-color:var(--r-t)!important;background:var(--r-tb)!important}.box.thm .lbl{color:var(--r-t)!important}.box.proc{border-left-color:var(--r-p)!important;background:var(--r-pb)!important}.box.proc .lbl{color:var(--r-p)!important}.box.note{border-left-color:var(--r-n)!important;background:var(--r-nb)!important}.box.note .lbl{color:var(--r-n)!important}.legend span[style*="--r-"]::before{background:var(--c)}</style>
+<main>
+<nav style="font-size:1.25em;font-weight:700;margin:0 0 16px"><a href="index.html" style="text-decoration:none">ホームページへ</a></nav>
+<header>
+  <div class="meta">解析学1　中間テスト対策　範囲：教科書 p.141〜158（6.1 級数・6.2 整級数）</div>
+  <h1>中間テスト対策</h1>
+  <div class="legend"><span style="--c:var(--r-d)">定義</span><span style="--c:var(--r-t)">定理・命題</span><span style="--c:var(--r-p)">手順</span><span style="--c:var(--r-n)">注意・解説</span></div>
+</header>
+
+<div class="tabs" role="tablist">
+<a href="#matome" id="t-matome" role="tab" aria-selected="true">まとめ・過去問</a>
+<a href="#ensyu" id="t-ensyu" role="tab" aria-selected="false">演習問題</a>
+</div>
+<section id="matome">
+<nav class="toc"><b>目次</b>
+<ol>
+<li><a href="#sum">要点まとめ</a>
+  <ol>
+  <li><a href="#s-def">上に有界・ε論法の定義</a></li>
+  <li><a href="#s-series">級数の収束と判定法</a></li>
+  <li><a href="#s-radius">収束半径</a></li>
+  <li><a href="#s-expand">2項係数とマクローリン展開の表</a></li>
+  <li><a href="#s-limit">よく使う極限</a></li>
+  </ol></li>
+<li><a href="#q1">過去問 問題1（定義・2項係数・テイラー展開）</a></li>
+<li><a href="#q2">過去問 問題2（ダランベール・コーシーの判定法）</a></li>
+<li><a href="#q3">過去問 問題3（収束半径）</a></li>
+<li><a href="#q4">過去問 問題4（マクローリン展開）</a></li>
+<li><a href="#q5">過去問 問題5（分数式の展開の係数）</a></li>
+<li><a href="#q6">過去問 問題6・問題7（収束・発散の証明）</a></li>
+<li><a href="#check">試験直前チェックリスト</a></li>
+</ol></nav>
+
+<!-- ================= 要点まとめ ================= -->
+<h2 id="sum">要点まとめ</h2>
+
+<h3 id="s-def">上に有界・ε論法の定義</h3>
+<div class="box"><div class="lbl">上に有界（\(A \subset \mathbb{R},\ A \neq \emptyset\)）</div>
+<div class="eq">\[ \exists M \in \mathbb{R}\ \ \text{s.t.}\ \ \forall x \in A,\ \ x \le M \]</div>
+<p class="jp">（ある実数 \(M\) が存在して、\(A\) のすべての要素 \(x\) について \(x \le M\) が成り立つ）</p>
+<p>下に有界は不等号を \(x \ge M\) にするだけです。上にも下にも有界なら「有界」。</p></div>
+<div class="box"><div class="lbl">数列の収束（ε論法）　\(\displaystyle\lim_{n\to\infty} a_n = \alpha\)</div>
+<div class="eq">\[ \forall \varepsilon > 0,\ \exists N \in \mathbb{N}\ \ \text{s.t.}\ \ \forall n \in \mathbb{N},\ \ n \ge N \Rightarrow |a_n - \alpha| < \varepsilon \]</div>
+<p class="jp">（どんな正の数 \(\varepsilon\) に対しても、ある自然数 \(N\) が存在して、\(N\) 以上のすべての自然数 \(n\) について \(|a_n - \alpha| < \varepsilon\) が成り立つ）</p>
+<p>順番は「\(\forall \varepsilon\) → \(\exists N\) → \(\forall n\)」。\(N\) は \(\varepsilon\) ごとに決まってよい、というのが大事です。</p></div>
+
+<h3 id="s-series">級数の収束と判定法</h3>
+<div class="box"><div class="lbl">級数の収束と和</div>
+<p>部分和 \(A_n = \displaystyle\sum_{k=1}^{n} a_k\) が \(n\to\infty\) で極限をもつとき級数 \(\displaystyle\sum_{n=1}^{\infty} a_n\) は収束するといい、その極限を和といいます。</p>
+<p>\(\displaystyle\sum a_n\) が収束 \(\Rightarrow\) \(\displaystyle\lim_{n\to\infty} a_n = 0\)。対偶で「\(a_n \not\to 0\) なら発散」が使えます（逆は成り立たない。例：\(\sum \frac{1}{n}\) は発散）。</p></div>
+<div class="box"><div class="lbl">基準になる級数</div>
+<p>等比級数 \(\displaystyle\sum_{n=0}^{\infty} r^n\) は \(|r|<1\) で収束（和 \(\frac{1}{1-r}\)）、\(|r| \ge 1\) で発散。</p>
+<p>\(\displaystyle\sum_{n=1}^{\infty} \frac{1}{n^p}\) は \(p > 1\) で収束、\(p \le 1\) で発散。</p></div>
+<div class="box thm"><div class="lbl">正項級数の比較判定法（\(0 \le a_n \le b_n\)）</div>
+<p>\(\sum b_n\) が収束 \(\Rightarrow\) \(\sum a_n\) も収束。　\(\sum a_n\) が発散 \(\Rightarrow\) \(\sum b_n\) も発散。</p></div>
+<div class="box thm"><div class="lbl">ダランベールの判定法（正項級数）</div>
+<div class="eq">\[ L = \lim_{n\to\infty} \frac{a_{n+1}}{a_n} \quad\text{が}\ L<1 \text{ なら収束},\ \ L>1 \text{ なら発散} \]</div></div>
+<div class="box thm"><div class="lbl">コーシーの判定法（正項級数）</div>
+<div class="eq">\[ L = \lim_{n\to\infty} \sqrt[n]{a_n} \quad\text{が}\ L<1 \text{ なら収束},\ \ L>1 \text{ なら発散} \]</div>
+<p>どちらも \(L = 1\) のときは判定できません（別の方法を使う）。</p></div>
+<div class="box thm"><div class="lbl">交代級数（ライプニッツの定理）と絶対収束</div>
+<p>\(b_n > 0\)、\(b_n\) が単調減少、\(\displaystyle\lim_{n\to\infty} b_n = 0\) なら \(\displaystyle\sum (-1)^{n+1} b_n\) は収束します。</p>
+<p>\(\sum |a_n|\) が収束するとき \(\sum a_n\) は絶対収束といい、絶対収束なら収束します。収束するが絶対収束しないものを条件収束といいます。</p></div>
+<div class="box proc"><div class="lbl">判定法の選び方</div>
+<ul>
+<li>\(n\) 乗（\((\cdots)^n\)、\((\cdots)^{n^2}\)）が入っている → コーシー</li>
+<li>階乗 \(n!\)、\(a^n\)、\(\sin\frac{\pi}{4^n}\) のように \(n\) と \(n+1\) の比が簡単になる → ダランベール</li>
+<li>\((-1)^n\) がついている → ライプニッツ（交代級数）＋絶対収束するかも調べる</li>
+<li>根号の差 \(\sqrt{n+1}-\sqrt{n}\)、分数式 → 有理化・評価して \(\sum \frac{1}{n^p}\) と比較</li>
+</ul></div>
+
+<h3 id="s-radius">収束半径</h3>
+<div class="box"><div class="lbl">収束半径 \(r\)（整級数 \(\sum a_n x^n\)）</div>
+<p>\(|x| < r\) で絶対収束、\(|x| > r\) で発散するような \(r\) のこと。次のどちらかで求めます（極限が存在するとき）。</p>
+<div class="eq">\[ r = \lim_{n\to\infty} \left| \frac{a_n}{a_{n+1}} \right| \qquad\text{または}\qquad r = \frac{1}{\displaystyle\lim_{n\to\infty} \sqrt[n]{|a_n|}} \]</div>
+<p>\(\lim \sqrt[n]{|a_n|} = 0\) なら \(r = \infty\)、\(= \infty\) なら \(r = 0\)。</p></div>
+<div class="box note"><div class="lbl">注　\(x^{2n}\) の形のとき</div>
+<p>\(\sum a_n x^{2n}\) は \(t = x^2\) とおいて \(\sum a_n t^n\) の収束半径 \(R\) を求め、\(|x^2| < R\) から \(r = \sqrt{R}\) とします。公式に \(a_n\) をそのまま入れると間違えます。</p></div>
+<div class="box thm"><div class="lbl">項別微分・項別積分（\(|x| < r\)）</div>
+<div class="eq">\[ \frac{d}{dx}\sum_{n=0}^{\infty} a_n x^n = \sum_{n=1}^{\infty} n a_n x^{n-1}, \qquad \int_0^x \sum_{n=0}^{\infty} a_n t^n\,dt = \sum_{n=0}^{\infty} \frac{a_n}{n+1} x^{n+1} \]</div>
+<p>収束半径は変わりません。</p></div>
+
+<h3 id="s-expand">2項係数とマクローリン展開の表</h3>
+<div class="box"><div class="lbl">一般の2項係数（\(\alpha \in \mathbb{R}\)）</div>
+<div class="eq">\[ \binom{\alpha}{n} = \frac{\alpha(\alpha-1)(\alpha-2)\cdots(\alpha-n+1)}{n!}, \qquad \binom{\alpha}{0} = 1 \]</div>
+<p>分子は \(\alpha\) から1ずつ減らして \(n\) 個かけます。</p></div>
+<div class="box"><div class="lbl">テイラー展開・マクローリン展開</div>
+<div class="eq">\[ f(x) = \sum_{n=0}^{\infty} \frac{f^{(n)}(a)}{n!}(x-a)^n \quad (x = a \text{ でのテイラー展開}),\qquad a = 0 \text{ がマクローリン展開} \]</div>
+<p>逆に、展開 \(f(x) = \sum c_n x^n\) が分かれば \(f^{(n)}(0) = n!\,c_n\) です。</p></div>
+<div class="scroll"><table>
+<thead><tr><th>関数</th><th>マクローリン展開</th><th>範囲</th></tr></thead>
+<tbody>
+<tr><td>\(\dfrac{1}{1-x}\)</td><td>\(\displaystyle\sum_{n=0}^{\infty} x^n\)</td><td>\(|x|<1\)</td></tr>
+<tr><td>\(e^x\)</td><td>\(\displaystyle\sum_{n=0}^{\infty} \frac{x^n}{n!}\)</td><td>\(x \in \mathbb{R}\)</td></tr>
+<tr><td>\(\sin x\)</td><td>\(\displaystyle\sum_{n=0}^{\infty} \frac{(-1)^n}{(2n+1)!}x^{2n+1}\)</td><td>\(x \in \mathbb{R}\)</td></tr>
+<tr><td>\(\cos x\)</td><td>\(\displaystyle\sum_{n=0}^{\infty} \frac{(-1)^n}{(2n)!}x^{2n}\)</td><td>\(x \in \mathbb{R}\)</td></tr>
+<tr><td>\(\log(1+x)\)</td><td>\(\displaystyle\sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n}x^{n}\)</td><td>\(-1 &lt; x\le 1\)</td></tr>
+<tr><td>\(\mathrm{Tan}^{-1}x\)</td><td>\(\displaystyle\sum_{n=0}^{\infty} \frac{(-1)^n}{2n+1}x^{2n+1}\)</td><td>\(|x|\le 1\)</td></tr>
+<tr><td>\((1+x)^{\alpha}\)</td><td>\(\displaystyle\sum_{n=0}^{\infty} \binom{\alpha}{n}x^{n}\)</td><td>\(|x|<1\)</td></tr>
+<tr><td>\(\sqrt{1+x}\)</td><td>\(\displaystyle 1+\frac{x}{2}+\sum_{n=2}^{\infty} (-1)^{n-1}\frac{(2n-3)!!}{(2n)!!}x^{n}\)</td><td>\(|x|<1\)</td></tr>
+</tbody></table></div>
+<p>\(\mathrm{Tan}^{-1}x\) は \(\dfrac{1}{1+x^2} = \sum (-1)^n x^{2n}\) を項別積分、\(\log(1+x)\) は \(\dfrac{1}{1+x}\) を項別積分して出せます。</p>
+
+<h3 id="s-limit">よく使う極限</h3>
+<div class="eq">\[ \lim_{n\to\infty}\Bigl(1+\frac{a}{n}\Bigr)^n = e^a,\qquad \lim_{n\to\infty}\sqrt[n]{n} = 1,\qquad \lim_{n\to\infty}\frac{\log n}{n} = 0,\qquad \lim_{t\to 0}\frac{\sin t}{t} = 1 \]</div>
+
+<!-- ================= 問題1 ================= -->
+<h2 id="q1">過去問 問題1 <span class="pts">（2点×4）</span></h2>
+
+<div class="stp"><div class="sh">(1)</div>
+<p>\(A \subset \mathbb{R}\) かつ \(A \neq \emptyset\) とする。\(A\) が上に有界であることの定義を \(\forall,\ \exists\) を用いて数式で記せ。</p>
+<div class="ans eq">\[ \exists M \in \mathbb{R}\ \ \text{s.t.}\ \ \forall x \in A,\ \ x \le M \]</div>
+<p class="jp">（ある実数 \(M\) が存在して、\(A\) のすべての要素 \(x\) について \(x \le M\) が成り立つ）</p>
+</div>
+
+<div class="stp"><div class="sh">(2)</div>
+<p>\(\{a_n\}_{n=1}^{\infty}\) が実数 \(\alpha\) に収束することの ε 論法による定義を記せ。</p>
+<div class="ans eq">\[ \forall \varepsilon > 0,\ \exists N \in \mathbb{N}\ \ \text{s.t.}\ \ \forall n \in \mathbb{N},\ \ n \ge N \Rightarrow |a_n - \alpha| < \varepsilon \]</div>
+<p class="jp">（どんな正の数 \(\varepsilon\) に対しても、ある自然数 \(N\) が存在して、\(N\) 以上のすべての自然数 \(n\) について \(|a_n - \alpha| < \varepsilon\) が成り立つ）</p>
+</div>
+
+<div class="stp"><div class="sh">(3)</div>
+<p>2項係数 \(\dbinom{3/2}{3}\) の値を求めよ。</p>
+<div class="eq">\[ \binom{3/2}{3} = \frac{\frac{3}{2}\cdot\frac{1}{2}\cdot\left(-\frac{1}{2}\right)}{3!} = \frac{-\frac{3}{8}}{6} \]</div>
+<div class="ans eq">\[ \binom{3/2}{3} = -\frac{1}{16} \]</div>
+</div>
+
+<div class="stp"><div class="sh">(4)</div>
+<p>\(f(x) = \dfrac{1}{x}\) の \(x = 1\) におけるテイラー展開を求めよ。</p>
+<p>\(x = 1 + (x-1)\) と見て、等比級数の公式で \(x\) を \(-(x-1)\) に置きかえます。</p>
+<div class="eq">\[ \frac{1}{x} = \frac{1}{1-\{-(x-1)\}} = \sum_{n=0}^{\infty} \{-(x-1)\}^n \]</div>
+<div class="ans eq">\[ \frac{1}{x} = \sum_{n=0}^{\infty} (-1)^n (x-1)^n = 1-(x-1)+(x-1)^2-(x-1)^3+\cdots \quad (|x-1|<1) \]</div>
+<div class="box note"><div class="lbl">書き込みについて</div><p>書いてあった \(1-(x-1)+(x-1)^2-\cdots\) で正解です。\(\Sigma\) の形でも書けるようにしておくと安心です。</p></div>
+<div class="box proc"><div class="lbl">解き方のポイント　テイラー展開（\(x=a\)）</div><ol>
+<li>\(x-a\) をひとかたまりと見て、\(x\) を \(a+(x-a)\) に書きかえる（例：\(\frac{1}{x}=\frac{1}{1+(x-1)}\)）。</li>
+<li>展開表の形（\(\frac{1}{1-r}\)、\(\log(1+r)\)、\((1+r)^{\alpha}\) など）に合わせ、\(r\) に \(-(x-a)\) などを入れる。</li>
+<li>\(\Sigma\) の形と、最初の数項を書く。範囲（\(|x-a|<1\) など）も添える。</li>
+</ol><p>微分して \(\frac{f^{(n)}(a)}{n!}\) を求めても同じ答えになる（整級数の表し方は1通りだけ）。\(n\) 回微分が出しにくいときは、上の手順のほうが速い。</p></div>
+</div>
+
+<!-- ================= 問題2 ================= -->
+<h2 id="q2">過去問 問題2 <span class="pts">（3点×4）</span></h2>
+<p>正項級数 \(\sum a_n\) の収束・発散を、ダランベールまたはコーシーの判定法で判定せよ（極限も記す）。</p>
+
+<div class="stp"><div class="sh">(1)　\(\displaystyle\sum_{n=1}^{\infty}\left(\frac{\log n}{n}\right)^n\)　→ コーシー</div>
+<div class="eq">\[ L = \lim_{n\to\infty}\sqrt[n]{\left(\frac{\log n}{n}\right)^n} = \lim_{n\to\infty}\frac{\log n}{n} = 0 \]</div>
+<p>（\(\frac{\log n}{n} \to 0\) はロピタルの定理で \(\lim_{x\to\infty}\frac{1/x}{1} = 0\) から。）</p>
+<div class="ans">\(L = 0 < 1\) より<b>収束</b>。</div>
+</div>
+
+<div class="stp"><div class="sh">(2)　\(\displaystyle\sum_{n=1}^{\infty}\frac{(n!)^3}{(3n)!}\)　→ ダランベール</div>
+<div class="eq">\[ \frac{a_{n+1}}{a_n} = \frac{\{(n+1)!\}^3}{(3n+3)!}\cdot\frac{(3n)!}{(n!)^3} = \frac{(n+1)^3}{(3n+1)(3n+2)(3n+3)} \]</div>
+<div class="eq">\[ L = \lim_{n\to\infty}\frac{\left(1+\frac{1}{n}\right)^3}{\left(3+\frac{1}{n}\right)\left(3+\frac{2}{n}\right)\left(3+\frac{3}{n}\right)} = \frac{1}{27} \]</div>
+<div class="ans">\(L = \dfrac{1}{27} < 1\) より<b>収束</b>。</div>
+<div class="box note"><div class="lbl">ポイント</div><p>\((3n+3)! = (3n+3)(3n+2)(3n+1)\cdot(3n)!\) と分けるのがコツです。</p></div>
+</div>
+
+<div class="stp"><div class="sh">(3)　\(\displaystyle\sum_{n=1}^{\infty}\left(\frac{n}{n+2}\right)^{n^2}e^{3n}\)　→ コーシー</div>
+<p>\(n^2\) 乗や \(3n\) 乗があるので、\(n\) 乗根をとるコーシーの判定法を使います。</p>
+<p><b>手順1</b>　\(n\) 乗根は「\(\frac{1}{n}\) 乗」なので、それぞれの指数を \(n\) で割ります（指数法則 \((b^p)^q = b^{pq}\)）。</p>
+<div class="eq">\[ \left\{\left(\frac{n}{n+2}\right)^{n^2}\right\}^{\frac{1}{n}} = \left(\frac{n}{n+2}\right)^{\frac{n^2}{n}} = \left(\frac{n}{n+2}\right)^{n},\qquad \left(e^{3n}\right)^{\frac{1}{n}} = e^{\frac{3n}{n}} = e^{3} \]</div>
+<div class="eq">\[ \sqrt[n]{a_n} = \left(\frac{n}{n+2}\right)^{n}e^{3} \]</div>
+<p><b>手順2</b>　かっこの中の分母と分子を \(n\) で割ります。</p>
+<div class="eq">\[ \frac{n}{n+2} = \frac{1}{1+\frac{2}{n}} \quad\text{なので}\quad \left(\frac{n}{n+2}\right)^{n} = \frac{1}{\left(1+\frac{2}{n}\right)^{n}} \]</div>
+<p><b>手順3</b>　\(\left(1+\frac{2}{n}\right)^{n}\) の極限を求めます。\(m = \frac{n}{2}\) とおくと \(\frac{2}{n} = \frac{1}{m}\)、\(n = 2m\) で、\(n \to \infty\) のとき \(m \to \infty\) です。</p>
+<div class="eq">\[ \left(1+\frac{2}{n}\right)^{n} = \left(1+\frac{1}{m}\right)^{2m} = \left\{\left(1+\frac{1}{m}\right)^{m}\right\}^{2} \longrightarrow e^{2} \]</div>
+<p>（公式 \(\left(1+\frac{a}{n}\right)^n \to e^a\) を覚えていれば、すぐ \(e^2\) と書けます。）</p>
+<p><b>手順4</b>　まとめて極限をとります。</p>
+<div class="eq">\[ L = \lim_{n\to\infty}\frac{e^3}{\left(1+\frac{2}{n}\right)^{n}} = \frac{e^3}{e^2} = e \]</div>
+<div class="ans">\(L = e \fallingdotseq 2.718 > 1\) より<b>発散</b>。</div>
+<div class="box note"><div class="lbl">書き込みについて</div><p>「\(e^3<1\) より収束」と書いてありましたが、\(\left(\frac{n}{n+2}\right)^n\) が \(0\) ではなく \(e^{-2}\) に近づくのが落とし穴です。\(\frac{n}{n+2} = \frac{1}{1+\frac{2}{n}}\) と直して \(\left(1+\frac{a}{n}\right)^n \to e^a\) を使います。</p></div>
+</div>
+
+<div class="stp"><div class="sh">(4)　\(\displaystyle\sum_{n=1}^{\infty} n\sin\frac{\pi}{4^n}\)　→ ダランベール</div>
+<div class="eq">\[ \frac{a_{n+1}}{a_n} = \frac{n+1}{n}\cdot\frac{\sin\frac{\pi}{4^{n+1}}}{\sin\frac{\pi}{4^n}} = \frac{n+1}{n}\cdot\frac{\sin\frac{\pi}{4^{n+1}}}{\frac{\pi}{4^{n+1}}}\cdot\frac{\frac{\pi}{4^n}}{\sin\frac{\pi}{4^n}}\cdot\frac{1}{4} \]</div>
+<p><b>なぜ \(\lim_{t\to 0}\frac{\sin t}{t} = 1\) が使えるか</b>　\(t = \dfrac{\pi}{4^n}\) とおくと、\(n \to \infty\) で \(4^n \to \infty\) なので \(t = \dfrac{\pi}{4^n} \to 0\) です（分母がどんどん大きくなる）。\(\dfrac{\pi}{4^{n+1}}\) も同じく \(0\) に近づきます。だから</p>
+<div class="eq">\[ \frac{\sin\frac{\pi}{4^{n+1}}}{\frac{\pi}{4^{n+1}}} \to 1,\qquad \frac{\frac{\pi}{4^n}}{\sin\frac{\pi}{4^n}} \to 1,\qquad \frac{n+1}{n} = 1+\frac{1}{n} \to 1 \]</div>
+<p>最後の \(\frac{1}{4}\) は、\(\dfrac{\pi}{4^{n+1}}\div\dfrac{\pi}{4^{n}} = \dfrac{4^n}{4^{n+1}} = \dfrac{1}{4}\) から出てきます。</p>
+<div class="eq">\[ L = 1\cdot 1\cdot 1\cdot\frac{1}{4} = \frac{1}{4} \quad\Bigl(\lim_{t\to 0}\frac{\sin t}{t} = 1\Bigr) \]</div>
+<div class="ans">\(L = \dfrac{1}{4} < 1\) より<b>収束</b>。</div>
+</div>
+
+<!-- ================= 問題3 ================= -->
+<h2 id="q3">過去問 問題3 <span class="pts">（3点×4）</span></h2>
+<p>整級数の収束半径 \(r\) を求めよ。</p>
+
+<div class="stp"><div class="sh">(1)　\(\displaystyle\sum_{n=0}^{\infty} 2^n x^n\)</div>
+<div class="eq">\[ r = \lim_{n\to\infty}\left|\frac{2^n}{2^{n+1}}\right| = \frac{1}{2} \]</div>
+<div class="ans">\(r = \dfrac{1}{2}\)</div>
+<div class="box note"><div class="lbl">書き込みについて</div><p>\(\frac{1}{2}\) で正解です。</p></div>
+</div>
+
+<div class="stp"><div class="sh">(2)　\(\displaystyle\sum_{n=0}^{\infty} e^{-n^2} x^n\)</div>
+<div class="eq">\[ \lim_{n\to\infty}\sqrt[n]{e^{-n^2}} = \lim_{n\to\infty}e^{-n} = 0 \quad\Rightarrow\quad r = \infty \]</div>
+<div class="ans">\(r = \infty\)</div>
+<div class="box note"><div class="lbl">書き込みについて</div><p>\(\infty\) で正解です（「おかしい」とメモがありましたが合っています）。\(\lim\sqrt[n]{|a_n|} = 0\) なら \(r = \infty\) です。</p></div>
+</div>
+
+<div class="stp"><div class="sh">(3)　\(\displaystyle\sum_{n=0}^{\infty} \frac{x^n}{5^n+n^5}\)</div>
+<div class="eq">\[ \left|\frac{a_n}{a_{n+1}}\right| = \frac{5^{n+1}+(n+1)^5}{5^n+n^5} = \frac{5+\frac{(n+1)^5}{5^n}}{1+\frac{n^5}{5^n}} \longrightarrow \frac{5+0}{1+0} = 5 \]</div>
+<p>（\(\frac{n^5}{5^n} \to 0\)：指数関数は多項式より速く大きくなります。）</p>
+<div class="ans">\(r = 5\)</div>
+</div>
+
+<div class="stp"><div class="sh">(4)　\(\displaystyle\sum_{n=0}^{\infty} \frac{n^n}{n!} x^{2n}\)</div>
+<p>\(t = x^2\) とおき、\(b_n = \dfrac{n^n}{n!}\) として \(\sum b_n t^n\) の収束半径 \(R\) を求めます。</p>
+<div class="eq">\[ \frac{b_n}{b_{n+1}} = \frac{n^n}{n!}\cdot\frac{(n+1)!}{(n+1)^{n+1}} = \frac{n^n}{(n+1)^n} = \frac{1}{\left(1+\frac{1}{n}\right)^n} \longrightarrow \frac{1}{e} \]</div>
+<p>よって \(R = \dfrac{1}{e}\)。\(|x^2| < \dfrac{1}{e}\) すなわち \(|x| < \dfrac{1}{\sqrt{e}}\)。</p>
+<div class="ans">\(r = \dfrac{1}{\sqrt{e}}\)</div>
+</div>
+
+<!-- ================= 問題4 ================= -->
+<h2 id="q4">過去問 問題4 <span class="pts">（3点×4）</span></h2>
+
+<div class="stp"><div class="sh">(1)　\(f(x) = \mathrm{Tan}^{-1}x\) のマクローリン展開</div>
+<div class="eq">\[ f'(x) = \frac{1}{1+x^2} = \sum_{n=0}^{\infty}(-x^2)^n = \sum_{n=0}^{\infty}(-1)^n x^{2n} \quad (|x|<1) \]</div>
+<p>\(f(0) = 0\) なので \(0\) から \(x\) まで項別積分します。</p>
+<div class="ans eq">\[ f(x) = \sum_{n=0}^{\infty}\frac{(-1)^n}{2n+1}x^{2n+1} = x-\frac{x^3}{3}+\frac{x^5}{5}-\frac{x^7}{7}+\cdots \]</div>
+<div class="box note"><div class="lbl">書き込みについて</div><p>書いてあった \(1-x^2+x^4-x^6+\cdots\) は \(f'(x) = \frac{1}{1+x^2}\) の展開です。ここから項別積分するところまでで完成です。</p></div>
+</div>
+
+<div class="stp"><div class="sh">(2)　\(f(x) = \sqrt{3+x}\) のマクローリン展開</div>
+<p>\(\sqrt{3}\) をくくり出して \((1+u)^{\frac{1}{2}}\) の形（\(u = \frac{x}{3}\)）にします。</p>
+<div class="eq">\[ \sqrt{3+x} = \sqrt{3}\left(1+\frac{x}{3}\right)^{\frac{1}{2}} = \sqrt{3}\sum_{n=0}^{\infty}\binom{1/2}{n}\left(\frac{x}{3}\right)^n \]</div>
+<p>\(\dbinom{1/2}{n} = (-1)^{n-1}\dfrac{(2n-3)!!}{(2n)!!}\ (n \ge 2)\) を使うと</p>
+<div class="ans eq">\[ \sqrt{3+x} = \sqrt{3}\left\{1+\frac{x}{6}+\sum_{n=2}^{\infty}(-1)^{n-1}\frac{(2n-3)!!}{(2n)!!}\cdot\frac{x^n}{3^n}\right\} = \sqrt{3}+\frac{\sqrt{3}}{6}x-\frac{\sqrt{3}}{72}x^2+\cdots \]</div>
+<p>（\(|x| < 3\)。\(\binom{1/2}{n}\) のままの形 \(\sqrt{3}\sum\binom{1/2}{n}\frac{x^n}{3^n}\) でも正解です。）</p>
+</div>
+
+<div class="stp"><div class="sh">(3)　\(f(x) = \displaystyle\int_0^x \cos(t^2)\,dt\) のマクローリン展開</div>
+<div class="eq">\[ \cos(t^2) = \sum_{n=0}^{\infty}\frac{(-1)^n}{(2n)!}(t^2)^{2n} = \sum_{n=0}^{\infty}\frac{(-1)^n}{(2n)!}t^{4n} \quad (t \in \mathbb{R}) \]</div>
+<p>これを \(0\) から \(x\) まで項別積分します。</p>
+<div class="ans eq">\[ f(x) = \sum_{n=0}^{\infty}\frac{(-1)^n}{(4n+1)\,(2n)!}x^{4n+1} = x-\frac{x^5}{10}+\frac{x^9}{216}-\cdots \]</div>
+</div>
+
+<div class="stp"><div class="sh">(4)　\(f(x) = \log(2+x^2)\) のとき \(f^{(8)}(0)\)</div>
+<div class="eq">\[ \log(2+x^2) = \log 2+\log\left(1+\frac{x^2}{2}\right) = \log 2+\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n}\left(\frac{x^2}{2}\right)^n = \log 2+\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n\,2^n}x^{2n} \]</div>
+<p>\(x^8\) の係数は \(n = 4\) の項で \(\dfrac{(-1)^3}{4\cdot 2^4} = -\dfrac{1}{64}\)。\(f^{(8)}(0) = 8!\times(x^8\text{ の係数})\) より</p>
+<div class="ans eq">\[ f^{(8)}(0) = 40320\times\left(-\frac{1}{64}\right) = -630 \]</div>
+<div class="box note"><div class="lbl">ポイント</div><p>8回微分を直接計算するのは無理なので、「展開してから係数 \(\times n!\)」が定番です。</p></div>
+</div>
+
+<!-- ================= 問題5 ================= -->
+<h2 id="q5">過去問 問題5 <span class="pts">（3点×2）</span></h2>
+
+<div class="stp"><div class="sh">(1)　\(\dfrac{1}{1-2x}\) を含む分数式の展開</div>
+<div class="box note"><div class="lbl">注</div><p>写真では問題文が隠れていて読めなかったので、この形の問題の解き方を例題で示します。</p></div>
+<p><b>基本：</b>等比級数の公式で \(x\) を \(2x\) に置きかえると</p>
+<div class="eq">\[ \frac{1}{1-2x} = \sum_{n=0}^{\infty}2^n x^n \quad \left(|x|<\frac{1}{2}\right) \qquad\Rightarrow\qquad a_n = 2^n \]</div>
+<p><b>例題：</b>\(\dfrac{1}{(1-2x)(1+x)} = \displaystyle\sum_{n=0}^{\infty}a_n x^n\) のとき \(a_n\) を求めよ。</p>
+<p>部分分数分解：\(\dfrac{1}{(1-2x)(1+x)} = \dfrac{A}{1-2x}+\dfrac{B}{1+x}\) とおくと \(A(1+x)+B(1-2x) = 1\)。\(x = -1\) で \(B = \frac{1}{3}\)、\(x = \frac{1}{2}\) で \(A = \frac{2}{3}\)。</p>
+<div class="eq">\[ \frac{1}{(1-2x)(1+x)} = \frac{2}{3}\sum_{n=0}^{\infty}2^n x^n+\frac{1}{3}\sum_{n=0}^{\infty}(-1)^n x^n \]</div>
+<div class="ans eq">\[ a_n = \frac{2^{n+1}+(-1)^n}{3} \]</div>
+<div class="box proc"><div class="lbl">手順</div>
+<ol><li>分母を因数分解して部分分数に分ける</li><li>それぞれを等比級数 \(\frac{1}{1-cx} = \sum c^n x^n\) にする</li><li>\(x^n\) の係数をまとめる</li><li>分母が2乗なら、2乗する前の式を展開して項別微分する（次の(2)）</li></ol></div>
+</div>
+
+<div class="stp"><div class="sh">(2)　\(\dfrac{1+3x}{(1-2x-3x^2)^2}\ \left(|x|<\frac{1}{3}\right)\) のマクローリン展開を \(\displaystyle\sum_{n=1}^{\infty}a_n x^{n-1}\) と表すとき \(a_n\)</div>
+<p><b>気づくこと：</b>分子は分母の中身の微分に近いです。</p>
+<div class="eq">\[ \frac{d}{dx}\left(\frac{1}{1-2x-3x^2}\right) = \frac{2+6x}{(1-2x-3x^2)^2} = \frac{2(1+3x)}{(1-2x-3x^2)^2} \]</div>
+<p>よって \(g(x) = \dfrac{1}{1-2x-3x^2}\) とおくと、求める式は \(\dfrac{1}{2}g'(x)\) です。</p>
+<p>\(1-2x-3x^2 = (1-3x)(1+x)\) なので部分分数分解すると（\(x = -1\)、\(x = \frac{1}{3}\) を代入）</p>
+<div class="eq">\[ g(x) = \frac{3/4}{1-3x}+\frac{1/4}{1+x} = \sum_{n=0}^{\infty}\frac{3^{n+1}+(-1)^n}{4}x^n \]</div>
+<p>項別微分して \(\frac{1}{2}\) 倍します。</p>
+<div class="eq">\[ \frac{1}{2}g'(x) = \sum_{n=1}^{\infty}\frac{n\{3^{n+1}+(-1)^n\}}{8}x^{n-1} \]</div>
+<div class="ans eq">\[ a_n = \frac{n\{3^{n+1}+(-1)^n\}}{8} \]</div>
+<p>確かめ：\(a_1 = \frac{9-1}{8} = 1\)（\(x = 0\) を代入した値 \(1\) と一致）、\(a_2 = \frac{2\cdot 28}{8} = 7\)（\((1+3x)(1+4x+\cdots) = 1+7x+\cdots\) と一致）。</p>
+</div>
+
+<!-- ================= 問題6・7 ================= -->
+<h2 id="q6">過去問 問題6・問題7 <span class="pts">（4点×2）</span></h2>
+
+<div class="stp"><div class="sh">問題6</div>
+<p>\(\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{\log(n+1)}\) の収束・発散を調べて、その証明を記せ。</p>
+<p><b>証明）</b>　\(b_n = \dfrac{1}{\log(n+1)}\) とおく。\(n \ge 1\) で \(\log(n+1) \ge \log 2 > 0\) より \(b_n > 0\)。</p>
+<div class="eq">\[ \log(n+1) < \log(n+2) \ \text{より}\quad b_n > b_{n+1} \qquad \cdots ① \]</div>
+<div class="eq">\[ \lim_{n\to\infty}\log(n+1) = \infty \ \text{より}\quad \lim_{n\to\infty}b_n = 0 \qquad \cdots ② \]</div>
+<p>①②より、ライプニッツの定理（交代級数）から \(\displaystyle\sum_{n=1}^{\infty}(-1)^{n+1}b_n\) は<b>収束する</b>。</p>
+<p>なお、\(\log(n+1) < n+1\) より \(b_n > \dfrac{1}{n+1}\) で、\(\displaystyle\sum\frac{1}{n+1}\) は発散するから \(\sum b_n\) も発散する。よって絶対収束はせず、<b>条件収束</b>である。　\(\square\)</p>
+<div class="box note"><div class="lbl">注</div><p>聞かれているのは「収束・発散」なので、収束を示せば点はもらえるはずです。条件収束の一文は余裕があれば書く程度で大丈夫です。</p></div>
+</div>
+
+<div class="stp"><div class="sh">問題7</div>
+<p>\(\displaystyle\sum_{n=1}^{\infty}\frac{\sqrt{n+1}-\sqrt{n}}{n\sqrt{n}}\) の収束・発散を調べて、その証明を記せ。</p>
+<p><b>証明）</b>　\(a_n = \dfrac{\sqrt{n+1}-\sqrt{n}}{n\sqrt{n}}\) とおく。分子を有理化すると</p>
+<div class="eq">\[ \sqrt{n+1}-\sqrt{n} = \frac{1}{\sqrt{n+1}+\sqrt{n}} \qquad \cdots ① \]</div>
+<p>\(\sqrt{n+1}+\sqrt{n} > 2\sqrt{n}\) なので、①より</p>
+<div class="eq">\[ 0 < a_n = \frac{1}{n\sqrt{n}\,(\sqrt{n+1}+\sqrt{n})} < \frac{1}{n\sqrt{n}\cdot 2\sqrt{n}} = \frac{1}{2n^2} \qquad \cdots ② \]</div>
+<p>\(\displaystyle\sum_{n=1}^{\infty}\frac{1}{n^2}\) は収束する（\(p = 2 > 1\)）。②と比較判定法より \(\displaystyle\sum_{n=1}^{\infty}a_n\) は<b>収束する</b>。　\(\square\)</p>
+<div class="box note"><div class="lbl">ポイント</div><p>ダランベールやコーシーは \(L = 1\) になって判定できません。根号の差は「有理化 → \(\frac{1}{n^p}\) と比べる」が定番です。</p></div>
+</div>
+
+<!-- ================= チェックリスト ================= -->
+<h2 id="check">試験直前チェックリスト</h2>
+<div class="box proc"><div class="lbl">これだけは確認</div>
+<ul>
+<li>上に有界・ε論法の定義を \(\forall,\ \exists\) だけで書ける（日本語を使わない）</li>
+<li>\(\binom{\alpha}{n}\) を分数の \(\alpha\) で計算できる（分子は \(n\) 個）</li>
+<li>\(\left(1+\frac{a}{n}\right)^n \to e^a\)、\(\left(\frac{n}{n+2}\right)^n \to e^{-2}\) をすぐ出せる</li>
+<li>ダランベールとコーシーの使い分け、極限を答案に書く</li>
+<li>収束半径は \(\left|\frac{a_n}{a_{n+1}}\right|\)（分子と分母の向きに注意）、\(x^{2n}\) なら \(t = x^2\) でおきかえ</li>
+<li>展開表（\(\frac{1}{1-x},\ e^x,\ \sin x,\ \cos x,\ \log(1+x),\ \mathrm{Tan}^{-1}x,\ (1+x)^{\alpha}\)）を覚えている</li>
+<li>\(\mathrm{Tan}^{-1}x\) などは「微分を展開 → 項別積分」で最後まで</li>
+<li>\(f^{(n)}(0) = n!\times(x^n\text{ の係数})\)</li>
+<li>分数式は部分分数分解、分母が2乗なら項別微分</li>
+<li>交代級数はライプニッツ、根号の差は有理化して比較</li>
+</ul></div>
+
+</section>
+<section id="ensyu" hidden>
+<p>過去問と同じ型の練習問題です。まず自分で解いてから「答えを見る」を押してください。</p>
+<nav class="toc"><b>目次</b>
+<ol>
+<li><a href="#e1">定義と2項係数</a></li>
+<li><a href="#e2">階乗の約分</a></li>
+<li><a href="#e3">ダランベール・コーシーの判定法</a></li>
+<li><a href="#e4">収束半径</a></li>
+<li><a href="#e5">テイラー展開・マクローリン展開</a></li>
+<li><a href="#e6">分数式の展開の係数</a></li>
+<li><a href="#e7">交代級数の収束の証明</a></li>
+<li><a href="#e8">比較判定法の証明</a></li>
+</ol></nav>
+
+<!-- 1 定義と2項係数 -->
+<h2 id="e1">1　定義と2項係数</h2>
+<div class="stp"><div class="sh">1-1</div>
+<p>\(A \subset \mathbb{R},\ A \neq \emptyset\) とする。\(A\) が下に有界であることの定義を \(\forall,\ \exists\) を用いて数式で記せ。</p>
+<details class="sol"><summary>答えを見る</summary>
+<div class="ans eq">\[ \exists m \in \mathbb{R}\ \ \text{s.t.}\ \ \forall x \in A,\ \ x \ge m \]</div>
+<p class="jp">（ある実数 \(m\) が存在して、\(A\) のすべての要素 \(x\) について \(x \ge m\) が成り立つ）</p>
+<p>上に有界の \(x \le M\) を \(x \ge m\) に変えるだけです。</p>
+</details></div>
+
+<div class="stp"><div class="sh">1-2</div>
+<p>\(A\) が有界であることの定義を \(\forall,\ \exists\) を用いて数式で記せ。</p>
+<details class="sol"><summary>答えを見る</summary>
+<div class="ans eq">\[ \exists M > 0\ \ \text{s.t.}\ \ \forall x \in A,\ \ |x| \le M \]</div>
+<p class="jp">（ある正の数 \(M\) が存在して、\(A\) のすべての要素 \(x\) について \(|x| \le M\) が成り立つ）</p>
+<p>「上にも下にも有界」と同じ意味です。\(|x| \le M\) は \(-M \le x \le M\) のことです。</p>
+</details></div>
+
+<div class="stp"><div class="sh">1-3</div>
+<p>次の2項係数の値を求めよ。　(1) \(\dbinom{-1/2}{3}\)　　(2) \(\dbinom{5/2}{2}\)</p>
+<details class="sol"><summary>答えを見る</summary>
+<div class="eq">\[ (1)\ \ \binom{-1/2}{3} = \frac{\left(-\frac{1}{2}\right)\left(-\frac{3}{2}\right)\left(-\frac{5}{2}\right)}{3!} = \frac{-\frac{15}{8}}{6} = -\frac{5}{16} \]</div>
+<div class="eq">\[ (2)\ \ \binom{5/2}{2} = \frac{\frac{5}{2}\cdot\frac{3}{2}}{2!} = \frac{\frac{15}{4}}{2} = \frac{15}{8} \]</div>
+<p>分子は下の数（3や2）の個数だけ、1ずつ減らしてかけます。</p>
+</details></div>
+
+<!-- 2 階乗の約分 -->
+<h2 id="e2">2　階乗の約分</h2>
+<div class="box proc"><div class="lbl">コツ</div>
+<p>大きいほうの階乗を、小さいほうの階乗が出てくるまでばらします。</p>
+<div class="eq">\[ (n+1)! = (n+1)\cdot n!,\qquad (n+2)! = (n+2)(n+1)\cdot n!,\qquad (2n+2)! = (2n+2)(2n+1)\cdot(2n)! \]</div>
+<p>たとえば \(5! = 5\cdot 4\cdot 3\cdot 2\cdot 1 = 5\cdot 4!\) と同じことです。</p></div>
+
+<div class="stp"><div class="sh">2-1</div>
+<p>\(\dfrac{(n+2)!}{n!}\) を簡単にせよ。</p>
+<details class="sol"><summary>答えを見る</summary>
+<p><b>手順1</b>　分子の \((n+2)!\) を、\(n!\) が出てくるまでばらします。</p>
+<div class="eq">\[ (n+2)! = (n+2)\times(n+1)\times\underbrace{n\times(n-1)\times\cdots\times 1}_{n!} = (n+2)(n+1)\cdot n! \]</div>
+<p><b>手順2</b>　分母の \(n!\) と約分します。</p>
+<div class="eq">\[ \frac{(n+2)!}{n!} = \frac{(n+2)(n+1)\cdot \cancel{n!}}{\cancel{n!}} \]</div>
+<div class="ans eq">\[ \frac{(n+2)!}{n!} = (n+2)(n+1) \]</div>
+<p>確かめ：\(n = 3\) なら \(\frac{5!}{3!} = \frac{120}{6} = 20\)、\((5)(4) = 20\) で一致。</p>
+</details></div>
+
+<div class="stp"><div class="sh">2-2</div>
+<p>\(a_n = \dfrac{(2n)!}{(n!)^2}\) のとき、\(\dfrac{a_{n+1}}{a_n}\) を簡単にせよ。</p>
+<details class="sol"><summary>答えを見る</summary>
+<p><b>手順1</b>　\(a_{n+1}\) を書きます。\(a_n\) の \(n\) をすべて \(n+1\) に置きかえます。</p>
+<div class="eq">\[ a_{n+1} = \frac{\{2(n+1)\}!}{\{(n+1)!\}^2} = \frac{(2n+2)!}{\{(n+1)!\}^2} \]</div>
+<p><b>手順2</b>　割り算は、逆数をかけるかけ算にします。</p>
+<div class="eq">\[ \frac{a_{n+1}}{a_n} = a_{n+1}\times\frac{1}{a_n} = \frac{(2n+2)!}{\{(n+1)!\}^2}\times\frac{(n!)^2}{(2n)!} \]</div>
+<p><b>手順3</b>　階乗をばらします。</p>
+<div class="eq">\[ (2n+2)! = (2n+2)(2n+1)\cdot(2n)!,\qquad \{(n+1)!\}^2 = \{(n+1)\cdot n!\}^2 = (n+1)^2\,(n!)^2 \]</div>
+<p><b>手順4</b>　代入して、同じものを約分します。</p>
+<div class="eq">\[ \frac{a_{n+1}}{a_n} = \frac{(2n+2)(2n+1)\cdot\cancel{(2n)!}}{(n+1)^2\,\cancel{(n!)^2}}\times\frac{\cancel{(n!)^2}}{\cancel{(2n)!}} = \frac{(2n+2)(2n+1)}{(n+1)^2} \]</div>
+<p><b>手順5</b>　\(2n+2 = 2(n+1)\) なので、\(n+1\) がもう1つ約分できます。</p>
+<div class="eq">\[ \frac{2(n+1)(2n+1)}{(n+1)(n+1)} = \frac{2(2n+1)}{n+1} \]</div>
+<div class="ans eq">\[ \frac{a_{n+1}}{a_n} = \frac{2(2n+1)}{n+1} \]</div>
+</details></div>
+
+<div class="stp"><div class="sh">2-3</div>
+<p>\(a_n = \dfrac{n!}{n^n}\) のとき、\(\dfrac{a_{n+1}}{a_n}\) を簡単にし、\(n \to \infty\) の極限を求めよ。</p>
+<details class="sol"><summary>答えを見る</summary>
+<p><b>手順1</b>　\(a_{n+1}\) を書きます。\(n\) をすべて \(n+1\) に置きかえるので、指数の \(n\) も \(n+1\) になります。</p>
+<div class="eq">\[ a_{n+1} = \frac{(n+1)!}{(n+1)^{n+1}} \]</div>
+<p><b>手順2</b>　逆数をかけるかけ算にします。</p>
+<div class="eq">\[ \frac{a_{n+1}}{a_n} = \frac{(n+1)!}{(n+1)^{n+1}}\times\frac{n^n}{n!} \]</div>
+<p><b>手順3</b>　ばらせるものを2つばらします。</p>
+<div class="eq">\[ (n+1)! = (n+1)\cdot n! \qquad\text{（階乗）} \]</div>
+<div class="eq">\[ (n+1)^{n+1} = (n+1)^1\cdot(n+1)^n \qquad\text{（指数法則 } a^{n+1} = a\cdot a^n\text{）} \]</div>
+<p><b>手順4</b>　代入して約分します。\(n!\) どうしと、\((n+1)\) どうしが消えます。</p>
+<div class="eq">\[ \frac{a_{n+1}}{a_n} = \frac{\cancel{(n+1)}\cdot\cancel{n!}}{\cancel{(n+1)}\cdot(n+1)^n}\times\frac{n^n}{\cancel{n!}} = \frac{n^n}{(n+1)^n} \]</div>
+<p><b>手順5</b>　指数がそろっているので1つにまとめ、分母と分子を \(n\) で割ります。</p>
+<div class="eq">\[ \frac{n^n}{(n+1)^n} = \left(\frac{n}{n+1}\right)^n = \left(\frac{1}{1+\frac{1}{n}}\right)^n = \frac{1}{\left(1+\frac{1}{n}\right)^n} \]</div>
+<p><b>手順6</b>　\(\displaystyle\lim_{n\to\infty}\left(1+\frac{1}{n}\right)^n = e\)（\(e\) の定義）を使います。</p>
+<div class="ans eq">\[ \frac{a_{n+1}}{a_n} = \frac{1}{\left(1+\frac{1}{n}\right)^n} \longrightarrow \frac{1}{e} \]</div>
+<p>よって \(\sum\frac{n!}{n^n}\) は、ダランベールの判定法で \(L = \frac{1}{e} < 1\) となり収束します。</p>
+</details></div>
+
+<!-- 3 判定法 -->
+<h2 id="e3">3　ダランベール・コーシーの判定法</h2>
+<p>次の正項級数の収束・発散を判定せよ（判定に使う極限も記す）。</p>
+<div class="stp"><div class="sh">3-1　\(\displaystyle\sum_{n=1}^{\infty}\frac{3^n}{n!}\)</div>
+<details class="sol"><summary>答えを見る</summary>
+<p>階乗があるのでダランベールの判定法を使います。</p>
+<p><b>手順1</b>　\(\dfrac{a_{n+1}}{a_n}\) を作ります。</p>
+<div class="eq">\[ \frac{a_{n+1}}{a_n} = \frac{3^{n+1}}{(n+1)!}\times\frac{n!}{3^n} \]</div>
+<p><b>手順2</b>　\(3^{n+1} = 3\cdot 3^n\)、\((n+1)! = (n+1)\cdot n!\) とばらして約分します。</p>
+<div class="eq">\[ \frac{3\cdot\cancel{3^n}}{(n+1)\cdot\cancel{n!}}\times\frac{\cancel{n!}}{\cancel{3^n}} = \frac{3}{n+1} \]</div>
+<p><b>手順3</b>　極限をとります。</p>
+<div class="eq">\[ L = \lim_{n\to\infty}\frac{3}{n+1} = 0 \]</div>
+<div class="ans">\(L = 0 < 1\) より<b>収束</b>。</div>
+</details></div>
+
+<div class="stp"><div class="sh">3-2　\(\displaystyle\sum_{n=1}^{\infty}\frac{(2n)!}{(n!)^2\,5^n}\)</div>
+<details class="sol"><summary>答えを見る</summary>
+<p>階乗があるのでダランベールの判定法を使います。</p>
+<p><b>手順1</b>　階乗の部分は 2-2 と同じなので、\(5^n\) の部分だけ追加で計算します。</p>
+<div class="eq">\[ \frac{a_{n+1}}{a_n} = \underbrace{\frac{(2n+2)!}{\{(n+1)!\}^2}\times\frac{(n!)^2}{(2n)!}}_{2\text{-}2\text{ より } \frac{2(2n+1)}{n+1}}\times\frac{5^n}{5^{n+1}} = \frac{2(2n+1)}{n+1}\times\frac{1}{5} \]</div>
+<p><b>手順2</b>　分母と分子を \(n\) で割ってから極限をとります（\(\frac{1}{n} \to 0\)）。</p>
+<div class="eq">\[ \frac{2(2n+1)}{5(n+1)} = \frac{2\left(2+\frac{1}{n}\right)}{5\left(1+\frac{1}{n}\right)} \longrightarrow \frac{2\cdot 2}{5\cdot 1} = \frac{4}{5} \]</div>
+<div class="ans">\(L = \dfrac{4}{5} < 1\) より<b>収束</b>。</div>
+</details></div>
+
+<div class="stp"><div class="sh">3-3　\(\displaystyle\sum_{n=1}^{\infty}\left(\frac{n}{2n+1}\right)^n\)</div>
+<details class="sol"><summary>答えを見る</summary>
+<p>全体が \(n\) 乗なのでコーシーの判定法を使います。</p>
+<p><b>手順1</b>　\(n\) 乗根をとると、\(n\) 乗が消えます（\(\sqrt[n]{b^n} = b\)）。</p>
+<div class="eq">\[ \sqrt[n]{a_n} = \sqrt[n]{\left(\frac{n}{2n+1}\right)^n} = \frac{n}{2n+1} \]</div>
+<p><b>手順2</b>　分母と分子を \(n\) で割ってから極限をとります。</p>
+<div class="eq">\[ \frac{n}{2n+1} = \frac{1}{2+\frac{1}{n}} \longrightarrow \frac{1}{2} \]</div>
+<div class="ans">\(L = \dfrac{1}{2} < 1\) より<b>収束</b>。</div>
+</details></div>
+
+<div class="stp"><div class="sh">3-4　\(\displaystyle\sum_{n=1}^{\infty}\frac{1}{2^n}\left(1+\frac{1}{n}\right)^{n^2}\)</div>
+<details class="sol"><summary>答えを見る</summary>
+<p>\(n^2\) 乗があるのでコーシーの判定法を使います。</p>
+<p><b>手順1</b>　\(n\) 乗根は「\(\frac{1}{n}\) 乗」なので、指数を \(n\) で割ります。</p>
+<div class="eq">\[ \sqrt[n]{\frac{1}{2^n}} = \left(\frac{1}{2^n}\right)^{\frac{1}{n}} = \frac{1}{2},\qquad \sqrt[n]{\left(1+\frac{1}{n}\right)^{n^2}} = \left(1+\frac{1}{n}\right)^{\frac{n^2}{n}} = \left(1+\frac{1}{n}\right)^{n} \]</div>
+<p><b>手順2</b>　かけ合わせて極限をとります。</p>
+<div class="eq">\[ \sqrt[n]{a_n} = \frac{1}{2}\left(1+\frac{1}{n}\right)^{n} \longrightarrow \frac{e}{2} \]</div>
+<div class="ans">\(L = \dfrac{e}{2} > 1\)（\(e \fallingdotseq 2.718\)）より<b>発散</b>。</div>
+<p>過去問 問題2(3) と同じ型です。</p>
+</details></div>
+
+<!-- 4 収束半径 -->
+<h2 id="e4">4　収束半径</h2>
+<p>次の整級数の収束半径 \(r\) を求めよ。\(x^n\) の係数を \(a_n\) とし、\(r = \displaystyle\lim_{n\to\infty}\left|\frac{a_n}{a_{n+1}}\right|\) を使います（判定法と分母分子が逆なので注意）。</p>
+<div class="stp"><div class="sh">4-1　\(\displaystyle\sum_{n=1}^{\infty}\frac{n}{3^n}x^n\)</div>
+<details class="sol"><summary>答えを見る</summary>
+<p><b>手順1</b>　\(a_n = \dfrac{n}{3^n}\)、\(a_{n+1} = \dfrac{n+1}{3^{n+1}}\)。</p>
+<p><b>手順2</b>　\(\dfrac{a_n}{a_{n+1}}\) を作り、\(3^{n+1} = 3\cdot 3^n\) で約分します。</p>
+<div class="eq">\[ \frac{a_n}{a_{n+1}} = \frac{n}{3^n}\times\frac{3\cdot 3^n}{n+1} = \frac{3n}{n+1} \]</div>
+<p><b>手順3</b>　分母と分子を \(n\) で割って極限をとります。</p>
+<div class="eq">\[ \frac{3n}{n+1} = \frac{3}{1+\frac{1}{n}} \longrightarrow 3 \]</div>
+<div class="ans">\(r = 3\)</div>
+</details></div>
+
+<div class="stp"><div class="sh">4-2　\(\displaystyle\sum_{n=0}^{\infty}\frac{x^n}{n!}\)</div>
+<details class="sol"><summary>答えを見る</summary>
+<p><b>手順1</b>　\(a_n = \dfrac{1}{n!}\)、\(a_{n+1} = \dfrac{1}{(n+1)!}\)。</p>
+<p><b>手順2</b>　\(\dfrac{a_n}{a_{n+1}}\) を作り、\((n+1)! = (n+1)\cdot n!\) で約分します。</p>
+<div class="eq">\[ \frac{a_n}{a_{n+1}} = \frac{1}{n!}\times\frac{(n+1)\cdot n!}{1} = n+1 \longrightarrow \infty \]</div>
+<div class="ans">\(r = \infty\)</div>
+<p>\(e^x\) の展開なので、すべての \(x\) で収束するのと一致します。</p>
+</details></div>
+
+<div class="stp"><div class="sh">4-3　\(\displaystyle\sum_{n=0}^{\infty}\frac{(n!)^2}{(2n)!}x^n\)</div>
+<details class="sol"><summary>答えを見る</summary>
+<p><b>手順1</b>　\(a_n = \dfrac{(n!)^2}{(2n)!}\) は 2-2 の \(a_n\) の逆数です。なので \(\dfrac{a_n}{a_{n+1}}\) は 2-2 の答え \(\dfrac{2(2n+1)}{n+1}\) と同じになります。</p>
+<div class="eq">\[ \frac{a_n}{a_{n+1}} = \frac{(n!)^2}{(2n)!}\times\frac{(2n+2)!}{\{(n+1)!\}^2} = \frac{(2n+2)(2n+1)}{(n+1)^2} = \frac{2(2n+1)}{n+1} \]</div>
+<p><b>手順2</b>　分母と分子を \(n\) で割って極限をとります。</p>
+<div class="eq">\[ \frac{2\left(2+\frac{1}{n}\right)}{1+\frac{1}{n}} \longrightarrow 4 \]</div>
+<div class="ans">\(r = 4\)</div>
+</details></div>
+
+<div class="stp"><div class="sh">4-4　\(\displaystyle\sum_{n=0}^{\infty}\frac{x^{2n}}{4^n(n+1)}\)</div>
+<details class="sol"><summary>答えを見る</summary>
+<p><b>手順1</b>　\(x^{2n} = (x^2)^n\) なので、\(t = x^2\) とおくと \(\displaystyle\sum_{n=0}^{\infty}b_n t^n\)、\(b_n = \dfrac{1}{4^n(n+1)}\) の形になります。</p>
+<p><b>手順2</b>　\(t\) についての収束半径 \(R\) を求めます。</p>
+<div class="eq">\[ \frac{b_n}{b_{n+1}} = \frac{1}{4^n(n+1)}\times\frac{4^{n+1}(n+2)}{1} = \frac{4(n+2)}{n+1} = \frac{4\left(1+\frac{2}{n}\right)}{1+\frac{1}{n}} \longrightarrow 4 \]</div>
+<p>よって \(R = 4\)。つまり \(|t| < 4\) で収束します。</p>
+<p><b>手順3</b>　\(t = x^2\) に戻します。</p>
+<div class="eq">\[ |x^2| < 4 \iff |x| < 2 \]</div>
+<div class="ans">\(r = 2\)</div>
+<p>\(R = 4\) をそのまま答えないように注意します（過去問 問題3(4) と同じ型）。</p>
+</details></div>
+
+<!-- 5 テイラー展開 -->
+<h2 id="e5">5　テイラー展開・マクローリン展開</h2>
+<div class="stp"><div class="sh">5-1</div>
+<p>\(f(x) = e^x\) の \(x = 1\) におけるテイラー展開を求めよ。</p>
+<details class="sol"><summary>答えを見る</summary>
+<p>\(x = 1+(x-1)\) と見ると \(e^x = e\cdot e^{x-1}\)。\(e^t\) の展開の \(t\) に \(x-1\) を入れます。</p>
+<div class="ans eq">\[ e^x = e\sum_{n=0}^{\infty}\frac{(x-1)^n}{n!} = e+e(x-1)+\frac{e}{2}(x-1)^2+\cdots \quad (x \in \mathbb{R}) \]</div>
+</details></div>
+
+<div class="stp"><div class="sh">5-2</div>
+<p>\(f(x) = \dfrac{1}{3-x}\) のマクローリン展開を求めよ。</p>
+<details class="sol"><summary>答えを見る</summary>
+<div class="eq">\[ \frac{1}{3-x} = \frac{1}{3}\cdot\frac{1}{1-\frac{x}{3}} = \frac{1}{3}\sum_{n=0}^{\infty}\left(\frac{x}{3}\right)^n \]</div>
+<div class="ans eq">\[ \frac{1}{3-x} = \sum_{n=0}^{\infty}\frac{x^n}{3^{n+1}} = \frac{1}{3}+\frac{x}{9}+\frac{x^2}{27}+\cdots \quad (|x|<3) \]</div>
+</details></div>
+
+<div class="stp"><div class="sh">5-3</div>
+<p>\(f(x) = \log x\) の \(x = 1\) におけるテイラー展開を求めよ。</p>
+<details class="sol"><summary>答えを見る</summary>
+<p>\(\log x = \log\{1+(x-1)\}\) として \(\log(1+t)\) の展開の \(t\) に \(x-1\) を入れます。</p>
+<div class="ans eq">\[ \log x = \sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n}(x-1)^n = (x-1)-\frac{(x-1)^2}{2}+\frac{(x-1)^3}{3}-\cdots \quad (0<x\le 2) \]</div>
+</details></div>
+
+<div class="stp"><div class="sh">5-4</div>
+<p>\(f(x) = \displaystyle\int_0^x e^{-t^2}\,dt\) のマクローリン展開を求めよ。</p>
+<details class="sol"><summary>答えを見る</summary>
+<div class="eq">\[ e^{-t^2} = \sum_{n=0}^{\infty}\frac{(-t^2)^n}{n!} = \sum_{n=0}^{\infty}\frac{(-1)^n}{n!}t^{2n} \quad (t \in \mathbb{R}) \]</div>
+<p>\(0\) から \(x\) まで項別積分します。</p>
+<div class="ans eq">\[ f(x) = \sum_{n=0}^{\infty}\frac{(-1)^n}{(2n+1)\,n!}x^{2n+1} = x-\frac{x^3}{3}+\frac{x^5}{10}-\cdots \]</div>
+<p>過去問 問題4(3) と同じ型です。</p>
+</details></div>
+
+<div class="stp"><div class="sh">5-5</div>
+<p>\(f(x) = x^2\cos x\) のとき、\(f^{(6)}(0)\) を求めよ。</p>
+<details class="sol"><summary>答えを見る</summary>
+<div class="eq">\[ x^2\cos x = x^2\sum_{n=0}^{\infty}\frac{(-1)^n}{(2n)!}x^{2n} = \sum_{n=0}^{\infty}\frac{(-1)^n}{(2n)!}x^{2n+2} \]</div>
+<p>\(x^6\) の係数は \(2n+2 = 6\) すなわち \(n = 2\) の項で \(\dfrac{1}{4!} = \dfrac{1}{24}\)。</p>
+<div class="ans eq">\[ f^{(6)}(0) = 6!\times\frac{1}{24} = \frac{720}{24} = 30 \]</div>
+</details></div>
+
+<!-- 6 分数式 -->
+<h2 id="e6">6　分数式の展開の係数</h2>
+<div class="stp"><div class="sh">6-1</div>
+<p>\(\dfrac{1}{(1-x)(1-2x)} = \displaystyle\sum_{n=0}^{\infty}a_n x^n\)（\(|x|<\frac{1}{2}\)）のとき、\(a_n\) を求めよ。</p>
+<details class="sol"><summary>答えを見る</summary>
+<p>\(\dfrac{1}{(1-x)(1-2x)} = \dfrac{A}{1-2x}+\dfrac{B}{1-x}\) とおくと \(A(1-x)+B(1-2x) = 1\)。\(x = 1\) で \(B = -1\)、\(x = \frac{1}{2}\) で \(A = 2\)。</p>
+<div class="eq">\[ \frac{2}{1-2x}-\frac{1}{1-x} = \sum_{n=0}^{\infty}2\cdot 2^n x^n-\sum_{n=0}^{\infty}x^n \]</div>
+<div class="ans eq">\[ a_n = 2^{n+1}-1 \]</div>
+<p>確かめ：\(a_0 = 1\)、\(a_1 = 3\)（\((1+x)(1+2x) = 1+3x+\cdots\)）。</p>
+</details></div>
+
+<div class="stp"><div class="sh">6-2</div>
+<p>\(\dfrac{x}{1-x-2x^2} = \displaystyle\sum_{n=0}^{\infty}a_n x^n\)（\(|x|<\frac{1}{2}\)）のとき、\(a_n\) を求めよ。</p>
+<details class="sol"><summary>答えを見る</summary>
+<p>\(1-x-2x^2 = (1-2x)(1+x)\)。\(\dfrac{x}{(1-2x)(1+x)} = \dfrac{A}{1-2x}+\dfrac{B}{1+x}\) とおくと \(A(1+x)+B(1-2x) = x\)。\(x = -1\) で \(B = -\frac{1}{3}\)、\(x = \frac{1}{2}\) で \(A = \frac{1}{3}\)。</p>
+<div class="eq">\[ \frac{1}{3}\sum_{n=0}^{\infty}2^n x^n-\frac{1}{3}\sum_{n=0}^{\infty}(-1)^n x^n \]</div>
+<div class="ans eq">\[ a_n = \frac{2^n-(-1)^n}{3} \]</div>
+<p>確かめ：\(a_0 = 0\)、\(a_1 = 1\)、\(a_2 = 1\)（\(x(1+x+\cdots)\) の \(x,\ x^2\) の係数と一致）。</p>
+</details></div>
+
+<div class="stp"><div class="sh">6-3</div>
+<p>\(\dfrac{1}{(1-2x)^2} = \displaystyle\sum_{n=1}^{\infty}a_n x^{n-1}\)（\(|x|<\frac{1}{2}\)）のとき、\(a_n\) を求めよ。</p>
+<details class="sol"><summary>答えを見る</summary>
+<p>分母が2乗なので、2乗する前の式を項別微分します。</p>
+<div class="eq">\[ \frac{d}{dx}\left(\frac{1}{1-2x}\right) = \frac{2}{(1-2x)^2} \quad\text{より}\quad \frac{1}{(1-2x)^2} = \frac{1}{2}\frac{d}{dx}\sum_{n=0}^{\infty}2^n x^n = \frac{1}{2}\sum_{n=1}^{\infty}n\,2^n x^{n-1} \]</div>
+<div class="ans eq">\[ a_n = n\,2^{n-1} \]</div>
+<p>確かめ：\(a_1 = 1\)、\(a_2 = 4\)（\((1-2x)^{-2} = 1+4x+\cdots\)）。</p>
+</details></div>
+
+<!-- 7 交代級数 -->
+<h2 id="e7">7　交代級数の収束の証明</h2>
+<div class="stp"><div class="sh">7-1</div>
+<p>\(\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{\sqrt{n}}\) の収束・発散を調べて、その証明を記せ。</p>
+<details class="sol"><summary>答えを見る</summary>
+<p><b>証明）</b>　\(b_n = \dfrac{1}{\sqrt{n}}\) とおく。\(b_n > 0\) である。</p>
+<div class="eq">\[ \sqrt{n} < \sqrt{n+1} \ \text{より}\quad b_n > b_{n+1} \qquad \cdots ① \]</div>
+<div class="eq">\[ \lim_{n\to\infty}b_n = \lim_{n\to\infty}\frac{1}{\sqrt{n}} = 0 \qquad \cdots ② \]</div>
+<p>①②より、ライプニッツの定理から \(\displaystyle\sum_{n=1}^{\infty}(-1)^{n+1}b_n\) は<b>収束する</b>。　\(\square\)</p>
+<div class="box note"><div class="lbl">補足</div><p>\(\sum\frac{1}{\sqrt{n}}\) は \(p = \frac{1}{2} \le 1\) で発散するので、絶対収束はせず条件収束です。</p></div>
+</details></div>
+
+<div class="stp"><div class="sh">7-2</div>
+<p>\(\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n}\,n}{n^2+1}\) の収束・発散を調べて、その証明を記せ。</p>
+<details class="sol"><summary>答えを見る</summary>
+<p><b>証明）</b>　\(g(x) = \dfrac{x}{x^2+1}\ (x \ge 1)\)、\(b_n = g(n) > 0\) とおく。</p>
+<div class="eq">\[ g'(x) = \frac{(x^2+1)-x\cdot 2x}{(x^2+1)^2} = \frac{1-x^2}{(x^2+1)^2} \le 0 \quad (x \ge 1) \qquad \cdots ① \]</div>
+<p>①より \(g(x)\) は \(x \ge 1\) で単調減少なので \(b_n \ge b_{n+1}\)。また</p>
+<div class="eq">\[ \lim_{n\to\infty}b_n = \lim_{n\to\infty}\frac{\frac{1}{n}}{1+\frac{1}{n^2}} = 0 \qquad \cdots ② \]</div>
+<p>①②より、ライプニッツの定理から \(\displaystyle\sum_{n=1}^{\infty}(-1)^n b_n\) は<b>収束する</b>。　\(\square\)</p>
+<div class="box note"><div class="lbl">ポイント</div><p>減少がすぐ分からないときは、\(n\) を \(x\) にした関数を微分して \(g'(x) \le 0\) を示します。符号が \((-1)^n\) で始まっても、全体に \(-1\) をかけるだけなので同じ定理が使えます。</p></div>
+</details></div>
+
+<!-- 8 比較 -->
+<h2 id="e8">8　比較判定法の証明</h2>
+<div class="stp"><div class="sh">8-1</div>
+<p>\(\displaystyle\sum_{n=1}^{\infty}\frac{1}{n^2+n+1}\) の収束・発散を調べて、その証明を記せ。</p>
+<details class="sol"><summary>答えを見る</summary>
+<p><b>証明）</b>　\(n^2+n+1 > n^2\) より</p>
+<div class="eq">\[ 0 < \frac{1}{n^2+n+1} < \frac{1}{n^2} \qquad \cdots ① \]</div>
+<p>\(\displaystyle\sum_{n=1}^{\infty}\frac{1}{n^2}\) は収束する（\(p = 2 > 1\)）。①と比較判定法より、与えられた級数は<b>収束する</b>。　\(\square\)</p>
+</details></div>
+
+<div class="stp"><div class="sh">8-2</div>
+<p>\(\displaystyle\sum_{n=1}^{\infty}\sin\frac{1}{n^2}\) の収束・発散を調べて、その証明を記せ。</p>
+<details class="sol"><summary>答えを見る</summary>
+<p><b>証明）</b>　\(0 < \dfrac{1}{n^2} \le 1 < \pi\) より \(\sin\dfrac{1}{n^2} > 0\)。また \(t > 0\) で \(\sin t < t\) より</p>
+<div class="eq">\[ 0 < \sin\frac{1}{n^2} < \frac{1}{n^2} \qquad \cdots ① \]</div>
+<p>\(\displaystyle\sum_{n=1}^{\infty}\frac{1}{n^2}\) は収束する。①と比較判定法より、与えられた級数は<b>収束する</b>。　\(\square\)</p>
+</details></div>
+
+<div class="stp"><div class="sh">8-3</div>
+<p>\(\displaystyle\sum_{n=1}^{\infty}\frac{\sqrt{n+1}-\sqrt{n}}{\sqrt{n}}\) の収束・発散を調べて、その証明を記せ。</p>
+<details class="sol"><summary>答えを見る</summary>
+<p><b>証明）</b>　\(a_n = \dfrac{\sqrt{n+1}-\sqrt{n}}{\sqrt{n}}\) とおく。分子を有理化すると</p>
+<div class="eq">\[ a_n = \frac{1}{\sqrt{n}\,(\sqrt{n+1}+\sqrt{n})} \qquad \cdots ① \]</div>
+<p>\(\sqrt{n} < \sqrt{n+1}\) より \(\sqrt{n}\,(\sqrt{n+1}+\sqrt{n}) < \sqrt{n+1}\cdot 2\sqrt{n+1} = 2(n+1)\)。①より</p>
+<div class="eq">\[ a_n > \frac{1}{2(n+1)} > 0 \qquad \cdots ② \]</div>
+<p>\(\displaystyle\sum_{n=1}^{\infty}\frac{1}{n+1}\) は発散する。②と比較判定法より、与えられた級数は<b>発散する</b>。　\(\square\)</p>
+<div class="box note"><div class="lbl">ポイント</div><p>過去問 問題7 と見た目は似ていますが、分母が \(\sqrt{n}\) だけなので \(a_n\) はおよそ \(\frac{1}{2n}\) になり発散します。発散を示すときは「下から」発散する級数ではさみます。</p></div>
+</details></div>
+</section>
+
+<footer>
+範囲：教科書 p.141〜158（6.1 級数、6.2 整級数・整級数展開、問題6.1・6.2）と過去問。問題5(1)は問題文が読めなかったため例題で代用しています。個人用のまとめです。答えや説明に間違いがあるかもしれません。
+</footer>
+</main>
+
+<script>
+{
+const secs={matome:document.getElementById('matome'),ensyu:document.getElementById('ensyu')};
+function show(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const el=h?document.getElementById(h):null;
+  const k=(el&&secs.ensyu.contains(el))?'ensyu':'matome';
+  for(const n in secs){secs[n].hidden=(n!==k);const t=document.getElementById('t-'+n);t.setAttribute('aria-selected',n===k?'true':'false');}
+  if(el&&h!=='matome'&&h!=='ensyu')el.scrollIntoView();else if(h==='matome'||h==='ensyu')window.scrollTo(0,0);
+}
+addEventListener('hashchange',show);show();
+}
+</script>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+<style>mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.3rem 0}</style>
+<script>(function(){function fit(){document.querySelectorAll('mjx-container:not([display="true"])').forEach(function(m){m.classList.remove("wide");var s=m.firstElementChild,p=m.parentElement;if(s&&p&&p.clientWidth>0&&s.getBoundingClientRect().width>p.clientWidth)m.classList.add("wide");});}function go(){fit();addEventListener("resize",fit);document.addEventListener("toggle",fit,true);}if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(go);else if(document.readyState!=="loading")go();else addEventListener("DOMContentLoaded",go);})();</script>
+</body></html>

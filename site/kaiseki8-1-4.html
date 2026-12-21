@@ -1,0 +1,152 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解析学 1.4 1階線形常微分方程式</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#f7f8f6; --paper:#ffffff; --fg:#1d2321; --muted:#5c6764; --rule:#d9dfdc;
+  --accent:#1f6f62; --def:#2f5f9e; --fix:#b23a48; --fixbg:#fbeef0; --notebg:#eef4f2;
+  --display:"Zen Old Mincho","Hiragino Mincho ProN",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.85;padding:0 16px}
+main{max-width:46rem;margin:0 auto;padding-block:2rem 4rem}
+header{border-bottom:2px solid var(--fg);padding-bottom:.8rem;margin-bottom:1.5rem}
+header .meta{color:var(--muted);font-size:.85rem;letter-spacing:.08em}
+h1{font-family:var(--display);font-size:1.9rem;margin:.2rem 0;text-wrap:balance}
+h2{font-family:var(--display);font-size:1.4rem;margin:3rem 0 1rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule);text-wrap:balance}
+h2 .lec{display:block;font-family:var(--body);font-size:.78rem;color:var(--muted);letter-spacing:.08em;font-weight:400}
+h3{font-size:1.02rem;margin:1.8rem 0 .4rem;color:var(--accent);letter-spacing:.04em}
+p{margin:.5rem 0}
+.box{background:var(--paper);border-left:4px solid var(--def);padding:.6rem 1rem;margin:.8rem 0;border-radius:2px}
+.box.proc{border-left-color:var(--accent)}
+.box.note{border-left-color:var(--muted);background:var(--notebg)}
+.box .lbl{font-weight:700;font-size:.85rem;color:var(--def);letter-spacing:.05em}
+.box.proc .lbl{color:var(--accent)} .box.note .lbl{color:var(--muted)}
+.fix{background:var(--fixbg);border-left:4px solid var(--fix);padding:.5rem 1rem;margin:.6rem 0;border-radius:2px;font-size:.95rem}
+.fix b{color:var(--fix)}
+.eq{overflow-x:auto;overflow-y:hidden;padding:.2rem 0;min-width:0}
+ol,ul{padding-left:1.4rem} li{margin:.35rem 0}
+.ans{border:1.5px solid var(--accent);border-radius:4px;padding:.3rem .8rem;margin:.6rem 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.82rem;color:var(--muted);margin-top:.4rem}
+.legend span::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.3rem;vertical-align:-1px;background:var(--c)}
+.stp{margin:1.1rem 0;padding:.2rem 0 .4rem 1rem;border-left:2px solid var(--rule)}
+.sh{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.hw{margin-top:1.2rem;padding:.5rem 1rem;border:1px dashed var(--rule);color:var(--muted);font-size:.92rem}
+nav.toc{background:var(--paper);padding:.8rem 1rem;border-radius:4px;margin-bottom:1rem;font-size:.92rem}
+nav.toc ol{margin:.2rem 0;padding-left:1.2rem}
+nav.toc a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--rule)}
+.fixlist li{margin:.2rem 0}
+a{color:var(--accent)}
+mjx-container{color:var(--fg)}
+svg.fig text{fill:var(--fg);font-size:13px}
+</style></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>:root{--f-body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;--body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif}</style>
+<style>:root{--r-d:#2f5f9e;--r-db:#eef3fa;--r-t:#2e7d4f;--r-tb:#edf6f0;--r-p:#6b4fa0;--r-pb:#f3effa;--r-n:#b8650f;--r-nb:#fbf3e8;--r-e:#6b7280;--r-eb:#f2f3f4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}}
+:root[data-theme="dark"]{--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}
+.box{border-left-color:var(--r-d)!important;background:var(--r-db)!important}.box .lbl{color:var(--r-d)!important}.box.thm{border-left-color:var(--r-t)!important;background:var(--r-tb)!important}.box.thm .lbl{color:var(--r-t)!important}.box.proc{border-left-color:var(--r-p)!important;background:var(--r-pb)!important}.box.proc .lbl{color:var(--r-p)!important}.box.note{border-left-color:var(--r-n)!important;background:var(--r-nb)!important}.box.note .lbl{color:var(--r-n)!important}.legend span[style*="--r-"]::before{background:var(--c)}</style>
+<main>
+<p class="homebar-x" style="font-size:1.25em;font-weight:700;margin:0 0 16px;line-height:1.5"><a href="index.html">ホームページへ</a></p>
+<header>
+  <div class="meta">解析学 第1章　1.4　（#2　10/9（金））</div>
+  <h1>1.4　1階線形常微分方程式</h1>
+  <div class="legend"><span style="--c:var(--r-d)">定義</span><span style="--c:var(--r-t)">定理・命題</span><span style="--c:var(--r-p)">手順</span><span style="--c:var(--r-n)">注意・解説</span></div>
+</header>
+
+<div class="box"><div class="lbl">定義 1.4.1</div>
+微分方程式
+<div class="eq">\[ \frac{dy}{dx} + f(x)\,y = g(x) \]</div>
+を<b>1階線形常微分方程式</b>と呼ぶ。さらに \(g(x) \equiv 0\) のときを特に<b>同次</b>と呼び、そうでないときを<b>非同次</b>と呼ぶ。</div>
+
+<div class="box note"><div class="lbl">注意 1.4.2</div>
+この節の「1階の同次線形常微分方程式」は、節1.3で定義した「同次常微分方程式」とは異なる。同じ名前を使うので、どちらを指しているかは前後の文脈から判断しなければならない。</div>
+
+<div class="box note"><div class="lbl">解説 1.4.3</div>
+同次の場合は \(\dfrac{dy}{dx} + f(x)\,y = 0\) より、変数分離形 \(\dfrac{dy}{dx} = -f(x)\,y\) を解けばよい。非同次の場合は次の手順で解く。</div>
+
+<div class="box proc"><div class="lbl">手順 1.4.4（定数変化法）</div>
+<ol style="list-style:none;padding-left:.2rem">
+<li>(1) \(u\) を \(x\) の関数とし、問題の \(y' + f y = g\) から同次形 \(u' + f u = 0\) を作り、これを解いて \(u = \alpha\,u_0(x)\) を求める。</li>
+<li>(2) 定数 \(\alpha\) を \(x\) の関数 \(v(x)\) に変えて \(y = v(x)\,u_0(x)\) と置き、\(y' + f y = g\) に代入する。</li>
+<li>(3) 式を整理して、\(v\) に関する微分方程式を解く。（\(v\,u_0\) の項は必ず消えて \(v'u_0 = g\) が残る）</li>
+<li>(4) 得られた \(v\) を代入して、\(y = v\,u_0\) が与えられた微分方程式の解になる。</li>
+</ol>
+この解法を<b>定数変化法</b>と呼ぶ。(1)(2)を覚えれば、あとは自然に解へたどりつく。</div>
+
+<h3>例題 1.4.5</h3>
+<p>次の微分方程式を解け。</p>
+<div class="eq">\[ y' - 2xy = -(2x + 1)\,e^{-x} \]</div>
+
+<h3>解答</h3>
+<p>\(f(x) = -2x\)、\(g(x) = -(2x + 1)e^{-x}\) の非同次の1階線形常微分方程式なので、定数変化法（手順1.4.4）で解きます。</p>
+
+<div class="stp"><div class="sh">(1)　同次形 \(u' - 2xu = 0\) を解く</div>
+<p>右辺を0にした方程式を作ります。\(y\) のままにせず文字を \(u\) に変えた方が、初学者には混乱が少ないです。</p>
+<div class="eq">\[ \frac{du}{dx} = 2xu \]</div>
+<p>変数分離形なので、両辺を \(u\) で割って \(x\) で積分します。</p>
+<div class="eq">\[ \frac{1}{u}\,\frac{du}{dx} = 2x \quad\Longrightarrow\quad \int \frac{1}{u}\,du = \int 2x\,dx \]</div>
+<div class="eq">\[ \log|u| = x^2 + C_1 \]</div>
+<p>指数をとって絶対値を外し、\(\pm e^{C_1}\) を定数 \(\alpha\) とおきます。</p>
+<div class="eq">\[ |u| = e^{x^2 + C_1} = e^{C_1} e^{x^2} \quad\Longrightarrow\quad u = \pm e^{C_1} e^{x^2} = \alpha\,e^{x^2} \]</div>
+<p>ここでの \(\alpha\) は<b>定数</b>です。両辺を \(u\) で割ったときに除いた \(u \equiv 0\) も解ですが、これは \(\alpha = 0\) の場合にあたるので、\(\alpha\) を 0 も含む任意の定数とすれば、すべての解をまとめて表せます。</p>
+</div>
+
+<div class="stp"><div class="sh">(2)　定数 \(\alpha\) を関数 \(v(x)\) に変えて代入する</div>
+<p>(1)の解の \(\alpha\) を関数 \(v(x)\) に置き換えます。ここが「定数変化」の名前の由来です。答案には「と置く」まで書きます。</p>
+<div class="eq">\[ y = v(x)\,e^{x^2} \ \text{と置く。} \]</div>
+<p>積の微分で \(y'\) を求めます。\(e^{x^2}\) の微分は合成関数の微分により \(\dfrac{d}{dx}e^{x^2} = 2x\,e^{x^2}\) です。</p>
+<div class="eq">\[ \frac{dy}{dx} = \frac{dv}{dx}\,e^{x^2} + v \cdot 2x\,e^{x^2} \]</div>
+<p>これと \(-2xy = -2x\,v\,e^{x^2}\) を元の式の左辺に代入します。</p>
+<div class="eq">\[ \underbrace{\frac{dv}{dx}\,e^{x^2} + v \cdot 2x\,e^{x^2}}_{\frac{dy}{dx}} \ \underbrace{-\,2x\,v\,e^{x^2}}_{-2xy} = -(2x + 1)\,e^{-x} \]</div>
+<p>\(+\,2x\,v\,e^{x^2}\) と \(-\,2x\,v\,e^{x^2}\) が打ち消し合います。これは \(e^{x^2}\) が同次形の解だからで、定数変化法では必ずこうなります。</p>
+</div>
+
+<div class="stp"><div class="sh">(3)　\(v\) についての微分方程式を解く</div>
+<p>消えた後に残るのは次の式です。</p>
+<div class="eq">\[ \frac{dv}{dx}\,e^{x^2} = -(2x + 1)\,e^{-x} \]</div>
+<p>両辺を \(e^{x^2}\) で割ります。指数法則 \(e^{-x} \cdot e^{-x^2} = e^{-x^2 - x}\) を使います。</p>
+<div class="eq">\[ \frac{dv}{dx} = -(2x + 1)\,e^{-x^2 - x} \]</div>
+<p>右辺を積分します。\(t = -x^2 - x\) と置くと \(\dfrac{dt}{dx} = -2x - 1 = -(2x + 1)\) なので、右辺はちょうど \(e^{t}\,\dfrac{dt}{dx}\) の形です。</p>
+<div class="eq">\[ v(x) = \int -(2x + 1)\,e^{-x^2 - x}\,dx = \int e^{t}\,dt = e^{t} + C = e^{-x^2 - x} + C \]</div>
+<p>任意定数 \(C\) が生まれるのはこの積分のときです。注意1.4.6の「任意定数を書くべきタイミング」はここを指しています。</p>
+</div>
+
+<div class="stp"><div class="sh">(4)　\(y = v(x)\,e^{x^2}\) に戻す</div>
+<div class="eq">\[ y = \left(e^{-x^2 - x} + C\right) e^{x^2} = e^{-x^2 - x + x^2} + C\,e^{x^2} \]</div>
+<div class="ans eq">\[ y = e^{-x} + C\,e^{x^2} \]</div>
+</div>
+
+<div class="box note"><div class="lbl">検算</div>
+\(y = e^{-x}\) を左辺に代入すると、\(y' = -e^{-x}\) なので次のようになり、右辺と一致します。
+<div class="eq">\[ -e^{-x} - 2x\,e^{-x} = -(2x + 1)\,e^{-x} \]</div>
+\(C e^{x^2}\) の部分は同次形の解なので、代入すると \(2xCe^{x^2} - 2xCe^{x^2} = 0\) となって消えます。</div>
+<div class="box note"><div class="lbl">注意 1.4.6</div>
+手順1.4.4をまとめた公式がある。以下は授業での先生の説明：テストの採点基準は手順1.4.4を反映するように作る。公式を使った場合は、手順1.4.4に読みなおして採点する。しかし、公式を使った人が高得点を取ったことはない。その人は任意定数が発生する理由や、それを書くべきタイミングを理解できていない。
+<div class="eq">\[ \text{（参考）}\quad y = e^{-\int f(x)\,dx}\left( \int g(x)\,e^{\int f(x)\,dx}\,dx + C \right) \]</div>
+<p style="font-size:.92rem">指数の部分の \(\int f(x)\,dx\) には積分定数を付けません。付けても \(e^{\pm C'}\) という定数倍が外側と内側で打ち消し合い、結果は変わらないからです。任意定数は最後の \(C\) の1つだけで足ります。</p>
+</div>
+
+<div class="hw">課題：演習問題2をやる。　小テスト：1.3 同次形</div>
+
+</main>
+
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+</body></html>
+
+<style>mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.3rem 0}</style>
+<script>(function(){function fit(){document.querySelectorAll('mjx-container:not([display="true"])').forEach(function(m){m.classList.remove("wide");var s=m.firstElementChild,p=m.parentElement;if(s&&p&&p.clientWidth>0&&s.getBoundingClientRect().width>p.clientWidth)m.classList.add("wide");});}function go(){fit();addEventListener("resize",fit);document.addEventListener("toggle",fit,true);}if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(go);else if(document.readyState!=="loading")go();else addEventListener("DOMContentLoaded",go);})();</script>
+</body></html>

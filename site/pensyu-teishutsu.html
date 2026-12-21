@@ -1,0 +1,634 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>P演習 提出方法と確認</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* 講義ノート型。白地に黒、差し色は紺だけ。読みやすさのための区切り（薄い地色、罫線）は残す。 */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --sunken:#F2F4F7; --ink:#1B1F27; --muted:#535B67; --line:#D7DBE2;
+  --accent:#23406B; --err:#9B2D2D;
+  --code-bg:#F6F7F9; --code-fg:#1B1F27; --code-dim:#646B76; --code-acc:#23406B; --code-str:#3E6B3A; --code-num:#7A4A12; --code-line:#DDE1E7;
+  --bit-s:#EADCDC; --bit-e:#DCE3EE; --bit-m:#E2EADF;
+  --f-head:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --f-mono:"BIZ UDGothic","Menlo","Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  --bit-s:#4A3434; --bit-e:#2F3A4C; --bit-m:#33402F;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  --bit-s:#4A3434; --bit-e:#2F3A4C; --bit-m:#33402F;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.95;letter-spacing:.02em;margin:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px;padding-block:32px 80px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:56px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-inline:16px}}
+@media (max-width:640px){body{font-size:16px;line-height:1.9}h3{margin-top:52px}}
+main{min-width:0;max-width:720px}
+
+/* 目次 */
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 28px);align-self:start;font-family:var(--f-head);font-size:13px;line-height:1.6}
+nav.toc .label{font-weight:700;color:var(--muted);margin-bottom:8px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{color:var(--muted);text-decoration:none;display:block;padding:3px 0}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);text-decoration:underline}
+nav.toc .part{color:var(--ink);font-weight:700;margin-top:12px}
+@media (max-width:860px){nav.toc{display:none}}
+/* スマホ用の目次（860px 以下だけ） */
+nav.toc-m{display:none}
+@media (max-width:860px){nav.toc-m{display:block;margin:-8px 0 20px;border-bottom:1px solid var(--line);font-family:var(--f-head)}}
+nav.toc-m summary{list-style:none;cursor:pointer;font-size:14.5px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:10px}
+nav.toc-m summary::-webkit-details-marker{display:none}
+nav.toc-m summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+nav.toc-m details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+nav.toc-m summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.toc-m ol{list-style:none;margin:0 0 12px;padding:0;font-size:14.5px;line-height:1.5}
+nav.toc-m li{margin:0}
+nav.toc-m a{display:block;padding:8px 0;color:var(--ink);text-decoration:none}
+nav.toc-m a.part{font-weight:700;margin-top:6px}
+nav.toc-m a:not(.part){color:var(--muted)}
+nav.toc li.sub,nav.toc-m li.sub{padding-left:1em}
+nav.toc-m a:hover,nav.toc-m a:focus-visible{color:var(--ink);text-decoration:underline}
+
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.45;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:26px}
+@media (max-width:640px){h2{font-size:23px}}
+p{text-wrap:pretty}
+h3{font-size:20px;margin-top:64px;margin-bottom:18px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;scroll-margin-top:16px}
+h3 .sec{font-family:var(--f-head);font-size:12px;color:var(--muted);font-weight:400;margin-left:auto}
+h4{font-size:17px;margin-top:34px;margin-bottom:10px;scroll-margin-top:16px}
+p{margin:0 0 18px}
+ul,ol{margin:0 0 18px;padding-left:1.5em}
+li{margin-bottom:6px}
+a{color:var(--accent)}
+strong{font-weight:700}
+sup{line-height:0}
+code{font-family:var(--f-mono);font-size:.95em}
+.ex{display:inline-block;font-family:var(--f-mono);font-size:11px;font-weight:400;color:var(--muted);border:1px solid var(--muted);border-radius:2px;padding:0 4px;line-height:1.5;vertical-align:2px}
+
+/* 表題 */
+header.hero{padding-bottom:20px;border-bottom:1px solid var(--ink);margin-bottom:24px}
+.hero .course{font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.hero h1{font-size:clamp(24px,4vw,30px);margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
+/* 冒頭の近道（文字リンクだけ） */
+.hero .quick{margin:8px 0 0;font-family:var(--f-head);font-size:14px;line-height:1.6}
+.hero .quick a{display:inline-block;padding:9px 0;margin-right:.6em;text-underline-offset:3px}
+.hero .quick~.toplink{display:none}
+.hero .src{margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+.lead{font-size:14.5px;color:var(--muted)}
+
+/* 部の扉 */
+.part-head{margin-top:64px;padding-top:14px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.part-head p{margin-top:8px}
+
+/* コード */
+pre{font-family:var(--f-mono);font-size:14px;line-height:1.75;letter-spacing:0;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:3px;padding:14px 16px;margin:0 0 20px;overflow-x:auto;tab-size:2}
+pre .c{color:var(--code-dim)} pre .k{color:var(--code-acc)} pre .s{color:var(--code-str)} pre .n{color:var(--code-num)} pre .p{color:var(--code-dim);user-select:none}
+pre .o{color:var(--code-fg)} pre .er{color:var(--code-fg)}
+/* 横にスクロールできるときだけ、右端（左端）に薄い影を出す。端まで送ると消える。 */
+pre,.tbl{background-repeat:no-repeat;background-size:28px 100%,28px 100%,12px 100%,12px 100%;background-position:left center,right center,left center,right center;background-attachment:local,local,scroll,scroll}
+pre{background-image:linear-gradient(to right,var(--code-bg) 40%,transparent),linear-gradient(to left,var(--code-bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 16%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 16%,transparent),transparent)}
+.tbl{background-color:var(--bg);background-image:linear-gradient(to right,var(--bg) 40%,transparent),linear-gradient(to left,var(--bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 14%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 14%,transparent),transparent)}
+/* スマホでは irb の実行例と実行結果だけ折り返して、エラー名や値が画面の外に出ないようにする */
+@media (max-width:640px){pre:has(.p),.try-out{white-space:pre-wrap;overflow-wrap:break-word}}
+/* スマホでは実行例の行末コメントを次の行に回し、字下げして読む */
+@media (max-width:640px){pre:has(.p) .c{display:inline-block;width:100%;box-sizing:border-box;padding-left:2em}}
+
+/* 表 */
+.tbl{overflow-x:auto;margin-bottom:22px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7;letter-spacing:0}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--f-head);font-weight:700;font-size:13px;white-space:nowrap;border-bottom:1px solid var(--ink);background:var(--sunken)}
+td.mono,td code{font-family:var(--f-mono)}
+@media (min-width:641px){td.mono{white-space:nowrap}}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--f-mono);white-space:nowrap}
+.bad{color:var(--err);font-weight:700;text-decoration:underline 1px;text-underline-offset:3px}
+.good{color:inherit}
+td code{white-space:nowrap}
+td:first-child{min-width:4.5em}
+/* スマホでは table.stack を1行ずつ縦に積む（JS が各 td に data-th を入れる） */
+@media (max-width:640px){
+  table.stack thead,table.stack tr:has(>th){display:none}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:auto}
+  table.stack tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{border:0;padding:1px 0;min-width:0}
+  table.stack td::before{content:attr(data-th);display:block;font-family:var(--f-head);font-size:12px;font-weight:400;color:var(--muted);line-height:1.5;margin-top:4px;letter-spacing:.02em}
+  table.stack td:first-child::before{margin-top:0}
+  table.stack td:not([data-th])::before,table.stack td[data-th=""]::before{content:none}
+  table.stack td:first-child:not([data-th]){font-family:var(--f-head);font-weight:700}
+  table.stack td.num{white-space:normal;overflow-wrap:normal}
+}
+
+/* 64ビット図 */
+.bits{margin-block:10px 8px}
+.bits .bar{display:flex;height:38px;border:1px solid var(--ink);font-family:var(--f-mono);font-size:12px}
+.bits .bar div{display:grid;place-items:center;color:var(--ink);min-width:0;white-space:nowrap;overflow:hidden}
+.bits .s{flex:1 1 0;background:var(--bit-s);min-width:22px!important}
+.bits .e{flex:11 1 0;background:var(--bit-e);border-left:1px solid var(--ink)}
+.bits .m{flex:52 1 0;background:var(--bit-m);border-left:1px solid var(--ink)}
+.bits .scale{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:4px}
+
+/* 補足（注意・ヒントを1種類にまとめた控えめな書き方） */
+.aside{font-size:15.5px;line-height:1.85;color:var(--ink);background:var(--sunken);border-left:3px solid var(--accent);padding:12px 16px;margin:0 0 20px}
+.aside ul{margin-bottom:0}
+.small{font-size:14px;color:var(--muted)}
+
+/* 小さな例 */
+.demo{font-family:var(--f-mono);font-size:14px;line-height:1.7;margin:-8px 0 20px;padding-left:14px;white-space:pre;overflow-x:auto;color:var(--ink)}
+
+/* 演習 */
+details.exr{border-top:1px solid var(--line)}
+details.exr:last-of-type,details.exr:has(+h4.exg){border-bottom:1px solid var(--line)}
+details.exr>summary{list-style:none;cursor:pointer;padding:14px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:baseline}
+details.exr>summary::-webkit-details-marker{display:none}
+details.exr>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.exr>summary:hover{background:var(--sunken)}
+.exr .no{font-family:var(--f-head);font-weight:700;font-size:16px;color:var(--accent);white-space:nowrap;min-width:4.2em}
+.exr .tt{font-family:var(--f-head);font-weight:700;font-size:16px;line-height:1.55}
+.exr .tt small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
+.exr .tt{text-wrap:balance}
+.exr .done{align-self:center}
+/* 開いている演習の見出し行は、読み進めても上に残す */
+details.exr[open]>summary{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+details.exr[open]>summary:hover{background:var(--sunken)}
+@media (max-width:640px){
+  details.exr>summary{grid-template-columns:minmax(0,1fr) auto auto;gap:0 10px;padding:10px 4px 12px}
+  .exr .no{grid-column:1;grid-row:1;font-size:13.5px;min-width:0;line-height:1.5}
+  .exr .tt{grid-column:1;grid-row:2}
+  .exr .done{grid-column:2;grid-row:1/3}
+  .exr .chev{grid-column:3;grid-row:1/3}
+}
+/* 大問の見出し（3a・4a・5a・6a の前に1回だけ） */
+h4.exg{font-size:17px;margin:48px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;scroll-margin-top:16px}
+h4.exg span{font-size:12.5px;font-weight:400;color:var(--muted)}
+p.rel{margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+p.rel a{color:var(--muted);text-underline-offset:3px}
+p.rel a:hover,p.rel a:focus-visible{color:var(--ink)}
+@media (pointer:coarse){p.rel a{display:inline-block;padding:12px 0;margin:-12px 0}}
+/* 演習の最後の「閉じる」（JS が入れる） */
+.exr-close{display:inline-flex;align-items:center;min-height:44px;margin:20px 0 -12px;padding:0 4px;font-family:var(--f-head);font-size:13.5px;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.exr-close:hover{color:var(--ink)}
+.exr-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.exr .chev{width:16px;height:16px;transition:transform .2s;color:var(--muted);align-self:center}
+details.exr[open] .chev{transform:rotate(180deg)}
+.exr .body{padding:4px 8px 32px}
+.lbl{font-family:var(--f-head);font-weight:700;font-size:14.5px;margin:30px 0 10px;padding-left:8px;border-left:3px solid var(--ink);line-height:1.3}
+.kaisetsu,.kousatsu{font-size:16px}
+/* 字下げ: 演習の中は「コード例」「解説」などのラベルを左端に置き、その中身を1段下げる */
+:root{--ind:18px}
+@media (max-width:640px){:root{--ind:10px}}
+.exr .body>:is(pre,.codewrap,.pic,.kaisetsu,.tbl,.aside,.try,.demo,ul,ol,p:not(.cond):not(.rel)),
+.exr .body>details.ks>.kousatsu{margin-left:var(--ind)}
+.kaisetsu ul,.kaisetsu ol,.kousatsu ul,.kousatsu ol{padding-left:1.3em}
+.kousatsu{background:var(--sunken);padding:16px 18px}
+/* 考察は畳んでおく（.lbl と同じ格の小見出し。開くと .kousatsu） */
+details.ks{margin:30px 0 0}
+details.ks>summary{list-style:none;cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;min-height:44px;padding:4px 0 4px 11px;font-family:var(--f-head);font-weight:700;font-size:14.5px;line-height:1.3;background:linear-gradient(var(--ink),var(--ink)) left center/3px 1.3em no-repeat}
+details.ks>summary::-webkit-details-marker{display:none}
+details.ks>summary span{font-weight:400;font-size:12.5px;color:var(--muted)}
+details.ks>summary::after{content:"";width:6px;height:6px;margin-left:2px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+details.ks[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+details.ks>summary:hover span{color:var(--ink)}
+details.ks>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.ks>.kousatsu{margin-top:6px}
+.kousatsu p:last-child{margin-bottom:0}
+.kousatsu .tbl{background-color:var(--bg)}
+.kaisetsu h4{font-size:15px}
+.mondai{border:1px solid var(--line);border-left:3px solid var(--ink);padding:14px 18px;margin:8px 0 6px;font-size:15.5px;line-height:1.9}
+.mondai .mh{font-family:var(--f-head);font-weight:700;font-size:13px;margin-bottom:2px}
+.mondai .mh span{font-weight:400;color:var(--muted);margin-left:8px}
+.mondai p{margin:0 0 6px}.mondai p:last-child{margin:0}
+.mondai .stem{font-size:14px}
+/* 小問の文は「a.」をぶら下げて、折り返しても本文の頭がそろうようにする */
+.mondai p.item{padding-left:2.5em;text-indent:-1.5em}
+.mondai .fn{font-size:13px;color:var(--muted)}
+.mondai .mpre{font-family:var(--f-mono);font-size:13px;background:none;border:0;color:var(--ink);padding:4px 0 0 1em;margin:0;white-space:pre;overflow-x:auto}
+.cond{font-size:14px;color:var(--muted);margin:10px 0 0}
+
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== 追加機能 ===== */
+/* コピー */
+.codewrap{position:relative;margin:0 0 16px;min-width:0}
+.codewrap>pre{margin:0}
+.copybtn{position:absolute;top:6px;right:6px;font-family:var(--f-head);font-size:11.5px;line-height:1;padding:5px 8px;border-radius:2px;border:1px solid var(--code-line);background:var(--code-bg);color:var(--code-dim);cursor:pointer}
+.copybtn:hover,.copybtn:focus-visible{color:var(--code-fg);border-color:var(--code-dim)}
+.copybtn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+/* 本文欄が 720px より狭くなる幅では、ボタンをコード欄の上に出し、1行目と重ねない */
+@media (max-width:1020px){
+  .codewrap{display:flex;flex-direction:column}
+  .codewrap>pre{order:2}
+  .copybtn{position:static;order:1;align-self:flex-end;min-height:40px;padding:0 12px;margin:0 0 4px;font-size:12.5px;background:var(--bg);border-color:var(--line)}
+}
+
+/* ページ上で実行 */
+.try{margin:-8px 0 16px}
+.try-open{font-family:var(--f-head);font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--accent);border-radius:3px;background:var(--bg);color:var(--accent);cursor:pointer}
+.try-open:hover{background:var(--sunken)}
+.try-open:focus-visible,.try-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.try-open svg{flex:none;width:11px;height:11px}
+.try-panel{border:1px solid var(--line);padding:12px 14px;margin-top:6px;display:flex;flex-direction:column;gap:8px}
+.try-panel[hidden],.try-out[hidden]{display:none!important}
+.try-panel label{font-family:var(--f-head);font-size:12.5px;color:var(--muted)}
+.try-panel textarea{width:100%;font-family:var(--f-mono);font-size:13.5px;line-height:1.6;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:2px;padding:8px 10px;resize:vertical;tab-size:2;white-space:pre;overflow-x:auto}
+.try-panel textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.try-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.try-btn{font-family:var(--f-head);font-size:13px;padding:5px 14px;border-radius:2px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.try-btn.run{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.try-btn:disabled{opacity:.55;cursor:default}
+.try-status{font-size:13px;color:var(--muted)}
+.try-out{margin:0;max-height:24em;overflow:auto}
+.try-out .p{color:var(--code-dim)}
+.try-out .e{color:var(--err)}
+.try-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:0}
+@media (hover:none){.kbd-hint{display:none}}
+
+/* 実数の中身を見る */
+.fx{border:1px solid var(--line);padding:14px 16px;margin-bottom:18px;display:flex;flex-direction:column;gap:12px}
+.fx-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fx-in label{font-family:var(--f-head);font-size:14px}
+.fx-in input{flex:1 1 220px;min-width:0;font-family:var(--f-mono);font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink)}
+.fx-in input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.fx-chips{display:flex;flex-wrap:wrap;gap:4px 12px}
+.fx-chips button{font-family:var(--f-mono);font-size:12.5px;padding:2px 8px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);cursor:pointer}
+.fx-chips button:hover{border-color:var(--accent);color:var(--accent)}
+.fx-chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fx-bits{font-family:var(--f-mono);font-size:13px;line-height:1.7;word-break:break-all;letter-spacing:.04em;background:var(--code-bg);padding:8px 10px}
+.fx-bits .bs{background:var(--bit-s)}
+.fx-bits .be{background:var(--bit-e)}
+.fx-bits .bm{background:var(--bit-m)}
+.fx-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted)}
+.fx-legend i{display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px;border:1px solid var(--line)}
+.fx dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0;font-size:14.5px;line-height:1.6}
+.fx dt{font-family:var(--f-head);color:var(--muted);font-size:13px;padding-top:1px}
+.fx dd{margin:0;min-width:0;font-family:var(--f-mono);font-size:13.5px;word-break:break-all}
+.fx dd .d{color:var(--err)}
+.fx dd .note2{font-family:var(--f-body);font-size:13.5px;word-break:normal}
+@media (max-width:520px){.fx dl{grid-template-columns:minmax(0,1fr)}.fx dt{padding-top:6px}}
+.fx-verdict{font-size:14.5px;line-height:1.7;border-left:2px solid var(--line);padding-left:12px}
+.fx-verdict.n{border-left-color:var(--err)}
+
+@media (max-width:640px){.try-panel textarea{font-size:16px}}
+/* 指で押す場所を広げる（見た目の大きさはほぼそのまま） */
+@media (max-width:640px),(pointer:coarse){
+  .try-open{min-height:44px;padding:8px 14px}
+  .try-btn{min-height:44px;padding:8px 16px}
+  .fx-chips{gap:8px 10px}
+  .fx-chips button{min-height:40px;padding:6px 10px}
+  .done{padding:12px 10px;margin:-12px -10px}
+  .done input{width:18px;height:18px}
+  .copybtn{min-height:40px}
+}
+.nw{white-space:nowrap}
+/* 用語 */
+.term{border-bottom:1px dotted var(--muted);cursor:help}
+.term:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gpop{position:absolute;z-index:20;max-width:min(320px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--ink);font-size:13.5px;line-height:1.7;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.gpop b{display:block;font-family:var(--f-head);font-size:13.5px;margin-bottom:2px}
+
+/* 済 */
+.done{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-head);font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none}
+.done input{width:14px;height:14px;margin:0;accent-color:var(--accent);cursor:pointer}
+.done:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+details.exr.is-done>summary .tt{color:var(--muted)}
+.prog{display:flex;align-items:center;gap:12px;margin:4px 0 16px;font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.prog .bar{flex:1 1 auto;height:6px;background:var(--line);overflow:hidden;max-width:240px}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.prog b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums}
+
+/* 全15回の一覧 */
+.rounds td:first-child{white-space:nowrap}
+.rounds td.yet{color:var(--muted)}
+.rounds tr.cur td{background:var(--sunken)}
+.rounds .lang{font-size:12px;color:var(--muted);margin-left:6px;white-space:nowrap;display:inline-block}
+.toplink{font-family:var(--f-head);font-size:13.5px;margin:10px 0 0}
+.homelink{font-family:var(--f-head);font-size:13.5px;margin:0 0 6px}
+@media print{.homelink{display:none!important}}
+@media (max-width:640px){.rounds thead{display:none}.rounds tr{display:block;border-bottom:1px solid var(--line);padding:8px 10px}.rounds tr:last-child{border-bottom:0}.rounds td{display:block;border:0;padding:0}.rounds td:first-child{min-width:0;font-size:13px;color:var(--muted)}.rounds td:nth-child(3){font-size:14px}}
+
+/* 印刷 */
+@media print{
+  html:root:not([data-theme="none"]){--bg:#fff;--surface:#fff;--sunken:#F2F2F2;--ink:#000;--muted:#333;--line:#BBB;--accent:#23406B;--err:#9B2D2D;--code-bg:#fff;--code-fg:#000;--code-dim:#555;--code-acc:#000;--code-str:#000;--code-num:#000;--code-line:#BBB;--bit-s:#EADCDC;--bit-e:#DCE3EE;--bit-m:#E2EADF;color-scheme:light}
+  body{font-size:10.5pt;line-height:1.7}
+  .wrap{display:block;padding:0;max-width:none}
+  main{max-width:none}
+  #s-rounds,.rounds-wrap,.toplink{display:none!important}
+  nav.toc,nav.toc-m,.hero .quick,.copybtn,.try,.done,.prog,.fx-chips,.gpop,.exr-close,.kbd-hint,.screen-only{display:none!important}
+  pre{white-space:pre-wrap;word-break:break-all}
+  pre,.tbl{background-image:none}
+  .try-out{max-height:none;overflow:visible}
+  /* 1ページ目が白紙にならないよう、大きな塊は途中で分けてよい。行と小さな枠だけ分けない */
+  .mondai,pre,tr{break-inside:avoid}
+  h2,h3,h4,.lbl,.mondai .mh,details.exr>summary,details.ks>summary{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  details.exr>summary .chev{display:none}
+  details.exr[open]>summary{position:static;border-bottom:0}
+  details.ks>summary{min-height:0;padding:0 0 0 8px;margin-bottom:10px;background:none;border-left:3px solid var(--ink)}
+  details.ks>summary span,details.ks>summary::after{display:none}
+  .term{border-bottom:0}
+  #tasks.part-head{break-before:page}
+}
+/* beforeprint が来ない経路でも、印刷では演習と考察の中身を出す（対応ブラウザのみ） */
+@media print{details.exr::details-content,details.ks::details-content{content-visibility:visible}}
+
+/* ===== 見やすさの調整（Version 22。refactoring-ui の考え方: 見出しの段差、余白の段階、ラベルは控えめ、値ははっきり） ===== */
+/* 見出しの段差をはっきりさせる（28 / 21 / 18 / 本文16.5） */
+h2{font-size:28px;letter-spacing:.01em}
+h3{font-size:21px;margin-top:72px;margin-bottom:20px;padding-bottom:8px}
+h4{font-size:18px;margin-top:40px;margin-bottom:8px}
+.kaisetsu h4{font-size:16px;margin-top:28px}
+@media (max-width:640px){h2{font-size:24px}h3{font-size:19.5px;margin-top:56px}h4{font-size:17px;margin-top:32px}}
+/* 部の扉は前とのあいだを広く取る */
+.part-head{margin-top:96px;padding-top:20px}
+.part-head p{color:var(--muted);font-size:15.5px}
+@media (max-width:640px){.part-head{margin-top:72px}}
+/* 表題まわり: 区切りは薄い線にし、導入文は本文に近い濃さで読めるように */
+header.hero{border-bottom-color:var(--line);padding-bottom:24px;margin-bottom:28px}
+.lead{font-size:15px;color:var(--ink);line-height:1.9}
+/* 本文中のコード（code）は薄い地色で本文と区別する */
+:where(p,li,td,dd,.aside,.mondai,.cond) code{background:var(--sunken);border-radius:3px;padding:.08em .38em;font-size:.92em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.aside code,.kousatsu code,th code,tr:has(>th) code{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+/* 表: 見出しは小さく薄く、値ははっきり。行の文字の高さをそろえる */
+th{color:var(--muted);font-size:12.5px;letter-spacing:.04em;padding-block:8px}
+th,td{vertical-align:baseline}
+td{padding-block:10px}
+/* コード欄: 行間を少し詰めて1行ずつ追いやすく */
+pre{line-height:1.7;padding:16px 18px}
+@media (max-width:640px){pre{padding:14px 14px;font-size:13.5px}}
+/* 演習の一覧: 番号と題名のすき間を詰め、開いた演習の中身との間をあける */
+details.exr>summary{gap:12px;padding-block:16px}
+.exr .body{padding-top:8px;padding-bottom:40px}
+.lbl{margin-top:36px}
+details.ks{margin-top:36px}
+/* 目次: いま読んでいる節を示す */
+nav.toc a{border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+nav.toc a.is-cur{color:var(--ink);border-left-color:var(--accent);font-weight:700}
+nav.toc li.sub a{padding-left:10px}
+/* スマホで縦に積んだ表は、1件ごとの区切りをはっきり */
+@media (max-width:640px){table.stack tr{padding:14px 12px}table.stack td::before{color:var(--muted)}}
+
+/* ===== 用語と説明（Version 23）=====
+   用語は左の欄に太字で置き、説明は右の欄にまとめる（用語集の「ぶら下げ」の組み方）。
+   1語ごとに罫線で区切り、説明の左には縦の線を引いて、どこまでがその用語の説明かを目で追えるようにする。 */
+.tdefs{margin:8px 0 28px;border-top:1px solid var(--line)}
+.tdef{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:0 24px;padding:20px 0 6px;border-bottom:1px solid var(--line)}
+.tdef-h{margin:0;font-size:17px;line-height:1.5;color:var(--accent);padding-top:2px}
+.tdef-h span{display:block;margin-top:2px;font-family:var(--f-body);font-weight:400;font-size:12.5px;letter-spacing:.02em;color:var(--muted)}
+.tdef-d{min-width:0;border-left:2px solid var(--line);padding-left:18px}
+.tdef-d>:last-child{margin-bottom:14px}
+.tdef-d .demo{margin-top:-6px}
+@media (max-width:640px){
+  .tdef{grid-template-columns:minmax(0,1fr);padding-top:16px}
+  .tdef-h{margin-bottom:8px}
+  .tdef-h span{display:inline;margin-left:.6em}
+  .tdef-d{padding-left:12px}
+}
+
+/* ===== 見分けやすさ（Version 24） ===== */
+/* コード例の行番号（解説の「1行目」と対応） */
+pre.lnum{counter-reset:ln;padding-left:12px}
+pre.lnum .ln{counter-increment:ln}
+pre.lnum .ln::before{content:counter(ln);display:inline-block;width:1.6em;margin-right:14px;text-align:right;color:var(--code-dim);opacity:.75;user-select:none;-webkit-user-select:none}
+/* 実行例: 自分で打つ行は濃く、返ってきた行は一段下げる */
+pre.io .io-in{font-weight:700}
+pre.io .io-in .p{font-weight:400}
+pre.io .io-out{display:inline-block;padding-left:2ch;color:var(--code-fg)}
+pre.io .io-out .c{font-weight:400}
+@media (max-width:640px){pre.io .io-out{display:inline;padding-left:0}pre.io .io-out::before{content:"  "}}
+/* 本文で初めて出る用語 */
+strong.def{font-weight:700;color:var(--ink)}
+/* 用語欄の詰めた形（記号や短い説明用） */
+.tdefs.compact .tdef{grid-template-columns:7em minmax(0,1fr);padding:14px 0 2px}
+.tdefs.compact .tdef-h{font-size:15.5px}
+.tdefs.compact .tdef-h code{background:none;padding:0;font-size:16px;color:var(--accent)}
+.tdefs.compact .tdef-d>:last-child{margin-bottom:12px}
+@media (max-width:640px){.tdefs.compact .tdef{grid-template-columns:minmax(0,1fr)}.tdefs.compact .tdef-h br{display:none}}
+/* 提出物の中の小見出し（書くこと・アンケート） */
+.tdef-d .sub-h{font-family:var(--f-head);font-weight:700;font-size:13.5px;color:var(--muted);margin:16px 0 4px;letter-spacing:.04em}
+.tdef-d ul,.tdef-d ol{margin-bottom:8px}
+.tdef-d li{margin-bottom:2px}
+.prog small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.prog b{white-space:nowrap}
+pre.io .io-in .c{font-weight:400}
+@media (max-width:640px){.prog{flex-wrap:wrap;row-gap:6px}.prog>span:first-child{flex-basis:100%}.prog .bar{max-width:none}}
+/* ===== 見出し番号と演算子の表（Version 25） ===== */
+h4 .hn{color:var(--accent);margin-right:.65em;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+table.op td{vertical-align:middle;padding-block:12px}
+table.op td:first-child{width:2.2em;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+table.op td:nth-child(2) code{font-size:16px;font-weight:700;padding:2px 8px;margin-right:6px}
+table.op td small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);font-family:var(--f-body)}
+table.op td:nth-child(3){white-space:nowrap}
+table.op .op-s{display:block;color:var(--muted)}
+@media (max-width:640px){table.op th,table.op td{padding-inline:6px}table.op td:nth-child(2) code{font-size:15px;padding:1px 6px;margin-right:4px}table.op td.mono{font-size:14px}table.op td:first-child{width:1.4em;padding-inline:4px}table.op .op-s{white-space:nowrap;font-size:13px}}
+
+pre.out{color:var(--code-fg)}
+main ol>li{margin-bottom:6px}
+.homebar{font-family:var(--f-head);font-size:1.25em;font-weight:bold;padding:0 0 12px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.homebar a{text-decoration:none}.homebar a:hover{text-decoration:underline}
+@media print{.homebar{display:none!important}}
+</style>
+<div class="wrap">
+<nav class="toc" aria-label="目次">
+  <div class="label">目次</div>
+  <ol>
+    <li><a href="#s-flow">1. 提出までの流れ</a></li>
+    <li><a href="#s-checker">2. チェッカーの使い方</a></li>
+    <li><a href="#s-pass">3. チェッカーに通る書き方</a></li>
+    <li><a href="#s-list">4. 提出済みチェック</a></li>
+    <li><a href="#s-sched">5. 課題と日程</a></li>
+    <li><a href="#s-trouble">6. 通らないとき</a></li>
+  </ol>
+</nav>
+
+<main>
+<div class="homebar"><a href="index.html">ホームページへ</a></div>
+<header class="hero">
+  <div class="course">情報領域演習第一：P演習</div>
+  <h1>提出方法と提出の確認</h1>
+  <p class="src">電気通信大学 情報理工学域 I類（情報系）、2026年度後学期。P演習の授業ページ（目次・提出済みチェック）と課題A・Bの問題文の「提出法」をもとに、課題A1・A2 と課題B1・B2 を実際にチェッカーに通したときの結果を加えてまとめました。</p>
+  <p class="quick"><a href="#s-checker">チェッカー</a>　<a href="#s-pass">通る書き方</a>　<a href="#s-list">提出済みチェック</a>　<a href="pensyu-01.html">課題Aのページ</a>　<a href="pensyu-02.html">課題Bのページ</a></p>
+</header>
+
+<nav class="toc-m" aria-label="目次"><details><summary>目次</summary><ol>
+    <li><a href="#s-flow">1. 提出までの流れ</a></li>
+    <li><a href="#s-checker">2. チェッカーの使い方</a></li>
+    <li><a href="#s-pass">3. チェッカーに通る書き方</a></li>
+    <li><a href="#s-list">4. 提出済みチェック</a></li>
+    <li><a href="#s-sched">5. 課題と日程</a></li>
+    <li><a href="#s-trouble">6. 通らないとき</a></li>
+</ol></details></nav>
+
+<p class="lead">P演習の課題は、CED（I類の教育用計算機）の上でプログラムを書き、課題ごとのチェッカーを実行して提出します。チェッカーは採点と提出を同時に行うので、通れば提出完了、通らなければ何も提出されません。このページは、どの課題にも共通する提出の手順と、提出できたかの確かめ方をまとめたものです。各課題の解き方は課題ごとのページを見てください。</p>
+<p class="aside">チェッカーの中身は学生には読めません（<code>cat</code> すると「許可がありません」と出ます）。3節の「通る書き方」は、課題A1・A2 と課題B1・B2 で実際に試した結果から分かったことで、チェッカーの仕様として公開されているものではありません。課題Aと課題Bで通る書き方が逆だったので、課題ごとに確かめる必要があります。確かめていない部分は「（未確認）」と書きました。</p>
+
+<h3 id="s-flow">1. 提出までの流れ</h3>
+<ol>
+  <li>CED にログインし、課題用のディレクトリ（例：<code>~/Penshu</code>）でプログラムのファイルを作る。ファイル名は自由ですが、<code>a1.rb</code> のように課題番号にしておくと迷いません。</li>
+  <li>irb で <code>load "a1.rb"</code> とし、問題文の「例」と同じ呼び出しを打って、答えが合っているかを自分で確かめる。</li>
+  <li>そのディレクトリでチェッカーを実行する（2節）。「Submission successfully completed.」と出れば提出完了。</li>
+  <li>念のため、提出済みチェック（4節）で一覧に載っているかを見る。</li>
+</ol>
+
+<h3 id="s-checker">2. チェッカーの使い方</h3>
+<p>問題文の「提出法」にあるコマンドです。プログラムを作ったディレクトリで、課題番号の部分（<code>a1</code>）とファイル名を変えて実行します。</p>
+<pre><span class="p">% </span>/ced-home/staff/enshu1p/checker_a1.rb a1.rb</pre>
+<p>課題A2 なら <code>checker_a2.rb</code>、課題A5 なら <code>checker_a5.rb</code> です。課題Bも同じ決まりで、<code>checker_b1.rb</code>〜<code>checker_b5.rb</code> でした。課題C以降も同じ形になるはずですが、各課題の問題文の「提出法」に書かれたコマンドを使ってください。</p>
+<h4><span class="hn">2.1</span>通ったとき</h4>
+<pre class="out">Submission successfully completed.</pre>
+<p>問題文には「と表示されれば，提出が完了したことになる」とあります。この表示が出れば、ほかに提出の操作はいりません。</p>
+<h4><span class="hn">2.2</span>通らなかったとき</h4>
+<p>チェッカーは自分で用意した入力でメソッドを呼び、その結果を正解と比べます。合わないと、次のように入力と自分の出力が表示されます（課題A2 で、値を返すだけの版を出したときに実際に出たもの）。</p>
+<pre class="out">--------
+Incorrect output:
+Input:
+1.000 2.000 3.000 4.000
+Your output:
+2.8284271247461903</pre>
+<p><code>Input:</code> の行は、チェッカーがメソッドに渡した引数です。この例では <code>distance(1.000, 2.000, 3.000, 4.000)</code> と呼ばれています。<code>Your output:</code> の下は、メソッドが画面に出した文字と、そのすぐ後ろに続けたメソッドの戻り値だと考えられます（3.3）。この例は何も出力せずに値を返したので、戻り値だけが表示されています。正解として期待している出力は表示されないので、どこが違うかは問題文の出力仕様と見比べて自分で考えることになります。通らなかったときは提出されていないので、直してもう一度チェッカーを実行します。</p>
+
+<h3 id="s-pass">3. チェッカーに通る書き方</h3>
+<p>問題文の例は irb での表示なので、<code>=&gt; 1.818</code> のように戻り値だけが載っています。この形は課題Aでも課題Bでも同じですが、チェッカーに通る書き方は課題Aと課題Bで逆でした。課題Aは画面に出力する形、課題Bは値を返す形で通っています。問題文を見ただけではどちらか分からないので、新しい課題では最初の1問をチェッカーに通して確かめます（3.3）。</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>課題</th><th>通った書き方</th><th>確かめた問題</th></tr></thead>
+<tbody>
+<tr><td>課題A</td><td><code>print</code> か <code>printf</code> で、改行を付けずに出力する</td><td>A1・A2（2026-10-14）</td></tr>
+<tr><td>課題B</td><td>出力せず、答えをメソッドの最後の式に置いて値を返す</td><td>B1・B2（2026-10-28）</td></tr>
+</tbody></table></div>
+<p>出力仕様に「puts または printf を使って行い，出力の後に改行する」と書かれた問題（A4・A5・B4）は、どちらの課題でも仕様どおり改行まで出力します（チェッカーでは未確認）。</p>
+
+<h4><span class="hn">3.1</span>課題A：改行なしで出力する</h4>
+<p>課題A2 で試した結果です。</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>メソッドの最後の行</th><th>画面に出る文字</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td><code>Math.sqrt(…)</code>（値を返すだけ）</td><td>（何も出ない）</td><td>不正解</td></tr>
+<tr><td><code>puts(Math.sqrt(…))</code></td><td><code>2.8284271247461903</code>＋改行</td><td>不正解</td></tr>
+<tr><td><code>printf("%.3f\n", d)</code></td><td><code>2.828</code>＋改行</td><td>不正解</td></tr>
+<tr><td><code>printf("%.3f", d)</code></td><td><code>2.828</code></td><td>正解</td></tr>
+</tbody></table></div>
+<p>通ったのは、小数点以下3桁で、改行を付けずに出力した版だけでした。課題A2 で通ったコードは次のとおりです。</p>
+<pre>def distance(x1, x2, y1, y2)
+  d = Math.sqrt((x1 - y1) ** 2 + (x2 - y2) ** 2)
+  printf("%.3f", d)
+end</pre>
+<p><code>printf</code> の <code>%.3f</code> は「小数点以下3桁に丸めて表示する」という指定で、<code>\n</code> を付けなければ改行は出ません。課題A1 も、改行を付けない <code>print(x * 6 * 0.303)</code> で通っています。出力仕様の「小数点以下3桁までが正しくなくてはならない」は、3桁で出せばよいという意味に読めます。</p>
+<p>irb で改行なしの出力を試すと、<code>2.828=&gt; nil</code> のように、値のすぐ後ろに戻り値の nil が続いて表示されます。<code>print</code> と <code>printf</code> は nil を返すためで、見た目が変でも問題ありません。</p>
+
+<h4><span class="hn">3.2</span>課題B：出力せずに値を返す</h4>
+<p>課題Bで、課題Aと同じく print や printf で改行なしに出したところ、次のように不正解になりました（課題B1・B2 で実際に出たもの）。</p>
+<pre class="out">--------
+Incorrect output:
+Input:
+3 4 5
+Your output:
+truenil</pre>
+<p>B1 を <code>print(c &lt; a + b)</code> で作ったときの表示です。print が出した <code>true</code> のすぐ後ろに、print の戻り値 <code>nil</code> が続いています。B2 を <code>printf("%.4f", s)</code> で作ったときも、<code>1.0000nil</code> と表示されて不正解でした。print と printf をやめて値を返す形に直すと、B1・B2 とも通りました。</p>
+<pre>def is_triangle?(a, b, c)
+  c &lt; a + b
+end</pre>
+<p>比較の結果の true か false が、メソッドの最後の式の値としてそのまま戻り値になります。B2 も、合計 <code>s</code> を最後の行に置いて、丸めずに返して通りました。irb の表示は問題文の例と同じ <code>=&gt; true</code> などになります。</p>
+
+<h4><span class="hn">3.3</span>チェッカーが比べているもの（推測）</h4>
+<p>課題Aで値を返すだけの版を出したときも、<code>Your output:</code> に戻り値が表示されていました（2.2 の例）。課題Bの <code>truenil</code> と合わせると、チェッカーは「メソッドが画面に出した文字」のすぐ後ろに「メソッドの戻り値」を続けたものを、模範解答で同じようにしたものと比べている、と考えると両方の結果が説明できます。</p>
+<ul>
+  <li>課題Aの模範解答は改行なしで出力していた（戻り値は nil）ので、同じく <code>printf("%.3f", d)</code> で出したときだけ一致した。</li>
+  <li>課題Bの模範解答は値を返していた（何も出力しない）ので、値を返したときだけ一致した。</li>
+</ul>
+<p>これはチェッカーの中身を見て確かめたものではありません。ただ、新しい課題での決め方としては次のようにすると迷いません。</p>
+<ol>
+  <li>出力仕様に「puts または printf を使って」「出力の後に改行する」とある問題は、仕様どおり改行まで出力する。</li>
+  <li>それ以外の問題は、まず1問を値を返す形（課題B）で出してみる。<code>Your output:</code> の値が合っているのに不正解なら、改行なしで出力する形（課題A）に変えて出し直す。</li>
+  <li>最初の1問で分かった形を、その課題の残りの問題にも使う。</li>
+</ol>
+
+<h3 id="s-list">4. 提出済みチェック</h3>
+<p>授業ページにある簡易版の確認方法です。CED で次を実行すると、自分が提出した課題の一覧が出ます。</p>
+<pre><span class="p">% </span>~ta001026/enshu1p/list.rb</pre>
+<p>表示はたとえば次のような行です。</p>
+<pre class="out">a0: last modified 2026-09-30 13:37:07 +0900</pre>
+<p>これは、課題A0 のプログラムが提出されていて、その最新版の提出が 2026年9月30日 13時37分07秒（<code>+0900</code> は日本時間）だったという意味です。提出した課題の数だけ行が並び、まだ何も提出していないときは何も表示されません。</p>
+<p>「最新版」と書かれているので、同じ課題をもう一度チェッカーに通すと、提出が新しいほうに置き換わって時刻が更新されると考えられます（推測）。直したコードで出し直したときは、時刻が変わったかで確かめられます。</p>
+
+<h3 id="s-sched">5. 課題と日程</h3>
+<p>授業ページの目次を写したものです。課題は A〜G の7つで、それぞれ5問（課題A だけ A0 があります）。クラスによって授業日が違います。</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>課題</th><th>Aクラス</th><th>Bクラス</th><th>Cクラス</th><th>問題</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>課題A</td><td>10/14(水)</td><td>10/21(水)</td><td>10/12(月)</td><td>A0〜A5</td><td>Ruby: 式と演算（<a href="pensyu-01.html">解き方のページ</a>）</td></tr>
+<tr><td>課題B</td><td>10/28(水)</td><td>11/4(水)</td><td>10/26(月)</td><td>B1〜B5</td><td>Ruby: 条件分岐と繰り返し（<a href="pensyu-02.html">解き方のページ</a>）</td></tr>
+<tr><td>課題C</td><td>11/11(水)</td><td>11/25(水)</td><td>11/9(月)</td><td>C1〜C5</td><td>Ruby</td></tr>
+<tr><td>課題D</td><td>12/9(水)</td><td>12/16(水)</td><td>11/30(月)</td><td>D1〜D5</td><td>Ruby</td></tr>
+<tr><td>課題E</td><td>12/23(水)</td><td>1/6(水)</td><td>12/14(月)</td><td>E1〜E5</td><td>Ruby</td></tr>
+<tr><td>課題F</td><td>1/13(水)</td><td>1/20(水)</td><td>1/4(月)</td><td>F1〜F5</td><td>（未掲載）</td></tr>
+<tr><td>課題G</td><td>1/27(水)</td><td>2/3(水)</td><td>1/25(月)</td><td>G1〜G5</td><td>（未掲載）</td></tr>
+</tbody></table></div>
+
+<h3 id="s-trouble">6. 通らないとき</h3>
+<p>計算は合っているのに <code>Incorrect output</code> になるときは、まず出力のしかたを疑います。上から順に確かめてください。</p>
+<ol>
+  <li><strong>その課題に合った出し方か。</strong>3節の表のとおり、課題Aは改行なしで出力する形、課題Bは値を返す形で通っています。<code>Your output:</code> の最後に <code>nil</code> が付いていたら、出力したあとに nil を返しています。課題Bのような課題では print や printf を外して値を返す形にします。逆に、値だけが表示されて不正解なら、課題Aのように出力する形を試します。</li>
+  <li><strong>改行を付けていないか。</strong><code>puts</code> や <code>"\n"</code> は改行を足します。出力仕様に改行の指定がなければ外します。</li>
+  <li><strong>桁数は合っているか。</strong>課題Aで「小数点以下3桁まで」とある問題は <code>printf("%.3f", …)</code> で3桁にして通りました。値を返す課題Bでは、B2 は丸めずに返して通っています。</li>
+  <li><strong>余分な出力がないか。</strong>試しに打った <code>p ken2m(1.0)</code> のような行や、確認用の <code>puts</code> がファイルに残っていると、その分も出力に混ざります。ファイルにはメソッドの定義だけを残します。</li>
+  <li><strong>メソッド名と引数の数・順番が問題文どおりか。</strong>チェッカーは問題文の名前で呼び、<code>Input:</code> の値をその順に渡します。<code>is_triangle?</code> の <code>?</code> も名前の一部です。名前が違うと <code>Runtime error</code> と <code>undefined method</code> が表示されます。ファイルを保存し忘れていたり、別のディレクトリのファイルを編集していたりしても同じ表示になります。</li>
+</ol>
+<p>それでも通らないときは、<code>Your output:</code> の表示をそのまま持って TA か先生に聞くのが確実です。チェッカーの判定のしかたは外からは分からないので、上の表も課題によっては当てはまらないことがあります。新しい課題で分かったことがあれば、このページに足していきます。</p>
+<footer>参考：情報領域演習第一：P演習の授業ページ（目次、提出済みチェック（簡易版））、課題A1〜A5・B1〜B5 の問題文の「提出法」。チェッカーの判定は、2026年10月14日に課題A1・A2 を、2026年10月28日に課題B1・B2 を CED で提出して確かめたもの。</footer>
+</main>
+</div>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  // コピーボタン: プロンプト（.p）のある pre はプロンプトの付いた行だけ、プロンプトを外してコピーする
+  function textOf(pre){
+    if(!pre.querySelector('.p')) return pre.innerText.replace(/\n$/,'');
+    var out=[], lines=pre.innerHTML.split('\n');
+    lines.forEach(function(h){
+      if(h.indexOf('class="p"')<0) return;
+      var d=document.createElement('div'); d.innerHTML=h;
+      d.querySelectorAll('.p,.c').forEach(function(e){e.remove()});
+      out.push(d.textContent.replace(/\s+$/,''));
+    });
+    return out.join('\n');
+  }
+  document.querySelectorAll('main pre:not(.out)').forEach(function(pre){
+    var w=document.createElement('div'); w.className='codewrap';
+    pre.parentNode.insertBefore(w,pre); w.appendChild(pre);
+    var b=document.createElement('button'); b.type='button'; b.className='copybtn'; b.textContent='コピー';
+    b.addEventListener('click',function(){
+      var t=textOf(pre);
+      function done(){b.textContent='コピーしました';setTimeout(function(){b.textContent='コピー'},1600)}
+      function sel(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='選択しました'}
+      try{navigator.clipboard.writeText(t).then(done,sel)}catch(e){sel()}
+    });
+    w.appendChild(b);
+  });
+  // 表を縦に積む（スマホ）
+  document.querySelectorAll('table.stack').forEach(function(t){
+    var hs=[].map.call(t.querySelectorAll('thead th'),function(th){return th.textContent});
+    t.querySelectorAll('tbody tr').forEach(function(tr){[].forEach.call(tr.children,function(td,i){td.setAttribute('data-th',hs[i]||'')})});
+  });
+  // PC 目次: 今いる節を太字に
+  var links=[].slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+  function cur(){
+    var best=null;
+    links.forEach(function(a){var el=document.getElementById(a.getAttribute('href').slice(1));if(!el||el.offsetParent===null)return;if(el.getBoundingClientRect().top<120)best=a});
+    links.forEach(function(a){a.classList.toggle('is-cur',a===best)});
+  }
+  addEventListener('scroll',cur,{passive:true}); cur();
+})();
+</script>
+
+</body></html>

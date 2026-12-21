@@ -1,0 +1,140 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解析学 1.5 Bernoulli（ベルヌーイ）の常微分方程式</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#f7f8f6; --paper:#ffffff; --fg:#1d2321; --muted:#5c6764; --rule:#d9dfdc;
+  --accent:#1f6f62; --def:#2f5f9e; --fix:#b23a48; --fixbg:#fbeef0; --notebg:#eef4f2;
+  --display:"Zen Old Mincho","Hiragino Mincho ProN",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.85;padding:0 16px}
+main{max-width:46rem;margin:0 auto;padding-block:2rem 4rem}
+header{border-bottom:2px solid var(--fg);padding-bottom:.8rem;margin-bottom:1.5rem}
+header .meta{color:var(--muted);font-size:.85rem;letter-spacing:.08em}
+h1{font-family:var(--display);font-size:1.9rem;margin:.2rem 0;text-wrap:balance}
+h2{font-family:var(--display);font-size:1.4rem;margin:3rem 0 1rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule);text-wrap:balance}
+h2 .lec{display:block;font-family:var(--body);font-size:.78rem;color:var(--muted);letter-spacing:.08em;font-weight:400}
+h3{font-size:1.02rem;margin:1.8rem 0 .4rem;color:var(--accent);letter-spacing:.04em}
+p{margin:.5rem 0}
+.box{background:var(--paper);border-left:4px solid var(--def);padding:.6rem 1rem;margin:.8rem 0;border-radius:2px}
+.box.proc{border-left-color:var(--accent)}
+.box.note{border-left-color:var(--muted);background:var(--notebg)}
+.box .lbl{font-weight:700;font-size:.85rem;color:var(--def);letter-spacing:.05em}
+.box.proc .lbl{color:var(--accent)} .box.note .lbl{color:var(--muted)}
+.fix{background:var(--fixbg);border-left:4px solid var(--fix);padding:.5rem 1rem;margin:.6rem 0;border-radius:2px;font-size:.95rem}
+.fix b{color:var(--fix)}
+.eq{overflow-x:auto;overflow-y:hidden;padding:.2rem 0;min-width:0}
+ol,ul{padding-left:1.4rem} li{margin:.35rem 0}
+.ans{border:1.5px solid var(--accent);border-radius:4px;padding:.3rem .8rem;margin:.6rem 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.82rem;color:var(--muted);margin-top:.4rem}
+.legend span::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.3rem;vertical-align:-1px;background:var(--c)}
+.stp{margin:1.1rem 0;padding:.2rem 0 .4rem 1rem;border-left:2px solid var(--rule)}
+.sh{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.hw{margin-top:1.2rem;padding:.5rem 1rem;border:1px dashed var(--rule);color:var(--muted);font-size:.92rem}
+nav.toc{background:var(--paper);padding:.8rem 1rem;border-radius:4px;margin-bottom:1rem;font-size:.92rem}
+nav.toc ol{margin:.2rem 0;padding-left:1.2rem}
+nav.toc a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--rule)}
+.fixlist li{margin:.2rem 0}
+a{color:var(--accent)}
+mjx-container{color:var(--fg)}
+svg.fig text{fill:var(--fg);font-size:13px}
+</style></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>:root{--f-body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;--body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif}</style>
+<style>:root{--r-d:#2f5f9e;--r-db:#eef3fa;--r-t:#2e7d4f;--r-tb:#edf6f0;--r-p:#6b4fa0;--r-pb:#f3effa;--r-n:#b8650f;--r-nb:#fbf3e8;--r-e:#6b7280;--r-eb:#f2f3f4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}}
+:root[data-theme="dark"]{--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}
+.box{border-left-color:var(--r-d)!important;background:var(--r-db)!important}.box .lbl{color:var(--r-d)!important}.box.thm{border-left-color:var(--r-t)!important;background:var(--r-tb)!important}.box.thm .lbl{color:var(--r-t)!important}.box.proc{border-left-color:var(--r-p)!important;background:var(--r-pb)!important}.box.proc .lbl{color:var(--r-p)!important}.box.note{border-left-color:var(--r-n)!important;background:var(--r-nb)!important}.box.note .lbl{color:var(--r-n)!important}.legend span[style*="--r-"]::before{background:var(--c)}</style>
+<main>
+<p class="homebar-x" style="font-size:1.25em;font-weight:700;margin:0 0 16px;line-height:1.5"><a href="index.html">ホームページへ</a></p>
+<header>
+  <div class="meta">解析学 第1章　1.5　（#3　10/16（金））</div>
+  <h1>1.5　Bernoulli（ベルヌーイ）の常微分方程式</h1>
+  <div class="legend"><span style="--c:var(--r-d)">定義</span><span style="--c:var(--r-t)">定理・命題</span><span style="--c:var(--r-p)">手順</span><span style="--c:var(--r-n)">注意・解説</span></div>
+</header>
+
+
+
+<div class="box"><div class="lbl">定義 1.5.1</div>微分方程式
+<div class="eq">\[ \frac{dy}{dx} + f(x)\,y = g(x)\,y^n \]</div>
+を<b>Bernoulli の常微分方程式</b>と呼ぶ。</div>
+
+<div class="box note"><div class="lbl">解説 1.5.2</div>
+<ul>
+<li>\(n = 0\) の場合は \(y^0 = 1\) なので、1階線形常微分方程式 \(\dfrac{dy}{dx} + f(x)\,y = g(x)\) を解けばよい（1.4節）。</li>
+<li>\(n = 1\) の場合は右辺を移項して、変数分離形 \(\dfrac{dy}{dx} = \bigl(g(x) - f(x)\bigr)\,y\) を解けばよい（1.2節）。</li>
+<li>\(n \neq 0,\ 1\) の場合は次の手順で解く。</li>
+</ul></div>
+
+<div class="box proc"><div class="lbl">手順 1.5.3</div>
+<ol>
+<li>両辺に \(y^{-n}\) を掛けて、右辺の \(y^n\) を消す。</li>
+<li>\(z = y^{1-n}\) と置いて、これを代入する。</li>
+<li>式を整理して、\(z\) に関する1階線形常微分方程式を解く。</li>
+<li>得られた \(z\) を代入して \(y = \sqrt[1-n]{z}\) が与えられた微分方程式の解になる。</li>
+</ol>
+上記の (1)(2) を覚えれば、あとは自然に解にたどりつく。</div>
+
+<div class="box note"><div class="lbl">なぜ \(z = y^{1-n}\) で線形になるのか</div>
+(1) の後の式は \(y^{-n}\dfrac{dy}{dx} + f(x)\,y^{1-n} = g(x)\) です。一方、合成関数の微分により
+<div class="eq">\[ \frac{dz}{dx} = \frac{d}{dx}\,y^{1-n} = (1-n)\,y^{-n}\,\frac{dy}{dx} \]</div>
+なので、\(y^{-n}\dfrac{dy}{dx} = \dfrac{1}{1-n}\dfrac{dz}{dx}\) です。代入すると \(\dfrac{1}{1-n}\dfrac{dz}{dx} + f(x)\,z = g(x)\) となり、\(z\) について1階線形になります。</div>
+
+<h3>例題 1.5.4</h3>
+<p>次の微分方程式を解け。　\(3y' + xy = \dfrac{x}{y^2}\)</p>
+
+<div class="stp"><div class="sh">準備</div>
+<p>右辺を \(y\) の累乗で書きます。</p>
+<div class="eq">\[ 3\,\frac{dy}{dx} + xy = x\,y^{-2} \]</div>
+<p>\(n = -2\) の Bernoulli 型です。右辺の \(y^{-2}\) がジャマなので消したいです。</p>
+</div>
+<div class="stp"><div class="sh">(1)　両辺に \(y^{2}\) を掛ける</div>
+<p>\(y^{-n} = y^{2}\) を掛けます。左辺の第2項は \(xy \cdot y^2 = xy^3\) になります。</p>
+<div class="eq">\[ 3y^2\,\frac{dy}{dx} + x\,y^3 = x \]</div>
+<p>出てきた \(y^3\)（\(= y^{1-n}\)）を \(z\) と置きます。</p>
+</div>
+<div class="stp"><div class="sh">(2)　\(z = y^3\) と置く（書く）</div>
+<p>合成関数の微分で \(\dfrac{dz}{dx}\) を求めます。</p>
+<div class="eq">\[ \frac{dz}{dx} = 3y^2\,\frac{dy}{dx} \]</div>
+<p>これはちょうど (1) の式の第1項です。代入すると次のようになります。</p>
+<div class="eq">\[ \frac{dz}{dx} + xz = x \]</div>
+</div>
+<div class="stp"><div class="sh">(3)　1階線形常微分方程式の解答を書く</div>
+<p>手順1.4.4（定数変化法）で解きます。答案ではこの部分も省略せずに書きます。</p>
+<p><b>同次形</b>　\(u' + xu = 0\) を解きます。</p>
+<div class="eq">\[ \frac{du}{dx} = -xu \quad\Longrightarrow\quad \int \frac{1}{u}\,du = -\int x\,dx \quad\Longrightarrow\quad \log|u| = -\frac{1}{2}x^2 + C_1 \quad\Longrightarrow\quad u = \alpha\,e^{-\frac{1}{2}x^2} \]</div>
+<p><b>定数変化</b>　\(z = v\,e^{-\frac{1}{2}x^2}\) と置きます。\(\dfrac{dz}{dx} = \dfrac{dv}{dx}e^{-\frac{1}{2}x^2} - xv\,e^{-\frac{1}{2}x^2}\) を代入すると、\(-xve^{-\frac{1}{2}x^2}\) と \(+xve^{-\frac{1}{2}x^2}\) が消えます。</p>
+<div class="eq">\[ \frac{dv}{dx}\,e^{-\frac{1}{2}x^2} = x \quad\Longrightarrow\quad \frac{dv}{dx} = x\,e^{\frac{1}{2}x^2} \]</div>
+<p>\(\bigl(e^{\frac{1}{2}x^2}\bigr)' = x\,e^{\frac{1}{2}x^2}\) なので、</p>
+<div class="eq">\[ v = e^{\frac{1}{2}x^2} + C \]</div>
+<p><b>戻す</b></p>
+<div class="eq">\[ z = \left(e^{\frac{1}{2}x^2} + C\right)e^{-\frac{1}{2}x^2} = 1 + C\,e^{-\frac{1}{2}x^2} \]</div>
+</div>
+<div class="stp"><div class="sh">(4)　\(y = \sqrt[3]{z}\) に戻す</div>
+<div class="ans eq">\[ y = \sqrt[3]{1 + C\,e^{-\frac{1}{2}x^2}} \]</div>
+</div>
+<div class="box note"><div class="lbl">検算</div>\(y^3 = 1 + Ce^{-\frac{1}{2}x^2}\) を微分すると \(3y^2y' = -Cx\,e^{-\frac{1}{2}x^2}\) です。\(3y^2y' + xy^3 = -Cxe^{-\frac{1}{2}x^2} + x + Cxe^{-\frac{1}{2}x^2} = x\) となり、(1) の式を満たします。</div>
+<div class="hw">課題：例題1.5.5をやる。</div>
+
+</main>
+
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+</body></html>
+
+<style>mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.3rem 0}</style>
+<script>(function(){function fit(){document.querySelectorAll('mjx-container:not([display="true"])').forEach(function(m){m.classList.remove("wide");var s=m.firstElementChild,p=m.parentElement;if(s&&p&&p.clientWidth>0&&s.getBoundingClientRect().width>p.clientWidth)m.classList.add("wide");});}function go(){fit();addEventListener("resize",fit);document.addEventListener("toggle",fit,true);}if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(go);else if(document.readyState!=="loading")go();else addEventListener("DOMContentLoaded",go);})();</script>
+</body></html>

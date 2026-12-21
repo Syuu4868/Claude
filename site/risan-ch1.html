@@ -1,0 +1,1062 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>離散数学 第1章 命題と証明</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* 講義ノート型。白地に黒、差し色は紺だけ。読みやすさのための区切り（薄い地色、罫線）は残す。 */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --sunken:#F2F4F7; --ink:#1B1F27; --muted:#535B67; --line:#D7DBE2;
+  --accent:#23406B; --err:#9B2D2D;
+  --code-bg:#F6F7F9; --code-fg:#1B1F27; --code-dim:#646B76; --code-acc:#23406B; --code-str:#3E6B3A; --code-num:#7A4A12; --code-line:#DDE1E7;
+  
+  --f-head:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --f-mono:"BIZ UDGothic","Menlo","Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.95;letter-spacing:.02em;margin:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px;padding-block:32px 80px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:56px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-inline:16px}}
+@media (max-width:640px){body{font-size:16px;line-height:1.9}h3{margin-top:52px}}
+main{min-width:0;max-width:720px}
+
+/* 目次 */
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 28px);align-self:start;font-family:var(--f-head);font-size:13px;line-height:1.6}
+nav.toc .label{font-weight:700;color:var(--muted);margin-bottom:8px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{color:var(--muted);text-decoration:none;display:block;padding:3px 0}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);text-decoration:underline}
+nav.toc .part{color:var(--ink);font-weight:700;margin-top:12px}
+@media (max-width:860px){nav.toc{display:none}}
+/* スマホ用の目次（860px 以下だけ） */
+nav.toc-m{display:none}
+@media (max-width:860px){nav.toc-m{display:block;margin:-8px 0 20px;border-bottom:1px solid var(--line);font-family:var(--f-head)}}
+nav.toc-m summary{list-style:none;cursor:pointer;font-size:14.5px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:10px}
+nav.toc-m summary::-webkit-details-marker{display:none}
+nav.toc-m summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+nav.toc-m details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+nav.toc-m summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.toc-m ol{list-style:none;margin:0 0 12px;padding:0;font-size:14.5px;line-height:1.5}
+nav.toc-m li{margin:0}
+nav.toc-m a{display:block;padding:8px 0;color:var(--ink);text-decoration:none}
+nav.toc-m a.part{font-weight:700;margin-top:6px}
+nav.toc-m a:not(.part){color:var(--muted)}
+nav.toc li.sub,nav.toc-m li.sub{padding-left:1em}
+nav.toc-m a:hover,nav.toc-m a:focus-visible{color:var(--ink);text-decoration:underline}
+
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.45;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:26px}
+@media (max-width:640px){h2{font-size:23px}}
+p{text-wrap:pretty}
+h3{font-size:20px;margin-top:64px;margin-bottom:18px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;scroll-margin-top:16px}
+h3 .sec{font-family:var(--f-head);font-size:12px;color:var(--muted);font-weight:400;margin-left:auto}
+h4{font-size:17px;margin-top:34px;margin-bottom:10px;scroll-margin-top:16px}
+p{margin:0 0 18px}
+ul,ol{margin:0 0 18px;padding-left:1.5em}
+li{margin-bottom:6px}
+a{color:var(--accent)}
+strong{font-weight:700}
+sup{line-height:0}
+code{font-family:var(--f-mono);font-size:.95em}
+.ex{display:inline-block;font-family:var(--f-mono);font-size:11px;font-weight:400;color:var(--muted);border:1px solid var(--muted);border-radius:2px;padding:0 4px;line-height:1.5;vertical-align:2px}
+
+/* 表題 */
+header.hero{padding-bottom:20px;border-bottom:1px solid var(--ink);margin-bottom:24px}
+.hero .course{font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.hero h1{font-size:clamp(24px,4vw,30px);margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
+/* 冒頭の近道（文字リンクだけ） */
+.hero .quick{margin:8px 0 0;font-family:var(--f-head);font-size:14px;line-height:1.6}
+.hero .quick a{display:inline-block;padding:9px 0;margin-right:.6em;text-underline-offset:3px}
+.hero .quick~.toplink{display:none}
+.hero .src{margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+.lead{font-size:14.5px;color:var(--muted)}
+
+/* 部の扉 */
+.part-head{margin-top:64px;padding-top:14px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.part-head p{margin-top:8px}
+
+/* コード */
+pre{font-family:var(--f-mono);font-size:14px;line-height:1.75;letter-spacing:0;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:3px;padding:14px 16px;margin:0 0 20px;overflow-x:auto;tab-size:2}
+pre .c{color:var(--code-dim)} pre .k{color:var(--code-acc)} pre .s{color:var(--code-str)} pre .n{color:var(--code-num)} pre .p{color:var(--code-dim);user-select:none}
+pre .o{color:var(--code-fg)} pre .er{color:var(--code-fg)}
+/* 横にスクロールできるときだけ、右端（左端）に薄い影を出す。端まで送ると消える。 */
+pre,.tbl{background-repeat:no-repeat;background-size:28px 100%,28px 100%,12px 100%,12px 100%;background-position:left center,right center,left center,right center;background-attachment:local,local,scroll,scroll}
+pre{background-image:linear-gradient(to right,var(--code-bg) 40%,transparent),linear-gradient(to left,var(--code-bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 16%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 16%,transparent),transparent)}
+.tbl{background-color:var(--bg);background-image:linear-gradient(to right,var(--bg) 40%,transparent),linear-gradient(to left,var(--bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 14%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 14%,transparent),transparent)}
+/* スマホでは irb の実行例と実行結果だけ折り返して、エラー名や値が画面の外に出ないようにする */
+@media (max-width:640px){pre:has(.p),.try-out{white-space:pre-wrap;overflow-wrap:break-word}}
+/* スマホでは実行例の行末コメントを次の行に回し、字下げして読む */
+@media (max-width:640px){pre:has(.p) .c{display:inline-block;width:100%;box-sizing:border-box;padding-left:2em}}
+
+/* 表 */
+.tbl{overflow-x:auto;margin-bottom:22px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7;letter-spacing:0}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--f-head);font-weight:700;font-size:13px;white-space:nowrap;border-bottom:1px solid var(--ink);background:var(--sunken)}
+td.mono,td code{font-family:var(--f-mono)}
+@media (min-width:641px){td.mono{white-space:nowrap}}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--f-mono);white-space:nowrap}
+.bad{color:var(--err);font-weight:700;text-decoration:underline 1px;text-underline-offset:3px}
+.good{color:inherit}
+td code{white-space:nowrap}
+td:first-child{min-width:4.5em}
+/* スマホでは table.stack を1行ずつ縦に積む（JS が各 td に data-th を入れる） */
+@media (max-width:640px){
+  table.stack thead,table.stack tr:has(>th){display:none}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:auto}
+  table.stack tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{border:0;padding:1px 0;min-width:0}
+  table.stack td::before{content:attr(data-th);display:block;font-family:var(--f-head);font-size:12px;font-weight:400;color:var(--muted);line-height:1.5;margin-top:4px;letter-spacing:.02em}
+  table.stack td:first-child::before{margin-top:0}
+  table.stack td:not([data-th])::before,table.stack td[data-th=""]::before{content:none}
+  table.stack td:first-child:not([data-th]){font-family:var(--f-head);font-weight:700}
+  table.stack td.num{white-space:normal;overflow-wrap:normal}
+}
+
+/* 補足（注意・ヒントを1種類にまとめた控えめな書き方） */
+.aside{font-size:15.5px;line-height:1.85;color:var(--ink);background:var(--sunken);border-left:3px solid var(--accent);padding:12px 16px;margin:0 0 20px}
+.aside ul{margin-bottom:0}
+.small{font-size:14px;color:var(--muted)}
+
+/* 小さな例 */
+.demo{font-family:var(--f-mono);font-size:14px;line-height:1.7;margin:-8px 0 20px;padding-left:14px;white-space:pre;overflow-x:auto;color:var(--ink)}
+
+/* 演習 */
+details.exr{border-top:1px solid var(--line)}
+details.exr:last-of-type,details.exr:has(+h4.exg){border-bottom:1px solid var(--line)}
+details.exr>summary{list-style:none;cursor:pointer;padding:14px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:baseline}
+details.exr>summary::-webkit-details-marker{display:none}
+details.exr>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.exr>summary:hover{background:var(--sunken)}
+.exr .no{font-family:var(--f-head);font-weight:700;font-size:16px;color:var(--accent);white-space:nowrap;min-width:4.2em}
+.exr .tt{font-family:var(--f-head);font-weight:700;font-size:16px;line-height:1.55}
+.exr .tt small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
+.exr .tt{text-wrap:balance}
+.exr .done{align-self:center}
+/* 開いている演習の見出し行は、読み進めても上に残す */
+details.exr[open]>summary{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+details.exr[open]>summary:hover{background:var(--sunken)}
+@media (max-width:640px){
+  details.exr>summary{grid-template-columns:minmax(0,1fr) auto auto;gap:0 10px;padding:10px 4px 12px}
+  .exr .no{grid-column:1;grid-row:1;font-size:13.5px;min-width:0;line-height:1.5}
+  .exr .tt{grid-column:1;grid-row:2}
+  .exr .done{grid-column:2;grid-row:1/3}
+  .exr .chev{grid-column:3;grid-row:1/3}
+}
+/* 大問の見出し（3a・4a・5a・6a の前に1回だけ） */
+h4.exg{font-size:17px;margin:48px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;scroll-margin-top:16px}
+h4.exg span{font-size:12.5px;font-weight:400;color:var(--muted)}
+p.rel{margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+p.rel a{color:var(--muted);text-underline-offset:3px}
+p.rel a:hover,p.rel a:focus-visible{color:var(--ink)}
+@media (pointer:coarse){p.rel a{display:inline-block;padding:12px 0;margin:-12px 0}}
+/* 演習の最後の「閉じる」（JS が入れる） */
+.exr-close{display:inline-flex;align-items:center;min-height:44px;margin:20px 0 -12px;padding:0 4px;font-family:var(--f-head);font-size:13.5px;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.exr-close:hover{color:var(--ink)}
+.exr-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.exr .chev{width:16px;height:16px;transition:transform .2s;color:var(--muted);align-self:center}
+details.exr[open] .chev{transform:rotate(180deg)}
+.exr .body{padding:4px 8px 32px}
+.lbl{font-family:var(--f-head);font-weight:700;font-size:14.5px;margin:30px 0 10px;padding-left:8px;border-left:3px solid var(--ink);line-height:1.3}
+.kaisetsu,.kousatsu{font-size:16px}
+/* 字下げ: 演習の中は「コード例」「解説」などのラベルを左端に置き、その中身を1段下げる */
+:root{--ind:18px}
+@media (max-width:640px){:root{--ind:10px}}
+.exr .body>:is(pre,.codewrap,.pic,.kaisetsu,.tbl,.aside,.try,.demo,ul,ol,p:not(.cond):not(.rel)),
+.exr .body>details.ks>.kousatsu{margin-left:var(--ind)}
+.kaisetsu ul,.kaisetsu ol,.kousatsu ul,.kousatsu ol{padding-left:1.3em}
+.kousatsu{background:var(--sunken);padding:16px 18px}
+/* 考察は畳んでおく（.lbl と同じ格の小見出し。開くと .kousatsu） */
+details.ks{margin:30px 0 0}
+details.ks>summary{list-style:none;cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;min-height:44px;padding:4px 0 4px 11px;font-family:var(--f-head);font-weight:700;font-size:14.5px;line-height:1.3;background:linear-gradient(var(--ink),var(--ink)) left center/3px 1.3em no-repeat}
+details.ks>summary::-webkit-details-marker{display:none}
+details.ks>summary span{font-weight:400;font-size:12.5px;color:var(--muted)}
+details.ks>summary::after{content:"";width:6px;height:6px;margin-left:2px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+details.ks[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+details.ks>summary:hover span{color:var(--ink)}
+details.ks>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.ks>.kousatsu{margin-top:6px}
+.kousatsu p:last-child{margin-bottom:0}
+.kousatsu .tbl{background-color:var(--bg)}
+.kaisetsu h4{font-size:15px}
+.mondai{border:1px solid var(--line);border-left:3px solid var(--ink);padding:14px 18px;margin:8px 0 6px;font-size:15.5px;line-height:1.9}
+.mondai .mh{font-family:var(--f-head);font-weight:700;font-size:13px;margin-bottom:2px}
+.mondai .mh span{font-weight:400;color:var(--muted);margin-left:8px}
+.mondai p{margin:0 0 6px}.mondai p:last-child{margin:0}
+.mondai .stem{font-size:14px}
+/* 小問の文は「a.」をぶら下げて、折り返しても本文の頭がそろうようにする */
+.mondai p.item{padding-left:2.5em;text-indent:-1.5em}
+.mondai .fn{font-size:13px;color:var(--muted)}
+.mondai .mpre{font-family:var(--f-mono);font-size:13px;background:none;border:0;color:var(--ink);padding:4px 0 0 1em;margin:0;white-space:pre;overflow-x:auto}
+.cond{font-size:14px;color:var(--muted);margin:10px 0 0}
+
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.nw{white-space:nowrap}
+/* 用語 */
+.term{border-bottom:1px dotted var(--muted);cursor:help}
+.term:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gpop{position:absolute;z-index:20;max-width:min(320px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--ink);font-size:13.5px;line-height:1.7;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.gpop b{display:block;font-family:var(--f-head);font-size:13.5px;margin-bottom:2px}
+
+/* 済 */
+.done{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-head);font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none}
+.done input{width:14px;height:14px;margin:0;accent-color:var(--accent);cursor:pointer}
+.done:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+details.exr.is-done>summary .tt{color:var(--muted)}
+.prog{display:flex;align-items:center;gap:12px;margin:4px 0 16px;font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.prog .bar{flex:1 1 auto;height:6px;background:var(--line);overflow:hidden;max-width:240px}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.prog b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums}
+
+/* 印刷 */
+@media print{
+  html:root:not([data-theme="none"]){--bg:#fff;--surface:#fff;--sunken:#F2F2F2;--ink:#000;--muted:#333;--line:#BBB;--accent:#23406B;--err:#9B2D2D;--code-bg:#fff;--code-fg:#000;--code-dim:#555;--code-acc:#000;--code-str:#000;--code-num:#000;--code-line:#BBB;--bit-s:#EADCDC;--bit-e:#DCE3EE;--bit-m:#E2EADF;color-scheme:light}
+  body{font-size:10.5pt;line-height:1.7}
+  .wrap{display:block;padding:0;max-width:none}
+  main{max-width:none}
+  #s-rounds,.rounds-wrap,.toplink{display:none!important}
+  nav.toc,nav.toc-m,.hero .quick,.copybtn,.try,.done,.prog,.fx-chips,.gpop,.exr-close,.kbd-hint,.screen-only{display:none!important}
+  pre{white-space:pre-wrap;word-break:break-all}
+  pre,.tbl{background-image:none}
+  .try-out{max-height:none;overflow:visible}
+  /* 1ページ目が白紙にならないよう、大きな塊は途中で分けてよい。行と小さな枠だけ分けない */
+  .mondai,pre,tr{break-inside:avoid}
+  h2,h3,h4,.lbl,.mondai .mh,details.exr>summary,details.ks>summary{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  details.exr>summary .chev{display:none}
+  details.exr[open]>summary{position:static;border-bottom:0}
+  details.ks>summary{min-height:0;padding:0 0 0 8px;margin-bottom:10px;background:none;border-left:3px solid var(--ink)}
+  details.ks>summary span,details.ks>summary::after{display:none}
+  .term{border-bottom:0}
+  #tasks.part-head{break-before:page}
+}
+/* beforeprint が来ない経路でも、印刷では演習と考察の中身を出す（対応ブラウザのみ） */
+@media print{details.exr::details-content,details.ks::details-content{content-visibility:visible}}
+
+/* ===== 見やすさの調整（Version 22。refactoring-ui の考え方: 見出しの段差、余白の段階、ラベルは控えめ、値ははっきり） ===== */
+/* 見出しの段差をはっきりさせる（28 / 21 / 18 / 本文16.5） */
+h2{font-size:28px;letter-spacing:.01em}
+h3{font-size:21px;margin-top:72px;margin-bottom:20px;padding-bottom:8px}
+h4{font-size:18px;margin-top:40px;margin-bottom:8px}
+.kaisetsu h4{font-size:16px;margin-top:28px}
+@media (max-width:640px){h2{font-size:24px}h3{font-size:19.5px;margin-top:56px}h4{font-size:17px;margin-top:32px}}
+/* 部の扉は前とのあいだを広く取る */
+.part-head{margin-top:96px;padding-top:20px}
+.part-head p{color:var(--muted);font-size:15.5px}
+@media (max-width:640px){.part-head{margin-top:72px}}
+/* 表題まわり: 区切りは薄い線にし、導入文は本文に近い濃さで読めるように */
+header.hero{border-bottom-color:var(--line);padding-bottom:24px;margin-bottom:28px}
+.lead{font-size:15px;color:var(--ink);line-height:1.9}
+/* 本文中のコード（code）は薄い地色で本文と区別する */
+:where(p,li,td,dd,.aside,.mondai,.cond) code{background:var(--sunken);border-radius:3px;padding:.08em .38em;font-size:.92em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.aside code,.kousatsu code,th code,tr:has(>th) code{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+/* 表: 見出しは小さく薄く、値ははっきり。行の文字の高さをそろえる */
+th{color:var(--muted);font-size:12.5px;letter-spacing:.04em;padding-block:8px}
+th,td{vertical-align:baseline}
+td{padding-block:10px}
+/* コード欄: 行間を少し詰めて1行ずつ追いやすく */
+pre{line-height:1.7;padding:16px 18px}
+@media (max-width:640px){pre{padding:14px 14px;font-size:13.5px}}
+/* 演習の一覧: 番号と題名のすき間を詰め、開いた演習の中身との間をあける */
+details.exr>summary{gap:12px;padding-block:16px}
+.exr .body{padding-top:8px;padding-bottom:40px}
+.lbl{margin-top:36px}
+details.ks{margin-top:36px}
+/* 目次: いま読んでいる節を示す */
+nav.toc a{border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+nav.toc a.is-cur{color:var(--ink);border-left-color:var(--accent);font-weight:700}
+nav.toc li.sub a{padding-left:10px}
+/* スマホで縦に積んだ表は、1件ごとの区切りをはっきり */
+@media (max-width:640px){table.stack tr{padding:14px 12px}table.stack td::before{color:var(--muted)}}
+
+/* ===== 用語と説明（Version 23）=====
+   用語は左の欄に太字で置き、説明は右の欄にまとめる（用語集の「ぶら下げ」の組み方）。
+   1語ごとに罫線で区切り、説明の左には縦の線を引いて、どこまでがその用語の説明かを目で追えるようにする。 */
+.tdefs{margin:8px 0 28px;border-top:1px solid var(--line)}
+.tdef{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:0 24px;padding:20px 0 6px;border-bottom:1px solid var(--line)}
+.tdef-h{margin:0;font-size:17px;line-height:1.5;color:var(--accent);padding-top:2px}
+.tdef-h span{display:block;margin-top:2px;font-family:var(--f-body);font-weight:400;font-size:12.5px;letter-spacing:.02em;color:var(--muted)}
+.tdef-d{min-width:0;border-left:2px solid var(--line);padding-left:18px}
+.tdef-d>:last-child{margin-bottom:14px}
+.tdef-d .demo{margin-top:-6px}
+@media (max-width:640px){
+  .tdef{grid-template-columns:minmax(0,1fr);padding-top:16px}
+  .tdef-h{margin-bottom:8px}
+  .tdef-h span{display:inline;margin-left:.6em}
+  .tdef-d{padding-left:12px}
+}
+
+/* ===== 見分けやすさ（Version 24） ===== */
+/* コード例の行番号（解説の「1行目」と対応） */
+pre.lnum{counter-reset:ln;padding-left:12px}
+pre.lnum .ln{counter-increment:ln}
+pre.lnum .ln::before{content:counter(ln);display:inline-block;width:1.6em;margin-right:14px;text-align:right;color:var(--code-dim);opacity:.75;user-select:none;-webkit-user-select:none}
+/* 実行例: 自分で打つ行は濃く、返ってきた行は一段下げる */
+pre.io .io-in{font-weight:700}
+pre.io .io-in .p{font-weight:400}
+pre.io .io-out{display:inline-block;padding-left:2ch;color:var(--code-fg)}
+pre.io .io-out .c{font-weight:400}
+@media (max-width:640px){pre.io .io-out{display:inline;padding-left:0}pre.io .io-out::before{content:"  "}}
+/* 本文で初めて出る用語 */
+strong.def{font-weight:700;color:var(--ink)}
+/* 用語欄の詰めた形（記号や短い説明用） */
+.tdefs.compact .tdef{grid-template-columns:7em minmax(0,1fr);padding:14px 0 2px}
+.tdefs.compact .tdef-h{font-size:15.5px}
+.tdefs.compact .tdef-h code{background:none;padding:0;font-size:16px;color:var(--accent)}
+.tdefs.compact .tdef-d>:last-child{margin-bottom:12px}
+@media (max-width:640px){.tdefs.compact .tdef{grid-template-columns:minmax(0,1fr)}.tdefs.compact .tdef-h br{display:none}}
+/* 提出物の中の小見出し（書くこと・アンケート） */
+.tdef-d .sub-h{font-family:var(--f-head);font-weight:700;font-size:13.5px;color:var(--muted);margin:16px 0 4px;letter-spacing:.04em}
+.tdef-d ul,.tdef-d ol{margin-bottom:8px}
+.tdef-d li{margin-bottom:2px}
+.prog small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.prog b{white-space:nowrap}
+pre.io .io-in .c{font-weight:400}
+@media (max-width:640px){.prog{flex-wrap:wrap;row-gap:6px}.prog>span:first-child{flex-basis:100%}.prog .bar{max-width:none}}
+/* ===== 見出し番号と演算子の表（Version 25） ===== */
+h4 .hn{color:var(--accent);margin-right:.65em;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+table.op td{vertical-align:middle;padding-block:12px}
+table.op td:first-child{width:2.2em;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+table.op td:nth-child(2) code{font-size:16px;font-weight:700;padding:2px 8px;margin-right:6px}
+table.op td small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);font-family:var(--f-body)}
+table.op td:nth-child(3){white-space:nowrap}
+table.op .op-s{display:block;color:var(--muted)}
+@media (max-width:640px){table.op th,table.op td{padding-inline:6px}table.op td:nth-child(2) code{font-size:15px;padding:1px 6px;margin-right:4px}table.op td.mono{font-size:14px}table.op td:first-child{width:1.4em;padding-inline:4px}table.op .op-s{white-space:nowrap;font-size:13px}}
+.exr .body>:is(.codewrap,.pic){margin-left:var(--ind)}
+
+/* ===== 離散数学ノートで追加 ===== */
+:root{--def:#23406B;--thm:#8A2E2E;--exm:#2F5D3A;--note:#7A5212;--def-bg:#EEF2F8;--thm-bg:#F8EFEE;--exm-bg:#EEF4EF;--note-bg:#F7F2E8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--def:#9FB8DC;--thm:#E3A3A3;--exm:#A6CFAE;--note:#E2BE8C;--def-bg:#1E2530;--thm-bg:#2A1F1F;--exm-bg:#1D2820;--note-bg:#29241B}}
+:root[data-theme="dark"]{--def:#9FB8DC;--thm:#E3A3A3;--exm:#A6CFAE;--note:#E2BE8C;--def-bg:#1E2530;--thm-bg:#2A1F1F;--exm-bg:#1D2820;--note-bg:#29241B}
+.wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+@media (max-width:860px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+/* 定義・定理・例題・注意の枠（教科書の色分けにそろえる） */
+.box{border-left:3px solid var(--k);background:var(--kb);padding:12px 16px;margin:0 0 20px}
+.box>:last-child{margin-bottom:0}
+.box .bh{font-family:var(--f-head);font-weight:700;color:var(--k);margin-right:.6em}
+.box.def{--k:var(--def);--kb:var(--def-bg)}
+.box.thm{--k:var(--thm);--kb:var(--thm-bg)}
+.box.exm{--k:var(--exm);--kb:var(--exm-bg)}
+.box.note{--k:var(--note);--kb:var(--note-bg)}
+.ans{margin:0 0 20px}
+.ans .ah{font-family:var(--f-head);font-weight:700;margin-right:.6em}
+.proof{margin:0 0 20px}
+.proof .ph{font-family:var(--f-head);font-weight:700;margin-right:.6em}
+.qed{float:right;margin-left:1em}
+.goal{margin:0 0 20px;padding:12px 16px;border:1px solid var(--line)}
+.goal .gh{font-family:var(--f-head);font-weight:700;font-size:14px;color:var(--muted);margin-bottom:4px}
+.goal ol{margin:0}
+/* 数式 */
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+mjx-container[display="true"]{margin:8px 0 18px!important;padding:2px 0}
+.mondai mjx-container[display="true"]{margin:4px 0 8px!important}
+/* 図 */
+figure.fig{margin:4px 0 22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end}
+figure.fig svg{flex:none;max-width:100%;height:auto}
+figure.fig figcaption{flex:1 1 220px;min-width:0;font-size:14px;color:var(--muted);line-height:1.7}
+.fig .stroke{stroke:var(--ink)}
+.fig .fillc{fill:var(--def-bg)}
+.fig text{fill:var(--ink);font-family:"Times New Roman",serif;font-style:italic;font-size:15px}
+/* ホームページへ */
+.homebar{font-family:var(--f-head);font-size:1.25em;font-weight:bold;padding:0 0 12px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.homebar a{text-decoration:none}.homebar a:hover{text-decoration:underline}
+/* 解答・解説ラベルの中の段落 */
+.exr .body>.ansbox{margin-left:var(--ind)}
+.ansbox{font-size:16px}
+.ansbox p:last-child{margin-bottom:0}
+@media (max-width:640px),(pointer:coarse){.done{padding:12px 10px;margin:-12px -10px}.done input{width:18px;height:18px}}
+@media print{.homebar{display:none!important}.box{break-inside:avoid}}
+
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false,ignoreHtmlClass:'nomath'}};
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<div class="wrap">
+<nav class="toc" aria-label="目次">
+  <div class="label">目次</div>
+  <ol>
+    <li><a class="part" href="#lesson">第1部　授業内容</a></li>
+    <li><a href="#s-goal">0. この章の目標</a></li>
+    <li><a href="#s1-1">1.1 数学は形式科学</a></li>
+    <li><a href="#s1-2">1.2 離散数学とは</a></li>
+    <li><a href="#s1-3">1.3 証明とは何か</a></li>
+    <li class="sub"><a href="#s1-3-1">1.3.1 三平方の定理</a></li>
+    <li class="sub"><a href="#s1-3-2">1.3.2 間違った「証明」</a></li>
+    <li><a href="#s1-4">1.4 命題</a></li>
+    <li><a href="#s1-5">1.5 公理・定理・補題・系</a></li>
+    <li><a href="#s1-6">1.6 高校と大学の証明</a></li>
+    <li><a href="#s1-7">1.7 証明のパターン</a></li>
+    <li><a href="#s-sum">この章のまとめ</a></li>
+    <li><a class="part" href="#terms">第2部　記号と用語</a></li>
+    <li><a href="#s-t-new">1. 第1章の用語</a></li>
+    <li><a href="#s-t-book">2. 教科書全体の約束</a></li>
+    <li><a class="part" href="#tasks">第3部　演習問題</a></li>
+    <li class="sub"><a href="#ex-g1">問題 1.1</a></li>
+    <li class="sub"><a href="#ex-g2">問題 1.2</a></li>
+    <li class="sub"><a href="#ex-g3">問題 1.3</a></li>
+  </ol>
+</nav>
+
+<style>:root{--r-d:#2f5f9e;--r-db:#eef3fa;--r-t:#2e7d4f;--r-tb:#edf6f0;--r-p:#6b4fa0;--r-pb:#f3effa;--r-n:#b8650f;--r-nb:#fbf3e8;--r-e:#6b7280;--r-eb:#f2f3f4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}}
+:root[data-theme="dark"]{--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}
+:root{--def:var(--r-d);--def-bg:var(--r-db);--thm:var(--r-t);--thm-bg:var(--r-tb);--exm:var(--r-e);--exm-bg:var(--r-eb);--note:var(--r-n);--note-bg:var(--r-nb)}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--def:var(--r-d);--def-bg:var(--r-db);--thm:var(--r-t);--thm-bg:var(--r-tb);--exm:var(--r-e);--exm-bg:var(--r-eb);--note:var(--r-n);--note-bg:var(--r-nb)}}:root[data-theme="dark"]{--def:var(--r-d);--def-bg:var(--r-db);--thm:var(--r-t);--thm-bg:var(--r-tb);--exm:var(--r-e);--exm-bg:var(--r-eb);--note:var(--r-n);--note-bg:var(--r-nb)}</style>
+<main>
+<p class="homebar-x" style="font-size:1.25em;font-weight:700;margin:0 0 16px;line-height:1.5"><a href="index.html">ホームページへ</a></p>
+<header class="hero">
+  <div class="course">離散数学　第1章（授業 第1回 10月5日）</div>
+  <h1>命題と証明</h1>
+  <p class="src">教科書：第1章 p.1–6、解答 p.100。授業スライド「1. 命題と証明」。</p>
+  <p class="quick"><a href="#terms">記号と用語</a>　<a href="#tasks">演習問題</a></p>
+</header>
+
+<nav class="toc-m" aria-label="目次"><details><summary>目次</summary><ol>
+    <li><a class="part" href="#lesson">第1部　授業内容</a></li>
+    <li><a href="#s-goal">0. この章の目標</a></li>
+    <li><a href="#s1-1">1.1 数学は形式科学</a></li>
+    <li><a href="#s1-2">1.2 離散数学とは</a></li>
+    <li><a href="#s1-3">1.3 証明とは何か</a></li>
+    <li><a href="#s1-4">1.4 命題</a></li>
+    <li><a href="#s1-5">1.5 公理・定理・補題・系</a></li>
+    <li><a href="#s1-6">1.6 高校と大学の証明</a></li>
+    <li><a href="#s1-7">1.7 証明のパターン</a></li>
+    <li><a href="#s-sum">この章のまとめ</a></li>
+    <li><a class="part" href="#terms">第2部　記号と用語</a></li>
+    <li><a class="part" href="#tasks">第3部　演習問題</a></li>
+    <li class="sub"><a href="#ex-g1">問題 1.1</a></li>
+    <li class="sub"><a href="#ex-g2">問題 1.2</a></li>
+    <li class="sub"><a href="#ex-g3">問題 1.3</a></li>
+</ol></details></nav>
+
+<p class="lead">第1部は教科書の本文を節ごとにまとめたもの、第2部はこの章で初めて出てきた用語と記号の一覧、第3部は章末の演習問題の解答と解説です。<span class="screen-only">点線の下線が付いた用語は、触れると説明が出ます。演習問題は1問ずつ開閉でき、「済」に印を付けると進み具合が記録されます（このブラウザの中だけ）。</span></p>
+
+<!-- ======================= 第1部 ======================= -->
+<section class="part-head" id="lesson">
+  <h2>第1部　授業内容</h2>
+  <p>教科書 1.1〜1.7 の順に進めます。この章は、このあと13章かけて学ぶ「証明」と「命題」とは何かを確かめる導入の章です。</p>
+</section>
+
+<h3 id="s-goal">0. この章の目標 <span class="sec">p.1</span></h3>
+<div class="goal"><div class="gh">教科書が挙げる目標</div><ol>
+  <li>離散数学とは何を扱う数学なのかを知る。</li>
+  <li>数学における「証明」の定義を理解する。</li>
+  <li>「命題」とは何かを理解し、与えられた記述が命題かどうかを判定できる。</li>
+  <li>公理・定理・補題・系という用語を正しく使い分ける。</li>
+  <li>「自分の考えた過程を書く」証明から「読み手を説得するために書く」証明へ意識を切り替える。</li>
+</ol></div>
+<p>授業全体の目標は、教科書の「はじめに」によると次の3つです。数学の基本用語（命題、述語、集合、論理、写像、関係、グラフ）を正しく使えるようになること、誤った論理やうその証明を見抜けるようになること、そしてコンピュータサイエンスの基礎を身につけることです。</p>
+<p>高校までは、正解が決まっていて先生がそれを知っていました。大学から先は、正解を知らない相手に説明することになり、「論理的に説明できるか」が問われます。論理的に説明できることが、分かっていることの証拠になる、というのが教科書の立場です。</p>
+
+<h3 id="s1-1">1.1 数学は形式科学である <span class="sec">p.1</span></h3>
+<p>学問はおおまかに2つに分けられます。</p>
+<div class="tdefs">
+<div class="tdef"><h4 class="tdef-h">経験科学</h4><div class="tdef-d"><p>自然科学のように現実世界を扱い、観測や観察から得た知識をもとに結果を導く学問です。</p></div></div>
+<div class="tdef"><h4 class="tdef-h">形式科学</h4><div class="tdef-d"><p>経験に基づかず、記号の体系で書かれた抽象的な構造を扱う学問です。結果は<strong>公理から推論だけで</strong>導きます。</p></div></div>
+</div>
+<p>数学は形式科学の代表です。ただし教科書は、数学の土台にも「人間が共通に受け入れてきた判断」が置かれていることを、この先で示すと予告しています（1.3.2 の「なぜ 0 で割れないのか」、第3章のコラム）。授業スライドでは「この授業を学べば、数学も経験科学の一つで人間学の一つともいえることがわかる」と書かれていました。</p>
+
+<h3 id="s1-2">1.2 離散数学とは <span class="sec">p.1</span></h3>
+<p><strong class="def">離散数学</strong>（discrete mathematics）は、連続的な値をとる実数ではなく、整数、自然数、カテゴリ（分類）のような、とびとびの値を扱う数学です。海外では「コンピュータサイエンスのための数学」（Mathematics for Computer Science）にあたる科目として教えられることが多く、実際には実数も扱います。</p>
+<p>この授業では、命題・述語・集合・論理・写像・関係・グラフという、コンピュータサイエンスの土台になる概念を学びます。</p>
+
+<h3 id="s1-3">1.3 証明とは何か <span class="sec">p.2–3</span></h3>
+<p>「証明」は、真理（truth）を立証するための手法です。ただし、真理を立証する方法は分野によって違います。</p>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>分野</th><th>真理を決めるもの</th></tr></thead>
+  <tbody>
+    <tr><td>法的真理</td><td>法廷で示される証拠と法律、陪審員、裁判官</td></tr>
+    <tr><td>科学的真理</td><td>実験による確認</td></tr>
+    <tr><td>哲学的真理</td><td>厳密な論証の積み重ね</td></tr>
+    <tr><td>宗教的真理</td><td>歴史的な宗教共同体</td></tr>
+    <tr><td>組織的真理</td><td>権威</td></tr>
+  </tbody>
+</table></div>
+<p>数学での証明は、次のように定義されます。</p>
+<div class="box def"><p><span class="bh">定義 1.1（証明）</span><strong>証明</strong>（proof）とは、基礎となる<strong>公理</strong>（axiom）の集まりから<strong>命題</strong>（proposition）を導く、<strong>論理的推論</strong>（logical deduction）の連鎖である。</p></div>
+<p>ポイントは「連鎖」という言葉です。公理から出発し、一歩ずつ正しい推論でつないで、示したい命題にたどり着きます。途中の一歩でも誤りがあれば、全体は証明になりません。次の 1.3.2 で見る間違った「証明」は、どれも途中の一歩に誤りがあります。</p>
+
+<h4 id="s1-3-1"><span class="hn">1.3.1</span>正しい証明の例：三平方の定理</h4>
+<div class="box thm"><p><span class="bh">定理 1.2（三平方の定理）</span>直角三角形の直角をはさむ2辺の長さを \(a, b\)、斜辺の長さを \(c\) とすると、</p>
+\[a^2 + b^2 = c^2\]
+<p>が成り立つ。</p></div>
+<figure class="fig">
+<svg width="250" height="250" viewBox="-20 -20 270 270" role="img" aria-label="図1.1 一辺 a+b の正方形の中に、直角三角形を4つ並べて一辺 c の正方形を作った図">
+  <rect x="0" y="0" width="210" height="210" fill="none" class="stroke" stroke-width="1.5"/>
+  <polygon points="90,210 210,120 120,0 0,90" class="fillc stroke" stroke-width="1.5"/>
+  <text x="40" y="232">a</text><text x="145" y="232">b</text>
+  <text x="218" y="170">a</text><text x="218" y="64">b</text>
+  <text x="58" y="15">b</text><text x="160" y="15">a</text>
+  <text x="-16" y="50">a</text><text x="-16" y="155">b</text>
+  <text x="34" y="160">c</text>
+  <text x="96" y="112">c²</text>
+</svg>
+<figcaption>図 1.1：直角三角形を4つ並べると、外側に一辺 \(a+b\) の正方形（大正方形）、内側に一辺 \(c\) の正方形（小正方形）ができる。</figcaption>
+</figure>
+<div class="proof"><p><span class="ph">証明.</span>図 1.1 のように、与えられた直角三角形を4つ並べる。すると外側に一辺が \(a+b\) の正方形（大正方形）が、内側に一辺が \(c\) の正方形（小正方形）ができる。面積について</p>
+<p style="text-align:center">（大正方形の面積）＝（小正方形の面積）＋（直角三角形の面積）× 4</p>
+<p>が成り立つ。大正方形の面積は \((a+b)^2\)、小正方形の面積は \(c^2\)、直角三角形4個の面積の合計は \(\dfrac{ab}{2}\times 4 = 2ab\) である。これらを代入すると</p>
+\[(a+b)^2 = c^2 + 2ab\]
+<p>となり、左辺を展開して \(a^2 + 2ab + b^2 = c^2 + 2ab\)、したがって \(a^2 + b^2 = c^2\) である。<span class="qed">■</span></p></div>
+<p>最後の ■ は「証明はここで終わり」という印です。三平方の定理には、これ以外にも100種類以上の証明が知られています。</p>
+<p class="aside">この証明が「連鎖」になっている様子を見ておきます。(1) 図の組み立て方から、内側が正方形になること、(2) 面積の関係式、(3) 各面積の値、(4) 代入と式変形、の順に、どの一歩も前の一歩から確かに言えることだけでつながっています。</p>
+
+<h4 id="s1-3-2"><span class="hn">1.3.2</span>間違った「証明」を見抜く</h4>
+<p>証明は、正しく見えても誤っていることがあります。誤りを見抜く力は、正しい証明を書く力と表裏一体です。</p>
+
+<div class="box exm"><p><span class="bh">例題 1.3（紙を無限に生み出す方法？）</span>縦 11 cm、横 10 cm の長方形の紙を斜めに切り、二つの台形状の部分を辺に沿ってずらして組み替えると、縦 10 cm、横 11 cm の「長方形」ができ、さらに小さな直角三角形が2つ余るように見える。これを繰り返せば紙をいくらでも生み出せるのだろうか。</p></div>
+<div class="ans"><p><span class="ah">解答</span>組み替えた図形の角は、実はちょうど90度ではない。面積は切り貼りで変わらないので、余った三角形の分だけ、組み替えた図形は本当の長方形からわずかにずれている。見た目の「長方形らしさ」を確かめずに前提にしてしまったことが誤りである。</p></div>
+<p>面積で考えるとはっきりします。元の紙は \(11 \times 10 = 110\) cm²、組み替えた「長方形」も見かけは \(10 \times 11 = 110\) cm² です。それなのに三角形が2つ余るなら、合計は 110 cm² より大きくなり、切り貼りで面積が増えたことになってしまいます。面積は増えないので、組み替えた図形は本当は 10 cm × 11 cm の長方形ではありません（授業スライドでは、角の1つが90度でないことを図で示しています）。</p>
+
+<div class="box exm"><p><span class="bh">例題 1.4（\(0 = 1\) の「証明」）</span>次の「証明」の誤りを指摘せよ。</p>
+<p>\(x = 0\) とする。両辺に 1 を加えて \(x + 1 = 1\)　…①。<br>両辺に \(x - 1\) をかけて \(x^2 - 1 = x - 1\)。両辺に 1 を加えて \(x^2 = x\)。<br>両辺を \(x\) で割って \(x = 1\)。① より \(x = 0\) だったから \(0 = 1\)。</p></div>
+<div class="ans"><p><span class="ah">解答</span>\(x = 0\) なのに「両辺を \(x\) で割って」いる。0 で割ることはできないので、この変形が誤りである。</p></div>
+<div class="box note"><p><span class="bh">なぜ 0 で割れないのか</span>「0 で割れない」こと自体はどのように証明できるだろうか。\(\dfrac{1}{0} = y\) とおくと \(1 = 0 \times y\) を満たす実数 \(y\) が存在しなければならない。どんな実数 \(y\) についても \(0 \times y = 0\) なので、\(1 = 0 \times y\) を満たす \(y\) は存在しない。よって 0 では割れない。</p>
+<p>ところがこの議論は、暗黙のうちに \(1 \neq 0\) を当然の事実として使っている。もし \(0 = 1\) ならば、\(1 = 0 \times y\) はすべての実数 \(y\) について成り立ってしまう。つまり「0 で割れない」という性質は \(1 \neq 0\) を根拠にしている。\(1 \neq 0\) は数学の基底をなす、人間に共通の基礎的判断であり、それ自体を証明することはできない。上の「証明」は、その基礎を覆す結論を導こうとしているのである。</p></div>
+<p>1.1 の「数学の土台にも人間が共通に受け入れてきた判断がある」という話は、ここのことです。「0 で割れない」の証明をたどると、最後は \(1 \neq 0\) という、証明できない出発点に行き着きます。</p>
+
+<div class="box exm"><p><span class="bh">例題 1.5（\(1 = -1\) の「証明」）</span>次の「証明」の誤りを指摘せよ。</p>
+\[1 = \sqrt{1} = \sqrt{(-1)(-1)} = \sqrt{-1}\,\sqrt{-1} = \left(\sqrt{-1}\right)^2 = -1\]</div>
+<div class="ans"><p><span class="ah">解答</span>\(\sqrt{ab} = \sqrt{a}\sqrt{b}\) は \(a \ge 0,\ b \ge 0\) のときにしか成り立たない。\(a = b = -1\) に適用した3つ目の等号が誤りである。</p></div>
+<p>等号が5つ並んでいるうち、1つ目 \(1 = \sqrt{1}\)、2つ目 \(\sqrt{1} = \sqrt{(-1)(-1)}\)、4つ目、5つ目（\(\sqrt{-1} = i\)、\(i^2 = -1\)）はどれも正しく、3つ目だけが、使ってよい条件を満たさない公式を使っています。「公式を、成り立つ条件ごと覚える」ことの大切さを示す例です。</p>
+
+<h3 id="s1-4">1.4 命題 <span class="sec">p.3–4</span></h3>
+<p>証明の定義に出てきた「命題」を定義します。</p>
+<div class="box def"><p><span class="bh">定義 1.6（命題）</span><strong>命題</strong>（proposition）とは、真か偽かを判断できる記述である。</p></div>
+<p>大事なのは、<strong>偽でも命題である</strong>ことです。「2 + 3 = 6」は間違っていますが、間違っていると判断できるので命題です。命題でないのは、真とも偽とも決められない記述です。</p>
+<div class="box exm"><p><span class="bh">例題 1.7</span>次の記述は命題か。</p>
+<p>(1) \(1 + 1 = 2\)　(2) \(2 + 3 = 6\)　(3) 調布市は東京ではない。　(4) 大谷選手はすごい！　(5) びっくりした！　(6) このレストランのステーキはおいしい！　(7) 犬は動物である。　(8) \(x^2 - 1 = 0\)</p></div>
+<div class="ans"><p><span class="ah">解答</span>(1)(7) は真の命題、(2)(3) は偽の命題である。偽であっても、真偽が判断できるので命題である。(4)(5)(6) は人によって判断が分かれる感想・感情の表現であり、命題ではない。(8) は \(x\) の値が決まらないと真偽が定まらないので、このままでは命題ではない。このように変数を含み、値を代入すると命題になるものを述語といい、第4章で詳しく扱う。</p></div>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>記述</th><th>判定</th><th>理由</th></tr></thead>
+  <tbody>
+    <tr><td>(1) \(1+1=2\)</td><td>命題（真）</td><td>正しいと判断できる</td></tr>
+    <tr><td>(2) \(2+3=6\)</td><td>命題（偽）</td><td>\(2+3=5\) なので誤りと判断できる</td></tr>
+    <tr><td>(3) 調布市は東京ではない</td><td>命題（偽）</td><td>調布市は東京都にあるので誤りと判断できる</td></tr>
+    <tr><td>(4)(5)(6)</td><td>命題でない</td><td>感想・感情で、人によって判断が分かれる</td></tr>
+    <tr><td>(7) 犬は動物である</td><td>命題（真）</td><td>正しいと判断できる</td></tr>
+    <tr><td>(8) \(x^2-1=0\)</td><td>命題でない（述語）</td><td>\(x\) が決まるまで真偽が決まらない。\(x=1\) なら真、\(x=0\) なら偽</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="s1-5">1.5 公理・定理・補題・系 <span class="sec">p.4</span></h3>
+<p>証明の出発点になる命題と、証明によって得られる命題には、名前が付いています。</p>
+<div class="box def"><p><span class="bh">定義 1.8（公理と定理）</span></p><ul>
+  <li><strong>公理</strong>（axiom）：証明なしに真であると認め、推論の出発点とする命題。</li>
+  <li><strong>定理</strong>（theorem）：証明された真の命題のうち、特に重要なもの。</li>
+  <li><strong>補題</strong>（lemma）：重要な命題（定理）を証明するために用いる、補助的な命題。</li>
+  <li><strong>系</strong>（corollary）：すでに証明された定理から容易に導かれる命題。</li>
+</ul></div>
+<div class="box note"><p><span class="bh">注意</span>講義スライドでは「公理とは証明された真の命題」とまとめられているが、一般的な用法では、公理は証明せずに前提として認める命題であり、定理・補題・系が証明された命題である。本書は一般的な用法に従う。</p></div>
+<p>4つの関係は、証明の流れで並べると分かりやすくなります。</p>
+<p style="text-align:center">公理 → （補題） → 定理 → 系</p>
+<p>公理から出発して補題を示し、補題を使って定理を示し、定理からすぐに系が出る、という順です。公理だけは証明しない出発点で、残りの3つはどれも証明された命題です。違いは「役割」と「重要さ」です。</p>
+
+<h3 id="s1-6">1.6 高校での証明と大学での証明 <span class="sec">p.4–5</span></h3>
+<p>次の問題を考えます（嘉田勝「数学セミナー」2009年5月号より）。</p>
+<div class="box exm"><p><span class="bh">例題 1.9</span>命題「すべての実数 \(x\) について \(x^2 - 5x + 6 \ge 0\)」が偽であることを証明せよ。</p></div>
+<p><strong>高校でよく見る解答</strong>　\(x^2 - 5x + 6 = (x-2)(x-3)\) だから、\(2 &lt; x &lt; 3\) のとき \(x^2 - 5x + 6 &lt; 0\) が成り立つ。したがって「すべての実数 \(x\) について \(x^2 - 5x + 6 \ge 0\)」は偽である。</p>
+<p>この解答は計算としては正しいのですが、大学の数学では証明として不十分とされます。「すべての実数について〜が成り立つ」の否定を示すには、「ある実数 \(x\) について〜が成り立たない」ことを示せばよく、<strong>具体的な \(x\) を1つ挙げること</strong>が証明の核心です。</p>
+<div class="proof"><p><span class="ph">大学での証明.</span>実数 \(x = \dfrac{5}{2}\) について、</p>
+\[x^2 - 5x + 6 = \frac{25}{4} - \frac{25}{2} + 6 = -\frac{1}{4} &lt; 0\]
+<p>である。よって \(x^2 - 5x + 6 \ge 0\) を満たさない実数 \(x = \dfrac{5}{2}\) が存在する。したがって「すべての実数 \(x\) について \(x^2 - 5x + 6 \ge 0\)」は偽である。<span class="qed">■</span></p></div>
+<p>計算を確かめておきます。\(\dfrac{25}{4} - \dfrac{50}{4} + \dfrac{24}{4} = -\dfrac{1}{4}\) です。\(\dfrac{5}{2}\) は 2 と 3 のちょうど真ん中なので、\((x-2)(x-3) = \dfrac{1}{2} \times \left(-\dfrac{1}{2}\right) = -\dfrac{1}{4}\) と因数分解の形からも同じ値が出ます。</p>
+<p>2つの答案の違いは、読み手が確かめる手間です。高校の答案は「\(2&lt;x&lt;3\) なら負」という、範囲全体についての主張を読み手に確かめさせます。大学の答案は、例を1つ出し、その値を計算して見せるだけで、読み手はその計算1つを確かめれば納得できます。このような「成り立たない例」を<strong class="def">反例</strong>といいます。</p>
+<div class="box note"><p><span class="bh">説得するために書く</span>高校生は自分の思考の順に計算をずらずら書けば点数がもらえた。大学では、本当に命題を証明しなければ正解にならない。証明を書く前に、読み手を説得するための順序をまず考えること。「自分が考えた過程を書く」から「読み手を説得するために書く」への転換が重要である。</p></div>
+
+<h3 id="s1-7">1.7 これから学ぶ証明のパターン <span class="sec">p.5</span></h3>
+<p>第7章では、次の証明のパターンを順に学びます。これらを身につければ、大学の数学の証明を自分で組み立てられるようになります。</p>
+<ol>
+  <li>全称命題の証明</li>
+  <li>存在命題の証明</li>
+  <li>背理法による証明</li>
+  <li>含意（「ならば」型）命題の証明</li>
+  <li>場合分けによる証明</li>
+  <li>含意命題の否定の証明</li>
+  <li>集合の包含関係の証明</li>
+  <li>複数の量化子を含む命題の証明</li>
+</ol>
+<p>例題 1.9 は、「すべての〜について成り立つ」（全称命題）が偽であること、つまり「ある〜について成り立たない」（存在命題）を示す証明でした。全称と存在は、第2章の全称記号 ∀・存在記号 ∃ で詳しく扱います。</p>
+
+<h3 id="s-sum">この章のまとめ <span class="sec">p.5</span></h3>
+<p>教科書の章末のまとめをそのまま載せます。</p>
+<ul>
+  <li>離散数学は、整数やカテゴリなど離散的な値を扱う、コンピュータサイエンスの基礎となる数学である。</li>
+  <li>証明とは、公理の集まりから命題を導く論理的推論の連鎖である。</li>
+  <li>命題とは、真か偽かを判断できる記述である。</li>
+  <li>公理は証明なしに認める出発点、定理・補題・系は証明された命題である。</li>
+  <li>「すべての〜について成り立つ」を否定するには、成り立たない例（反例）を一つ示せばよい。</li>
+</ul>
+
+<!-- ======================= 第2部 ======================= -->
+<section class="part-head" id="terms">
+  <h2>第2部　新しく出てきた記号と用語</h2>
+  <p>第1章で初めて出てきた用語と記号です。「節」の列から、説明している場所に戻れます。</p>
+</section>
+
+<h3 id="s-t-new">1. 第1章の用語と記号</h3>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>用語・記号</th><th>意味</th><th>節</th></tr></thead>
+  <tbody>
+    <tr><td>経験科学</td><td>観測・観察から得た知識をもとに結果を導く学問</td><td><a href="#s1-1">1.1</a></td></tr>
+    <tr><td>形式科学</td><td>記号の体系で書かれた抽象的な構造を扱い、公理から推論だけで結果を導く学問。数学がその代表</td><td><a href="#s1-1">1.1</a></td></tr>
+    <tr><td>離散数学</td><td>整数・自然数・カテゴリなど、とびとびの値を扱う数学</td><td><a href="#s1-2">1.2</a></td></tr>
+    <tr><td>証明（proof）</td><td>公理の集まりから命題を導く、論理的推論の連鎖（定義 1.1）</td><td><a href="#s1-3">1.3</a></td></tr>
+    <tr><td>■</td><td>証明の終わりを示す印</td><td><a href="#s1-3-1">1.3.1</a></td></tr>
+    <tr><td>\(\neq\)</td><td>等しくない。\(1 \neq 0\) は「1 と 0 は等しくない」</td><td><a href="#s1-3-2">1.3.2</a></td></tr>
+    <tr><td>命題（proposition）</td><td>真か偽かを判断できる記述（定義 1.6）</td><td><a href="#s1-4">1.4</a></td></tr>
+    <tr><td>述語</td><td>変数を含み、値を代入すると命題になるもの。第4章で詳しく扱う</td><td><a href="#s1-4">1.4</a></td></tr>
+    <tr><td>公理（axiom）</td><td>証明なしに真と認め、推論の出発点とする命題</td><td><a href="#s1-5">1.5</a></td></tr>
+    <tr><td>定理（theorem）</td><td>証明された真の命題のうち、特に重要なもの</td><td><a href="#s1-5">1.5</a></td></tr>
+    <tr><td>補題（lemma）</td><td>定理を証明するために用いる補助的な命題</td><td><a href="#s1-5">1.5</a></td></tr>
+    <tr><td>系（corollary）</td><td>証明済みの定理から容易に導かれる命題</td><td><a href="#s1-5">1.5</a></td></tr>
+    <tr><td>反例</td><td>「すべての〜について成り立つ」が成り立たないことを示す具体例</td><td><a href="#s1-6">1.6</a></td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="s-t-book">2. 教科書全体の記号の約束 <span class="sec">p.iii</span></h3>
+<p>教科書の冒頭「記号と約束」にあるもので、第2章以降のすべての章で使います。</p>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>記号</th><th>この教科書での意味</th></tr></thead>
+  <tbody>
+    <tr><td>\(\mathbb{N}\)</td><td>自然数全体。<strong>0 を含める</strong>。\(\mathbb{N} = \{0, 1, 2, 3, \dots\}\)</td></tr>
+    <tr><td>\(\mathbb{N}^{+}\)</td><td>1 以上の自然数全体。\(\mathbb{N}^{+} = \{1, 2, 3, \dots\}\)</td></tr>
+    <tr><td>■</td><td>証明の終わり</td></tr>
+    <tr><td>\(\subset\)</td><td>真部分集合（\(\subsetneq\) と同じ意味）。\(\subseteq\) とは区別する</td></tr>
+    <tr><td>\(\overline{A}\)</td><td>\(A\) の補集合。文献によっては \(A^c\) とも書く</td></tr>
+    <tr><td>T, F</td><td>真理値の真（True）と偽（False）</td></tr>
+  </tbody>
+</table></div>
+<p class="aside">高校の教科書では自然数を 1 から始めることが多いので、ℕ に 0 が入ることは特に注意が必要です。たとえば第2章の問題 2.1(2) では、この約束によって答えが変わります。</p>
+
+<!-- ======================= 第3部 ======================= -->
+<section class="part-head" id="tasks">
+  <h2>第3部　演習問題</h2>
+  <p>教科書 p.6 の演習問題です。小問ごとに、問題文、解答（教科書の付録A p.100 にもとづく）、解説、補足を載せました。</p>
+</section>
+<div class="prog" id="prog"><span>取り組んだ問題</span><span class="bar"><i></i></span><b>0 / 0</b></div>
+
+<!-- 問題 1.1 -->
+<h4 class="exg" id="ex-g1">問題 1.1 <span>次の「証明」はどこがおかしいか。（p.6）</span></h4>
+
+<details class="exr" id="ex-1-1a">
+<summary><span class="no">1.1 (a)</span><span class="tt">\(\frac{1}{8} &gt; \frac{1}{4}\) の「証明」<small>対数と不等号の向き</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 1.1 (a)<span>p.6</span></div>
+<p>命題：\(\dfrac{1}{8} &gt; \dfrac{1}{4}\)。</p>
+<p>「証明」：\(3 &gt; 2\) より \(3\log_{10}\dfrac{1}{2} &gt; 2\log_{10}\dfrac{1}{2}\)。よって \(\log_{10}\left(\dfrac{1}{2}\right)^3 &gt; \log_{10}\left(\dfrac{1}{2}\right)^2\)。したがって \(\left(\dfrac{1}{2}\right)^3 &gt; \left(\dfrac{1}{2}\right)^2\)、すなわち \(\dfrac{1}{8} &gt; \dfrac{1}{4}\)。</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(\log_{10}\dfrac{1}{2} &lt; 0\) である。負の数を両辺にかけると不等号の向きが逆になるので、\(3 &gt; 2\) から得られるのは \(3\log_{10}\dfrac{1}{2} &lt; 2\log_{10}\dfrac{1}{2}\) である。2行目が誤り。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>解答の「2行目」は、教科書の紙面で2行目にあたる「\(3 &gt; 2\) より \(3\log_{10}\frac{1}{2} &gt; 2\log_{10}\frac{1}{2}\)」の部分です。「証明」は4つの段階でできています。</p>
+<ol>
+  <li>\(3 &gt; 2\) の両辺に \(\log_{10}\frac{1}{2}\) をかける。<strong>ここが誤り</strong>。</li>
+  <li>\(n\log_{10} a = \log_{10} a^n\) で書き直す。これは正しい。</li>
+  <li>\(\log_{10}\) が増加関数であることから、中身の大小に戻す。これは正しい。</li>
+  <li>\(\left(\frac{1}{2}\right)^3 = \frac{1}{8}\)、\(\left(\frac{1}{2}\right)^2 = \frac{1}{4}\) を計算する。これも正しい。</li>
+</ol>
+<p>\(\frac{1}{2} &lt; 1\) なので \(\log_{10}\frac{1}{2} &lt; 0\) です（値はおよそ \(-0.301\)）。不等式の両辺に負の数をかけると向きが逆になるので、正しくは \(3\log_{10}\frac{1}{2} &lt; 2\log_{10}\frac{1}{2}\)、つまり \(-0.903 &lt; -0.602\) です。ここから残りの段階を正しくたどると \(\frac{1}{8} &lt; \frac{1}{4}\) になり、当たり前の結論に戻ります。</p>
+</div>
+<details class="ks"><summary>補足 <span>誤りの探し方</span></summary><div class="kousatsu">
+<p>結論が明らかに偽なので、どこかの一歩が誤りです。こういうときは、各段階に具体的な数を入れて確かめると早く見つかります。1段階目に数を入れると \(3 \times (-0.301) = -0.903\)、\(2 \times (-0.301) = -0.602\) で、すでに \(-0.903 &gt; -0.602\) が偽になっています。</p>
+</div></details>
+</div>
+</details>
+
+<details class="exr" id="ex-1-1b">
+<summary><span class="no">1.1 (b)</span><span class="tt">1セント＝1ドルの「証明」<small>単位の扱い</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 1.1 (b)<span>p.6</span></div>
+<p>100 セント ＝ 1 ドルである。しかし次が成り立つ。命題：1 セント ＝ 1 ドル。</p>
+<p>「証明」：1 セント ＝ 0.01 ドル ＝ (0.1 ドル)² ＝ (10 セント)² ＝ 100 セント ＝ 1 ドル。</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>単位の扱いが誤り。(0.1 ドル)² ＝ 0.01 ドル² であって 0.01 ドルではない（「ドルの2乗」は金額の単位ではない）。(10 セント)² ＝ 100 セント² も同様である。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>等号は5つあります。1つ目（1 セント ＝ 0.01 ドル）、3つ目（0.1 ドル ＝ 10 セント を2乗の中で置き換え）、5つ目（100 セント ＝ 1 ドル）は正しく、誤りは2つ目と4つ目です。</p>
+<p>2乗するときは、数だけでなく単位も2乗されます。長さで考えると分かりやすく、(0.1 m)² ＝ 0.01 m² は「面積」で、0.01 m という「長さ」とは別の量です。同じように、0.01 ドル と 0.01 ドル² は種類の違う量なので、等号で結べません。</p>
+</div>
+<details class="ks"><summary>補足 <span>単位をそろえて追うと</span></summary><div class="kousatsu">
+<p>単位を付けたまま正しく計算すると、0.01 ドル ＝ 0.01 ドル、(0.1 ドル)² ＝ 0.01 ドル² ＝ (10 セント)² ＝ 100 セント²、となります。1 ドル ＝ 100 セント なので 1 ドル² ＝ 10000 セント²、よって 0.01 ドル² ＝ 100 セント² で、ここは矛盾なくつながります。ただ、どこまで行っても「ドル²」は「ドル」に戻らないので、1 セント ＝ 1 ドル は出てきません。</p>
+</div></details>
+</div>
+</details>
+
+<details class="exr" id="ex-1-1c">
+<summary><span class="no">1.1 (c)</span><span class="tt">\(a = b\) ならば \(a = 0\) の「証明」<small>0 で割っている</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 1.1 (c)<span>p.6</span></div>
+<p>命題：\(a\) と \(b\) が等しい実数ならば \(a = 0\) である。</p>
+<p>「証明」：\(a = b\) より \(a^2 = ab\)。\(a^2 - b^2 = ab - b^2\)。\((a-b)(a+b) = (a-b)b\)。\(a + b = b\)。よって \(a = 0\)。</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(a = b\) なので \(a - b = 0\) である。\((a-b)(a+b) = (a-b)b\) の両辺を \(a - b\) で割る操作は、0 で割ることになり許されない。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>各段階を見ていきます。</p>
+<ol>
+  <li>\(a = b\) の両辺に \(a\) をかけて \(a^2 = ab\)。正しい。</li>
+  <li>両辺から \(b^2\) を引いて \(a^2 - b^2 = ab - b^2\)。正しい。</li>
+  <li>両辺を因数分解して \((a-b)(a+b) = (a-b)b\)。正しい。</li>
+  <li>両辺を \(a - b\) で割って \(a + b = b\)。<strong>ここが誤り</strong>。</li>
+  <li>両辺から \(b\) を引いて \(a = 0\)。この一歩自体は正しい。</li>
+</ol>
+<p>4つ目で割っている \(a - b\) は、仮定 \(a = b\) から 0 です。例題 1.4 の \(0 = 1\) の「証明」と同じ形の誤りで、「割る数が 0 でないか」は式の見た目では気づきにくいので、割るたびに確かめる必要があります。</p>
+</div>
+<details class="ks"><summary>補足 <span>具体的な数で確かめる</span></summary><div class="kousatsu">
+<p>\(a = b = 3\) とすると、3つ目の式は \(0 \times 6 = 0 \times 3\)、つまり \(0 = 0\) で正しく成り立っています。ところが4つ目は \(6 = 3\) で偽です。真の式から偽の式に変わった一歩が、誤りのある一歩です。</p>
+</div></details>
+</div>
+</details>
+
+<!-- 問題 1.2 -->
+<h4 class="exg" id="ex-g2">問題 1.2 <span>相加平均と相乗平均の「証明」（p.6）</span></h4>
+
+<details class="exr" id="ex-1-2">
+<summary><span class="no">1.2</span><span class="tt">\(\frac{a+b}{2} \ge \sqrt{ab}\) の「証明」の誤り<small>結論を仮定している</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 1.2<span>p.6</span></div>
+<p>任意の \(a, b \ge 0\) について、算術平均と幾何平均の間には \(\dfrac{a+b}{2} \ge \sqrt{ab}\) という関係がある。次の「証明」のどこが間違いか。</p>
+<p>\(\dfrac{a+b}{2} \ge \sqrt{ab}\) が成り立つと仮定する。\(a + b \ge 2\sqrt{ab}\) より \(a^2 + 2ab + b^2 \ge 4ab\)。よって \(a^2 - 2ab + b^2 \ge 0\)、すなわち \((a-b)^2 \ge 0\)。仮定から導かれた \((a-b)^2 \ge 0\) は真である。したがって命題は真である。</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>結論 \(\dfrac{a+b}{2} \ge \sqrt{ab}\) を仮定して、そこから真の命題 \((a-b)^2 \ge 0\) を導いても、もとの命題の証明にはならない。偽の命題からでも真の命題は導けるからである（第3章：\(p\) が偽なら \(p \to q\) は常に真）。</p>
+<p>正しくは逆向きに、真である \((a-b)^2 \ge 0\) から出発して \(a^2 + 2ab + b^2 \ge 4ab\)、すなわち \((a+b)^2 \ge \left(2\sqrt{ab}\right)^2\) を得て、\(a + b \ge 0\)、\(2\sqrt{ab} \ge 0\) より \(a + b \ge 2\sqrt{ab}\) を導かなければならない。各段階が逆向きにたどれること（特に \(a, b \ge 0\) を使って平方根をとる段階）を確かめる必要がある。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>この「証明」が示したのは「\(\dfrac{a+b}{2} \ge \sqrt{ab}\) ならば \((a-b)^2 \ge 0\)」という、向きが逆の主張です。証明したいのは \(\dfrac{a+b}{2} \ge \sqrt{ab}\) そのものなので、出発点にしてはいけません。</p>
+<p>「偽の命題からでも真の命題は導ける」ことは、簡単な例で確かめられます。偽の式 \(1 = -1\) の両辺を2乗すると \(1 = 1\) という真の式が出ます。だから「仮定から真の式が出た」ことは、仮定が真であることの理由になりません。</p>
+<p>正しい証明を、読み手を説得する順に書き直すと次のようになります。</p>
+<div class="proof"><p><span class="ph">証明.</span>\(a, b \ge 0\) とする。実数の2乗は 0 以上なので \((a-b)^2 \ge 0\)、すなわち \(a^2 - 2ab + b^2 \ge 0\) である。両辺に \(4ab\) を加えて \(a^2 + 2ab + b^2 \ge 4ab\)、すなわち \((a+b)^2 \ge \left(2\sqrt{ab}\right)^2\) を得る（\(a, b \ge 0\) より \(\sqrt{ab}\) は実数で \(\left(\sqrt{ab}\right)^2 = ab\)）。ここで \(a + b \ge 0\)、\(2\sqrt{ab} \ge 0\) であり、0 以上の数どうしでは「2乗の大小」と「もとの数の大小」が一致するので、\(a + b \ge 2\sqrt{ab}\)。両辺を 2 で割って \(\dfrac{a+b}{2} \ge \sqrt{ab}\) である。<span class="qed">■</span></p></div>
+</div>
+<details class="ks"><summary>補足 <span>なぜ \(a, b \ge 0\) が必要か</span></summary><div class="kousatsu">
+<p>「2乗の大小からもとの数の大小が言える」のは、両方が 0 以上のときだけです。たとえば \((-3)^2 \ge 2^2\) ですが、\(-3 \ge 2\) ではありません。上の証明で \(a + b \ge 0\) と \(2\sqrt{ab} \ge 0\) を確かめているのはこのためで、解答の「特に \(a, b \ge 0\) を使って平方根をとる段階」はここを指しています。</p>
+<p>「なぜ \(p\) が偽なら \(p \to q\) は常に真なのか」は第3章（3.6 含意）で扱います。</p>
+</div></details>
+</div>
+</details>
+
+<!-- 問題 1.3 -->
+<h4 class="exg" id="ex-g3">問題 1.3 <span>次のうち命題はどれか。命題であるものについては真偽も答えよ。（p.6）</span></h4>
+<p class="small">答えのまとめ：命題は (1)(3)(5)(6)。(1)(5)(6) は真、(3) は偽。(2)(4)(7) は命題ではない。</p>
+
+<details class="exr" id="ex-1-3-1">
+<summary><span class="no">1.3 (1)</span><span class="tt">坂本龍馬は土佐の人であった。</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>命題である。真。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu"><p>坂本龍馬は土佐藩（いまの高知県）の出身で、これは歴史上の事実として確かめられます。真か偽かを判断できるので命題で、値は真です。</p></div>
+</div>
+</details>
+
+<details class="exr" id="ex-1-3-2">
+<summary><span class="no">1.3 (2)</span><span class="tt">地球外の天体に生命が存在するかもしれない。</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>命題ではない。「かもしれない」という可能性の表現で、真偽が判断できない。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu"><p>「かもしれない」は、話し手の推測を述べているだけで、何かが成り立つと主張していません。生命が見つかっても見つからなくても、この文が「誤り」になることはないので、真偽を決められません。</p></div>
+<details class="ks"><summary>補足 <span>「かもしれない」を外すと</span></summary><div class="kousatsu">
+<p>「地球外の天体に生命が存在する」と言い切れば、今の時点で答えが分かっていなくても、真か偽のどちらかに決まっている記述です。教科書の定義は「真か偽かを判断できる記述」なので、これを命題とみなすかどうかは「判断できる」をどう読むかによります。教科書の解答が問題にしているのは、あくまで「かもしれない」という可能性の表現である点です。</p>
+</div></details>
+</div>
+</details>
+
+<details class="exr" id="ex-1-3-3">
+<summary><span class="no">1.3 (3)</span><span class="tt">\(f(x) = x^2 + x - 2\) とすると \(f(2) = 0\)。</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>命題である。\(f(2) = 4 + 2 - 2 = 4 \neq 0\) なので偽。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu"><p>関数 \(f(x)\) に \(x = 2\) を代入すると \(f(2) = 2^2 + 2 - 2 = 4\) です。\(x\) の値が 2 と決まっているので、真偽が判断でき、命題です。値は偽です。</p></div>
+<details class="ks"><summary>補足 <span>例題 1.7 (8) との違い</span></summary><div class="kousatsu">
+<p>例題 1.7 (8) の \(x^2 - 1 = 0\) は、\(x\) が決まっていないので命題ではありませんでした（述語）。こちらは \(f(x)\) の式に変数 \(x\) が出てきますが、主張しているのは \(f(2) = 0\) という、\(x = 2\) を入れた後の式なので命題になります。ちなみに \(f(x) = (x-1)(x+2)\) なので、\(f(1) = 0\) や \(f(-2) = 0\) なら真の命題です。</p>
+</div></details>
+</div>
+</details>
+
+<details class="exr" id="ex-1-3-4">
+<summary><span class="no">1.3 (4)</span><span class="tt">アインシュタインはかしこい。</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>命題ではない。主観的な評価で、真偽が判断できない。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu"><p>「かしこい」の基準は人によって違い、例題 1.7 の「大谷選手はすごい！」と同じ種類の記述です。多くの人がそう思うとしても、真偽を決める客観的な基準がないので命題ではありません。</p></div>
+</div>
+</details>
+
+<details class="exr" id="ex-1-3-5">
+<summary><span class="no">1.3 (5)</span><span class="tt">\(n \ge 3\) の整数のとき、\(a^n + b^n = c^n\) を満たす正の整数の組 \((a, b, c)\) は存在しない。</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>命題である。真（フェルマーの最終定理。ワイルズが1995年に証明を発表）。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu"><p>これはフェルマーの最終定理です。17世紀にフェルマーが書き残してから、350年以上だれも証明できませんでしたが、1995年にワイルズが証明を発表し、真であることが確定しました。証明される前も、真か偽のどちらかに決まっている数学の主張として、命題でした。</p></div>
+<details class="ks"><summary>補足 <span>\(n = 2\) なら</span></summary><div class="kousatsu">
+<p>\(n = 2\) なら、\(3^2 + 4^2 = 5^2\) のように満たす組がいくらでもあります（三平方の定理の辺の長さ）。\(n\) が 3 以上になると、1つもなくなる、というのがこの定理の主張です。</p>
+</div></details>
+</div>
+</details>
+
+<details class="exr" id="ex-1-3-6">
+<summary><span class="no">1.3 (6)</span><span class="tt">\(100000 \neq 100001\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>命題である。真。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu"><p>\(\neq\) は「等しくない」です。100000 と 100001 は 1 違うので等しくなく、真の命題です。</p></div>
+</div>
+</details>
+
+<details class="exr" id="ex-1-3-7">
+<summary><span class="no">1.3 (7)</span><span class="tt">\(100000 \fallingdotseq 100001\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>命題ではない。「\(\fallingdotseq\)（ほぼ等しい）」は、どの程度の近さを「ほぼ」とするかが決まっておらず、真偽が判断できない。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu"><p>差は 1、比べると 100000 分の 1 なので、多くの場面では「ほぼ等しい」と言えそうです。しかし、たとえば整数をちょうど数える場面では 1 の違いも大事です。「ほぼ」の基準が決まっていないので、真とも偽とも決められません。(6) の \(\neq\) と並べて、記号の意味がはっきり決まっているかどうかで命題かどうかが分かれる例になっています。</p></div>
+</div>
+</details>
+
+<footer>教科書「離散数学 命題・集合・論理から証明へ」（講義資料「離散数学」植野真臣 にもとづく教科書版）第1章と付録Aにもとづいて作成。</footer>
+</main>
+
+</div>
+<script>
+(function(){
+"use strict";
+var main=document.querySelector('main');
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+var GLOSS={
+"命題": "真か偽かを判断できる記述。偽であっても、真偽が判断できれば命題である。",
+"証明": "基礎となる公理の集まりから命題を導く、論理的推論の連鎖。",
+"公理": "証明なしに真であると認め、推論の出発点とする命題。",
+"定理": "証明された真の命題のうち、特に重要なもの。",
+"補題": "定理を証明するために用いる、補助的な命題。",
+"述語": "変数を含み、値を代入すると命題になるもの。第4章で詳しく扱う。",
+"反例": "「すべての〜について成り立つ」が成り立たないことを示す、具体的な例。",
+"形式科学": "記号の体系で書かれた抽象的な構造を扱い、公理から推論だけで結果を導く学問。数学がその代表。",
+"経験科学": "現実世界を扱い、観測や観察から得た知識をもとに結果を導く学問。",
+"論理的推論": "前に言えたことから、正しい規則で次のことを導くこと。証明はこれを鎖のようにつないだもの。"
+};
+(function(){
+  var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
+  var re=new RegExp(keys.join('|'),'g');
+  var SKIP={'MJX-CONTAINER':1,PRE:1,CODE:1,H1:1,H2:1,H3:1,H4:1,SUMMARY:1,BUTTON:1,LABEL:1,TEXTAREA:1,A:1,NAV:1,FOOTER:1,TH:1,SCRIPT:1,STYLE:1,DT:1,DD:1};
+  var SKIPCLS=['bh','ah','ph','rounds-wrap','rv','mondai','term','fx','jump','tag','lbl','badge','nm','en','try','hero','codewrap','sec','k','h'];
+  var scope='top',used={},items=[];
+  function exrScope(d){var no=d.querySelector('.no');return 'det:'+(d.id||(no?no.textContent:'')||Math.random());}
+  var w=document.createTreeWalker(main,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    if(n.nodeType===1){
+      if(n.tagName==='H3'){scope='h3:'+(n.id||Math.random());return NodeFilter.FILTER_REJECT;}
+      /* 約束10: scope を切り替えるのは演習（details.exr）だけ。考察の details.ks などには .no がない */
+      if(n.tagName==='DETAILS'&&n.classList.contains('exr'))scope=exrScope(n);
+      if(SKIP[n.tagName])return NodeFilter.FILTER_REJECT;
+      for(var i=0;i<SKIPCLS.length;i++)if(n.classList.contains(SKIPCLS[i]))return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_SKIP;
+    }
+    var d=n.parentElement&&n.parentElement.closest('details.exr');
+    items.push({node:n,scope:d?exrScope(d):scope});
+    return NodeFilter.FILTER_ACCEPT;
+  }});
+  while(w.nextNode()){}
+  items.forEach(function(it){
+    var t=it.node.nodeValue;if(!re.test(t)){re.lastIndex=0;return;}re.lastIndex=0;
+    var u=used[it.scope]||(used[it.scope]={}),frag=document.createDocumentFragment(),last=0,m,any=false;
+    while((m=re.exec(t))){
+      if(u[m[0]])continue;u[m[0]]=1;any=true;
+      frag.appendChild(document.createTextNode(t.slice(last,m.index)));
+      var s=el('span','term',m[0]);s.tabIndex=0;s.setAttribute('data-term',m[0]);s.setAttribute('role','button');s.setAttribute('aria-label',m[0]+'（用語の説明を表示）');
+      frag.appendChild(s);last=m.index+m[0].length;
+    }
+    if(!any)return;
+    frag.appendChild(document.createTextNode(t.slice(last)));
+    it.node.parentNode.replaceChild(frag,it.node);
+  });
+  var pop=el('div','gpop');pop.hidden=true;pop.setAttribute('role','tooltip');pop.id='gpop';document.body.appendChild(pop);
+  var cur=null;
+  var hideTimer=0;
+  function showT(t){
+    clearTimeout(hideTimer);
+    if(cur&&cur!==t)hideT();
+    cur=t;t.setAttribute('aria-expanded','true');var k=t.getAttribute('data-term');
+    pop.innerHTML='';pop.append(el('b',null,k),document.createTextNode(GLOSS[k]));pop.hidden=false;
+    t.setAttribute('aria-describedby','gpop');
+    var r=t.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+    var left=Math.min(Math.max(16,r.left+window.scrollX),window.scrollX+document.documentElement.clientWidth-pw-16);
+    var top=r.bottom+window.scrollY+6;
+    if(r.bottom+ph+12>window.innerHeight&&r.top>ph+12)top=r.top+window.scrollY-ph-6;
+    pop.style.left=left+'px';pop.style.top=top+'px';
+  }
+  function hideT(){clearTimeout(hideTimer);if(cur){cur.removeAttribute('aria-describedby');cur.setAttribute('aria-expanded','false');}cur=null;pop.hidden=true;}
+  function isOpen(t){return cur===t&&!pop.hidden;}
+  function termOf(e){return e.target&&e.target.closest?e.target.closest('.term'):null;}
+  main.querySelectorAll('.term').forEach(function(t){t.setAttribute('aria-expanded','false');});
+  /* マウスは乗せると出て、外すと消える。タッチやペンでは hover 系に反応せず、タップ（click）で開閉する */
+  var down=null; // 直前の pointerdown: {t: 押した用語, type: pointerType, was: 押す前に開いていたか}
+  document.addEventListener('pointerdown',function(e){var t=termOf(e);down=t?{t:t,type:e.pointerType,was:isOpen(t),at:Date.now()}:null;},true);
+  main.addEventListener('pointerover',function(e){if(e.pointerType!=='mouse')return;var t=termOf(e);if(t){if(isOpen(t))clearTimeout(hideTimer);else showT(t);}});
+  pop.addEventListener('pointerover',function(e){if(e.pointerType==='mouse')clearTimeout(hideTimer);});
+  function leave(e){
+    if(e.pointerType!=='mouse'||!cur)return;
+    var to=e.relatedTarget;
+    if(to&&(pop.contains(to)||cur.contains(to)))return; // 用語から説明の上へ、またはその逆へ動かしたときは消さない
+    if(cur===document.activeElement)return; // キーボードで開いているときは残す
+    clearTimeout(hideTimer);hideTimer=setTimeout(hideT,250); // 用語と説明のあいだのすき間を通るあいだは待つ
+  }
+  main.addEventListener('pointerout',function(e){if(termOf(e))leave(e);});
+  pop.addEventListener('pointerout',function(e){if(!pop.contains(e.relatedTarget))leave(e);});
+  main.addEventListener('focusin',function(e){
+    var t=e.target;if(!t.classList||!t.classList.contains('term'))return;
+    if(down&&down.t===t&&Date.now()-down.at<1500)return; // 押したことによる focus は click 側で扱う（二重に開閉しないように）
+    showT(t);
+  });
+  main.addEventListener('focusout',function(e){if(e.target.classList&&e.target.classList.contains('term')&&!pop.contains(e.relatedTarget))hideT();});
+  main.addEventListener('click',function(e){
+    var t=termOf(e);if(!t)return;
+    var d=down;down=null;
+    if(d&&d.t===t&&d.type!=='mouse'){if(d.was)hideT();else showT(t);} // タッチ・ペン: 押す前の状態で開閉を切り替える
+    else showT(t); // マウス: 乗せた時点で開いているので、押しても閉じない
+  });
+  main.addEventListener('keydown',function(e){
+    var t=termOf(e);if(!t||e.target!==t)return;
+    if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();if(isOpen(t))hideT();else showT(t);}
+  });
+  document.addEventListener('click',function(e){if(!termOf(e)&&!pop.contains(e.target))hideT();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hideT();});
+  window.addEventListener('resize',hideT);
+})();
+
+/* ---------- 5. 取り組み済みの印 ---------- */
+(function(){
+  var KEY='dm01-done',done={};
+  try{done=JSON.parse(store(KEY)||'{}')||{};}catch(e){done={};}
+  var all=[].slice.call(document.querySelectorAll('details.exr'));
+  var prog=document.getElementById('prog');
+  function update(){
+    var n=all.filter(function(d){return d.classList.contains('is-done');}).length;
+    if(prog){prog.querySelector('b').textContent=n+' / '+all.length;prog.querySelector('.bar i').style.width=(100*n/all.length)+'%';}
+  }
+  all.forEach(function(d){
+    var id=d.querySelector('.no').textContent.trim();
+    var lab=el('label','done'),cb=el('input');cb.type='checkbox';cb.id='done-'+id;
+    cb.setAttribute('aria-label',id+' に取り組んだ');
+    lab.append(cb,el('span',null,'済'));
+    var chev=d.querySelector('summary .chev');chev.parentNode.insertBefore(lab,chev);
+    if(done[id]){cb.checked=true;d.classList.add('is-done');}
+    lab.addEventListener('click',function(e){e.stopPropagation();});
+    cb.addEventListener('change',function(){
+      d.classList.toggle('is-done',cb.checked);
+      if(cb.checked)done[id]=1;else delete done[id];
+      store(KEY,JSON.stringify(done));update();
+    });
+  });
+  update();
+})();
+
+/* ---------- 6. 印刷のときは演習と考察を全部開く（印刷後は元に戻す。元から開いていたものは開いたまま） ---------- */
+(function(){
+  var opened=[];
+  window.addEventListener('beforeprint',function(){
+    opened=[];
+    document.querySelectorAll('details.exr, details.ks').forEach(function(d){if(!d.open){d.open=true;opened.push(d);}});
+  });
+  window.addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false;});opened=[];});
+})();
+
+/* ---------- 7. スマホで縦に積む表: 各 td に列名（data-th）を入れる（約束4） ---------- */
+document.querySelectorAll('table.stack').forEach(function(tb){
+  var hr=tb.querySelector('thead tr')||tb.querySelector('tr');if(!hr)return;
+  var names=[];
+  [].forEach.call(hr.children,function(c){var n=+(c.getAttribute('colspan')||1);for(var k=0;k<n;k++)names.push(c.textContent.replace(/\s+/g,' ').trim());});
+  tb.querySelectorAll('tr').forEach(function(tr){
+    if(tr===hr)return;
+    var col=0;
+    [].forEach.call(tr.children,function(c){
+      if(c.tagName==='TD'&&!c.hasAttribute('data-th')&&names[col])c.setAttribute('data-th',names[col]);
+      col+=+(c.getAttribute('colspan')||1);
+    });
+  });
+});
+
+/* ---------- 8. 各演習の末尾に「この問題を閉じる」（約束8） ---------- */
+var REDUCE=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+document.querySelectorAll('details.exr').forEach(function(d){
+  var sum=d.querySelector('summary');
+  var b=el('button','exr-close','この問題を閉じる');b.type='button';
+  var no=d.querySelector('.no');if(no)b.setAttribute('aria-label',no.textContent.trim()+' を閉じる');
+  b.addEventListener('click',function(){
+    d.open=false;
+    if(!sum)return;
+    var r=sum.getBoundingClientRect();
+    if(r.top<0||r.top>window.innerHeight)sum.scrollIntoView({block:'start',behavior:REDUCE?'auto':'smooth'});
+    try{sum.focus({preventScroll:true});}catch(e){sum.focus();}
+  });
+  (d.querySelector(':scope > .body')||d).appendChild(b);
+});
+
+/* ---------- 9. URL の #ex-… で演習を開く（約束2）。大問の見出し（#ex-g3 など）は何もしない ---------- */
+(function(){
+  function openFromHash(scroll){
+    var h=location.hash;if(!/^#ex-/.test(h))return;
+    var id;try{id=decodeURIComponent(h.slice(1));}catch(e){id=h.slice(1);}
+    var d=document.getElementById(id);
+    if(!d||!d.matches('details.exr'))return;
+    d.open=true;
+    if(scroll)requestAnimationFrame(function(){d.scrollIntoView({block:'start'});});
+  }
+  openFromHash(true);
+  window.addEventListener('hashchange',function(){openFromHash(true);});
+  /* 同じ # のリンクをもう一度押したときは hashchange が来ないので、ここでも開く */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#ex-"]');
+    if(!a||a.getAttribute('href')!==location.hash)return;
+    var d=document.getElementById(a.getAttribute('href').slice(1));
+    if(d&&d.matches('details.exr'))d.open=true;
+  });
+})();
+})();
+
+/* 目次で、いま読んでいる節に印を付ける */
+(function(){
+  var toc=document.querySelector('nav.toc');if(!toc||!('IntersectionObserver' in window))return;
+  var links={};toc.querySelectorAll('a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var heads=[].slice.call(document.querySelectorAll('h3[id],h4.exg[id],.part-head[id],details.exr[id]')).filter(function(h){return links[h.id];});
+  var cur=null;
+  function pick(){
+    var y=window.innerHeight*0.25,best=null;
+    heads.forEach(function(h){if(h.getBoundingClientRect().top<=y)best=h;});
+    var a=best?links[best.id]:null;if(a===cur)return;
+    if(cur)cur.classList.remove('is-cur'),cur.removeAttribute('aria-current');
+    cur=a;if(cur){cur.classList.add('is-cur');cur.setAttribute('aria-current','location');}
+  }
+  var io=new IntersectionObserver(pick,{rootMargin:'0px 0px -60% 0px'});heads.forEach(function(h){io.observe(h);});
+  window.addEventListener('scroll',function(){window.requestAnimationFrame(pick);},{passive:true});pick();
+})();
+
+</script>
+
+<style>mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.3rem 0}</style>
+<script>(function(){function fit(){document.querySelectorAll('mjx-container:not([display="true"])').forEach(function(m){m.classList.remove("wide");var s=m.firstElementChild,p=m.parentElement;if(s&&p&&p.clientWidth>0&&s.getBoundingClientRect().width>p.clientWidth)m.classList.add("wide");});}function go(){fit();addEventListener("resize",fit);document.addEventListener("toggle",fit,true);}if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(go);else if(document.readyState!=="loading")go();else addEventListener("DOMContentLoaded",go);})();</script>
+</body></html>

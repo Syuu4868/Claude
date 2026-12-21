@@ -1,0 +1,161 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解析学 1.8 積分因子</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#f7f8f6; --paper:#ffffff; --fg:#1d2321; --muted:#5c6764; --rule:#d9dfdc;
+  --accent:#1f6f62; --def:#2f5f9e; --fix:#b23a48; --fixbg:#fbeef0; --notebg:#eef4f2;
+  --display:"Zen Old Mincho","Hiragino Mincho ProN",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.85;padding:0 16px}
+main{max-width:46rem;margin:0 auto;padding-block:2rem 4rem}
+header{border-bottom:2px solid var(--fg);padding-bottom:.8rem;margin-bottom:1.5rem}
+header .meta{color:var(--muted);font-size:.85rem;letter-spacing:.08em}
+h1{font-family:var(--display);font-size:1.9rem;margin:.2rem 0;text-wrap:balance}
+h2{font-family:var(--display);font-size:1.4rem;margin:3rem 0 1rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule);text-wrap:balance}
+h2 .lec{display:block;font-family:var(--body);font-size:.78rem;color:var(--muted);letter-spacing:.08em;font-weight:400}
+h3{font-size:1.02rem;margin:1.8rem 0 .4rem;color:var(--accent);letter-spacing:.04em}
+p{margin:.5rem 0}
+.box{background:var(--paper);border-left:4px solid var(--def);padding:.6rem 1rem;margin:.8rem 0;border-radius:2px}
+.box.proc{border-left-color:var(--accent)}
+.box.note{border-left-color:var(--muted);background:var(--notebg)}
+.box .lbl{font-weight:700;font-size:.85rem;color:var(--def);letter-spacing:.05em}
+.box.proc .lbl{color:var(--accent)} .box.note .lbl{color:var(--muted)}
+.fix{background:var(--fixbg);border-left:4px solid var(--fix);padding:.5rem 1rem;margin:.6rem 0;border-radius:2px;font-size:.95rem}
+.fix b{color:var(--fix)}
+.eq{overflow-x:auto;overflow-y:hidden;padding:.2rem 0;min-width:0}
+ol,ul{padding-left:1.4rem} li{margin:.35rem 0}
+.ans{border:1.5px solid var(--accent);border-radius:4px;padding:.3rem .8rem;margin:.6rem 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.82rem;color:var(--muted);margin-top:.4rem}
+.legend span::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.3rem;vertical-align:-1px;background:var(--c)}
+.stp{margin:1.1rem 0;padding:.2rem 0 .4rem 1rem;border-left:2px solid var(--rule)}
+.sh{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.hw{margin-top:1.2rem;padding:.5rem 1rem;border:1px dashed var(--rule);color:var(--muted);font-size:.92rem}
+nav.toc{background:var(--paper);padding:.8rem 1rem;border-radius:4px;margin-bottom:1rem;font-size:.92rem}
+nav.toc ol{margin:.2rem 0;padding-left:1.2rem}
+nav.toc a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--rule)}
+.fixlist li{margin:.2rem 0}
+a{color:var(--accent)}
+mjx-container{color:var(--fg)}
+svg.fig text{fill:var(--fg);font-size:13px}
+</style></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>:root{--f-body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;--body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif}</style>
+<style>:root{--r-d:#2f5f9e;--r-db:#eef3fa;--r-t:#2e7d4f;--r-tb:#edf6f0;--r-p:#6b4fa0;--r-pb:#f3effa;--r-n:#b8650f;--r-nb:#fbf3e8;--r-e:#6b7280;--r-eb:#f2f3f4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}}
+:root[data-theme="dark"]{--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}
+.box{border-left-color:var(--r-d)!important;background:var(--r-db)!important}.box .lbl{color:var(--r-d)!important}.box.thm{border-left-color:var(--r-t)!important;background:var(--r-tb)!important}.box.thm .lbl{color:var(--r-t)!important}.box.proc{border-left-color:var(--r-p)!important;background:var(--r-pb)!important}.box.proc .lbl{color:var(--r-p)!important}.box.note{border-left-color:var(--r-n)!important;background:var(--r-nb)!important}.box.note .lbl{color:var(--r-n)!important}.legend span[style*="--r-"]::before{background:var(--c)}</style>
+<main>
+<p class="homebar-x" style="font-size:1.25em;font-weight:700;margin:0 0 16px;line-height:1.5"><a href="index.html">ホームページへ</a></p>
+<header>
+  <div class="meta">解析学 第1章　1.8　（#5　10/30（金））</div>
+  <h1>1.8　積分因子</h1>
+  <div class="legend"><span style="--c:var(--r-d)">定義</span><span style="--c:var(--r-t)">定理・命題</span><span style="--c:var(--r-p)">手順</span><span style="--c:var(--r-n)">注意・解説</span></div>
+</header>
+<div class="box note"><div class="lbl">表記について</div>
+偏微分は \(\dfrac{\partial P}{\partial y}\) のように書きます。ノートの \(P_y\) と同じ意味です（\(P_y = \dfrac{\partial P}{\partial y}\)、\(Q_x = \dfrac{\partial Q}{\partial x}\)、\(F_{xy} = \dfrac{\partial}{\partial y}\!\left(\dfrac{\partial F}{\partial x}\right)\)）。</div>
+
+<p>この節でも、\(P,\ Q\) を2変数関数とする。</p>
+
+<div class="box note"><div class="lbl">概略 1.8.1</div>微分方程式 \(P\,dx + Q\,dy = 0\) を解く。これが完全形でないときに完全形に帰着させる方法を探す。</div>
+
+<div class="box thm"><div class="lbl">命題 1.8.2</div>ある関数 \(M\) が存在し、\((MP)\,dx + (MQ)\,dy = 0\) が完全形になれば、微分方程式 \(P\,dx + Q\,dy = 0\) の解が存在する。<br>（\(P\,dx + Q\,dy = 0\) の両辺に \(M\) を掛けても \(=0\) は変わらないので、同じ方程式として解けるからです。）</div>
+
+<div class="box"><div class="lbl">定義 1.8.3</div>2変数関数 \(M(x,y)\) が微分方程式 \(P\,dx + Q\,dy = 0\) の<b>積分因子</b>であるとは、\((MP)\,dx + (MQ)\,dy = 0\) が完全形になることである。</div>
+
+<div class="box"><div class="lbl">定義 1.8.4</div>関数 \(\exp : \mathbb{R} \to \mathbb{R}\) を、各 \(x \in \mathbb{R}\) にたいして \(\exp(x) = e^x\) で定義する。</div>
+<div class="box note"><div class="lbl">注意 1.8.5</div>\(\exp(x)\) のカッコを省略してはいけない。</div>
+<div class="box note"><div class="lbl">解説 1.8.6</div>\(\exp(x)\) は \(e^x\) の \(x\) に代入される式が複雑になったときに、見やすくするために使う。</div>
+
+<div class="box thm"><div class="lbl">命題 1.8.7</div>\(\dfrac{\frac{\partial P}{\partial y} - \frac{\partial Q}{\partial x}}{Q}\) が \(x\) のみの関数であるならば、
+<div class="eq">\[ \exp\!\left( \int \frac{\frac{\partial P}{\partial y} - \frac{\partial Q}{\partial x}}{Q}\,dx \right) \]</div>
+は \(P\,dx + Q\,dy = 0\) の積分因子である。</div>
+
+<div class="box thm"><div class="lbl">命題 1.8.8</div>\(\dfrac{-\frac{\partial P}{\partial y} + \frac{\partial Q}{\partial x}}{P}\) が \(y\) のみの関数であるならば、
+<div class="eq">\[ \exp\!\left( \int \frac{-\frac{\partial P}{\partial y} + \frac{\partial Q}{\partial x}}{P}\,dy \right) \]</div>
+は \(P\,dx + Q\,dy = 0\) の積分因子である。</div>
+
+<div class="box note"><div class="lbl">命題1.8.7・1.8.8の理由（符号の覚え方）</div>
+\(M\) が \(x\) だけの関数 \(M(x)\) のとき、\((MP)\,dx + (MQ)\,dy\) が閉形式になる条件 \(\dfrac{\partial}{\partial y}(MP) = \dfrac{\partial}{\partial x}(MQ)\) を計算します。
+<div class="eq">\[ M\,\frac{\partial P}{\partial y} = \frac{dM}{dx}\,Q + M\,\frac{\partial Q}{\partial x} \quad\Longrightarrow\quad \frac{1}{M}\,\frac{dM}{dx} = \frac{\frac{\partial P}{\partial y} - \frac{\partial Q}{\partial x}}{Q} \]</div>
+右辺が \(x\) だけの関数なら、これは変数分離形で \(M = \exp\!\left(\int \cdots\,dx\right)\) と解けます。\(M(y)\) のときは同様に
+<div class="eq">\[ \frac{dM}{dy}\,P + M\,\frac{\partial P}{\partial y} = M\,\frac{\partial Q}{\partial x} \quad\Longrightarrow\quad \frac{1}{M}\,\frac{dM}{dy} = \frac{-\frac{\partial P}{\partial y} + \frac{\partial Q}{\partial x}}{P} \]</div>
+となります。<b>\(x\) のときは分子が \(\frac{\partial P}{\partial y} - \frac{\partial Q}{\partial x}\)（閉形式の式のマイナス）、\(y\) のときは \(-\frac{\partial P}{\partial y} + \frac{\partial Q}{\partial x}\)（閉形式の式そのまま）</b>です。</div>
+
+<div class="box note"><div class="lbl">注意 1.8.9</div>上記の2つの命題を使えば、かならず積分因子が見つかるというわけではない。</div>
+
+<div class="box proc"><div class="lbl">手順 1.8.10</div>
+<ol>
+<li>与えられた微分方程式 \(P\,dx + Q\,dy = 0\) が完全形であるかを調べる。\(-\dfrac{\partial P}{\partial y} + \dfrac{\partial Q}{\partial x}\) を計算する。
+  <br>(a) 完全形ならば (5) に進む。　(b) 完全形でないならば (2) に進む。</li>
+<li>\(\dfrac{-\frac{\partial P}{\partial y} + \frac{\partial Q}{\partial x}}{Q}\) が \(x\) のみの関数か調べる。または、\(\dfrac{-\frac{\partial P}{\partial y} + \frac{\partial Q}{\partial x}}{P}\) が \(y\) のみの関数か調べる。</li>
+<li>命題1.8.7か命題1.8.8を使って、積分因子を計算する。</li>
+<li>積分因子を掛けた結果である完全形を書きくだす。</li>
+<li>完全形を例題1.7.7のように解く。</li>
+</ol></div>
+<div class="box note"><div class="lbl">符号の注意</div>手順(2)の \(x\) の場合は、(1)で計算した \(-\frac{\partial P}{\partial y} + \frac{\partial Q}{\partial x}\) をそのまま \(Q\) で割って調べます。命題1.8.7の分子はその<b>マイナス</b>なので、(3)で exp の中に入れるときに符号を反転させます。例題1.8.11の (3) で \(\int -\frac{1}{x}\,dx\) になっているのはこのためです。</div>
+
+<h3>例題 1.8.11</h3>
+<p>次の微分方程式を解け。　\((1 - xy)\,dx + (xy - x^2)\,dy = 0\)</p>
+<p>3つの解答を紹介します。</p>
+
+<div class="stp"><div class="sh">解答A　忠実な解答</div>
+<p><b>(1)</b>　\(P = 1 - xy,\ Q = xy - x^2\) と置く。（書く）</p>
+<div class="eq">\[ -\frac{\partial P}{\partial y} + \frac{\partial Q}{\partial x} = x + (y - 2x) = -x + y \neq 0 \]</div>
+<p>\(\dfrac{\partial}{\partial y}(1 - xy) = -x\) なのでマイナスを付けて \(+x\)、\(\dfrac{\partial}{\partial x}(xy - x^2) = y - 2x\) です。より、与えられた微分方程式は完全形ではない。</p>
+<p><b>(2)</b>　\(Q\) で割ってみます。\(xy - x^2 = x(y - x)\) と因数分解すると約分できます。</p>
+<div class="eq">\[ \frac{-\frac{\partial P}{\partial y} + \frac{\partial Q}{\partial x}}{Q} = \frac{-x + y}{xy - x^2} = \frac{-x + y}{x(y - x)} = \frac{1}{x} \]</div>
+<p>は \(x\) のみの関数である。（主張する）</p>
+<p><b>(3)</b>　命題1.8.7の分子は (2) の分子の符号を反転したものなので、\(-\dfrac{1}{x}\) を積分します。</p>
+<div class="eq">\[ \exp\!\left( \int -\frac{1}{x}\,dx \right) = \exp\bigl(-\log|x| + C\bigr) = \frac{\alpha}{x} \]</div>
+<p>は積分因子である。（\(\exp(-\log|x|) = \frac{1}{|x|}\)、\(\pm e^C\) を \(\alpha\) にまとめました。）積分因子の \(\alpha\) には、\(\alpha \neq 0\) なら何を代入してもよいので、\(\alpha = 1\) を代入してみます。</p>
+<p><b>(4)</b>　両辺に \(\dfrac{1}{x}\) を掛けます。\(\dfrac{xy - x^2}{x} = y - x\) です。</p>
+<div class="eq">\[ \frac{1 - xy}{x}\,dx + (y - x)\,dy = 0 \]</div>
+<p>は完全形である。（主張する）</p>
+<p><b>(5)</b>　例題1.7.7のように計算過程を書きます。\(\dfrac{1 - xy}{x} = \dfrac{1}{x} - y\) です。</p>
+<div class="eq">\[ \int_a^{x} \left(\frac{1}{x} - b\right) dx + \int_b^{y} (y - x)\,dy = \log|x| - bx - (\log|a| - ab) + \frac{1}{2}y^2 - xy - \left(\frac{1}{2}b^2 - xb\right) \]</div>
+<p>\(-bx\) と \(+xb\) が打ち消し合い、残りの定数をまとめて \(C\) とします。より、</p>
+<div class="ans eq">\[ \log|x| + \frac{1}{2}y^2 - xy - C = 0 \]</div>
+<p>である。</p>
+<p style="color:var(--muted);font-size:.92rem">補足：\(\frac{1}{x}\) を掛けたので \(x \neq 0\) で考えています。始点 \((a,b)\) も \(a \neq 0\) で、\(x\) と同じ側（同符号）にとります。</p>
+</div>
+
+<div class="stp"><div class="sh">解答B　\(P,\ Q\) を定数とした解答</div>
+<p><b>(1)(2)</b>　\(P,\ Q\) と置かず、直接代入した式を書きます。（書く）</p>
+<div class="eq">\[ -\frac{\partial}{\partial y}(1 - xy) + \frac{\partial}{\partial x}(xy - x^2) = x + (y - 2x) = -x + y \neq 0 \]</div>
+<p>より、与えられた微分方程式は完全形でない。</p>
+<div class="eq">\[ \left(-\frac{\partial}{\partial y}(1 - xy) + \frac{\partial}{\partial x}(xy - x^2)\right)\frac{1}{xy - x^2} = \frac{-x + y}{xy - x^2} = \frac{1}{x} \]</div>
+<p>は \(x\) のみの関数である。(3) 以降は解答Aと同じです。</p>
+</div>
+
+<div class="stp"><div class="sh">解答C　計算の2度手間を省いた解答</div>
+<p>(1) を書くときに、右側に \(\dfrac{1}{xy - x^2}\) のスペースを空けておきます。\(=\) は縦に並べます。</p>
+<div class="eq">\[ \begin{aligned} &-\frac{\partial}{\partial y}(1 - xy) + \frac{\partial}{\partial x}(xy - x^2) \quad \boxed{\tfrac{1}{xy - x^2}} \\ &= x + (y - 2x) \quad \boxed{\tfrac{1}{xy - x^2}} \\ &= -x + y \quad \boxed{\tfrac{1}{xy - x^2}} \end{aligned} \]</div>
+<p>(1) の計算が終わって（\(-x + y \neq 0\)）、完全形でないことが分かりました。「完全形でない」という主張は書かなくてもよいです。後から空けておいたスペースに \(\frac{1}{xy - x^2}\) を書き足し、この計算を (2) に改変します。</p>
+<div class="eq">\[ = \frac{1}{x} \]</div>
+<p>は、\(x\) のみの関数である。(3) 以降は同じです。</p>
+</div>
+<div class="hw">課題：例題1.8.12をやる。</div>
+
+</main>
+
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+</body></html>
+
+<style>mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.3rem 0}</style>
+<script>(function(){function fit(){document.querySelectorAll('mjx-container:not([display="true"])').forEach(function(m){m.classList.remove("wide");var s=m.firstElementChild,p=m.parentElement;if(s&&p&&p.clientWidth>0&&s.getBoundingClientRect().width>p.clientWidth)m.classList.add("wide");});}function go(){fit();addEventListener("resize",fit);document.addEventListener("toggle",fit,true);}if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(go);else if(document.readyState!=="loading")go();else addEventListener("DOMContentLoaded",go);})();</script>
+</body></html>

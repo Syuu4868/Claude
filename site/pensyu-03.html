@@ -1,0 +1,1713 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>P演習 課題C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* 講義ノート型。白地に黒、差し色は紺だけ。読みやすさのための区切り（薄い地色、罫線）は残す。 */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --sunken:#F2F4F7; --ink:#1B1F27; --muted:#535B67; --line:#D7DBE2;
+  --accent:#23406B; --err:#9B2D2D;
+  --code-bg:#F6F7F9; --code-fg:#1B1F27; --code-dim:#646B76; --code-acc:#23406B; --code-str:#3E6B3A; --code-num:#7A4A12; --code-line:#DDE1E7;
+  --bit-s:#EADCDC; --bit-e:#DCE3EE; --bit-m:#E2EADF;
+  --f-head:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --f-mono:"BIZ UDGothic","Menlo","Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  --bit-s:#4A3434; --bit-e:#2F3A4C; --bit-m:#33402F;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  --bit-s:#4A3434; --bit-e:#2F3A4C; --bit-m:#33402F;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.95;letter-spacing:.02em;margin:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px;padding-block:32px 80px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:56px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-inline:16px}}
+@media (max-width:640px){body{font-size:16px;line-height:1.9}h3{margin-top:52px}}
+main{min-width:0;max-width:720px}
+
+/* 目次 */
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 28px);align-self:start;font-family:var(--f-head);font-size:13px;line-height:1.6}
+nav.toc .label{font-weight:700;color:var(--muted);margin-bottom:8px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{color:var(--muted);text-decoration:none;display:block;padding:3px 0}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);text-decoration:underline}
+nav.toc .part{color:var(--ink);font-weight:700;margin-top:12px}
+@media (max-width:860px){nav.toc{display:none}}
+/* スマホ用の目次（860px 以下だけ） */
+nav.toc-m{display:none}
+@media (max-width:860px){nav.toc-m{display:block;margin:-8px 0 20px;border-bottom:1px solid var(--line);font-family:var(--f-head)}}
+nav.toc-m summary{list-style:none;cursor:pointer;font-size:14.5px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:10px}
+nav.toc-m summary::-webkit-details-marker{display:none}
+nav.toc-m summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+nav.toc-m details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+nav.toc-m summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.toc-m ol{list-style:none;margin:0 0 12px;padding:0;font-size:14.5px;line-height:1.5}
+nav.toc-m li{margin:0}
+nav.toc-m a{display:block;padding:8px 0;color:var(--ink);text-decoration:none}
+nav.toc-m a.part{font-weight:700;margin-top:6px}
+nav.toc-m a:not(.part){color:var(--muted)}
+nav.toc li.sub,nav.toc-m li.sub{padding-left:1em}
+nav.toc-m a:hover,nav.toc-m a:focus-visible{color:var(--ink);text-decoration:underline}
+
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.45;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:26px}
+@media (max-width:640px){h2{font-size:23px}}
+p{text-wrap:pretty}
+h3{font-size:20px;margin-top:64px;margin-bottom:18px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;scroll-margin-top:16px}
+h3 .sec{font-family:var(--f-head);font-size:12px;color:var(--muted);font-weight:400;margin-left:auto}
+h4{font-size:17px;margin-top:34px;margin-bottom:10px;scroll-margin-top:16px}
+p{margin:0 0 18px}
+ul,ol{margin:0 0 18px;padding-left:1.5em}
+li{margin-bottom:6px}
+a{color:var(--accent)}
+strong{font-weight:700}
+sup{line-height:0}
+code{font-family:var(--f-mono);font-size:.95em}
+.ex{display:inline-block;font-family:var(--f-mono);font-size:11px;font-weight:400;color:var(--muted);border:1px solid var(--muted);border-radius:2px;padding:0 4px;line-height:1.5;vertical-align:2px}
+
+/* 表題 */
+header.hero{padding-bottom:20px;border-bottom:1px solid var(--ink);margin-bottom:24px}
+.hero .course{font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.hero h1{font-size:clamp(24px,4vw,30px);margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
+/* 冒頭の近道（文字リンクだけ） */
+.hero .quick{margin:8px 0 0;font-family:var(--f-head);font-size:14px;line-height:1.6}
+.hero .quick a{display:inline-block;padding:9px 0;margin-right:.6em;text-underline-offset:3px}
+.hero .quick~.toplink{display:none}
+.hero .src{margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+.lead{font-size:14.5px;color:var(--muted)}
+
+/* 部の扉 */
+.part-head{margin-top:64px;padding-top:14px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.part-head p{margin-top:8px}
+
+/* コード */
+pre{font-family:var(--f-mono);font-size:14px;line-height:1.75;letter-spacing:0;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:3px;padding:14px 16px;margin:0 0 20px;overflow-x:auto;tab-size:2}
+pre .c{color:var(--code-dim)} pre .k{color:var(--code-acc)} pre .s{color:var(--code-str)} pre .n{color:var(--code-num)} pre .p{color:var(--code-dim);user-select:none}
+pre .o{color:var(--code-fg)} pre .er{color:var(--code-fg)}
+/* 横にスクロールできるときだけ、右端（左端）に薄い影を出す。端まで送ると消える。 */
+pre,.tbl{background-repeat:no-repeat;background-size:28px 100%,28px 100%,12px 100%,12px 100%;background-position:left center,right center,left center,right center;background-attachment:local,local,scroll,scroll}
+pre{background-image:linear-gradient(to right,var(--code-bg) 40%,transparent),linear-gradient(to left,var(--code-bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 16%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 16%,transparent),transparent)}
+.tbl{background-color:var(--bg);background-image:linear-gradient(to right,var(--bg) 40%,transparent),linear-gradient(to left,var(--bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 14%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 14%,transparent),transparent)}
+/* スマホでは irb の実行例と実行結果だけ折り返して、エラー名や値が画面の外に出ないようにする */
+@media (max-width:640px){pre:has(.p),.try-out{white-space:pre-wrap;overflow-wrap:break-word}}
+/* スマホでは実行例の行末コメントを次の行に回し、字下げして読む */
+@media (max-width:640px){pre:has(.p) .c{display:inline-block;width:100%;box-sizing:border-box;padding-left:2em}}
+
+/* 表 */
+.tbl{overflow-x:auto;margin-bottom:22px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7;letter-spacing:0}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--f-head);font-weight:700;font-size:13px;white-space:nowrap;border-bottom:1px solid var(--ink);background:var(--sunken)}
+td.mono,td code{font-family:var(--f-mono)}
+@media (min-width:641px){td.mono{white-space:nowrap}}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--f-mono);white-space:nowrap}
+.bad{color:var(--err);font-weight:700;text-decoration:underline 1px;text-underline-offset:3px}
+.good{color:inherit}
+td code{white-space:nowrap}
+td:first-child{min-width:4.5em}
+/* スマホでは table.stack を1行ずつ縦に積む（JS が各 td に data-th を入れる） */
+@media (max-width:640px){
+  table.stack thead,table.stack tr:has(>th){display:none}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:auto}
+  table.stack tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{border:0;padding:1px 0;min-width:0}
+  table.stack td::before{content:attr(data-th);display:block;font-family:var(--f-head);font-size:12px;font-weight:400;color:var(--muted);line-height:1.5;margin-top:4px;letter-spacing:.02em}
+  table.stack td:first-child::before{margin-top:0}
+  table.stack td:not([data-th])::before,table.stack td[data-th=""]::before{content:none}
+  table.stack td:first-child:not([data-th]){font-family:var(--f-head);font-weight:700}
+  table.stack td.num{white-space:normal;overflow-wrap:normal}
+}
+
+/* 64ビット図 */
+.bits{margin-block:10px 8px}
+.bits .bar{display:flex;height:38px;border:1px solid var(--ink);font-family:var(--f-mono);font-size:12px}
+.bits .bar div{display:grid;place-items:center;color:var(--ink);min-width:0;white-space:nowrap;overflow:hidden}
+.bits .s{flex:1 1 0;background:var(--bit-s);min-width:22px!important}
+.bits .e{flex:11 1 0;background:var(--bit-e);border-left:1px solid var(--ink)}
+.bits .m{flex:52 1 0;background:var(--bit-m);border-left:1px solid var(--ink)}
+.bits .scale{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:4px}
+
+/* 補足（注意・ヒントを1種類にまとめた控えめな書き方） */
+.aside{font-size:15.5px;line-height:1.85;color:var(--ink);background:var(--sunken);border-left:3px solid var(--accent);padding:12px 16px;margin:0 0 20px}
+.aside ul{margin-bottom:0}
+.small{font-size:14px;color:var(--muted)}
+
+/* 小さな例 */
+.demo{font-family:var(--f-mono);font-size:14px;line-height:1.7;margin:-8px 0 20px;padding-left:14px;white-space:pre;overflow-x:auto;color:var(--ink)}
+
+/* 演習 */
+details.exr{border-top:1px solid var(--line)}
+details.exr:last-of-type,details.exr:has(+h4.exg){border-bottom:1px solid var(--line)}
+details.exr>summary{list-style:none;cursor:pointer;padding:14px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:baseline}
+details.exr>summary::-webkit-details-marker{display:none}
+details.exr>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.exr>summary:hover{background:var(--sunken)}
+.exr .no{font-family:var(--f-head);font-weight:700;font-size:16px;color:var(--accent);white-space:nowrap;min-width:4.2em}
+.exr .tt{font-family:var(--f-head);font-weight:700;font-size:16px;line-height:1.55}
+.exr .tt small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
+.exr .tt{text-wrap:balance}
+.exr .done{align-self:center}
+/* 開いている演習の見出し行は、読み進めても上に残す */
+details.exr[open]>summary{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+details.exr[open]>summary:hover{background:var(--sunken)}
+@media (max-width:640px){
+  details.exr>summary{grid-template-columns:minmax(0,1fr) auto auto;gap:0 10px;padding:10px 4px 12px}
+  .exr .no{grid-column:1;grid-row:1;font-size:13.5px;min-width:0;line-height:1.5}
+  .exr .tt{grid-column:1;grid-row:2}
+  .exr .done{grid-column:2;grid-row:1/3}
+  .exr .chev{grid-column:3;grid-row:1/3}
+}
+/* 大問の見出し（3a・4a・5a・6a の前に1回だけ） */
+h4.exg{font-size:17px;margin:48px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;scroll-margin-top:16px}
+h4.exg span{font-size:12.5px;font-weight:400;color:var(--muted)}
+p.rel{margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+p.rel a{color:var(--muted);text-underline-offset:3px}
+p.rel a:hover,p.rel a:focus-visible{color:var(--ink)}
+@media (pointer:coarse){p.rel a{display:inline-block;padding:12px 0;margin:-12px 0}}
+/* 演習の最後の「閉じる」（JS が入れる） */
+.exr-close{display:inline-flex;align-items:center;min-height:44px;margin:20px 0 -12px;padding:0 4px;font-family:var(--f-head);font-size:13.5px;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.exr-close:hover{color:var(--ink)}
+.exr-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.exr .chev{width:16px;height:16px;transition:transform .2s;color:var(--muted);align-self:center}
+details.exr[open] .chev{transform:rotate(180deg)}
+.exr .body{padding:4px 8px 32px}
+.lbl{font-family:var(--f-head);font-weight:700;font-size:14.5px;margin:30px 0 10px;padding-left:8px;border-left:3px solid var(--ink);line-height:1.3}
+.kaisetsu,.kousatsu{font-size:16px}
+/* 字下げ: 演習の中は「コード例」「解説」などのラベルを左端に置き、その中身を1段下げる */
+:root{--ind:18px}
+@media (max-width:640px){:root{--ind:10px}}
+.exr .body>:is(pre,.codewrap,.pic,.kaisetsu,.tbl,.aside,.try,.demo,ul,ol,p:not(.cond):not(.rel)),
+.exr .body>details.ks>.kousatsu{margin-left:var(--ind)}
+.kaisetsu ul,.kaisetsu ol,.kousatsu ul,.kousatsu ol{padding-left:1.3em}
+.kousatsu{background:var(--sunken);padding:16px 18px}
+/* 考察は畳んでおく（.lbl と同じ格の小見出し。開くと .kousatsu） */
+details.ks{margin:30px 0 0}
+details.ks>summary{list-style:none;cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;min-height:44px;padding:4px 0 4px 11px;font-family:var(--f-head);font-weight:700;font-size:14.5px;line-height:1.3;background:linear-gradient(var(--ink),var(--ink)) left center/3px 1.3em no-repeat}
+details.ks>summary::-webkit-details-marker{display:none}
+details.ks>summary span{font-weight:400;font-size:12.5px;color:var(--muted)}
+details.ks>summary::after{content:"";width:6px;height:6px;margin-left:2px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+details.ks[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+details.ks>summary:hover span{color:var(--ink)}
+details.ks>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.ks>.kousatsu{margin-top:6px}
+.kousatsu p:last-child{margin-bottom:0}
+.kousatsu .tbl{background-color:var(--bg)}
+.kaisetsu h4{font-size:15px}
+.mondai{border:1px solid var(--line);border-left:3px solid var(--ink);padding:14px 18px;margin:8px 0 6px;font-size:15.5px;line-height:1.9}
+.mondai .mh{font-family:var(--f-head);font-weight:700;font-size:13px;margin-bottom:2px}
+.mondai .mh span{font-weight:400;color:var(--muted);margin-left:8px}
+.mondai p{margin:0 0 6px}.mondai p:last-child{margin:0}
+.mondai .stem{font-size:14px}
+/* 小問の文は「a.」をぶら下げて、折り返しても本文の頭がそろうようにする */
+.mondai p.item{padding-left:2.5em;text-indent:-1.5em}
+.mondai .fn{font-size:13px;color:var(--muted)}
+.mondai .mpre{font-family:var(--f-mono);font-size:13px;background:none;border:0;color:var(--ink);padding:4px 0 0 1em;margin:0;white-space:pre;overflow-x:auto}
+.cond{font-size:14px;color:var(--muted);margin:10px 0 0}
+
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== 追加機能 ===== */
+/* コピー */
+.codewrap{position:relative;margin:0 0 16px;min-width:0}
+.codewrap>pre{margin:0}
+.copybtn{position:absolute;top:6px;right:6px;font-family:var(--f-head);font-size:11.5px;line-height:1;padding:5px 8px;border-radius:2px;border:1px solid var(--code-line);background:var(--code-bg);color:var(--code-dim);cursor:pointer}
+.copybtn:hover,.copybtn:focus-visible{color:var(--code-fg);border-color:var(--code-dim)}
+.copybtn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+/* 本文欄が 720px より狭くなる幅では、ボタンをコード欄の上に出し、1行目と重ねない */
+@media (max-width:1020px){
+  .codewrap{display:flex;flex-direction:column}
+  .codewrap>pre{order:2}
+  .copybtn{position:static;order:1;align-self:flex-end;min-height:40px;padding:0 12px;margin:0 0 4px;font-size:12.5px;background:var(--bg);border-color:var(--line)}
+}
+
+/* ページ上で実行 */
+.try{margin:-8px 0 16px}
+.try-open{font-family:var(--f-head);font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--accent);border-radius:3px;background:var(--bg);color:var(--accent);cursor:pointer}
+.try-open:hover{background:var(--sunken)}
+.try-open:focus-visible,.try-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.try-open svg{flex:none;width:11px;height:11px}
+.try-panel{border:1px solid var(--line);padding:12px 14px;margin-top:6px;display:flex;flex-direction:column;gap:8px}
+.try-panel[hidden],.try-out[hidden]{display:none!important}
+.try-panel label{font-family:var(--f-head);font-size:12.5px;color:var(--muted)}
+.try-panel textarea{width:100%;font-family:var(--f-mono);font-size:13.5px;line-height:1.6;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:2px;padding:8px 10px;resize:vertical;tab-size:2;white-space:pre;overflow-x:auto}
+.try-panel textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.try-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.try-btn{font-family:var(--f-head);font-size:13px;padding:5px 14px;border-radius:2px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.try-btn.run{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.try-btn:disabled{opacity:.55;cursor:default}
+.try-status{font-size:13px;color:var(--muted)}
+.try-out{margin:0;max-height:24em;overflow:auto}
+.try-out .p{color:var(--code-dim)}
+.try-out .e{color:var(--err)}
+.try-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:0}
+@media (hover:none){.kbd-hint{display:none}}
+
+/* 実数の中身を見る */
+.fx{border:1px solid var(--line);padding:14px 16px;margin-bottom:18px;display:flex;flex-direction:column;gap:12px}
+.fx-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fx-in label{font-family:var(--f-head);font-size:14px}
+.fx-in input{flex:1 1 220px;min-width:0;font-family:var(--f-mono);font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink)}
+.fx-in input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.fx-chips{display:flex;flex-wrap:wrap;gap:4px 12px}
+.fx-chips button{font-family:var(--f-mono);font-size:12.5px;padding:2px 8px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);cursor:pointer}
+.fx-chips button:hover{border-color:var(--accent);color:var(--accent)}
+.fx-chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fx-bits{font-family:var(--f-mono);font-size:13px;line-height:1.7;word-break:break-all;letter-spacing:.04em;background:var(--code-bg);padding:8px 10px}
+.fx-bits .bs{background:var(--bit-s)}
+.fx-bits .be{background:var(--bit-e)}
+.fx-bits .bm{background:var(--bit-m)}
+.fx-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted)}
+.fx-legend i{display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px;border:1px solid var(--line)}
+.fx dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0;font-size:14.5px;line-height:1.6}
+.fx dt{font-family:var(--f-head);color:var(--muted);font-size:13px;padding-top:1px}
+.fx dd{margin:0;min-width:0;font-family:var(--f-mono);font-size:13.5px;word-break:break-all}
+.fx dd .d{color:var(--err)}
+.fx dd .note2{font-family:var(--f-body);font-size:13.5px;word-break:normal}
+@media (max-width:520px){.fx dl{grid-template-columns:minmax(0,1fr)}.fx dt{padding-top:6px}}
+.fx-verdict{font-size:14.5px;line-height:1.7;border-left:2px solid var(--line);padding-left:12px}
+.fx-verdict.n{border-left-color:var(--err)}
+
+@media (max-width:640px){.try-panel textarea{font-size:16px}}
+/* 指で押す場所を広げる（見た目の大きさはほぼそのまま） */
+@media (max-width:640px),(pointer:coarse){
+  .try-open{min-height:44px;padding:8px 14px}
+  .try-btn{min-height:44px;padding:8px 16px}
+  .fx-chips{gap:8px 10px}
+  .fx-chips button{min-height:40px;padding:6px 10px}
+  .done{padding:12px 10px;margin:-12px -10px}
+  .done input{width:18px;height:18px}
+  .copybtn{min-height:40px}
+}
+.nw{white-space:nowrap}
+/* 用語 */
+.term{border-bottom:1px dotted var(--muted);cursor:help}
+.term:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gpop{position:absolute;z-index:20;max-width:min(320px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--ink);font-size:13.5px;line-height:1.7;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.gpop b{display:block;font-family:var(--f-head);font-size:13.5px;margin-bottom:2px}
+
+/* 済 */
+.done{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-head);font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none}
+.done input{width:14px;height:14px;margin:0;accent-color:var(--accent);cursor:pointer}
+.done:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+details.exr.is-done>summary .tt{color:var(--muted)}
+.prog{display:flex;align-items:center;gap:12px;margin:4px 0 16px;font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.prog .bar{flex:1 1 auto;height:6px;background:var(--line);overflow:hidden;max-width:240px}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.prog b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums}
+
+/* 全15回の一覧 */
+.rounds td:first-child{white-space:nowrap}
+.rounds td.yet{color:var(--muted)}
+.rounds tr.cur td{background:var(--sunken)}
+.rounds .lang{font-size:12px;color:var(--muted);margin-left:6px;white-space:nowrap;display:inline-block}
+.toplink{font-family:var(--f-head);font-size:13.5px;margin:10px 0 0}
+.homelink{font-family:var(--f-head);font-size:13.5px;margin:0 0 6px}
+@media print{.homelink{display:none!important}}
+@media (max-width:640px){.rounds thead{display:none}.rounds tr{display:block;border-bottom:1px solid var(--line);padding:8px 10px}.rounds tr:last-child{border-bottom:0}.rounds td{display:block;border:0;padding:0}.rounds td:first-child{min-width:0;font-size:13px;color:var(--muted)}.rounds td:nth-child(3){font-size:14px}}
+
+/* 印刷 */
+@media print{
+  html:root:not([data-theme="none"]){--bg:#fff;--surface:#fff;--sunken:#F2F2F2;--ink:#000;--muted:#333;--line:#BBB;--accent:#23406B;--err:#9B2D2D;--code-bg:#fff;--code-fg:#000;--code-dim:#555;--code-acc:#000;--code-str:#000;--code-num:#000;--code-line:#BBB;--bit-s:#EADCDC;--bit-e:#DCE3EE;--bit-m:#E2EADF;color-scheme:light}
+  body{font-size:10.5pt;line-height:1.7}
+  .wrap{display:block;padding:0;max-width:none}
+  main{max-width:none}
+  #s-rounds,.rounds-wrap,.toplink{display:none!important}
+  nav.toc,nav.toc-m,.hero .quick,.copybtn,.try,.done,.prog,.fx-chips,.gpop,.exr-close,.kbd-hint,.screen-only{display:none!important}
+  pre{white-space:pre-wrap;word-break:break-all}
+  pre,.tbl{background-image:none}
+  .try-out{max-height:none;overflow:visible}
+  /* 1ページ目が白紙にならないよう、大きな塊は途中で分けてよい。行と小さな枠だけ分けない */
+  .mondai,pre,tr{break-inside:avoid}
+  h2,h3,h4,.lbl,.mondai .mh,details.exr>summary,details.ks>summary{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  details.exr>summary .chev{display:none}
+  details.exr[open]>summary{position:static;border-bottom:0}
+  details.ks>summary{min-height:0;padding:0 0 0 8px;margin-bottom:10px;background:none;border-left:3px solid var(--ink)}
+  details.ks>summary span,details.ks>summary::after{display:none}
+  .term{border-bottom:0}
+  #tasks.part-head{break-before:page}
+}
+/* beforeprint が来ない経路でも、印刷では演習と考察の中身を出す（対応ブラウザのみ） */
+@media print{details.exr::details-content,details.ks::details-content{content-visibility:visible}}
+
+/* ===== 見やすさの調整（Version 22。refactoring-ui の考え方: 見出しの段差、余白の段階、ラベルは控えめ、値ははっきり） ===== */
+/* 見出しの段差をはっきりさせる（28 / 21 / 18 / 本文16.5） */
+h2{font-size:28px;letter-spacing:.01em}
+h3{font-size:21px;margin-top:72px;margin-bottom:20px;padding-bottom:8px}
+h4{font-size:18px;margin-top:40px;margin-bottom:8px}
+.kaisetsu h4{font-size:16px;margin-top:28px}
+@media (max-width:640px){h2{font-size:24px}h3{font-size:19.5px;margin-top:56px}h4{font-size:17px;margin-top:32px}}
+/* 部の扉は前とのあいだを広く取る */
+.part-head{margin-top:96px;padding-top:20px}
+.part-head p{color:var(--muted);font-size:15.5px}
+@media (max-width:640px){.part-head{margin-top:72px}}
+/* 表題まわり: 区切りは薄い線にし、導入文は本文に近い濃さで読めるように */
+header.hero{border-bottom-color:var(--line);padding-bottom:24px;margin-bottom:28px}
+.lead{font-size:15px;color:var(--ink);line-height:1.9}
+/* 本文中のコード（code）は薄い地色で本文と区別する */
+:where(p,li,td,dd,.aside,.mondai,.cond) code{background:var(--sunken);border-radius:3px;padding:.08em .38em;font-size:.92em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.aside code,.kousatsu code,th code,tr:has(>th) code{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+/* 表: 見出しは小さく薄く、値ははっきり。行の文字の高さをそろえる */
+th{color:var(--muted);font-size:12.5px;letter-spacing:.04em;padding-block:8px}
+th,td{vertical-align:baseline}
+td{padding-block:10px}
+/* コード欄: 行間を少し詰めて1行ずつ追いやすく */
+pre{line-height:1.7;padding:16px 18px}
+@media (max-width:640px){pre{padding:14px 14px;font-size:13.5px}}
+/* 演習の一覧: 番号と題名のすき間を詰め、開いた演習の中身との間をあける */
+details.exr>summary{gap:12px;padding-block:16px}
+.exr .body{padding-top:8px;padding-bottom:40px}
+.lbl{margin-top:36px}
+details.ks{margin-top:36px}
+/* 目次: いま読んでいる節を示す */
+nav.toc a{border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+nav.toc a.is-cur{color:var(--ink);border-left-color:var(--accent);font-weight:700}
+nav.toc li.sub a{padding-left:10px}
+/* スマホで縦に積んだ表は、1件ごとの区切りをはっきり */
+@media (max-width:640px){table.stack tr{padding:14px 12px}table.stack td::before{color:var(--muted)}}
+
+/* ===== 用語と説明（Version 23）=====
+   用語は左の欄に太字で置き、説明は右の欄にまとめる（用語集の「ぶら下げ」の組み方）。
+   1語ごとに罫線で区切り、説明の左には縦の線を引いて、どこまでがその用語の説明かを目で追えるようにする。 */
+.tdefs{margin:8px 0 28px;border-top:1px solid var(--line)}
+.tdef{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:0 24px;padding:20px 0 6px;border-bottom:1px solid var(--line)}
+.tdef-h{margin:0;font-size:17px;line-height:1.5;color:var(--accent);padding-top:2px}
+.tdef-h span{display:block;margin-top:2px;font-family:var(--f-body);font-weight:400;font-size:12.5px;letter-spacing:.02em;color:var(--muted)}
+.tdef-d{min-width:0;border-left:2px solid var(--line);padding-left:18px}
+.tdef-d>:last-child{margin-bottom:14px}
+.tdef-d .demo{margin-top:-6px}
+@media (max-width:640px){
+  .tdef{grid-template-columns:minmax(0,1fr);padding-top:16px}
+  .tdef-h{margin-bottom:8px}
+  .tdef-h span{display:inline;margin-left:.6em}
+  .tdef-d{padding-left:12px}
+}
+
+/* ===== 見分けやすさ（Version 24） ===== */
+/* コード例の行番号（解説の「1行目」と対応） */
+pre.lnum{counter-reset:ln;padding-left:12px}
+pre.lnum .ln{counter-increment:ln}
+pre.lnum .ln::before{content:counter(ln);display:inline-block;width:1.6em;margin-right:14px;text-align:right;color:var(--code-dim);opacity:.75;user-select:none;-webkit-user-select:none}
+/* 実行例: 自分で打つ行は濃く、返ってきた行は一段下げる */
+pre.io .io-in{font-weight:700}
+pre.io .io-in .p{font-weight:400}
+pre.io .io-out{display:inline-block;padding-left:2ch;color:var(--code-fg)}
+pre.io .io-out .c{font-weight:400}
+@media (max-width:640px){pre.io .io-out{display:inline;padding-left:0}pre.io .io-out::before{content:"  "}}
+/* 本文で初めて出る用語 */
+strong.def{font-weight:700;color:var(--ink)}
+/* 用語欄の詰めた形（記号や短い説明用） */
+.tdefs.compact .tdef{grid-template-columns:7em minmax(0,1fr);padding:14px 0 2px}
+.tdefs.compact .tdef-h{font-size:15.5px}
+.tdefs.compact .tdef-h code{background:none;padding:0;font-size:16px;color:var(--accent)}
+.tdefs.compact .tdef-d>:last-child{margin-bottom:12px}
+@media (max-width:640px){.tdefs.compact .tdef{grid-template-columns:minmax(0,1fr)}.tdefs.compact .tdef-h br{display:none}}
+/* 提出物の中の小見出し（書くこと・アンケート） */
+.tdef-d .sub-h{font-family:var(--f-head);font-weight:700;font-size:13.5px;color:var(--muted);margin:16px 0 4px;letter-spacing:.04em}
+.tdef-d ul,.tdef-d ol{margin-bottom:8px}
+.tdef-d li{margin-bottom:2px}
+.prog small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.prog b{white-space:nowrap}
+pre.io .io-in .c{font-weight:400}
+@media (max-width:640px){.prog{flex-wrap:wrap;row-gap:6px}.prog>span:first-child{flex-basis:100%}.prog .bar{max-width:none}}
+/* ===== 見出し番号と演算子の表（Version 25） ===== */
+h4 .hn{color:var(--accent);margin-right:.65em;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+table.op td{vertical-align:middle;padding-block:12px}
+table.op td:first-child{width:2.2em;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+table.op td:nth-child(2) code{font-size:16px;font-weight:700;padding:2px 8px;margin-right:6px}
+table.op td small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);font-family:var(--f-body)}
+table.op td:nth-child(3){white-space:nowrap}
+table.op .op-s{display:block;color:var(--muted)}
+@media (max-width:640px){table.op th,table.op td{padding-inline:6px}table.op td:nth-child(2) code{font-size:15px;padding:1px 6px;margin-right:4px}table.op td.mono{font-size:14px}table.op td:first-child{width:1.4em;padding-inline:4px}table.op .op-s{white-space:nowrap;font-size:13px}}
+
+/* P演習: 問題文の中の小見出しと箇条書き */
+.mondai .ms{font-family:var(--f-head);font-weight:700;font-size:13.5px;margin:14px 0 2px}
+.mondai .mh+.ms{margin-top:4px}
+.mondai ul{margin:0 0 6px;padding-left:1.4em}
+.mondai li{margin:0}
+.homebar{font-family:var(--f-head);font-size:1.25em;font-weight:bold;padding:0 0 12px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.homebar a{text-decoration:none}.homebar a:hover{text-decoration:underline}
+@media print{.homebar{display:none!important}}
+</style>
+<div class="wrap">
+<nav class="toc" aria-label="目次">
+  <div class="label">目次</div>
+  <ol>
+    <li><a href="#s-howto">1. 取り組み方と提出のしかた</a></li>
+    <li><a href="#s-ex">2. 課題C</a></li>
+    <li class="sub"><a href="#ex-c1">C1　vec_norm</a></li>
+    <li class="sub"><a href="#ex-c2">C2　prefix_sum</a></li>
+    <li class="sub"><a href="#ex-c3">C3　has_duplicates?</a></li>
+    <li class="sub"><a href="#ex-c4">C4　regression</a></li>
+    <li class="sub"><a href="#ex-c5">C5　janken</a></li>
+  </ol>
+</nav>
+
+<main>
+<div class="homebar"><a href="index.html">ホームページへ</a></div>
+<header class="hero">
+  <div class="course">情報領域演習第一：P演習　第3回</div>
+  <h1>課題C　Ruby: 配列</h1>
+  <p class="src">電気通信大学 情報理工学域 I類（情報系）、2026年度後学期。授業日は Aクラス 11/11(水)、Bクラス 11/25(水)、Cクラス 11/9(月)。基礎プログラミングおよび演習に付随する演習で、言語は Ruby。このページは課題C1〜C5 を扱います。</p>
+  <p class="quick"><a href="#s-howto">提出のしかた</a>　<a href="#s-ex">課題C</a></p>
+</header>
+
+<nav class="toc-m" aria-label="目次"><details><summary>目次</summary><ol>
+    <li><a href="#s-howto">1. 取り組み方と提出のしかた</a></li>
+    <li><a href="#s-ex">2. 課題C</a></li>
+    <li class="sub"><a href="#ex-c1">C1　vec_norm</a></li>
+    <li class="sub"><a href="#ex-c2">C2　prefix_sum</a></li>
+    <li class="sub"><a href="#ex-c3">C3　has_duplicates?</a></li>
+    <li class="sub"><a href="#ex-c4">C4　regression</a></li>
+    <li class="sub"><a href="#ex-c5">C5　janken</a></li>
+</ol></details></nav>
+
+<p class="lead">課題ごとに、問題文、コード例とその解説、実行例、考察を載せています。実行例は Ruby 3.3 で実際に動かしたものです。課題Cはどの小問も配列を受け取るメソッドです。C1〜C3 は課題Bと同じく値を返す形、C4・C5 は出力仕様どおり改行まで出力する形にしています（「1. 取り組み方と提出のしかた」を参照）。<span class="screen-only">点線の下線が付いた用語は、触れると説明が出ます。実行例の下の「このページ上で実行してみる」を押すと、その場で Ruby が動き、値を変えて試せます。</span></p>
+
+<h3 id="s-howto">1. 取り組み方と提出のしかた</h3>
+<p>これまでと同じく、どの課題も決められた名前のメソッドを1つ作る問題です。メソッドをファイル（例：<code>c1.rb</code>）に書いて保存し、irb で <code>load "c1.rb"</code> としてから、問題文の「例」と同じ呼び出しを打って結果を見比べます。課題Cでは、メソッドに配列が渡されます。irb では <code>vec_norm [1, 2, 3]</code> のように、角かっこで書いた配列をそのまま引数にします。</p>
+<p>チェッカーの判定は課題ごとに違いました。課題Aは画面に出した文字だけを比べ（改行なしの print・printf で通った）、課題Bは「画面に出した文字＋戻り値」を比べていました（値を返す形で通った）。課題Cがどちらなのかは、まだチェッカーで確かめていません。</p>
+<p>このページでは、問題文の例が <code>=&gt;</code> の行だけの C1・C2・C3 は、課題Bと同じく print も printf も使わず、答えをメソッドの最後の式に置いて戻り値として返す形にしました。C4・C5 は出力仕様に「puts または printf を使って行い，出力の後に改行する」とあり、例でも文字の行のあとに <code>=&gt; nil</code> が続くので、仕様どおり printf で改行まで出力します。</p>
+<p>C1 で通らなかったときは、Your output に出た文字（余計な nil や改行がないか、数の形）を見てください。値を返す形で通らなければ、課題Aと同じく改行なしで出す形（<code>print(Math.sqrt(s))</code> など）を試します。</p>
+<p>提出は CED で <code>/ced-home/staff/enshu1p/checker_c1.rb ファイル名</code> のように、課題ごとのチェッカーを実行します（<code>c1</code> を課題の番号に変える）。提出のしかたと、提出済みかどうかの確かめ方は<a href="pensyu-teishutsu.html">「情報領域演習 提出方法・確認」のページ</a>にまとめてあります。</p>
+
+<h3 id="s-ex">2. 課題C</h3>
+<p>考察は閉じてあるので、自分で考えてから開いてください。見出しの右の「済」は自分用の印で、この端末のブラウザにだけ残ります。</p>
+<div class="prog" id="prog"><span>取り組み済み</span><span class="bar"><i></i></span><b>0 / 5</b></div>
+<p class="aside">ここのコードは解き方の一例です。使っているのは基礎プログラミングの第3回までに出てきた書き方（<code>each</code>、<code>while</code>、<code>a.length</code>、<code>a.push(x)</code>、<code>Array.new</code> など）だけです。まず自分で書いてみて、提出するのは自分で打ち込んで動かしたプログラムにしてください。</p>
+
+<h4 class="exg" id="ex-gC">課題C　配列<span>C1〜C5</span></h4>
+
+<!-- ===== C1 ===== -->
+<details class="exr" id="ex-c1">
+  <summary><span class="no">C1</span><span class="tt">ベクトルの長さ vec_norm(arr)</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>課題C1</span></div>
+      <p class="ms">問題</p>
+      <p><i>n</i> 次元実ベクトル <b><i>x</i></b> の長さ（ノルム）とは，</p>
+      <p style="text-align:center">‖<b><i>x</i></b>‖ = √( <i>x</i><sub>1</sub><sup>2</sup> + <i>x</i><sub>2</sub><sup>2</sup> + … + <i>x</i><sub><i>n</i></sub><sup>2</sup> )　（<i>i</i> = 1 から <i>n</i> までの <i>x</i><sub><i>i</i></sub><sup>2</sup> の和の平方根）</p>
+      <p>で与えられる． 今， <i>n</i> 次元実ベクトルが配列 arr で与えられたとき， そのベクトルのノルムを計算するメソッド vec_norm(arr) を作成せよ．</p>
+      <p class="ms">ヒント</p>
+      <p>Rubyにおいて x の (正の) 平方根を計算するためには，Math.sqrt(x) を用いればよい．</p>
+      <p class="ms">入力仕様</p>
+      <ul><li>1 ≦ <i>n</i> ≦ 20</li><li>各 <i>i</i> (0≦ <i>i</i> ≦ <i>n</i> − 1) に対して arr[<i>i</i>] は-30以上30以下の実数</li></ul>
+      <p class="ms">出力仕様</p>
+      <ul><li>ノルムを表す数値のみ出力する．</li><li>小数点以下3桁までが正しくなくてはならない．</li></ul>
+      <p class="ms">例</p>
+<pre class="mpre">irb&gt; vec_norm [1, 1, 1, 1, 1, 1, 1, 1, 1]
+=&gt; 3
+irb&gt; vec_norm [-18.666, -24.04, -10.336, -26.835, -6.809]
+=&gt; 42.422326173843885
+irb&gt; vec_norm [-7.369]
+=&gt; 7.369
+irb&gt; vec_norm [27.747, 15.291]
+=&gt; 31.681393435264177</pre>
+      <p class="ms">提出法</p>
+      <p>CEDにて，プログラムを作成したディレクトリで以下を実行せよ．</p>
+<pre class="mpre">% /ced-home/staff/enshu1p/checker_c1.rb ファイル名</pre>
+      <p>「Submission successfully completed.」と表示されれば，提出が完了したことになる．</p>
+    </div>
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> vec_norm(arr)  <span class="c"># 配列 arr を受け取る</span>
+  s = <span class="n">0</span>            <span class="c"># 2乗の和を入れる変数</span>
+  arr.each <span class="k">do</span> |x|  <span class="c"># 要素を1つずつ x に入れて繰り返す</span>
+    s = s + x * x  <span class="c"># x の2乗を足す</span>
+  <span class="k">end</span>              <span class="c"># 繰り返しの終わり</span>
+  Math.sqrt(s)     <span class="c"># 和の平方根が戻り値になる</span>
+<span class="k">end</span>                <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>式の Σ（和）を、変数 s に1つずつ足していく形で書きます。2行目で s を 0 にしておき、3〜5行目の <code>arr.each do |x| … end</code> で配列の要素を先頭から順に x に入れて、4行目で x の2乗 <code>x * x</code> を s に足します。繰り返しが終わった時点で s は全要素の2乗の和になっているので、6行目でその平方根 <code>Math.sqrt(s)</code> を求めます。メソッドの最後の式なので、これが戻り値になります。</p>
+<p>問題文の式では添字が 1 から <i>n</i> ですが、Ruby の配列の添字は 0 から始まるので、arr[0] が <i>x</i><sub>1</sub> に当たります。each を使うと添字を意識せずに全要素を回れます。</p>
+<p>出力仕様は「数値のみ出力する」ですが、例が <code>=&gt;</code> の行だけなので、課題Bと同じく値を返す形にしました（チェッカーでは確かめていません）。</p></div>
+    <div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"c1.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>vec_norm [<span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>]
+<span class="o">=&gt; 3.0</span>
+<span class="p">irb&gt; </span>vec_norm [-<span class="n">18.666</span>, -<span class="n">24.04</span>, -<span class="n">10.336</span>, -<span class="n">26.835</span>, -<span class="n">6.809</span>]
+<span class="o">=&gt; 42.422326173843885</span>
+<span class="p">irb&gt; </span>vec_norm [-<span class="n">7.369</span>]
+<span class="o">=&gt; 7.369</span>
+<span class="p">irb&gt; </span>vec_norm [<span class="n">27.747</span>, <span class="n">15.291</span>]
+<span class="o">=&gt; 31.681393435264177</span></pre>
+<div class="try" data-run="0"></div>
+<p>1つ目だけ、問題文の例は <code>=&gt; 3</code>、このコードは <code>=&gt; 3.0</code> と表示が違います。Math.sqrt は整数を渡しても必ず実数（Float）を返すので、Ruby では 3.0 と表示されます。値としては同じで、出力仕様も「小数点以下3桁までが正しく」なので、数として比べるチェッカーなら正解になるはずです（未確認）。残りの3つは例と1文字まで同じです。</p>
+    <div class="lbl">別解　添字と while で回す</div>
+<pre><span class="k">def</span> vec_norm(arr)          <span class="c"># 配列 arr を受け取る</span>
+  s = <span class="n">0.0</span>                  <span class="c"># 2乗の和（実数で始める）</span>
+  i = <span class="n">0</span>                    <span class="c"># 添字</span>
+  <span class="k">while</span> i &lt; arr.length <span class="k">do</span>  <span class="c"># 最後の要素まで</span>
+    s = s + arr[i] ** <span class="n">2</span>    <span class="c"># i 番目の要素の2乗を足す</span>
+    i = i + <span class="n">1</span>              <span class="c"># 次の要素へ</span>
+  <span class="k">end</span>                      <span class="c"># 繰り返しの終わり</span>
+  Math.sqrt(s)             <span class="c"># 和の平方根を返す</span>
+<span class="k">end</span>                        <span class="c"># メソッドの終わり</span></pre>
+<div class="kaisetsu"><p>添字 i を 0 から <code>arr.length - 1</code> まで動かして <code>arr[i]</code> を取り出す書き方です。2乗は <code>** 2</code> でも書けます。結果はコード例と同じです。</p></div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"c1.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>vec_norm [<span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>]
+<span class="o">=&gt; 3.0</span>
+<span class="p">irb&gt; </span>vec_norm [<span class="n">27.747</span>, <span class="n">15.291</span>]
+<span class="o">=&gt; 31.681393435264177</span></pre>
+<div class="try" data-run="1"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>4つの例はすべて同じ値になりました（1つ目は 3 と 3.0 の表示の違いだけ）。2次元のベクトル [3, 4] なら √(9 + 16) = 5 で、三平方の定理の斜辺の長さと同じです。ノルムは、原点からベクトルの先までの距離を n 次元に広げたものだと分かります。</p>
+<pre><span class="p">irb&gt; </span>load <span class="s">"c1.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>vec_norm [<span class="n">3</span>, <span class="n">4</span>]
+<span class="o">=&gt; 5.0</span>
+<span class="p">irb&gt; </span>vec_norm [-<span class="n">7.369</span>]
+<span class="o">=&gt; 7.369</span></pre>
+<div class="try" data-run="2"></div>
+<p>要素が1つのときは √(x²) = |x| なので、[-7.369] は符号が取れて 7.369 になります。2乗してから平方根を取るので、負の要素があってもノルムは負になりません。</p>
+<p>入力は1要素あたり絶対値30以下、最大20個なので、2乗の和は最大でも 30 × 30 × 20 = 18000 です。実数の誤差が小数点以下3桁に響くような大きさではありません。</p></div></details>
+  </div>
+</details>
+
+<!-- ===== C2 ===== -->
+<details class="exr" id="ex-c2">
+  <summary><span class="no">C2</span><span class="tt">先頭からの和の配列 prefix_sum(a)</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>課題C2</span></div>
+      <p class="ms">問題</p>
+      <p><i>n</i> 個の整数から成る配列 <i>a</i> = [<i>a</i>[0], <i>a</i>[1], . . . , <i>a</i>[<i>n</i> − 1]] と整数 <i>i</i> (ただし，0 ≦ <i>i</i> ≦ <i>n</i> − 1) に対して，</p>
+      <p style="text-align:center"><i>b</i>[<i>i</i>] = <i>a</i>[0] + <i>a</i>[1] + … + <i>a</i>[<i>i</i>]　（<i>j</i> = 0 から <i>i</i> までの <i>a</i>[<i>j</i>] の和）</p>
+      <p>とすることで，別の配列 <i>b</i> = [<i>b</i>[0], <i>b</i>[1], . . . , <i>b</i>[<i>n</i> − 1]] を定義する．配列 a を入力として，上のように定義した配列 b を出力するメソッド prefix_sum(a) を作成せよ．</p>
+      <p class="ms">入力仕様</p>
+      <ul><li>1 ≦ <i>n</i> ≦ 20</li><li>各 <i>i</i> (0≦ <i>i</i> ≦ <i>n</i> − 1) に対して a[<i>i</i>] は-1000以上1000以下の整数</li></ul>
+      <p class="ms">出力仕様</p>
+      <ul><li>配列 b のみをそのまま出力する</li></ul>
+      <p class="ms">例</p>
+<pre class="mpre">irb&gt; prefix_sum [1, 2, 3, 4, 5]
+=&gt; [1, 3, 6, 10, 15]
+irb&gt; prefix_sum [-1, 0, 1]
+=&gt; [-1, -1, 0]
+irb&gt; prefix_sum [-1, 1, -1, 1, -1]
+=&gt; [-1, 0, -1, 0, -1]
+irb&gt; prefix_sum [3]
+=&gt; [3]
+irb&gt; prefix_sum [52, 82, -92, -68, 105, -87]
+=&gt; [52, 134, 42, -26, 79, -8]</pre>
+      <p class="ms">提出法</p>
+      <p>CEDにて，プログラムを作成したディレクトリで以下を実行せよ．</p>
+<pre class="mpre">% /ced-home/staff/enshu1p/checker_c2.rb ファイル名</pre>
+      <p>「Submission successfully completed.」と表示されれば，提出が完了したことになる．</p>
+    </div>
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> prefix_sum(a)  <span class="c"># 配列 a を受け取る</span>
+  b = []           <span class="c"># 答えの配列（最初は空）</span>
+  s = <span class="n">0</span>            <span class="c"># ここまでの和</span>
+  a.each <span class="k">do</span> |x|    <span class="c"># 要素を先頭から1つずつ x に</span>
+    s = s + x      <span class="c"># 和に x を足す</span>
+    b.push(s)      <span class="c"># 今の和を b の末尾に加える</span>
+  <span class="k">end</span>              <span class="c"># 繰り返しの終わり</span>
+  b                <span class="c"># 配列 b が戻り値になる</span>
+<span class="k">end</span>                <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p><i>b</i>[<i>i</i>] は「先頭から <i>i</i> 番目までの和」なので、<i>b</i>[<i>i</i>] = <i>b</i>[<i>i</i> − 1] + <i>a</i>[<i>i</i>] が成り立ちます。そこで、和 s を1つずつ育てながら、その途中の値を順に配列 b に入れていきます。</p>
+<p>2行目で空の配列 <code>[]</code> を用意し、4〜7行目で a の要素 x を先頭から取り出します。5行目で s に x を足すと、s はちょうどその要素までの和になるので、6行目の <code>b.push(s)</code> で b の末尾に加えます。繰り返しが終わると b の長さは a と同じになり、8行目の <code>b</code> がメソッドの最後の式なので、配列 b がそのまま戻り値になります。</p>
+<p>「配列 b のみをそのまま出力する」とありますが、例が <code>=&gt;</code> の行だけなので、C1 と同じく返す形にしました（チェッカーでは確かめていません）。</p></div>
+    <div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"c2.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>prefix_sum [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>, <span class="n">5</span>]
+<span class="o">=&gt; [1, 3, 6, 10, 15]</span>
+<span class="p">irb&gt; </span>prefix_sum [-<span class="n">1</span>, <span class="n">0</span>, <span class="n">1</span>]
+<span class="o">=&gt; [-1, -1, 0]</span>
+<span class="p">irb&gt; </span>prefix_sum [-<span class="n">1</span>, <span class="n">1</span>, -<span class="n">1</span>, <span class="n">1</span>, -<span class="n">1</span>]
+<span class="o">=&gt; [-1, 0, -1, 0, -1]</span>
+<span class="p">irb&gt; </span>prefix_sum [<span class="n">3</span>]
+<span class="o">=&gt; [3]</span>
+<span class="p">irb&gt; </span>prefix_sum [<span class="n">52</span>, <span class="n">82</span>, -<span class="n">92</span>, -<span class="n">68</span>, <span class="n">105</span>, -<span class="n">87</span>]
+<span class="o">=&gt; [52, 134, 42, -26, 79, -8]</span></pre>
+<div class="try" data-run="3"></div>
+    <div class="lbl">別解　同じ長さの配列を先に作り、添字で埋める</div>
+<pre><span class="k">def</span> prefix_sum(a)           <span class="c"># 配列 a を受け取る</span>
+  n = a.length              <span class="c"># 要素の数</span>
+  b = Array.new(n, <span class="n">0</span>)       <span class="c"># 長さ n の配列（中身は 0）</span>
+  b[<span class="n">0</span>] = a[<span class="n">0</span>]               <span class="c"># 最初は a[0] そのもの</span>
+  i = <span class="n">1</span>                     <span class="c"># 2番目から</span>
+  <span class="k">while</span> i &lt; n <span class="k">do</span>            <span class="c"># 最後の要素まで</span>
+    b[i] = b[i - <span class="n">1</span>] + a[i]  <span class="c"># 1つ前までの和に a[i] を足す</span>
+    i = i + <span class="n">1</span>               <span class="c"># 次へ</span>
+  <span class="k">end</span>                       <span class="c"># 繰り返しの終わり</span>
+  b                         <span class="c"># 配列 b を返す</span>
+<span class="k">end</span>                         <span class="c"># メソッドの終わり</span></pre>
+<div class="kaisetsu"><p>漸化式 <i>b</i>[<i>i</i>] = <i>b</i>[<i>i</i> − 1] + <i>a</i>[<i>i</i>] をそのまま書いた形です。3行目の <code>Array.new(n, 0)</code> で長さ n の配列を先に作り、4行目で b[0] を決めてから、7行目で1つ前の値を使って順に埋めます。n が 1 のときは while の中に入らず、b は [a[0]] のまま返ります。</p></div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"c2.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>prefix_sum [<span class="n">3</span>]
+<span class="o">=&gt; [3]</span>
+<span class="p">irb&gt; </span>prefix_sum [<span class="n">52</span>, <span class="n">82</span>, -<span class="n">92</span>, -<span class="n">68</span>, <span class="n">105</span>, -<span class="n">87</span>]
+<span class="o">=&gt; [52, 134, 42, -26, 79, -8]</span></pre>
+<div class="try" data-run="4"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>5つの例はすべて同じ配列になりました。問題文の定義どおりに、<i>b</i>[<i>i</i>] ごとに a[0] から a[<i>i</i>] までを毎回足し直す書き方もできますが、それだと足し算の回数は 1 + 2 + … + <i>n</i> = <i>n</i>(<i>n</i> + 1)/2 回になります。コード例と別解は1つ前の和を使い回すので、足し算は <i>n</i> 回で済みます。<i>n</i> = 20 では 210 回と 20 回の違いです。</p>
+<p>この配列 b（累積和）があると、a の途中の区間の和も引き算1回で求まります。たとえば a[2] から a[4] までの和は b[4] − b[1] です。[52, 82, -92, -68, 105, -87] では b[4] − b[1] = 79 − 134 = −55 で、-92 + (-68) + 105 = −55 と一致します。</p>
+<pre><span class="p">irb&gt; </span>load <span class="s">"c2.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>-<span class="n">92</span> + (-<span class="n">68</span>) + <span class="n">105</span>
+<span class="o">=&gt; -55</span></pre>
+<div class="try" data-run="5"></div>
+<p>[-1, 1, -1, 1, -1] のように符号が交互の配列では、和が −1 と 0 を行き来します。b の最後の要素は、いつも a の全要素の合計です。</p></div></details>
+  </div>
+</details>
+
+<!-- ===== C3 ===== -->
+<details class="exr" id="ex-c3">
+  <summary><span class="no">C3</span><span class="tt">足して 0 になる2数があるか has_duplicates?(arr)</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>課題C3</span></div>
+      <p class="ms">問題</p>
+      <p>n個の整数が配列arrとして与えられたとき，その中で，足して0となる2数があるかどうか判定し，答えるメソッド has_duplicates?(arr) を作成せよ．</p>
+      <p class="ms">入力仕様</p>
+      <ul><li>1 ≦ n ≦ 100</li><li>n個の数値は-100以上100以下の整数である</li><li>同じ数値が何度も出現する可能性がある．</li></ul>
+      <p class="ms">出力仕様</p>
+      <ul><li>足して0となる2数がある場合は「true」，そうでない場合は「false」と出力する．</li></ul>
+      <p class="ms">例</p>
+<pre class="mpre">irb&gt; has_duplicates? [-1, 0, 1]
+=&gt; true
+irb&gt; has_duplicates? [1, 2, 3]
+=&gt; false
+irb&gt; has_duplicates? [9, 5, 2, -6, 2, -8, 1, 10, -5, -2]
+=&gt; true</pre>
+      <p class="ms">提出法</p>
+      <p>CEDにて，プログラムを作成したディレクトリで以下を実行せよ．</p>
+<pre class="mpre">% /ced-home/staff/enshu1p/checker_c3.rb ファイル名</pre>
+      <p>「Submission successfully completed.」と表示されれば，提出が完了したことになる．</p>
+    </div>
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> has_duplicates?(arr)       <span class="c"># 配列 arr を受け取る</span>
+  n = arr.length               <span class="c"># 要素の数</span>
+  i = <span class="n">0</span>                        <span class="c"># 1つ目の数の添字</span>
+  <span class="k">while</span> i &lt; n <span class="k">do</span>               <span class="c"># 1つ目を順に選ぶ</span>
+    j = i + <span class="n">1</span>                  <span class="c"># 2つ目は i より後ろから選ぶ</span>
+    <span class="k">while</span> j &lt; n <span class="k">do</span>             <span class="c"># 2つ目を順に選ぶ</span>
+      <span class="k">if</span> arr[i] + arr[j] == <span class="n">0</span>  <span class="c"># 足して 0 になったら</span>
+        <span class="k">return</span> <span class="k">true</span>            <span class="c"># その場で true を返して終わる</span>
+      <span class="k">end</span>                      <span class="c"># if の終わり</span>
+      j = j + <span class="n">1</span>                <span class="c"># 次の2つ目へ</span>
+    <span class="k">end</span>                        <span class="c"># 内側の繰り返しの終わり</span>
+    i = i + <span class="n">1</span>                  <span class="c"># 次の1つ目へ</span>
+  <span class="k">end</span>                          <span class="c"># 外側の繰り返しの終わり</span>
+  <span class="k">false</span>                        <span class="c"># 最後まで見つからなければ false</span>
+<span class="k">end</span>                            <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>配列から異なる位置の2つの数を選ぶ組み合わせを全部試し、足して 0 になる組があるかを調べます。外側の while（4行目）で1つ目の添字 i を、内側の while（6行目）で2つ目の添字 j を動かします。j を <code>i + 1</code> から始める（5行目）ので、同じ要素を2回使うことはなく、(i, j) と (j, i) のような同じ組を2度調べることもありません。</p>
+<p>7行目で和が 0 の組が見つかったら、8行目の <code>return true</code> でその場でメソッドを終えて true を返します。残りの組を調べる必要はありません。2重の繰り返しを最後まで回っても見つからなかったときだけ、14行目の <code>false</code> に来て、これが戻り値になります。</p>
+<p>メソッド名は問題文どおり <code>has_duplicates?</code> と最後の <code>?</code> まで書きます。名前は「重複がある？」という意味ですが、調べる内容は問題文の「足して0となる2数があるか」です。出力は C1 と同じく、例が <code>=&gt;</code> の行だけなので true / false を返す形にしました（チェッカーでは確かめていません）。</p></div>
+    <div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"c3.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>has_duplicates? [-<span class="n">1</span>, <span class="n">0</span>, <span class="n">1</span>]
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>has_duplicates? [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>]
+<span class="o">=&gt; false</span>
+<span class="p">irb&gt; </span>has_duplicates? [<span class="n">9</span>, <span class="n">5</span>, <span class="n">2</span>, -<span class="n">6</span>, <span class="n">2</span>, -<span class="n">8</span>, <span class="n">1</span>, <span class="n">10</span>, -<span class="n">5</span>, -<span class="n">2</span>]
+<span class="o">=&gt; true</span></pre>
+<div class="try" data-run="6"></div>
+    <div class="lbl">別解　出てきた数を表に記録する</div>
+<pre><span class="k">def</span> has_duplicates?(arr)        <span class="c"># 配列 arr を受け取る</span>
+  seen = Array.new(<span class="n">201</span>, <span class="k">false</span>)  <span class="c"># -100〜100 が出たかの表</span>
+  arr.each <span class="k">do</span> |x|               <span class="c"># 要素を先頭から1つずつ x に</span>
+    <span class="k">if</span> seen[-x + <span class="n">100</span>]           <span class="c"># 相手の -x がもう出ていれば</span>
+      <span class="k">return</span> <span class="k">true</span>               <span class="c"># 足して 0 になる2数がある</span>
+    <span class="k">end</span>                         <span class="c"># if の終わり</span>
+    seen[x + <span class="n">100</span>] = <span class="k">true</span>        <span class="c"># x が出たことを記録する</span>
+  <span class="k">end</span>                           <span class="c"># 繰り返しの終わり</span>
+  <span class="k">false</span>                         <span class="c"># 最後まで見つからなければ false</span>
+<span class="k">end</span>                             <span class="c"># メソッドの終わり</span></pre>
+<div class="kaisetsu"><p>入力は -100 以上 100 以下の整数なので、201 個の箱を持つ表 seen を作り、数 x が出たかどうかを <code>seen[x + 100]</code> に記録します（100 を足して添字を 0〜200 にずらしている）。要素 x を見るたびに、足して 0 になる相手 −x がそれより前に出ていたかを4行目で調べ、出ていれば true を返します。調べてから x を記録する（7行目）順番なので、0 が1個だけのときに自分自身と組んで 0 + 0 = 0 としてしまうことはありません。</p></div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"c3.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>has_duplicates? [-<span class="n">1</span>, <span class="n">0</span>, <span class="n">1</span>]
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>has_duplicates? [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>]
+<span class="o">=&gt; false</span>
+<span class="p">irb&gt; </span>has_duplicates? [<span class="n">9</span>, <span class="n">5</span>, <span class="n">2</span>, -<span class="n">6</span>, <span class="n">2</span>, -<span class="n">8</span>, <span class="n">1</span>, <span class="n">10</span>, -<span class="n">5</span>, -<span class="n">2</span>]
+<span class="o">=&gt; true</span></pre>
+<div class="try" data-run="7"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>3つの例はどちらのコードでも同じ true / false になりました。迷うのは 0 の扱いです。1つ目の例 [-1, 0, 1] は −1 + 1 = 0 で true になるので、0 が1個あるだけで true になるのかは、例からは決まりません。このページでは「2数」を「異なる位置にある2つの要素」と読み、0 が1個だけなら false、0 が2個あれば 0 + 0 = 0 で true としました。チェッカーがどちらの読み方かは確かめていません。</p>
+<pre><span class="p">irb&gt; </span>load <span class="s">"c3.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>has_duplicates? [<span class="n">0</span>]
+<span class="o">=&gt; false</span>
+<span class="p">irb&gt; </span>has_duplicates? [<span class="n">0</span>, <span class="n">0</span>]
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>has_duplicates? [<span class="n">5</span>, <span class="n">7</span>, -<span class="n">5</span>]
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>has_duplicates? [<span class="n">2</span>, <span class="n">2</span>, <span class="n">2</span>]
+<span class="o">=&gt; false</span></pre>
+<div class="try" data-run="8"></div>
+<p>[2, 2, 2] のように同じ数が何度出ても、足して 0 になる相手（−2）がなければ false です。入力仕様の「同じ数値が何度も出現する可能性がある」は、こうした入力や [0, 0] を確かめるための注意だと思われます。</p>
+<p>コード例は、見つからない場合 <i>n</i>(<i>n</i> − 1)/2 組を調べます。<i>n</i> = 100 なら 4950 組です。別解は各要素を1回ずつ見るだけなので100回で済みますが、数の範囲が -100〜100 と決まっているから表を作れる方法です。範囲がずっと広ければ、表が大きくなりすぎます。</p></div></details>
+  </div>
+</details>
+
+<!-- ===== C4 ===== -->
+<details class="exr" id="ex-c4">
+  <summary><span class="no">C4</span><span class="tt">回帰直線 y = ax + b regression(n, xarr, yarr)</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>課題C4</span></div>
+      <p class="ms">問題</p>
+      <p>「観測データに対してある直線を当てはめる」という状況はよく発生する．これは回帰分析と呼ばれるデータ解析手法に関係するが，その初歩をやってみよう．</p>
+      <p>1つのデータが2つの値 <i>x</i>, <i>y</i> で表されるとし，<i>x</i> が原因，<i>y</i> がその結果であるような状況を考える．そのようなデータが複数ある場合，<i>i</i> 番目のデータに対する2つの値は <i>x</i>[<i>i</i>], <i>y</i>[<i>i</i>] と表されるとする．データが <i>n</i> 個あるならば，ここから，配列 xarr = [<i>x</i>[0], <i>x</i>[1], <i>x</i>[2], ..., <i>x</i>[<i>n</i> − 1]] と yarr = [<i>y</i>[0], <i>y</i>[1], <i>y</i>[2], ..., <i>y</i>[<i>n</i> − 1]] を作ることができる．このようなデータに対する回帰直線とは，<i>y</i> = <i>ax</i> + <i>b</i> という方程式が表す直線で，その傾き <i>a</i> と切片 <i>b</i> が次の式で計算されるもののことである．</p>
+      <p style="text-align:center"><i>a</i> = ( <i>n</i> Σ<i>x</i>[<i>i</i>]<i>y</i>[<i>i</i>] − Σ<i>x</i>[<i>i</i>] Σ<i>y</i>[<i>i</i>] ) / ( <i>n</i> Σ<i>x</i>[<i>i</i>]<sup>2</sup> − (Σ<i>x</i>[<i>i</i>])<sup>2</sup> ),</p>
+      <p style="text-align:center"><i>b</i> = ( Σ<i>x</i>[<i>i</i>]<sup>2</sup> Σ<i>y</i>[<i>i</i>] − Σ<i>x</i>[<i>i</i>]<i>y</i>[<i>i</i>] Σ<i>x</i>[<i>i</i>] ) / ( <i>n</i> Σ<i>x</i>[<i>i</i>]<sup>2</sup> − (Σ<i>x</i>[<i>i</i>])<sup>2</sup> ).</p>
+      <p class="fn">（Σ はどれも <i>i</i> = 0 から <i>n</i> − 1 までの和。原文は分数と Σ の記号で書かれた式）</p>
+      <p>データを表す配列 xarr と yarr が与えられたとき，そのデータに対する回帰直線の傾き a と切片 b を計算するメソッド regression(n, xarr, yarr) を作成せよ．</p>
+      <p class="ms">入力仕様</p>
+      <ul><li><i>n</i> は整数であり，2 ≦ <i>n</i> ≦ 100 を満たす．</li><li>各 <i>i</i> に対して，-10000.000 ≦ <i>x</i>[<i>i</i>] ≦ 10000.000．</li><li>各 <i>i</i> に対して，-10000.000 ≦ <i>y</i>[<i>i</i>] ≦ 10000.000．</li></ul>
+      <p class="ms">出力仕様</p>
+      <ul><li>出力は puts または printf を使って行い，出力の後に改行する．</li><li>出力ではa と bをこの順で書き出し，それぞれの数値の間には空白を1つ入れる．</li><li>出力は小数点以下3桁まで行う．</li></ul>
+      <p class="ms">ヒント</p>
+      <p>Rubyのprintfにおいて，表示される数の小数点以下の桁数を指定するためには，「f」を用いる．例えば，</p>
+<pre class="mpre">printf("%.3f", x)</pre>
+      <p>とすれば，x を小数点以下第3位まで表示する．</p>
+      <p class="ms">例</p>
+<pre class="mpre">irb&gt; regression 3, [1.000, 2.000, 3.000], [2.000, 3.000, 4.000]
+1.000 1.000
+=&gt; nil
+irb&gt; regression 5, [1.000, 2.000, 3.000, 4.000, 5.000], [1.000, 2.000, 1.300, 3.750, 2.250]
+0.425 0.785
+=&gt; nil
+irb&gt; regression 5, [-3.000, -1.000, 0.000, 2.000, 4.000], [9.000, 1.000, 0.000, 4.000, 16.000]
+1.096 5.562
+=&gt; nil</pre>
+      <p class="ms">提出法</p>
+      <p>CEDにて，プログラムを作成したディレクトリで以下を実行せよ．</p>
+<pre class="mpre">% /ced-home/staff/enshu1p/checker_c4.rb ファイル名</pre>
+      <p>「Submission successfully completed.」と表示されれば，提出が完了したことになる．</p>
+    </div>
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> regression(n, xarr, yarr)     <span class="c"># データの個数と2つの配列</span>
+  sx = <span class="n">0.0</span>                        <span class="c"># x の和</span>
+  sy = <span class="n">0.0</span>                        <span class="c"># y の和</span>
+  sxx = <span class="n">0.0</span>                       <span class="c"># x の2乗の和</span>
+  sxy = <span class="n">0.0</span>                       <span class="c"># x × y の和</span>
+  i = <span class="n">0</span>                           <span class="c"># 添字</span>
+  <span class="k">while</span> i &lt; n <span class="k">do</span>                  <span class="c"># n 個のデータを順に</span>
+    sx = sx + xarr[i]             <span class="c"># x を足す</span>
+    sy = sy + yarr[i]             <span class="c"># y を足す</span>
+    sxx = sxx + xarr[i] * xarr[i]  <span class="c"># x の2乗を足す</span>
+    sxy = sxy + xarr[i] * yarr[i]  <span class="c"># x × y を足す</span>
+    i = i + <span class="n">1</span>                     <span class="c"># 次のデータへ</span>
+  <span class="k">end</span>                             <span class="c"># 繰り返しの終わり</span>
+  d = n * sxx - sx * sx           <span class="c"># a と b に共通の分母</span>
+  a = (n * sxy - sx * sy) / d     <span class="c"># 傾き</span>
+  b = (sxx * sy - sxy * sx) / d   <span class="c"># 切片</span>
+  printf(<span class="s">"%.3f %.3f\n"</span>, a, b)     <span class="c"># 3桁ずつ、空白1つ、最後に改行</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>式は複雑に見えますが、使っている和は Σ<i>x</i>、Σ<i>y</i>、Σ<i>x</i><sup>2</sup>、Σ<i>xy</i> の4種類だけです。そこで、7〜13行目の1回の繰り返しでこの4つを sx、sy、sxx、sxy に同時に足し込みます。和が出そろったら、14行目で a と b に共通の分母 d を1回だけ計算し、15・16行目で問題文の式どおりに a と b を求めます。</p>
+<p>2〜5行目で和を <code>0.0</code>（実数）から始めているのは、xarr や yarr に整数だけの配列が渡されても、15・16行目の割り算が整数の割り算（小数点以下の切り捨て）にならないようにするためです。0 から始めると、[1, 2, 3] のような入力で a が整数に切り捨てられてしまいます。</p>
+<p>17行目の printf の書式 <code>"%.3f %.3f\n"</code> は、a を小数点以下3桁、空白1つ、b を小数点以下3桁、最後に改行、という出力仕様をそのまま書いたものです。printf は表示したあと nil を返すので、irb では出力の行のあとに <code>=&gt; nil</code> が出て、問題文の例と同じ見え方になります（チェッカーでは確かめていません）。</p></div>
+    <div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"c4.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>regression <span class="n">3</span>, [<span class="n">1.000</span>, <span class="n">2.000</span>, <span class="n">3.000</span>], [<span class="n">2.000</span>, <span class="n">3.000</span>, <span class="n">4.000</span>]
+1.000 1.000
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>regression <span class="n">5</span>, [<span class="n">1.000</span>, <span class="n">2.000</span>, <span class="n">3.000</span>, <span class="n">4.000</span>, <span class="n">5.000</span>], [<span class="n">1.000</span>, <span class="n">2.000</span>, <span class="n">1.300</span>, <span class="n">3.750</span>, <span class="n">2.250</span>]
+0.425 0.785
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>regression <span class="n">5</span>, [-<span class="n">3.000</span>, -<span class="n">1.000</span>, <span class="n">0.000</span>, <span class="n">2.000</span>, <span class="n">4.000</span>], [<span class="n">9.000</span>, <span class="n">1.000</span>, <span class="n">0.000</span>, <span class="n">4.000</span>, <span class="n">16.000</span>]
+1.096 5.562
+<span class="o">=&gt; nil</span></pre>
+<div class="try" data-run="9"></div>
+    <div class="lbl">別解　切片は平均の点から求める</div>
+<pre><span class="k">def</span> regression(n, xarr, yarr)     <span class="c"># データの個数と2つの配列</span>
+  sx = <span class="n">0.0</span>                        <span class="c"># x の和</span>
+  sy = <span class="n">0.0</span>                        <span class="c"># y の和</span>
+  sxx = <span class="n">0.0</span>                       <span class="c"># x の2乗の和</span>
+  sxy = <span class="n">0.0</span>                       <span class="c"># x × y の和</span>
+  i = <span class="n">0</span>                           <span class="c"># 添字</span>
+  <span class="k">while</span> i &lt; n <span class="k">do</span>                  <span class="c"># n 個のデータを順に</span>
+    sx = sx + xarr[i]             <span class="c"># x を足す</span>
+    sy = sy + yarr[i]             <span class="c"># y を足す</span>
+    sxx = sxx + xarr[i] * xarr[i]  <span class="c"># x の2乗を足す</span>
+    sxy = sxy + xarr[i] * yarr[i]  <span class="c"># x × y を足す</span>
+    i = i + <span class="n">1</span>                     <span class="c"># 次のデータへ</span>
+  <span class="k">end</span>                             <span class="c"># 繰り返しの終わり</span>
+  a = (n * sxy - sx * sy) / (n * sxx - sx * sx)  <span class="c"># 傾き</span>
+  b = (sy - a * sx) / n           <span class="c"># 平均の点を通るように切片を決める</span>
+  printf(<span class="s">"%.3f %.3f\n"</span>, a, b)     <span class="c"># 3桁ずつ、空白1つ、最後に改行</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span></pre>
+<div class="kaisetsu"><p>回帰直線は、<i>x</i> の平均と <i>y</i> の平均の点（Σ<i>x</i>/<i>n</i>, Σ<i>y</i>/<i>n</i>）を必ず通ります。そのため、a が求まれば b = (Σ<i>y</i> − <i>a</i>Σ<i>x</i>) / <i>n</i> で切片も決まります（問題文の b の式を変形すると、この形になります）。3つの例とも同じ出力になりました。</p></div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"c4.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>regression <span class="n">3</span>, [<span class="n">1.000</span>, <span class="n">2.000</span>, <span class="n">3.000</span>], [<span class="n">2.000</span>, <span class="n">3.000</span>, <span class="n">4.000</span>]
+1.000 1.000
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>regression <span class="n">5</span>, [<span class="n">1.000</span>, <span class="n">2.000</span>, <span class="n">3.000</span>, <span class="n">4.000</span>, <span class="n">5.000</span>], [<span class="n">1.000</span>, <span class="n">2.000</span>, <span class="n">1.300</span>, <span class="n">3.750</span>, <span class="n">2.250</span>]
+0.425 0.785
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>regression <span class="n">5</span>, [-<span class="n">3.000</span>, -<span class="n">1.000</span>, <span class="n">0.000</span>, <span class="n">2.000</span>, <span class="n">4.000</span>], [<span class="n">9.000</span>, <span class="n">1.000</span>, <span class="n">0.000</span>, <span class="n">4.000</span>, <span class="n">16.000</span>]
+1.096 5.562
+<span class="o">=&gt; nil</span></pre>
+<div class="try" data-run="10"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>1つ目の例は3点 (1, 2)、(2, 3)、(3, 4) がちょうど直線 <i>y</i> = <i>x</i> + 1 の上に並んでいるので、a = 1、b = 1 がそのまま出ます。3つ目の例は <i>y</i> = <i>x</i><sup>2</sup> の上の5点で、本当は放物線なのに直線を当てはめているので、a = 1.096、b = 5.562 という「いちばん近い直線」が出ます。回帰直線は、データがどんな形でも必ず1本の直線を返すことが分かります。</p>
+<p>3つ目の例では Σ<i>x</i> = 2、Σ<i>y</i> = 30、Σ<i>x</i><sup>2</sup> = 30、Σ<i>xy</i> = 44 なので、d = 5 × 30 − 2<sup>2</sup> = 146、a = (5 × 44 − 2 × 30) / 146 = 160/146、b = (30 × 30 − 44 × 2) / 146 = 812/146 です。丸めずに計算すると次の値で、printf の <code>%.3f</code> は小数点以下第4位で四捨五入して3桁にしています。</p>
+<pre><span class="p">irb&gt; </span><span class="n">160.0</span> / <span class="n">146</span>
+<span class="o">=&gt; 1.095890410958904</span>
+<span class="p">irb&gt; </span><span class="n">812.0</span> / <span class="n">146</span>
+<span class="o">=&gt; 5.561643835616438</span></pre>
+<div class="try" data-run="11"></div>
+<p>分母 d = <i>n</i>Σ<i>x</i><sup>2</sup> − (Σ<i>x</i>)<sup>2</sup> は、<i>x</i> がすべて同じ値のときだけ 0 になります（縦一直線のデータで、傾きが決まらない）。入力仕様にはその場合が書かれていないので、このコードでは扱っていません。試すと、実数の 0 で 0 を割ることになり、エラーにはならず NaN（数ではない）と表示されました。</p>
+<pre><span class="p">irb&gt; </span>load <span class="s">"c4.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>regression <span class="n">2</span>, [<span class="n">1.0</span>, <span class="n">1.0</span>], [<span class="n">1.0</span>, <span class="n">2.0</span>]
+NaN NaN
+<span class="o">=&gt; nil</span></pre>
+<div class="try" data-run="12"></div>
+<p>もう1つ気を付けたいのは、<i>y</i> がすべて同じ値のときです。傾きは本当は 0 ですが、実数の誤差で a が −0.0000000000000001 のようなごく小さな負の数になることがあり、printf では <code>-0.000</code> と表示されます。</p>
+<pre><span class="p">irb&gt; </span>load <span class="s">"c4.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>regression <span class="n">3</span>, [<span class="n">0.1</span>, <span class="n">0.2</span>, <span class="n">0.3</span>], [<span class="n">0.1</span>, <span class="n">0.1</span>, <span class="n">0.1</span>]
+-0.000 0.100
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>regression <span class="n">3</span>, [<span class="n">1.0</span>, <span class="n">2.0</span>, <span class="n">3.0</span>], [<span class="n">0.1</span>, <span class="n">0.1</span>, <span class="n">0.1</span>]
+0.000 0.100
+<span class="o">=&gt; nil</span></pre>
+<div class="try" data-run="13"></div>
+<p>同じ「傾き 0」のデータでも、<i>x</i> が 0.1 刻みだと <code>-0.000</code>、1.0 刻みだと <code>0.000</code> になりました。0.1 は2進数でぴったり表せないためです。チェッカーが <code>-0.000</code> を正解と見るかは分かりません（確かめていません）。気になるなら、printf の前に「a が -0.0005 より大きく 0 より小さいなら a = 0.0 にする」という if を足すと、<code>0.000</code> と出せます。</p></div></details>
+  </div>
+</details>
+
+<!-- ===== C5 ===== -->
+<details class="exr" id="ex-c5">
+  <summary><span class="no">C5</span><span class="tt">じゃんけんの集計 janken(n, arr1, arr2)</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>課題C5</span></div>
+      <p class="ms">問題</p>
+      <p>2人がn回じゃんけんをしたとき，勝敗の集計結果を出力するメソッド janken(n, arr1, arr2) を作成せよ．詳細は仕様と例を参考にせよ．</p>
+      <p class="ms">入力仕様</p>
+      <ul><li>整数 n は1 ≦ n ≦ 10000を満たす．</li><li>配列 arr1 と arr2 はそれぞれ，第1プレイヤーの出した手，第2プレイヤーの出した手を表す．</li><li>出した手は，0でグー，1でチョキ，2でパーを表す．</li><li>arr1 には n個の数値が並び，最初の数値は第1プレイヤーが初めに出した手，2番目の数値は第1プレイヤーが2番目に出した手，3番目の数値は第1プレイヤーが3番目に出した手，... を表す．arr2 についても同様である．</li></ul>
+      <p class="ms">出力仕様</p>
+      <ul><li>出力は puts または printf を使って行い，出力の後に改行する．</li><li>第1プレイヤーの立場で考え，「Total: <i>n</i>, Win: <i>a</i>, Loss: <i>b</i>, Draw: <i>c</i>」の形式で出力する．<i>n</i> はジャンケンを行った回数，<i>a</i> は第1プレイヤーが勝利した回数，<i>b</i> は第1プレイヤーが敗北した回数，<i>c</i> は引き分け (あいこ) の回数を表す．空白の位置と数に注意する．</li></ul>
+      <p class="ms">例</p>
+<pre class="mpre">irb&gt; janken 3, [0, 0, 0], [1, 1, 2]
+Total: 3, Win: 2, Loss: 1, Draw: 0
+=&gt; nil
+irb&gt; janken 5, [1, 2, 0, 2, 1], [0, 0, 1, 1, 1]
+Total: 5, Win: 2, Loss: 2, Draw: 1
+=&gt; nil
+irb&gt; janken 10, [1, 2, 0, 2, 1, 0, 1, 2, 0, 2], [1, 1, 1, 2, 2, 2, 0, 0, 0, 0]
+Total: 10, Win: 4, Loss: 3, Draw: 3
+=&gt; nil</pre>
+      <p class="ms">提出法</p>
+      <p>CEDにて，プログラムを作成したディレクトリで以下を実行せよ．</p>
+<pre class="mpre">% /ced-home/staff/enshu1p/checker_c5.rb ファイル名</pre>
+      <p>「Submission successfully completed.」と表示されれば，提出が完了したことになる．</p>
+    </div>
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> janken(n, arr1, arr2)         <span class="c"># 回数と2人の手の配列</span>
+  win = <span class="n">0</span>                         <span class="c"># 第1プレイヤーの勝ち数</span>
+  loss = <span class="n">0</span>                        <span class="c"># 負け数</span>
+  draw = <span class="n">0</span>                        <span class="c"># あいこの数</span>
+  i = <span class="n">0</span>                           <span class="c"># 何回目か（添字）</span>
+  <span class="k">while</span> i &lt; n <span class="k">do</span>                  <span class="c"># n 回分を順に</span>
+    d = (arr2[i] - arr1[i] + <span class="n">3</span>) % <span class="n">3</span>  <span class="c"># 2人の手の差（0, 1, 2）</span>
+    <span class="k">if</span> d == <span class="n">0</span>                     <span class="c"># 同じ手なら</span>
+      draw = draw + <span class="n">1</span>             <span class="c"># あいこ</span>
+    <span class="k">elsif</span> d == <span class="n">1</span>                  <span class="c"># 相手が1つ先の手なら</span>
+      win = win + <span class="n">1</span>               <span class="c"># 第1プレイヤーの勝ち</span>
+    <span class="k">else</span>                          <span class="c"># そうでなければ（d が 2）</span>
+      loss = loss + <span class="n">1</span>             <span class="c"># 第1プレイヤーの負け</span>
+    <span class="k">end</span>                           <span class="c"># if の終わり</span>
+    i = i + <span class="n">1</span>                     <span class="c"># 次の回へ</span>
+  <span class="k">end</span>                             <span class="c"># 繰り返しの終わり</span>
+  printf(<span class="s">"Total: %d, Win: %d, Loss: %d, Draw: %d\n"</span>, n, win, loss, draw)  <span class="c"># 形式どおりに出力</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>手の番号は 0 グー、1 チョキ、2 パーで、グーはチョキに、チョキはパーに、パーはグーに勝ちます。どれも「自分の手の番号に 1 を足した手（2 の次は 0 に戻る）」に勝つ、という関係です。そこで7行目で、相手の手から自分の手を引いた差を 3 で割った余り d を求めます。d が 0 なら同じ手であいこ、1 なら相手が自分の「次の手」なので勝ち、2 なら負けです。</p>
+<div class="tbl"><table class="stack"><thead><tr><th>自分（arr1）</th><th>相手（arr2）</th><th>d = (相手 − 自分 + 3) % 3</th><th>結果</th></tr></thead><tbody>
+<tr><td>0 グー</td><td>1 チョキ</td><td class="num">1</td><td>勝ち</td></tr>
+<tr><td>1 チョキ</td><td>2 パー</td><td class="num">1</td><td>勝ち</td></tr>
+<tr><td>2 パー</td><td>0 グー</td><td class="num">1</td><td>勝ち</td></tr>
+<tr><td>0 グー</td><td>2 パー</td><td class="num">2</td><td>負け</td></tr>
+<tr><td>同じ手</td><td>同じ手</td><td class="num">0</td><td>あいこ</td></tr>
+</tbody></table></div>
+<p>8〜14行目の if / elsif / else で、d に応じて win、loss、draw のどれかに 1 を足します。最後に17行目の printf で、出力仕様の「Total: <i>n</i>, Win: <i>a</i>, Loss: <i>b</i>, Draw: <i>c</i>」の形に出します。<code>%d</code> の所に後ろの4つの整数が順に入り、コロンの後とコンマの後に空白1つ、最後に改行 <code>\n</code> です。「空白の位置と数に注意する」とあるので、書式の文字列は例の出力と1文字ずつ見比べてください。</p></div>
+    <div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"c5.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>janken <span class="n">3</span>, [<span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>], [<span class="n">1</span>, <span class="n">1</span>, <span class="n">2</span>]
+Total: 3, Win: 2, Loss: 1, Draw: 0
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>janken <span class="n">5</span>, [<span class="n">1</span>, <span class="n">2</span>, <span class="n">0</span>, <span class="n">2</span>, <span class="n">1</span>], [<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>]
+Total: 5, Win: 2, Loss: 2, Draw: 1
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>janken <span class="n">10</span>, [<span class="n">1</span>, <span class="n">2</span>, <span class="n">0</span>, <span class="n">2</span>, <span class="n">1</span>, <span class="n">0</span>, <span class="n">1</span>, <span class="n">2</span>, <span class="n">0</span>, <span class="n">2</span>], [<span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">2</span>, <span class="n">2</span>, <span class="n">2</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>]
+Total: 10, Win: 4, Loss: 3, Draw: 3
+<span class="o">=&gt; nil</span></pre>
+<div class="try" data-run="14"></div>
+    <div class="lbl">別解　勝つ組み合わせを書き並べ、puts で出す</div>
+<pre><span class="k">def</span> janken(n, arr1, arr2)         <span class="c"># 回数と2人の手の配列</span>
+  win = <span class="n">0</span>                         <span class="c"># 第1プレイヤーの勝ち数</span>
+  draw = <span class="n">0</span>                        <span class="c"># あいこの数</span>
+  i = <span class="n">0</span>                           <span class="c"># 何回目か（添字）</span>
+  <span class="k">while</span> i &lt; n <span class="k">do</span>                  <span class="c"># n 回分を順に</span>
+    p1 = arr1[i]                  <span class="c"># 第1プレイヤーの手</span>
+    p2 = arr2[i]                  <span class="c"># 第2プレイヤーの手</span>
+    <span class="k">if</span> p1 == p2                   <span class="c"># 同じ手なら</span>
+      draw = draw + <span class="n">1</span>             <span class="c"># あいこ</span>
+    <span class="k">elsif</span> (p1 == <span class="n">0</span> &amp;&amp; p2 == <span class="n">1</span>) || (p1 == <span class="n">1</span> &amp;&amp; p2 == <span class="n">2</span>) || (p1 == <span class="n">2</span> &amp;&amp; p2 == <span class="n">0</span>)  <span class="c"># 勝つ3通り</span>
+      win = win + <span class="n">1</span>               <span class="c"># 勝ち</span>
+    <span class="k">end</span>                           <span class="c"># if の終わり</span>
+    i = i + <span class="n">1</span>                     <span class="c"># 次の回へ</span>
+  <span class="k">end</span>                             <span class="c"># 繰り返しの終わり</span>
+  loss = n - win - draw           <span class="c"># 残りは負け</span>
+  puts(<span class="s">"Total: "</span> + n.to_s + <span class="s">", Win: "</span> + win.to_s + <span class="s">", Loss: "</span> + loss.to_s + <span class="s">", Draw: "</span> + draw.to_s)  <span class="c"># 文字列をつないで出力</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span></pre>
+<div class="kaisetsu"><p>勝つ3通りを10行目にそのまま書き並べた形です。あいこでも勝ちでもなければ負けなので、負けは数えずに15行目で <code>n - win - draw</code> として求めます。出力は、数を <code>to_s</code> で文字列に直し、<code>+</code> でつないで puts で出しています。puts は最後に改行を付けるので、仕様の「出力の後に改行する」を満たします。</p></div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"c5.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>janken <span class="n">3</span>, [<span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>], [<span class="n">1</span>, <span class="n">1</span>, <span class="n">2</span>]
+Total: 3, Win: 2, Loss: 1, Draw: 0
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>janken <span class="n">10</span>, [<span class="n">1</span>, <span class="n">2</span>, <span class="n">0</span>, <span class="n">2</span>, <span class="n">1</span>, <span class="n">0</span>, <span class="n">1</span>, <span class="n">2</span>, <span class="n">0</span>, <span class="n">2</span>], [<span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">2</span>, <span class="n">2</span>, <span class="n">2</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>]
+Total: 10, Win: 4, Loss: 3, Draw: 3
+<span class="o">=&gt; nil</span></pre>
+<div class="try" data-run="15"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>3つの例はどちらのコードでも1文字まで同じ行になりました。3つ目の例は、2人の手の組み合わせ 3 × 3 = 9 通りがすべて出てくる入力で（パー対グーだけ2回）、勝ち・負け・あいこが 4、3、3 回になっています。</p>
+<p>コード例の7行目で 3 を足しているのは、arr2[i] − arr1[i] が −2〜2 の範囲で負になることがあるからです。Ruby の <code>%</code> は負の数でも 0 以上の余りを返すので（<code>-2 % 3</code> は 1）、Ruby では 3 を足さなくても同じ結果になります。ただ C 言語などでは負の数の余りが負になるので、3 を足しておくとどちらでも正しく動きます。</p>
+<pre><span class="p">irb&gt; </span>-<span class="n">2</span> % <span class="n">3</span>
+<span class="o">=&gt; 1</span>
+<span class="p">irb&gt; </span>(-<span class="n">2</span> + <span class="n">3</span>) % <span class="n">3</span>
+<span class="o">=&gt; 1</span></pre>
+<div class="try" data-run="16"></div>
+<p>どちらのコードでも、win + loss + draw はいつも n と同じになります。1回のじゃんけんは必ず勝ち・負け・あいこのどれか1つになるからです。出力の Total は、数えた結果ではなく受け取った n をそのまま出しています。</p></div></details>
+  </div>
+</details>
+<footer>出典：情報領域演習第一：P演習（電気通信大学 情報理工学域 I類、2026年度後学期）の課題C1〜C5の問題文。実行結果は Ruby 3.3 で確認。</footer>
+</main>
+</div>
+
+<script type="application/json" id="run-data">[{"p": "def vec_norm(arr)  # 配列 arr を受け取る\n  s = 0            # 2乗の和を入れる変数\n  arr.each do |x|  # 要素を1つずつ x に入れて繰り返す\n    s = s + x * x  # x の2乗を足す\n  end              # 繰り返しの終わり\n  Math.sqrt(s)     # 和の平方根が戻り値になる\nend                # メソッドの終わり", "l": "vec_norm [1, 1, 1, 1, 1, 1, 1, 1, 1]\nvec_norm [-18.666, -24.04, -10.336, -26.835, -6.809]\nvec_norm [-7.369]\nvec_norm [27.747, 15.291]"}, {"p": "def vec_norm(arr)          # 配列 arr を受け取る\n  s = 0.0                  # 2乗の和（実数で始める）\n  i = 0                    # 添字\n  while i < arr.length do  # 最後の要素まで\n    s = s + arr[i] ** 2    # i 番目の要素の2乗を足す\n    i = i + 1              # 次の要素へ\n  end                      # 繰り返しの終わり\n  Math.sqrt(s)             # 和の平方根を返す\nend                        # メソッドの終わり", "l": "vec_norm [1, 1, 1, 1, 1, 1, 1, 1, 1]\nvec_norm [27.747, 15.291]"}, {"p": "def vec_norm(arr)          # 配列 arr を受け取る\n  s = 0.0                  # 2乗の和（実数で始める）\n  i = 0                    # 添字\n  while i < arr.length do  # 最後の要素まで\n    s = s + arr[i] ** 2    # i 番目の要素の2乗を足す\n    i = i + 1              # 次の要素へ\n  end                      # 繰り返しの終わり\n  Math.sqrt(s)             # 和の平方根を返す\nend                        # メソッドの終わり", "l": "vec_norm [3, 4]\nvec_norm [-7.369]"}, {"p": "def prefix_sum(a)  # 配列 a を受け取る\n  b = []           # 答えの配列（最初は空）\n  s = 0            # ここまでの和\n  a.each do |x|    # 要素を先頭から1つずつ x に\n    s = s + x      # 和に x を足す\n    b.push(s)      # 今の和を b の末尾に加える\n  end              # 繰り返しの終わり\n  b                # 配列 b が戻り値になる\nend                # メソッドの終わり", "l": "prefix_sum [1, 2, 3, 4, 5]\nprefix_sum [-1, 0, 1]\nprefix_sum [-1, 1, -1, 1, -1]\nprefix_sum [3]\nprefix_sum [52, 82, -92, -68, 105, -87]"}, {"p": "def prefix_sum(a)           # 配列 a を受け取る\n  n = a.length              # 要素の数\n  b = Array.new(n, 0)       # 長さ n の配列（中身は 0）\n  b[0] = a[0]               # 最初は a[0] そのもの\n  i = 1                     # 2番目から\n  while i < n do            # 最後の要素まで\n    b[i] = b[i - 1] + a[i]  # 1つ前までの和に a[i] を足す\n    i = i + 1               # 次へ\n  end                       # 繰り返しの終わり\n  b                         # 配列 b を返す\nend                         # メソッドの終わり", "l": "prefix_sum [3]\nprefix_sum [52, 82, -92, -68, 105, -87]"}, {"p": "def prefix_sum(a)           # 配列 a を受け取る\n  n = a.length              # 要素の数\n  b = Array.new(n, 0)       # 長さ n の配列（中身は 0）\n  b[0] = a[0]               # 最初は a[0] そのもの\n  i = 1                     # 2番目から\n  while i < n do            # 最後の要素まで\n    b[i] = b[i - 1] + a[i]  # 1つ前までの和に a[i] を足す\n    i = i + 1               # 次へ\n  end                       # 繰り返しの終わり\n  b                         # 配列 b を返す\nend                         # メソッドの終わり", "l": "-92 + (-68) + 105"}, {"p": "def has_duplicates?(arr)       # 配列 arr を受け取る\n  n = arr.length               # 要素の数\n  i = 0                        # 1つ目の数の添字\n  while i < n do               # 1つ目を順に選ぶ\n    j = i + 1                  # 2つ目は i より後ろから選ぶ\n    while j < n do             # 2つ目を順に選ぶ\n      if arr[i] + arr[j] == 0  # 足して 0 になったら\n        return true            # その場で true を返して終わる\n      end                      # if の終わり\n      j = j + 1                # 次の2つ目へ\n    end                        # 内側の繰り返しの終わり\n    i = i + 1                  # 次の1つ目へ\n  end                          # 外側の繰り返しの終わり\n  false                        # 最後まで見つからなければ false\nend                            # メソッドの終わり", "l": "has_duplicates? [-1, 0, 1]\nhas_duplicates? [1, 2, 3]\nhas_duplicates? [9, 5, 2, -6, 2, -8, 1, 10, -5, -2]"}, {"p": "def has_duplicates?(arr)        # 配列 arr を受け取る\n  seen = Array.new(201, false)  # -100〜100 が出たかの表\n  arr.each do |x|               # 要素を先頭から1つずつ x に\n    if seen[-x + 100]           # 相手の -x がもう出ていれば\n      return true               # 足して 0 になる2数がある\n    end                         # if の終わり\n    seen[x + 100] = true        # x が出たことを記録する\n  end                           # 繰り返しの終わり\n  false                         # 最後まで見つからなければ false\nend                             # メソッドの終わり", "l": "has_duplicates? [-1, 0, 1]\nhas_duplicates? [1, 2, 3]\nhas_duplicates? [9, 5, 2, -6, 2, -8, 1, 10, -5, -2]"}, {"p": "def has_duplicates?(arr)        # 配列 arr を受け取る\n  seen = Array.new(201, false)  # -100〜100 が出たかの表\n  arr.each do |x|               # 要素を先頭から1つずつ x に\n    if seen[-x + 100]           # 相手の -x がもう出ていれば\n      return true               # 足して 0 になる2数がある\n    end                         # if の終わり\n    seen[x + 100] = true        # x が出たことを記録する\n  end                           # 繰り返しの終わり\n  false                         # 最後まで見つからなければ false\nend                             # メソッドの終わり", "l": "has_duplicates? [0]\nhas_duplicates? [0, 0]\nhas_duplicates? [5, 7, -5]\nhas_duplicates? [2, 2, 2]"}, {"p": "def regression(n, xarr, yarr)     # データの個数と2つの配列\n  sx = 0.0                        # x の和\n  sy = 0.0                        # y の和\n  sxx = 0.0                       # x の2乗の和\n  sxy = 0.0                       # x × y の和\n  i = 0                           # 添字\n  while i < n do                  # n 個のデータを順に\n    sx = sx + xarr[i]             # x を足す\n    sy = sy + yarr[i]             # y を足す\n    sxx = sxx + xarr[i] * xarr[i]  # x の2乗を足す\n    sxy = sxy + xarr[i] * yarr[i]  # x × y を足す\n    i = i + 1                     # 次のデータへ\n  end                             # 繰り返しの終わり\n  d = n * sxx - sx * sx           # a と b に共通の分母\n  a = (n * sxy - sx * sy) / d     # 傾き\n  b = (sxx * sy - sxy * sx) / d   # 切片\n  printf(\"%.3f %.3f\\n\", a, b)     # 3桁ずつ、空白1つ、最後に改行\nend                               # メソッドの終わり", "l": "regression 3, [1.000, 2.000, 3.000], [2.000, 3.000, 4.000]\nregression 5, [1.000, 2.000, 3.000, 4.000, 5.000], [1.000, 2.000, 1.300, 3.750, 2.250]\nregression 5, [-3.000, -1.000, 0.000, 2.000, 4.000], [9.000, 1.000, 0.000, 4.000, 16.000]"}, {"p": "def regression(n, xarr, yarr)     # データの個数と2つの配列\n  sx = 0.0                        # x の和\n  sy = 0.0                        # y の和\n  sxx = 0.0                       # x の2乗の和\n  sxy = 0.0                       # x × y の和\n  i = 0                           # 添字\n  while i < n do                  # n 個のデータを順に\n    sx = sx + xarr[i]             # x を足す\n    sy = sy + yarr[i]             # y を足す\n    sxx = sxx + xarr[i] * xarr[i]  # x の2乗を足す\n    sxy = sxy + xarr[i] * yarr[i]  # x × y を足す\n    i = i + 1                     # 次のデータへ\n  end                             # 繰り返しの終わり\n  a = (n * sxy - sx * sy) / (n * sxx - sx * sx)  # 傾き\n  b = (sy - a * sx) / n           # 平均の点を通るように切片を決める\n  printf(\"%.3f %.3f\\n\", a, b)     # 3桁ずつ、空白1つ、最後に改行\nend                               # メソッドの終わり", "l": "regression 3, [1.000, 2.000, 3.000], [2.000, 3.000, 4.000]\nregression 5, [1.000, 2.000, 3.000, 4.000, 5.000], [1.000, 2.000, 1.300, 3.750, 2.250]\nregression 5, [-3.000, -1.000, 0.000, 2.000, 4.000], [9.000, 1.000, 0.000, 4.000, 16.000]"}, {"p": "def regression(n, xarr, yarr)     # データの個数と2つの配列\n  sx = 0.0                        # x の和\n  sy = 0.0                        # y の和\n  sxx = 0.0                       # x の2乗の和\n  sxy = 0.0                       # x × y の和\n  i = 0                           # 添字\n  while i < n do                  # n 個のデータを順に\n    sx = sx + xarr[i]             # x を足す\n    sy = sy + yarr[i]             # y を足す\n    sxx = sxx + xarr[i] * xarr[i]  # x の2乗を足す\n    sxy = sxy + xarr[i] * yarr[i]  # x × y を足す\n    i = i + 1                     # 次のデータへ\n  end                             # 繰り返しの終わり\n  a = (n * sxy - sx * sy) / (n * sxx - sx * sx)  # 傾き\n  b = (sy - a * sx) / n           # 平均の点を通るように切片を決める\n  printf(\"%.3f %.3f\\n\", a, b)     # 3桁ずつ、空白1つ、最後に改行\nend                               # メソッドの終わり", "l": "160.0 / 146\n812.0 / 146"}, {"p": "def regression(n, xarr, yarr)     # データの個数と2つの配列\n  sx = 0.0                        # x の和\n  sy = 0.0                        # y の和\n  sxx = 0.0                       # x の2乗の和\n  sxy = 0.0                       # x × y の和\n  i = 0                           # 添字\n  while i < n do                  # n 個のデータを順に\n    sx = sx + xarr[i]             # x を足す\n    sy = sy + yarr[i]             # y を足す\n    sxx = sxx + xarr[i] * xarr[i]  # x の2乗を足す\n    sxy = sxy + xarr[i] * yarr[i]  # x × y を足す\n    i = i + 1                     # 次のデータへ\n  end                             # 繰り返しの終わり\n  a = (n * sxy - sx * sy) / (n * sxx - sx * sx)  # 傾き\n  b = (sy - a * sx) / n           # 平均の点を通るように切片を決める\n  printf(\"%.3f %.3f\\n\", a, b)     # 3桁ずつ、空白1つ、最後に改行\nend                               # メソッドの終わり", "l": "regression 2, [1.0, 1.0], [1.0, 2.0]"}, {"p": "def regression(n, xarr, yarr)     # データの個数と2つの配列\n  sx = 0.0                        # x の和\n  sy = 0.0                        # y の和\n  sxx = 0.0                       # x の2乗の和\n  sxy = 0.0                       # x × y の和\n  i = 0                           # 添字\n  while i < n do                  # n 個のデータを順に\n    sx = sx + xarr[i]             # x を足す\n    sy = sy + yarr[i]             # y を足す\n    sxx = sxx + xarr[i] * xarr[i]  # x の2乗を足す\n    sxy = sxy + xarr[i] * yarr[i]  # x × y を足す\n    i = i + 1                     # 次のデータへ\n  end                             # 繰り返しの終わり\n  a = (n * sxy - sx * sy) / (n * sxx - sx * sx)  # 傾き\n  b = (sy - a * sx) / n           # 平均の点を通るように切片を決める\n  printf(\"%.3f %.3f\\n\", a, b)     # 3桁ずつ、空白1つ、最後に改行\nend                               # メソッドの終わり", "l": "regression 3, [0.1, 0.2, 0.3], [0.1, 0.1, 0.1]\nregression 3, [1.0, 2.0, 3.0], [0.1, 0.1, 0.1]"}, {"p": "def janken(n, arr1, arr2)         # 回数と2人の手の配列\n  win = 0                         # 第1プレイヤーの勝ち数\n  loss = 0                        # 負け数\n  draw = 0                        # あいこの数\n  i = 0                           # 何回目か（添字）\n  while i < n do                  # n 回分を順に\n    d = (arr2[i] - arr1[i] + 3) % 3  # 2人の手の差（0, 1, 2）\n    if d == 0                     # 同じ手なら\n      draw = draw + 1             # あいこ\n    elsif d == 1                  # 相手が1つ先の手なら\n      win = win + 1               # 第1プレイヤーの勝ち\n    else                          # そうでなければ（d が 2）\n      loss = loss + 1             # 第1プレイヤーの負け\n    end                           # if の終わり\n    i = i + 1                     # 次の回へ\n  end                             # 繰り返しの終わり\n  printf(\"Total: %d, Win: %d, Loss: %d, Draw: %d\\n\", n, win, loss, draw)  # 形式どおりに出力\nend                               # メソッドの終わり", "l": "janken 3, [0, 0, 0], [1, 1, 2]\njanken 5, [1, 2, 0, 2, 1], [0, 0, 1, 1, 1]\njanken 10, [1, 2, 0, 2, 1, 0, 1, 2, 0, 2], [1, 1, 1, 2, 2, 2, 0, 0, 0, 0]"}, {"p": "def janken(n, arr1, arr2)         # 回数と2人の手の配列\n  win = 0                         # 第1プレイヤーの勝ち数\n  draw = 0                        # あいこの数\n  i = 0                           # 何回目か（添字）\n  while i < n do                  # n 回分を順に\n    p1 = arr1[i]                  # 第1プレイヤーの手\n    p2 = arr2[i]                  # 第2プレイヤーの手\n    if p1 == p2                   # 同じ手なら\n      draw = draw + 1             # あいこ\n    elsif (p1 == 0 && p2 == 1) || (p1 == 1 && p2 == 2) || (p1 == 2 && p2 == 0)  # 勝つ3通り\n      win = win + 1               # 勝ち\n    end                           # if の終わり\n    i = i + 1                     # 次の回へ\n  end                             # 繰り返しの終わり\n  loss = n - win - draw           # 残りは負け\n  puts(\"Total: \" + n.to_s + \", Win: \" + win.to_s + \", Loss: \" + loss.to_s + \", Draw: \" + draw.to_s)  # 文字列をつないで出力\nend                               # メソッドの終わり", "l": "janken 3, [0, 0, 0], [1, 1, 2]\njanken 10, [1, 2, 0, 2, 1, 0, 1, 2, 0, 2], [1, 1, 1, 2, 2, 2, 0, 0, 0, 0]"}, {"p": "def janken(n, arr1, arr2)         # 回数と2人の手の配列\n  win = 0                         # 第1プレイヤーの勝ち数\n  draw = 0                        # あいこの数\n  i = 0                           # 何回目か（添字）\n  while i < n do                  # n 回分を順に\n    p1 = arr1[i]                  # 第1プレイヤーの手\n    p2 = arr2[i]                  # 第2プレイヤーの手\n    if p1 == p2                   # 同じ手なら\n      draw = draw + 1             # あいこ\n    elsif (p1 == 0 && p2 == 1) || (p1 == 1 && p2 == 2) || (p1 == 2 && p2 == 0)  # 勝つ3通り\n      win = win + 1               # 勝ち\n    end                           # if の終わり\n    i = i + 1                     # 次の回へ\n  end                             # 繰り返しの終わり\n  loss = n - win - draw           # 残りは負け\n  puts(\"Total: \" + n.to_s + \", Win: \" + win.to_s + \", Loss: \" + loss.to_s + \", Draw: \" + draw.to_s)  # 文字列をつないで出力\nend                               # メソッドの終わり", "l": "-2 % 3\n(-2 + 3) % 3"}]</script>
+<script type="text/plain" id="runner-rb">require "js"
+class FpOut
+  def initialize; @s = +""; end
+  def write(*a); a.each { |x| @s << x.to_s }; a.sum { |x| x.to_s.bytesize }; end
+  def <<(x); write(x); self; end
+  def print(*a); a.each { |x| write(x) }; nil; end
+  def puts(*a)
+    if a.empty?
+      write("\n")
+    else
+      a.flatten.each { |x| s = x.nil? ? "" : x.to_s; write(s); write("\n") unless s.end_with?("\n") }
+    end
+    nil
+  end
+  def printf(*a); write(format(*a)) unless a.empty?; nil; end
+  def flush; self; end
+  def sync; true; end
+  def sync=(v); end
+  def fileno; 1; end
+  def tty?; false; end
+  def take; s = @s; @s = +""; s; end
+end
+$fp_out = FpOut.new
+$stdout = $fp_out
+$stderr = $fp_out
+def __fp_err(e)
+  "#{e.message} (#{e.class})"
+end
+FP_QUIT = "（ここで irb を終了しました）\n"
+def __fp_run(prog, lines, file = "ensyu1.rb")
+  out = +""
+  unless prog.strip.empty?
+    out << "irb> load \"#{file}\"\n"
+    begin
+      eval(prog, TOPLEVEL_BINDING, file, 1)
+      out << $fp_out.take << "=> true\n"
+    rescue SystemExit
+      return out << $fp_out.take << FP_QUIT
+    rescue StandardError, ScriptError, SystemStackError => e
+      out << $fp_out.take << __fp_err(e) << "\n"
+      return out
+    end
+  end
+  buf = +""
+  lines.each_line do |l|
+    l = l.chomp
+    next if buf.empty? && l.strip.empty?
+    if buf.empty?
+      t = l.strip
+      if t.match?(/\Aload[\s(]/)
+        out << "irb> " << l << "\n" << "=> true\n"
+        next
+      end
+      if t.match?(/\A(quit|exit)(!|\b)/)
+        out << "irb> " << l << "\n" << FP_QUIT
+        return out
+      end
+    end
+    out << (buf.empty? ? "irb> " : "irb* ") << l << "\n"
+    buf << l << "\n"
+    begin
+      RubyVM::InstructionSequence.compile(buf)
+    rescue SyntaxError => e
+      next if e.message.include?("end-of-input")
+    end
+    code = buf
+    buf = +""
+    begin
+      r = eval(code, TOPLEVEL_BINDING, "(irb)", 1)
+      out << $fp_out.take << "=> " << r.inspect << "\n"
+    rescue SystemExit
+      return out << $fp_out.take << FP_QUIT
+    rescue StandardError, ScriptError, SystemStackError => e
+      out << $fp_out.take << __fp_err(e) << "\n"
+    end
+  end
+  out << "（入力が途中で終わっています。end が足りないかもしれません）\n" unless buf.empty?
+  out
+end
+def __fp_run_js
+  f = JS.global[:__fpFile]
+  f = f.typeof == "string" ? f.to_s : "ensyu1.rb"
+  __fp_run(JS.global[:__fpProg].to_s, JS.global[:__fpLines].to_s, f)
+end
+</script>
+<script>
+(function(){
+"use strict";
+var main=document.querySelector('main');
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+
+/* ---------- 1. コピーボタン ---------- */
+/* # から行末までのメモ（コメント）はコピーしない。文字列の中の # と #{ } は残す。コメントだけの行は行ごと外す */
+function stripComment(l){
+  var q=null,st=[];
+  for(var i=0;i<l.length;i++){
+    var ch=l[i];
+    if(q){
+      if(ch==='\\'){i++;continue;}
+      if(q==='"'&&ch==='#'&&l[i+1]==='{'){st.push('"');q=null;i++;continue;}
+      if(ch===q)q=null;
+      continue;
+    }
+    if(ch==='"'||ch==="'"){q=ch;continue;}
+    if(ch==='{'){st.push('{');continue;}
+    if(ch==='}'){if(st.pop()==='"')q='"';continue;}
+    if(ch==='#')return {s:l.slice(0,i).replace(/\s+$/,''),c:true};
+  }
+  return {s:l.replace(/\s+$/,''),c:false};
+}
+function stripLines(lines){
+  var out=[];
+  lines.forEach(function(l){var r=stripComment(l);if(r.c&&!r.s.trim())return;out.push(r.s);});
+  return out;
+}
+function copyText(pre){
+  var hasPrompt=!!pre.querySelector('.p');
+  var c=pre.cloneNode(true);
+  c.querySelectorAll('.badge').forEach(function(b){b.remove();});
+  var lines=c.textContent.split('\n');
+  if(!hasPrompt)return stripLines(lines).join('\n').replace(/\s+$/,'')+'\n';
+  var out=[],inDef=false;
+  lines.forEach(function(l){
+    if(/^def /.test(l))inDef=true;
+    if(inDef){out.push(l);if(/^end/.test(l)){inDef=false;out.push('');}return;}
+    var m=l.match(/^irb[>*] (.*)$/);
+    if(m)out.push(m[1]);
+  });
+  return stripLines(out).join('\n').replace(/\n+$/,'')+'\n';
+}
+function fallbackSelect(pre){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);}
+main.querySelectorAll('pre').forEach(function(pre){
+  if(pre.classList.contains('mpre')||pre.classList.contains('try-out'))return;
+  var w=el('div','codewrap');pre.parentNode.insertBefore(w,pre);w.appendChild(pre);
+  var hasPrompt=!!pre.querySelector('.p');
+  var label=hasPrompt?'入力をコピー':'コピー';
+  var b=el('button','copybtn',label);b.type='button';
+  b.setAttribute('aria-label',hasPrompt?'irb に打ち込む行とプログラムをコピー':'このコードをコピー');
+  b.addEventListener('click',function(){
+    var t=copyText(pre);
+    var done=function(){b.textContent='コピーしました';setTimeout(function(){b.textContent=label;},1600);};
+    try{navigator.clipboard.writeText(t).then(done,function(){fallbackSelect(pre);b.textContent='選択しました';setTimeout(function(){b.textContent=label;},1600);});}
+    catch(e){fallbackSelect(pre);}
+  });
+  w.appendChild(b);
+});
+
+/* ---------- 2. ページ上で実行（ruby.wasm） ---------- */
+var RUNS=JSON.parse(document.getElementById('run-data').textContent);
+var RUNNER=document.getElementById('runner-rb').textContent;
+var LIB='https://cdn.jsdelivr.net/npm/@ruby/wasm-wasi@2.10.1/dist/browser.umd.js';
+var TIMEOUT=8000;
+var wasmModule=null,engine=null,bootP=null;
+
+function loadModule(onStatus){
+  if(wasmModule)return Promise.resolve(wasmModule);
+  onStatus('Ruby を読み込んでいます（初回のみ、約5MB）…');
+  return fetch('ruby33-gz.wasm').then(function(r){
+    if(!r.ok)throw new Error('ruby33-gz.wasm '+r.status);
+    return r.arrayBuffer();
+  }).then(function(ab){
+    var u=new Uint8Array(ab);
+    if(u[0]===0x1f&&u[1]===0x8b){
+      var s=new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'));
+      return new Response(s).arrayBuffer();
+    }
+    return ab;
+  }).then(function(ab){return WebAssembly.compile(ab);}).then(function(m){wasmModule=m;return m;});
+}
+/* 実行のたびに新しい VM を使う（前の実行の定義を持ち越さない）。コンパイル済みの wasm モジュールを使い回し、次の VM は実行のあとで先に用意しておく */
+var WORKER_SRC='importScripts('+JSON.stringify(LIB)+');var mod,runner,vmP;'+
+ 'function fresh(){var p=self["ruby-wasm-wasi"].DefaultRubyVM(mod,{consolePrint:false}).then(function(r){r.vm.eval(runner);return r.vm;});p.catch(function(){});return p;}'+
+ 'function msg(err){return String(err&&err.message||err);}'+
+ 'self.onmessage=function(e){var d=e.data;'+
+ 'if(d.type==="init"){mod=d.module;runner=d.runner;vmP=fresh();vmP.then(function(){postMessage({type:"ready"});},function(err){postMessage({type:"fail",message:msg(err)});});}'+
+ 'else if(d.type==="run"){var p=vmP;vmP=null;p.then(function(vm){self.__fpProg=d.prog;self.__fpLines=d.lines;self.__fpFile=d.file;var t;try{t=vm.eval("__fp_run_js").toString();}catch(err){t=msg(err);}return t;},msg).then(function(t){postMessage({type:"result",id:d.id,text:t});vmP=fresh();});}};';
+function workerEngine(mod){
+  return new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(new Blob([WORKER_SRC],{type:'text/javascript'}));
+    var w;try{w=new Worker(url);}catch(e){reject(e);return;}
+    var ok=false;
+    w.onerror=function(ev){if(!ok){ev.preventDefault&&ev.preventDefault();w.terminate();reject(new Error('worker'));}};
+    w.onmessage=function(e){
+      if(e.data.type==='ready'){ok=true;resolve(makeWorkerApi(w));}
+      else if(e.data.type==='fail'){w.terminate();reject(new Error(e.data.message));}
+    };
+    w.postMessage({type:'init',module:mod,runner:RUNNER});
+  });
+}
+function makeWorkerApi(w){
+  var seq=0,chain=Promise.resolve(),dead=false;
+  function one(prog,lines,file){
+    return new Promise(function(resolve){
+      if(dead){resolve(null);return;}
+      var id=++seq,timer;
+      w.onmessage=function(e){if(e.data.type==='result'&&e.data.id===id){clearTimeout(timer);resolve(e.data.text);}};
+      timer=setTimeout(function(){
+        dead=true;w.terminate();if(engine===api){engine=null;bootP=null;}
+        resolve('（'+(TIMEOUT/1000)+'秒たっても終わらなかったので止めました。終わらない繰り返しになっていないか確認してください）\n');
+      },TIMEOUT);
+      w.postMessage({type:'run',id:id,prog:prog,lines:lines,file:file});
+    });
+  }
+  var api={kind:'worker',run:function(prog,lines,file){
+    /* 1つずつ順に実行する（同時に押されたときに取り違えないように） */
+    var r=chain.then(function(){return one(prog,lines,file);});
+    chain=r.then(function(){},function(){});
+    return r.then(function(t){
+      if(t!==null)return t;
+      /* 前の実行が止められて VM ごと作り直したときは、新しい VM でやり直す */
+      return boot(function(){}).then(function(e){return e.run(prog,lines,file);});
+    });
+  }};
+  return api;
+}
+function mainEngine(mod){
+  return new Promise(function(resolve,reject){
+    var lib;
+    function fresh(){var p=lib.DefaultRubyVM(mod,{consolePrint:false}).then(function(r){r.vm.eval(RUNNER);return r.vm;});p.catch(function(){});return p;}
+    var go=function(){
+      lib=self["ruby-wasm-wasi"];
+      var vmP=fresh();
+      vmP.then(function(){
+        var chain=Promise.resolve();
+        resolve({kind:'main',run:function(prog,lines,file){
+          var r=chain.then(function(){return vmP;}).then(function(vm){
+            window.__fpProg=prog;window.__fpLines=lines;window.__fpFile=file;
+            try{return vm.eval('__fp_run_js').toString();}catch(err){return String(err&&err.message||err);}
+          },function(err){return String(err&&err.message||err);}).then(function(t){vmP=fresh();return t;});
+          chain=r.then(function(){},function(){});
+          return r;
+        }});
+      },reject);
+    };
+    if(self["ruby-wasm-wasi"])return go();
+    var s=document.createElement('script');s.src=LIB;s.onload=go;s.onerror=function(){reject(new Error('script'));};document.head.appendChild(s);
+  });
+}
+function boot(onStatus){
+  if(engine)return Promise.resolve(engine);
+  if(bootP)return bootP;
+  bootP=loadModule(onStatus).then(function(mod){
+    onStatus('Ruby を起動しています…');
+    return workerEngine(mod).catch(function(){return mainEngine(mod);});
+  }).then(function(e){engine=e;return e;});
+  bootP.catch(function(){bootP=null;});
+  return bootP;
+}
+function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+function renderOut(pre,text){
+  pre.innerHTML=text.replace(/\n$/,'').split('\n').map(function(l){
+    var m=l.match(/^(irb[>*] )(.*)$/);
+    if(m)return '<span class="p">'+m[1]+'</span>'+esc(m[2]);
+    if(/^=&gt; |^=> /.test(l))return '<span class="o">'+esc(l)+'</span>';
+    if(/\((\w+Error|\w+Exception|SyntaxError)\)$/.test(l))return '<span class="e">'+esc(l)+'</span>';
+    return esc(l);
+  }).join('\n');
+}
+var PLAY='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
+/* hidden 属性だけだと CSS の display 指定に負けることがあるので、style でも確実に隠す */
+function setShown(e,on){e.hidden=!on;e.style.display=on?'':'none';}
+var HOVER=!!(window.matchMedia&&matchMedia('(hover: hover)').matches);
+document.querySelectorAll('.try').forEach(function(box){
+  var i=+box.getAttribute('data-run'),R=RUNS[i];
+  /* 約束9: 演習（details.exr）の中なら ensyu1.rb、それ以外（第1部）は sample1.rb */
+  var ex=box.closest('details.exr');var file=ex?ex.id.replace(/^ex-/,'')+'.rb':'sample.rb';
+  var open=el('button','try-open');open.type='button';open.setAttribute('aria-expanded','false');
+  open.innerHTML=PLAY+'<span>このページ上で実行してみる</span>';open.title='初回だけ Ruby（約5MB）を読み込みます';
+  box.appendChild(open);
+  var panel=null;
+  open.addEventListener('click',function(){
+    if(!panel){panel=buildPanel(box,R,i,file);open.setAttribute('aria-controls',panel.id);setShown(panel,true);}
+    else setShown(panel,panel.hidden);
+    var shown=!panel.hidden;
+    open.setAttribute('aria-expanded',String(shown));
+    open.querySelector('span').textContent=shown?'実行パネルを閉じる':'このページ上で実行してみる';
+  });
+});
+function rows(s){return Math.min(14,Math.max(2,s.split('\n').length+1));}
+function buildPanel(box,R,i,file){
+  var p=el('div','try-panel');p.id='try-panel-'+i;
+  var l1=el('label',null,'プログラム（'+file+' の中身）');l1.htmlFor='try-prog-'+i;
+  var t1=el('textarea');t1.id='try-prog-'+i;t1.value=R.p;t1.rows=rows(R.p);t1.spellcheck=false;
+  var l2=el('label',null,'irb に打ち込む行（1行に1つ。値を変えて試せます）');l2.htmlFor='try-lines-'+i;
+  var t2=el('textarea');t2.id='try-lines-'+i;t2.value=R.l;t2.rows=rows(R.l);t2.spellcheck=false;
+  /* Tab は字下げに使わず、ふつうどおり次の欄へ移る（キーボードで抜けられるように） */
+  [t1,t2].forEach(function(t){t.setAttribute('autocapitalize','off');t.setAttribute('autocomplete','off');
+    t.addEventListener('keydown',function(e){
+      if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();go();}
+    });});
+  var row=el('div','try-row');
+  var run=el('button','try-btn run','実行');run.type='button';
+  var reset=el('button','try-btn','元に戻す');reset.type='button';
+  var st=el('span','try-status');st.setAttribute('aria-live','polite');
+  row.append(run,reset,st);
+  var out=el('pre','try-out');setShown(out,false);
+  var note=el('p','try-note','Ruby 3.3 をこのブラウザの中で動かしています。'+file+' を load したあと、下の行を1行ずつ irb に打ち込んだのと同じ結果が出ます。実行するたびに新しく起動するので、前に実行した定義は残りません。'+(HOVER?'Ctrl+Enter でも実行できます。':''));
+  p.append(l1,t1,l2,t2,row,out,note);
+  box.appendChild(p);
+  function go(){
+    if(run.disabled)return;
+    run.disabled=true;st.textContent='';
+    boot(function(m){st.textContent=m;}).then(function(e){
+      st.textContent='実行しています…';
+      return e.run(t1.value,t2.value,file);
+    }).then(function(text){
+      renderOut(out,text);setShown(out,true);st.textContent='';
+    },function(){
+      st.textContent='この閲覧環境では Ruby を読み込めませんでした。別のブラウザで開くか、自分の irb で試してください。';
+    }).then(function(){run.disabled=false;});
+  }
+  run.addEventListener('click',go);
+  reset.addEventListener('click',function(){t1.value=R.p;t2.value=R.l;setShown(out,false);st.textContent='';});
+  return p;
+}
+
+/* ---------- 3. 実数の中身を見る ---------- */
+(function(){
+  var root=document.getElementById('fx');if(!root)return;
+  var inp=document.getElementById('fx-input'),bitsEl=document.getElementById('fx-bits'),dl=document.getElementById('fx-dl'),vd=document.getElementById('fx-verdict');
+  var NUM=/^[+-]?(\d+(\.\d+)?)([eE][+-]?\d+)?$/;
+  function pow(b,e){var r=1n;b=BigInt(b);while(e>0){if(e&1)r*=b;b*=b;e>>=1;}return r;}
+  function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){var t=a%b;a=b;b=t;}return a;}
+  function rat(n,d){if(d<0n){n=-n;d=-d;}var g=gcd(n,d)||1n;return {n:n/g,d:d/g};}
+  function decRat(s){ // 10進の文字列 → 有理数
+    var m=s.match(NUM);var sign=s[0]==='-'?-1n:1n;var ip=m[1].split('.');var frac=ip[1]||'';
+    var n=BigInt(ip[0]+frac)*sign,e=(m[3]?parseInt(m[3].slice(1),10):0)-frac.length;
+    return e>=0?rat(n*pow(10,e),1n):rat(n,pow(10,-e));
+  }
+  function dblParts(x){
+    var dv=new DataView(new ArrayBuffer(8));dv.setFloat64(0,x);
+    var hi=dv.getUint32(0),lo=dv.getUint32(4);
+    var bits=hi.toString(2).padStart(32,'0')+lo.toString(2).padStart(32,'0');
+    var s=+bits[0],E=parseInt(bits.slice(1,12),2),F=BigInt('0b'+bits.slice(12));
+    return {bits:bits,s:s,E:E,F:F};
+  }
+  function dblRat(x){
+    var p=dblParts(x),m,e;
+    if(p.E===0){m=p.F;e=-1074;}else{m=p.F+(1n<<52n);e=p.E-1075;}
+    if(p.s)m=-m;
+    return e>=0?rat(m*pow(2,e),1n):rat(m,pow(2,-e));
+  }
+  function ratStr(r,maxFrac){ // 有理数 → 10進表記（割り切れなければ maxFrac 桁で打ち切り）
+    var neg=r.n<0n,n=neg?-r.n:r.n,d=r.d;var ip=n/d,rem=n%d,fr='';
+    while(rem&&fr.length<maxFrac){rem*=10n;fr+=(rem/d).toString();rem%=d;}
+    return (neg?'-':'')+ip.toString()+(fr?'.'+fr:'')+(rem?'…':'');
+  }
+  function rubyInspect(x){
+    if(isNaN(x))return 'NaN';if(x===Infinity)return 'Infinity';if(x===-Infinity)return '-Infinity';
+    if(x===0)return Object.is(x,-0)?'-0.0':'0.0';
+    var t=Math.abs(x).toExponential(),m=t.split('e'),dg=m[0].replace('.',''),ex=parseInt(m[1],10),decpt=ex+1,sg=x<0?'-':'',s;
+    if(decpt<-3||decpt>16||(decpt>=dg.length&&decpt>15)){s=dg[0]+'.'+(dg.slice(1)||'0')+'e'+(ex<0?'-':'+')+String(Math.abs(ex)).padStart(2,'0');}
+    else if(decpt<=0){s='0.'+'0'.repeat(-decpt)+dg;}
+    else if(decpt>=dg.length){s=dg+'0'.repeat(decpt-dg.length)+'.0';}
+    else{s=dg.slice(0,decpt)+'.'+dg.slice(decpt);}
+    return sg+s;
+  }
+  function g20(x){ // printf("%.20g")
+    if(!isFinite(x))return isNaN(x)?'NaN':(x>0?'Inf':'-Inf');
+    if(x===0)return Object.is(x,-0)?'-0':'0';
+    var r=dblRat(x),neg=r.n<0n,n=neg?-r.n:r.n,d=r.d,P=20;
+    // 10進の指数 k: 10^k <= |x| < 10^(k+1)
+    var k=Math.floor(Math.log10(Math.abs(x)));
+    var cmp=function(k){return k>=0?n>=d*pow(10,k):n*pow(10,-k)>=d;};
+    while(!cmp(k))k--;while(cmp(k+1))k++;
+    var sh=P-1-k,num=sh>=0?n*pow(10,sh):n,den=sh>=0?d:d*pow(10,-sh);
+    var q=num/den,rm=num%den;
+    if(rm*2n>den||(rm*2n===den&&(q&1n)))q+=1n;
+    var ds=q.toString();if(ds.length>P){k++;ds=ds.slice(0,P);}
+    var s;
+    if(k<-4||k>=P){var mt=strip(ds[0]+'.'+ds.slice(1));s=mt+'e'+(k<0?'-':'+')+String(Math.abs(k)).padStart(2,'0');}
+    else if(k>=0){s=strip(ds.slice(0,k+1)+'.'+ds.slice(k+1));}
+    else{s=strip('0.'+'0'.repeat(-k-1)+ds);}
+    return (neg?'-':'')+s;
+  }
+  function strip(x){return x.indexOf('.')<0?x:x.replace(/0+$/,'').replace(/\.$/,'');}
+  function ratEq(a,b){return a.n*b.d===b.n*a.d;}
+  function dd(t,html){var a=el('dt',null,t),b=el('dd');b.innerHTML=html;dl.append(a,b);}
+  function digits(x){return (x<0n?-x:x).toString().length;}
+  function ratSci(r){ // 有理数 → 「1.23e-17」（Number に直すと 0 や Infinity になる大きさでも指数で出す）
+    var n=r.n<0n?-r.n:r.n,d=r.d;if(n===0n)return '0';
+    var k=digits(n)-digits(d); // 10^k <= n/d < 10^(k+1) になるよう調整
+    var ge=function(k){return k>=0?n>=d*pow(10,k):n*pow(10,-k)>=d;};
+    while(!ge(k))k--;while(ge(k+1))k++;
+    var sh=2-k,num=sh>=0?n*pow(10,sh):n,den=sh>=0?d:d*pow(10,-sh);
+    var q=num/den,rm=num%den;if(rm*2n>=den)q+=1n;
+    if(q>=1000n){q=q/10n;k++;}
+    var ds=q.toString();
+    return (r.n<0n?'-':'')+ds[0]+'.'+ds.slice(1)+'e'+(k<0?'-':'+')+String(Math.abs(k)).padStart(2,'0');
+  }
+  var INT=/^[+-]?\d+$/;
+  function norm(v){ // 全角の数字・記号を半角に（NFKC）。マイナス記号・×・÷ も演算子にそろえる
+    v=String(v);try{v=v.normalize('NFKC');}catch(e){}
+    return v.replace(/[−‒–—﹣]/g,'-').replace(/×/g,'*').replace(/÷/g,'/').trim().replace(/\s+/g,' ');
+  }
+  function showInt(src,m){ // 整数どうしの式: Ruby と同じく Integer として計算
+    bitsEl.textContent='';
+    var A=BigInt(m?m[1]:src),B=m?BigInt(m[3]):null,op=m?m[2]:null,r=null,err=null;
+    if(!m)r=A;
+    else if(op==='+')r=A+B;else if(op==='-')r=A-B;else if(op==='*')r=A*B;
+    else if(B===0n)err='divided by 0 (ZeroDivisionError)';
+    else{r=A/B;if(A%B!==0n&&((A<0n)!==(B<0n)))r-=1n;} // Ruby は小さいほうへ切り捨てる
+    dd('Ruby での表示',err?'<span class="d">'+esc(err)+'</span>':esc(r.toString()));
+    vd.hidden=false;
+    if(err){vd.classList.add('n');vd.textContent='整数を 0 で割ったので、Ruby ではエラー（ZeroDivisionError）になります。実数の 1.0 / 0 なら Infinity です。';return;}
+    if(op==='/'&&A%B!==0n){
+      dd('数学での答え',esc(ratStr(rat(A,B),60)));
+      vd.classList.add('n');
+      vd.textContent='整数どうしの割り算なので、小数点以下を切り捨てた '+r.toString()+' になります（負の数では小さいほうへ切り捨て）。実数で計算するには '+m[1]+'.0 '+op+' '+m[3]+' のように書きます。';
+      return;
+    }
+    vd.classList.add('y');
+    vd.textContent=(m?'整数どうしの計算なので、Ruby では整数（Integer）として計算します。':'小数点のない数は、Ruby では整数（Integer）です。')+'整数は桁数に関係なく正確に記録されるので、誤差はありません。'+(m?'':'実数として記録した中身を見るには '+src+'.0 と入力してください。');
+  }
+  function show(){
+    var src=norm(inp.value);
+    dl.innerHTML='';vd.className='fx-verdict';vd.hidden=false;
+    var m=src.match(/^([+-]?[\d.eE+-]+?) ?([+\-*\/]) ?([+-]?[\d.eE+-]+)$/),x,exact=null,label;
+    if(INT.test(src)){showInt(src,null);return;}
+    if(m&&INT.test(m[1])&&INT.test(m[3])){showInt(src,m);return;}
+    if(NUM.test(src)){x=parseFloat(src);exact=decRat(src);label='入力した数';}
+    else if(m&&NUM.test(m[1])&&NUM.test(m[3])){
+      var a=parseFloat(m[1]),b=parseFloat(m[3]),A=decRat(m[1]),B=decRat(m[3]);
+      x=m[2]==='+'?a+b:m[2]==='-'?a-b:m[2]==='*'?a*b:a/b;
+      if(m[2]==='+')exact=rat(A.n*B.d+B.n*A.d,A.d*B.d);
+      else if(m[2]==='-')exact=rat(A.n*B.d-B.n*A.d,A.d*B.d);
+      else if(m[2]==='*')exact=rat(A.n*B.n,A.d*B.d);
+      else if(B.n!==0n)exact=rat(A.n*B.d,A.d*B.n);
+      label='数学での答え';
+    } else {
+      bitsEl.textContent='';vd.classList.add('n');
+      vd.textContent='「0.1」のような数か、「1.12345 - 1.0」のような「数 演算子 数」の形で入力してください（小数点の前後には数字が必要です）。';return;
+    }
+    var p=dblParts(x);
+    bitsEl.innerHTML='<span class="bs">'+p.bits[0]+'</span> <span class="be">'+p.bits.slice(1,12)+'</span> <span class="bm">'+p.bits.slice(12)+'</span>';
+    dd('Ruby での表示',esc(rubyInspect(x)));
+    if(!isFinite(x)){dd('説明','<span class="note2">指数部がすべて1のときは特別な値（Infinity や NaN）を表します。</span>');vd.hidden=true;return;}
+    var e=p.E===0?-1022:p.E-1023;
+    var mant=(p.E===0?'0.':'1.')+(p.bits.slice(12).replace(/0+$/,'')||'0');
+    var expNote=p.E===0
+      ?'指数部がすべて0のときは特別に、指数を −1022、仮数の先頭を「0.」として扱います（0 やとても小さい数）。'
+      :'指数部 '+p.bits.slice(1,12)+' は '+p.E+'。そこから 1023 を引いた '+e+' が指数です（1023 を引くのは、負の指数も表せるようにするための決まり）。仮数の先頭の「1.」は記録せず、いつも 1 とみなします。';
+    dd('内訳',(p.s?'−':'+')+' '+mant+'<sub>(2)</sub> <span class="nw">× 2<sup>'+e+'</sup></span><br><span class="note2">'+expNote+'</span>');
+    var R=dblRat(x);
+    dd('記録されている正確な値',esc(ratStr(R,1100)));
+    dd('printf("%.20g")',esc(g20(x)));
+    if(exact){
+      var rs=ratStr(exact,60);dd(label,esc(/^-?0\.0+…?$/.test(rs)&&exact.n!==0n?ratSci(exact)+'（0 の後に 60 桁以上 0 が続く）':rs));
+      if(ratEq(R,exact)){vd.classList.add('y');vd.textContent=label==='入力した数'?'この数は2進数でぴったり表せるので、誤差はありません。':'この計算結果は、数学での答えと完全に一致しています。';}
+      else{
+        var diff=rat(R.n*exact.d-exact.n*R.d,R.d*exact.d);
+        vd.classList.add('n');
+        vd.textContent=(label==='入力した数'?'この数は2進数でぴったり表せません。「記録されている正確な値」との差が丸め誤差です':'数学での答えとずれています。これが実数計算の誤差です')+'（差はおよそ '+ratSci(diff)+'）。';
+      }
+    } else vd.hidden=true;
+  }
+  inp.addEventListener('input',show);
+  root.querySelectorAll('.fx-chips button').forEach(function(b){b.addEventListener('click',function(){inp.value=b.getAttribute('data-v');show();});});
+  show();
+  window.__fxTest={rubyInspect:rubyInspect,g20:g20,ratStr:ratStr,dblRat:dblRat};
+})();
+
+/* ---------- 4. 用語の説明 ---------- */
+var GLOSS={
+ '漸化式':'数列の項を、その前の項を使って決める式。最初の項と組にして、数列を1つずつ順に作れる。',
+ '累積和':'配列の先頭からその位置までの和を並べたもの。区間の和が引き算1回で求まる。',
+ '回帰直線':'散らばったデータに最もよく当てはまる直線。各点の縦のずれの2乗の和が最小になるように傾きと切片を決める（最小二乗法）。',
+ 'アルゴリズム':'計算の手順。有限の長さで書かれ、どの段階にも曖昧さがなく、必ず停止して答えを出すもの。',
+ '抽象化':'具体的な数字などを取り除いて、手順だけを取り出すこと。取り出したものをモデルと呼ぶ。',
+ '擬似コード':'アルゴリズムを、プログラミング言語ではなく日本語などの箇条書きで書いたもの。',
+ '変数':'値をしまっておく、名前の付いた箱（メモリ上の場所）。',
+ '代入':'右辺を計算した結果を、左辺の変数に入れる動作。Ruby では「=」と書く。数学の「等しい」とは意味が違う。',
+ '手続き型計算モデル':'式の計算と代入を順番に実行して計算を進める考え方。Ruby も C 言語もこの型。',
+ 'メソッド':'一連の処理に名前を付けたもの。def ～ end で定義する。他の言語の「関数」にあたる。',
+ 'パラメタ':'メソッドが受け取る値を入れる変数。引数とも言う。呼び出すたびに違う値を渡せる。',
+ '戻り値':'メソッドが return で呼び出し元に返す値。irb では「=>」の後ろに表示される。',
+ 'コメント':'# から行末までの部分。プログラムの説明のために書き、実行はされない。',
+ 'プロンプト':'irb が入力を待っていることを示す印。irb(main):001:0> のように表示される。',
+ '整数除算':'整数どうしの割り算。小数点以下が切り捨てられ、商だけが得られる。Ruby では小さいほうへ切り捨てる（-7 / 2 は -4）。',
+ '剰余':'割り算の余り。演算子 % で求める。Ruby では余りの符号は割る数と同じになる。',
+ '浮動小数点':'実数を「仮数 × 2の指数乗」の形で記録する方式。指数によって小数点の位置が動く。',
+ '仮数部':'浮動小数点の、有効数字を表す部分。64ビットのうち52ビットで、先頭の1を含めて53ビット分あり、10進数でおよそ16桁の精度。',
+ '指数部':'浮動小数点の、桁（2の何乗か）を表す部分。64ビットのうち11ビット。',
+ '丸め誤差':'入りきらない桁を丸めるときに生じる誤差。0.1 のように2進数でぴったり表せない数で必ず生じる。',
+ '情報落ち':'大きさが極端に違う数を足し引きするとき、小さいほうの数の下の桁が捨てられること。',
+ '桁落ち':'ほぼ等しい数どうしを引き算したとき、上の桁が打ち消し合い、有効数字が大きく減ること。',
+ '有効数字':'数のうち、意味のある（信頼できる）桁。',
+ '解と係数の関係':'2次方程式 ax² + bx + c = 0 の2つの解 α、β について、α + β = −b/a、αβ = c/a が成り立つこと。',
+ '配列':'複数の値を [ ] の中にカンマで並べて1つにまとめたもの。0番目、1番目と番号で取り出せる。'
+};
+(function(){
+  var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
+  var re=new RegExp(keys.join('|'),'g');
+  var SKIP={PRE:1,CODE:1,H1:1,H2:1,H3:1,H4:1,SUMMARY:1,BUTTON:1,LABEL:1,TEXTAREA:1,A:1,NAV:1,FOOTER:1,TH:1,SCRIPT:1,STYLE:1,DT:1,DD:1};
+  var SKIPCLS=['rounds-wrap','mondai','term','fx','jump','tag','lbl','badge','nm','en','try','hero','codewrap','sec','k','h'];
+  var scope='top',used={},items=[];
+  function exrScope(d){var no=d.querySelector('.no');return 'det:'+(d.id||(no?no.textContent:'')||Math.random());}
+  var w=document.createTreeWalker(main,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    if(n.nodeType===1){
+      if(n.tagName==='H3'){scope='h3:'+(n.id||Math.random());return NodeFilter.FILTER_REJECT;}
+      /* 約束10: scope を切り替えるのは演習（details.exr）だけ。考察の details.ks などには .no がない */
+      if(n.tagName==='DETAILS'&&n.classList.contains('exr'))scope=exrScope(n);
+      if(SKIP[n.tagName])return NodeFilter.FILTER_REJECT;
+      for(var i=0;i<SKIPCLS.length;i++)if(n.classList.contains(SKIPCLS[i]))return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_SKIP;
+    }
+    var d=n.parentElement&&n.parentElement.closest('details.exr');
+    items.push({node:n,scope:d?exrScope(d):scope});
+    return NodeFilter.FILTER_ACCEPT;
+  }});
+  while(w.nextNode()){}
+  items.forEach(function(it){
+    var t=it.node.nodeValue;if(!re.test(t)){re.lastIndex=0;return;}re.lastIndex=0;
+    var u=used[it.scope]||(used[it.scope]={}),frag=document.createDocumentFragment(),last=0,m,any=false;
+    while((m=re.exec(t))){
+      if(u[m[0]])continue;u[m[0]]=1;any=true;
+      frag.appendChild(document.createTextNode(t.slice(last,m.index)));
+      var s=el('span','term',m[0]);s.tabIndex=0;s.setAttribute('data-term',m[0]);s.setAttribute('role','button');s.setAttribute('aria-label',m[0]+'（用語の説明を表示）');
+      frag.appendChild(s);last=m.index+m[0].length;
+    }
+    if(!any)return;
+    frag.appendChild(document.createTextNode(t.slice(last)));
+    it.node.parentNode.replaceChild(frag,it.node);
+  });
+  var pop=el('div','gpop');pop.hidden=true;pop.setAttribute('role','tooltip');pop.id='gpop';document.body.appendChild(pop);
+  var cur=null;
+  var hideTimer=0;
+  function showT(t){
+    clearTimeout(hideTimer);
+    if(cur&&cur!==t)hideT();
+    cur=t;t.setAttribute('aria-expanded','true');var k=t.getAttribute('data-term');
+    pop.innerHTML='';pop.append(el('b',null,k),document.createTextNode(GLOSS[k]));pop.hidden=false;
+    t.setAttribute('aria-describedby','gpop');
+    var r=t.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+    var left=Math.min(Math.max(16,r.left+window.scrollX),window.scrollX+document.documentElement.clientWidth-pw-16);
+    var top=r.bottom+window.scrollY+6;
+    if(r.bottom+ph+12>window.innerHeight&&r.top>ph+12)top=r.top+window.scrollY-ph-6;
+    pop.style.left=left+'px';pop.style.top=top+'px';
+  }
+  function hideT(){clearTimeout(hideTimer);if(cur){cur.removeAttribute('aria-describedby');cur.setAttribute('aria-expanded','false');}cur=null;pop.hidden=true;}
+  function isOpen(t){return cur===t&&!pop.hidden;}
+  function termOf(e){return e.target&&e.target.closest?e.target.closest('.term'):null;}
+  main.querySelectorAll('.term').forEach(function(t){t.setAttribute('aria-expanded','false');});
+  /* マウスは乗せると出て、外すと消える。タッチやペンでは hover 系に反応せず、タップ（click）で開閉する */
+  var down=null; // 直前の pointerdown: {t: 押した用語, type: pointerType, was: 押す前に開いていたか}
+  document.addEventListener('pointerdown',function(e){var t=termOf(e);down=t?{t:t,type:e.pointerType,was:isOpen(t),at:Date.now()}:null;},true);
+  main.addEventListener('pointerover',function(e){if(e.pointerType!=='mouse')return;var t=termOf(e);if(t){if(isOpen(t))clearTimeout(hideTimer);else showT(t);}});
+  pop.addEventListener('pointerover',function(e){if(e.pointerType==='mouse')clearTimeout(hideTimer);});
+  function leave(e){
+    if(e.pointerType!=='mouse'||!cur)return;
+    var to=e.relatedTarget;
+    if(to&&(pop.contains(to)||cur.contains(to)))return; // 用語から説明の上へ、またはその逆へ動かしたときは消さない
+    if(cur===document.activeElement)return; // キーボードで開いているときは残す
+    clearTimeout(hideTimer);hideTimer=setTimeout(hideT,250); // 用語と説明のあいだのすき間を通るあいだは待つ
+  }
+  main.addEventListener('pointerout',function(e){if(termOf(e))leave(e);});
+  pop.addEventListener('pointerout',function(e){if(!pop.contains(e.relatedTarget))leave(e);});
+  main.addEventListener('focusin',function(e){
+    var t=e.target;if(!t.classList||!t.classList.contains('term'))return;
+    if(down&&down.t===t&&Date.now()-down.at<1500)return; // 押したことによる focus は click 側で扱う（二重に開閉しないように）
+    showT(t);
+  });
+  main.addEventListener('focusout',function(e){if(e.target.classList&&e.target.classList.contains('term')&&!pop.contains(e.relatedTarget))hideT();});
+  main.addEventListener('click',function(e){
+    var t=termOf(e);if(!t)return;
+    var d=down;down=null;
+    if(d&&d.t===t&&d.type!=='mouse'){if(d.was)hideT();else showT(t);} // タッチ・ペン: 押す前の状態で開閉を切り替える
+    else showT(t); // マウス: 乗せた時点で開いているので、押しても閉じない
+  });
+  main.addEventListener('keydown',function(e){
+    var t=termOf(e);if(!t||e.target!==t)return;
+    if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();if(isOpen(t))hideT();else showT(t);}
+  });
+  document.addEventListener('click',function(e){if(!termOf(e)&&!pop.contains(e.target))hideT();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hideT();});
+  window.addEventListener('resize',hideT);
+})();
+
+/* ---------- 5. 取り組み済みの印 ---------- */
+(function(){
+  var KEY='pensyu-c-done',done={};
+  try{done=JSON.parse(store(KEY)||'{}')||{};}catch(e){done={};}
+  var all=[].slice.call(document.querySelectorAll('details.exr'));
+  var prog=document.getElementById('prog');
+  function update(){
+    var n=all.filter(function(d){return d.classList.contains('is-done');}).length;
+    if(prog){prog.querySelector('b').textContent=n+' / '+all.length;prog.querySelector('.bar i').style.width=(100*n/all.length)+'%';}
+  }
+  all.forEach(function(d){
+    var id=d.querySelector('.no').textContent.trim();
+    var lab=el('label','done'),cb=el('input');cb.type='checkbox';cb.id='done-'+id;
+    cb.setAttribute('aria-label',id+' に取り組んだ');
+    lab.append(cb,el('span',null,'済'));
+    var chev=d.querySelector('summary .chev');chev.parentNode.insertBefore(lab,chev);
+    if(done[id]){cb.checked=true;d.classList.add('is-done');}
+    lab.addEventListener('click',function(e){e.stopPropagation();});
+    cb.addEventListener('change',function(){
+      d.classList.toggle('is-done',cb.checked);
+      if(cb.checked)done[id]=1;else delete done[id];
+      store(KEY,JSON.stringify(done));update();
+    });
+  });
+  update();
+})();
+
+/* ---------- 6. 印刷のときは演習と考察を全部開く（印刷後は元に戻す。元から開いていたものは開いたまま） ---------- */
+(function(){
+  var opened=[];
+  window.addEventListener('beforeprint',function(){
+    opened=[];
+    document.querySelectorAll('details.exr, details.ks').forEach(function(d){if(!d.open){d.open=true;opened.push(d);}});
+  });
+  window.addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false;});opened=[];});
+})();
+
+/* ---------- 7. スマホで縦に積む表: 各 td に列名（data-th）を入れる（約束4） ---------- */
+document.querySelectorAll('table.stack').forEach(function(tb){
+  var hr=tb.querySelector('thead tr')||tb.querySelector('tr');if(!hr)return;
+  var names=[];
+  [].forEach.call(hr.children,function(c){var n=+(c.getAttribute('colspan')||1);for(var k=0;k<n;k++)names.push(c.textContent.replace(/\s+/g,' ').trim());});
+  tb.querySelectorAll('tr').forEach(function(tr){
+    if(tr===hr)return;
+    var col=0;
+    [].forEach.call(tr.children,function(c){
+      if(c.tagName==='TD'&&!c.hasAttribute('data-th')&&names[col])c.setAttribute('data-th',names[col]);
+      col+=+(c.getAttribute('colspan')||1);
+    });
+  });
+});
+
+/* ---------- 8. 各演習の末尾に「この演習を閉じる」（約束8） ---------- */
+var REDUCE=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+document.querySelectorAll('details.exr').forEach(function(d){
+  var sum=d.querySelector('summary');
+  var b=el('button','exr-close','この演習を閉じる');b.type='button';
+  var no=d.querySelector('.no');if(no)b.setAttribute('aria-label',no.textContent.trim()+' を閉じる');
+  b.addEventListener('click',function(){
+    d.open=false;
+    if(!sum)return;
+    var r=sum.getBoundingClientRect();
+    if(r.top<0||r.top>window.innerHeight)sum.scrollIntoView({block:'start',behavior:REDUCE?'auto':'smooth'});
+    try{sum.focus({preventScroll:true});}catch(e){sum.focus();}
+  });
+  (d.querySelector(':scope > .body')||d).appendChild(b);
+});
+
+/* ---------- 9. URL の #ex-… で演習を開く（約束2）。大問の見出し（#ex-g3 など）は何もしない ---------- */
+(function(){
+  function openFromHash(scroll){
+    var h=location.hash;if(!/^#ex-/.test(h))return;
+    var id;try{id=decodeURIComponent(h.slice(1));}catch(e){id=h.slice(1);}
+    var d=document.getElementById(id);
+    if(!d||!d.matches('details.exr'))return;
+    d.open=true;
+    if(scroll)requestAnimationFrame(function(){d.scrollIntoView({block:'start'});});
+  }
+  openFromHash(true);
+  window.addEventListener('hashchange',function(){openFromHash(true);});
+  /* 同じ # のリンクをもう一度押したときは hashchange が来ないので、ここでも開く */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#ex-"]');
+    if(!a||a.getAttribute('href')!==location.hash)return;
+    var d=document.getElementById(a.getAttribute('href').slice(1));
+    if(d&&d.matches('details.exr'))d.open=true;
+  });
+})();
+})();
+</script>
+<script>
+/* 目次で、いま読んでいる節に印を付ける */
+(function(){
+  var toc=document.querySelector('nav.toc');if(!toc||!('IntersectionObserver' in window))return;
+  var links={};toc.querySelectorAll('a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var heads=[].slice.call(document.querySelectorAll('h3[id],h4.exg[id],.part-head[id],details.exr[id]')).filter(function(h){return links[h.id];});
+  var cur=null;
+  function pick(){
+    var y=window.innerHeight*0.25,best=null;
+    heads.forEach(function(h){if(h.getBoundingClientRect().top<=y)best=h;});
+    var a=best?links[best.id]:null;if(a===cur)return;
+    if(cur)cur.classList.remove('is-cur'),cur.removeAttribute('aria-current');
+    cur=a;if(cur){cur.classList.add('is-cur');cur.setAttribute('aria-current','location');}
+  }
+  var io=new IntersectionObserver(pick,{rootMargin:'0px 0px -60% 0px'});heads.forEach(function(h){io.observe(h);});
+  window.addEventListener('scroll',function(){window.requestAnimationFrame(pick);},{passive:true});pick();
+})();
+</script>
+<script>
+/* コード例には行番号、irb の実行例には「打つ行」と「返ってきた行」の区別を付ける（表示だけ。コピーされる文字は変わらない） */
+(function(){
+  function bal(l){return (l.match(/<span\b/g)||[]).length===(l.match(/<\/span>/g)||[]).length;}
+  document.querySelectorAll('main pre').forEach(function(pre){
+    if(pre.classList.contains('mpre')||pre.classList.contains('try-out')||pre.closest('.try'))return;
+    var html=pre.innerHTML.replace(/\n$/,''),lines=html.split('\n');
+    if(!lines.every(bal))return;
+    var txt=pre.textContent;
+    if(pre.querySelector('.p')||/^\$ /.test(txt)){
+      var inDef=false;
+      pre.innerHTML=lines.map(function(l){
+        var plain=l.replace(/<[^>]+>/g,'').replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&amp;/g,'&');
+        if(/^def /.test(plain))inDef=true;
+        var cls=inDef?'io-code':(/^(irb[>*] |\$ )/.test(plain)?'io-in':(plain.trim()?'io-out':''));
+        if(inDef&&/^end\b/.test(plain))inDef=false;
+        return cls?'<span class="'+cls+'">'+l+'</span>':l;
+      }).join('\n');
+      pre.classList.add('io');
+    }else if(lines.length>=3&&/^(def |[a-z_]+\(|\s)/.test(txt)&&!/^<span class="c">•/.test(html)){
+      pre.innerHTML=lines.map(function(l){return '<span class="ln">'+l+'</span>';}).join('\n');
+      pre.classList.add('lnum');
+    }
+  });
+})();
+</script>
+
+</body></html>

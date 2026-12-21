@@ -1,0 +1,882 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>全15回のコマンド一覧</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* 講義ノート型。白地に黒、差し色は紺だけ。読みやすさのための区切り（薄い地色、罫線）は残す。 */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --sunken:#F2F4F7; --ink:#1B1F27; --muted:#535B67; --line:#D7DBE2;
+  --accent:#23406B; --err:#9B2D2D;
+  --code-bg:#F6F7F9; --code-fg:#1B1F27; --code-dim:#646B76; --code-acc:#23406B; --code-str:#3E6B3A; --code-num:#7A4A12; --code-line:#DDE1E7;
+  --bit-s:#EADCDC; --bit-e:#DCE3EE; --bit-m:#E2EADF;
+  --f-head:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --f-mono:"BIZ UDGothic","Menlo","Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  --bit-s:#4A3434; --bit-e:#2F3A4C; --bit-m:#33402F;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  --bit-s:#4A3434; --bit-e:#2F3A4C; --bit-m:#33402F;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.95;letter-spacing:.02em;margin:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px;padding-block:32px 80px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:56px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-inline:16px}}
+@media (max-width:640px){body{font-size:16px;line-height:1.9}h3{margin-top:52px}}
+main{min-width:0;max-width:720px}
+
+/* 目次 */
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 28px);align-self:start;font-family:var(--f-head);font-size:13px;line-height:1.6}
+nav.toc .label{font-weight:700;color:var(--muted);margin-bottom:8px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{color:var(--muted);text-decoration:none;display:block;padding:3px 0}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);text-decoration:underline}
+nav.toc .part{color:var(--ink);font-weight:700;margin-top:12px}
+@media (max-width:860px){nav.toc{display:none}}
+/* スマホ用の目次（860px 以下だけ） */
+nav.toc-m{display:none}
+@media (max-width:860px){nav.toc-m{display:block;margin:-8px 0 20px;border-bottom:1px solid var(--line);font-family:var(--f-head)}}
+nav.toc-m summary{list-style:none;cursor:pointer;font-size:14.5px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:10px}
+nav.toc-m summary::-webkit-details-marker{display:none}
+nav.toc-m summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+nav.toc-m details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+nav.toc-m summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.toc-m ol{list-style:none;margin:0 0 12px;padding:0;font-size:14.5px;line-height:1.5}
+nav.toc-m li{margin:0}
+nav.toc-m a{display:block;padding:8px 0;color:var(--ink);text-decoration:none}
+nav.toc-m a.part{font-weight:700;margin-top:6px}
+nav.toc-m a:not(.part){color:var(--muted)}
+nav.toc li.sub,nav.toc-m li.sub{padding-left:1em}
+nav.toc-m a:hover,nav.toc-m a:focus-visible{color:var(--ink);text-decoration:underline}
+
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.45;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:26px}
+@media (max-width:640px){h2{font-size:23px}}
+p{text-wrap:pretty}
+h3{font-size:20px;margin-top:64px;margin-bottom:18px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;scroll-margin-top:16px}
+h3 .sec{font-family:var(--f-head);font-size:12px;color:var(--muted);font-weight:400;margin-left:auto}
+h4{font-size:17px;margin-top:34px;margin-bottom:10px;scroll-margin-top:16px}
+p{margin:0 0 18px}
+ul,ol{margin:0 0 18px;padding-left:1.5em}
+li{margin-bottom:6px}
+a{color:var(--accent)}
+strong{font-weight:700}
+sup{line-height:0}
+code{font-family:var(--f-mono);font-size:.95em}
+.ex{display:inline-block;font-family:var(--f-mono);font-size:11px;font-weight:400;color:var(--muted);border:1px solid var(--muted);border-radius:2px;padding:0 4px;line-height:1.5;vertical-align:2px}
+
+/* 表題 */
+header.hero{padding-bottom:20px;border-bottom:1px solid var(--ink);margin-bottom:24px}
+.hero .course{font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.hero h1{font-size:clamp(24px,4vw,30px);margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
+/* 冒頭の近道（文字リンクだけ） */
+.hero .quick{margin:8px 0 0;font-family:var(--f-head);font-size:14px;line-height:1.6}
+.hero .quick a{display:inline-block;padding:9px 0;margin-right:.6em;text-underline-offset:3px}
+.hero .quick~.toplink{display:none}
+.hero .src{margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+.lead{font-size:14.5px;color:var(--muted)}
+
+/* 部の扉 */
+.part-head{margin-top:64px;padding-top:14px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.part-head p{margin-top:8px}
+
+/* コード */
+pre{font-family:var(--f-mono);font-size:14px;line-height:1.75;letter-spacing:0;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:3px;padding:14px 16px;margin:0 0 20px;overflow-x:auto;tab-size:2}
+pre .c{color:var(--code-dim)} pre .k{color:var(--code-acc)} pre .s{color:var(--code-str)} pre .n{color:var(--code-num)} pre .p{color:var(--code-dim);user-select:none}
+pre .o{color:var(--code-fg)} pre .er{color:var(--code-fg)}
+/* 横にスクロールできるときだけ、右端（左端）に薄い影を出す。端まで送ると消える。 */
+pre,.tbl{background-repeat:no-repeat;background-size:28px 100%,28px 100%,12px 100%,12px 100%;background-position:left center,right center,left center,right center;background-attachment:local,local,scroll,scroll}
+pre{background-image:linear-gradient(to right,var(--code-bg) 40%,transparent),linear-gradient(to left,var(--code-bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 16%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 16%,transparent),transparent)}
+.tbl{background-color:var(--bg);background-image:linear-gradient(to right,var(--bg) 40%,transparent),linear-gradient(to left,var(--bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 14%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 14%,transparent),transparent)}
+/* スマホでは irb の実行例と実行結果だけ折り返して、エラー名や値が画面の外に出ないようにする */
+@media (max-width:640px){pre:has(.p),.try-out{white-space:pre-wrap;overflow-wrap:break-word}}
+/* スマホでは実行例の行末コメントを次の行に回し、字下げして読む */
+@media (max-width:640px){pre:has(.p) .c{display:inline-block;width:100%;box-sizing:border-box;padding-left:2em}}
+
+/* 表 */
+.tbl{overflow-x:auto;margin-bottom:22px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7;letter-spacing:0}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--f-head);font-weight:700;font-size:13px;white-space:nowrap;border-bottom:1px solid var(--ink);background:var(--sunken)}
+td.mono,td code{font-family:var(--f-mono)}
+@media (min-width:641px){td.mono{white-space:nowrap}}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--f-mono);white-space:nowrap}
+.bad{color:var(--err);font-weight:700;text-decoration:underline 1px;text-underline-offset:3px}
+.good{color:inherit}
+td code{white-space:nowrap}
+td:first-child{min-width:4.5em}
+/* スマホでは table.stack を1行ずつ縦に積む（JS が各 td に data-th を入れる） */
+@media (max-width:640px){
+  table.stack thead,table.stack tr:has(>th){display:none}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:auto}
+  table.stack tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{border:0;padding:1px 0;min-width:0}
+  table.stack td::before{content:attr(data-th);display:block;font-family:var(--f-head);font-size:12px;font-weight:400;color:var(--muted);line-height:1.5;margin-top:4px;letter-spacing:.02em}
+  table.stack td:first-child::before{margin-top:0}
+  table.stack td:not([data-th])::before,table.stack td[data-th=""]::before{content:none}
+  table.stack td:first-child:not([data-th]){font-family:var(--f-head);font-weight:700}
+  table.stack td.num{white-space:normal;overflow-wrap:normal}
+}
+
+/* 64ビット図 */
+.bits{margin-block:10px 8px}
+.bits .bar{display:flex;height:38px;border:1px solid var(--ink);font-family:var(--f-mono);font-size:12px}
+.bits .bar div{display:grid;place-items:center;color:var(--ink);min-width:0;white-space:nowrap;overflow:hidden}
+.bits .s{flex:1 1 0;background:var(--bit-s);min-width:22px!important}
+.bits .e{flex:11 1 0;background:var(--bit-e);border-left:1px solid var(--ink)}
+.bits .m{flex:52 1 0;background:var(--bit-m);border-left:1px solid var(--ink)}
+.bits .scale{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:4px}
+
+/* 補足（注意・ヒントを1種類にまとめた控えめな書き方） */
+.aside{font-size:15.5px;line-height:1.85;color:var(--ink);background:var(--sunken);border-left:3px solid var(--accent);padding:12px 16px;margin:0 0 20px}
+.aside ul{margin-bottom:0}
+.small{font-size:14px;color:var(--muted)}
+
+/* 小さな例 */
+.demo{font-family:var(--f-mono);font-size:14px;line-height:1.7;margin:-8px 0 20px;padding-left:14px;white-space:pre;overflow-x:auto;color:var(--ink)}
+
+/* 演習 */
+details.exr{border-top:1px solid var(--line)}
+details.exr:last-of-type,details.exr:has(+h4.exg){border-bottom:1px solid var(--line)}
+details.exr>summary{list-style:none;cursor:pointer;padding:14px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:baseline}
+details.exr>summary::-webkit-details-marker{display:none}
+details.exr>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.exr>summary:hover{background:var(--sunken)}
+.exr .no{font-family:var(--f-head);font-weight:700;font-size:16px;color:var(--accent);white-space:nowrap;min-width:4.2em}
+.exr .tt{font-family:var(--f-head);font-weight:700;font-size:16px;line-height:1.55}
+.exr .tt small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
+.exr .tt{text-wrap:balance}
+.exr .done{align-self:center}
+/* 開いている演習の見出し行は、読み進めても上に残す */
+details.exr[open]>summary{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+details.exr[open]>summary:hover{background:var(--sunken)}
+@media (max-width:640px){
+  details.exr>summary{grid-template-columns:minmax(0,1fr) auto auto;gap:0 10px;padding:10px 4px 12px}
+  .exr .no{grid-column:1;grid-row:1;font-size:13.5px;min-width:0;line-height:1.5}
+  .exr .tt{grid-column:1;grid-row:2}
+  .exr .done{grid-column:2;grid-row:1/3}
+  .exr .chev{grid-column:3;grid-row:1/3}
+}
+/* 大問の見出し（3a・4a・5a・6a の前に1回だけ） */
+h4.exg{font-size:17px;margin:48px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;scroll-margin-top:16px}
+h4.exg span{font-size:12.5px;font-weight:400;color:var(--muted)}
+p.rel{margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+p.rel a{color:var(--muted);text-underline-offset:3px}
+p.rel a:hover,p.rel a:focus-visible{color:var(--ink)}
+@media (pointer:coarse){p.rel a{display:inline-block;padding:12px 0;margin:-12px 0}}
+/* 演習の最後の「閉じる」（JS が入れる） */
+.exr-close{display:inline-flex;align-items:center;min-height:44px;margin:20px 0 -12px;padding:0 4px;font-family:var(--f-head);font-size:13.5px;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.exr-close:hover{color:var(--ink)}
+.exr-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.exr .chev{width:16px;height:16px;transition:transform .2s;color:var(--muted);align-self:center}
+details.exr[open] .chev{transform:rotate(180deg)}
+.exr .body{padding:4px 8px 32px}
+.lbl{font-family:var(--f-head);font-weight:700;font-size:14.5px;margin:30px 0 10px;padding-left:8px;border-left:3px solid var(--ink);line-height:1.3}
+.kaisetsu,.kousatsu{font-size:16px}
+/* 字下げ: 演習の中は「コード例」「解説」などのラベルを左端に置き、その中身を1段下げる */
+:root{--ind:18px}
+@media (max-width:640px){:root{--ind:10px}}
+.exr .body>:is(pre,.codewrap,.pic,.kaisetsu,.tbl,.aside,.try,.demo,ul,ol,p:not(.cond):not(.rel)),
+.exr .body>details.ks>.kousatsu{margin-left:var(--ind)}
+.kaisetsu ul,.kaisetsu ol,.kousatsu ul,.kousatsu ol{padding-left:1.3em}
+.kousatsu{background:var(--sunken);padding:16px 18px}
+/* 考察は畳んでおく（.lbl と同じ格の小見出し。開くと .kousatsu） */
+details.ks{margin:30px 0 0}
+details.ks>summary{list-style:none;cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;min-height:44px;padding:4px 0 4px 11px;font-family:var(--f-head);font-weight:700;font-size:14.5px;line-height:1.3;background:linear-gradient(var(--ink),var(--ink)) left center/3px 1.3em no-repeat}
+details.ks>summary::-webkit-details-marker{display:none}
+details.ks>summary span{font-weight:400;font-size:12.5px;color:var(--muted)}
+details.ks>summary::after{content:"";width:6px;height:6px;margin-left:2px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+details.ks[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+details.ks>summary:hover span{color:var(--ink)}
+details.ks>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.ks>.kousatsu{margin-top:6px}
+.kousatsu p:last-child{margin-bottom:0}
+.kousatsu .tbl{background-color:var(--bg)}
+.kaisetsu h4{font-size:15px}
+.mondai{border:1px solid var(--line);border-left:3px solid var(--ink);padding:14px 18px;margin:8px 0 6px;font-size:15.5px;line-height:1.9}
+.mondai .mh{font-family:var(--f-head);font-weight:700;font-size:13px;margin-bottom:2px}
+.mondai .mh span{font-weight:400;color:var(--muted);margin-left:8px}
+.mondai p{margin:0 0 6px}.mondai p:last-child{margin:0}
+.mondai .stem{font-size:14px}
+/* 小問の文は「a.」をぶら下げて、折り返しても本文の頭がそろうようにする */
+.mondai p.item{padding-left:2.5em;text-indent:-1.5em}
+.mondai .fn{font-size:13px;color:var(--muted)}
+.mondai .mpre{font-family:var(--f-mono);font-size:13px;background:none;border:0;color:var(--ink);padding:4px 0 0 1em;margin:0;white-space:pre;overflow-x:auto}
+.cond{font-size:14px;color:var(--muted);margin:10px 0 0}
+
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== 追加機能 ===== */
+/* コピー */
+.codewrap{position:relative;margin:0 0 16px;min-width:0}
+.codewrap>pre{margin:0}
+.copybtn{position:absolute;top:6px;right:6px;font-family:var(--f-head);font-size:11.5px;line-height:1;padding:5px 8px;border-radius:2px;border:1px solid var(--code-line);background:var(--code-bg);color:var(--code-dim);cursor:pointer}
+.copybtn:hover,.copybtn:focus-visible{color:var(--code-fg);border-color:var(--code-dim)}
+.copybtn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+/* 本文欄が 720px より狭くなる幅では、ボタンをコード欄の上に出し、1行目と重ねない */
+@media (max-width:1020px){
+  .codewrap{display:flex;flex-direction:column}
+  .codewrap>pre{order:2}
+  .copybtn{position:static;order:1;align-self:flex-end;min-height:40px;padding:0 12px;margin:0 0 4px;font-size:12.5px;background:var(--bg);border-color:var(--line)}
+}
+
+/* ページ上で実行 */
+.try{margin:-8px 0 16px}
+.try-open{font-family:var(--f-head);font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--accent);border-radius:3px;background:var(--bg);color:var(--accent);cursor:pointer}
+.try-open:hover{background:var(--sunken)}
+.try-open:focus-visible,.try-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.try-open svg{flex:none;width:11px;height:11px}
+.try-panel{border:1px solid var(--line);padding:12px 14px;margin-top:6px;display:flex;flex-direction:column;gap:8px}
+.try-panel[hidden],.try-out[hidden]{display:none!important}
+.try-panel label{font-family:var(--f-head);font-size:12.5px;color:var(--muted)}
+.try-panel textarea{width:100%;font-family:var(--f-mono);font-size:13.5px;line-height:1.6;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:2px;padding:8px 10px;resize:vertical;tab-size:2;white-space:pre;overflow-x:auto}
+.try-panel textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.try-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.try-btn{font-family:var(--f-head);font-size:13px;padding:5px 14px;border-radius:2px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.try-btn.run{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.try-btn:disabled{opacity:.55;cursor:default}
+.try-status{font-size:13px;color:var(--muted)}
+.try-out{margin:0;max-height:24em;overflow:auto}
+.try-out .p{color:var(--code-dim)}
+.try-out .e{color:var(--err)}
+.try-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:0}
+@media (hover:none){.kbd-hint{display:none}}
+
+/* 実数の中身を見る */
+.fx{border:1px solid var(--line);padding:14px 16px;margin-bottom:18px;display:flex;flex-direction:column;gap:12px}
+.fx-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fx-in label{font-family:var(--f-head);font-size:14px}
+.fx-in input{flex:1 1 220px;min-width:0;font-family:var(--f-mono);font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink)}
+.fx-in input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.fx-chips{display:flex;flex-wrap:wrap;gap:4px 12px}
+.fx-chips button{font-family:var(--f-mono);font-size:12.5px;padding:2px 8px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);cursor:pointer}
+.fx-chips button:hover{border-color:var(--accent);color:var(--accent)}
+.fx-chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fx-bits{font-family:var(--f-mono);font-size:13px;line-height:1.7;word-break:break-all;letter-spacing:.04em;background:var(--code-bg);padding:8px 10px}
+.fx-bits .bs{background:var(--bit-s)}
+.fx-bits .be{background:var(--bit-e)}
+.fx-bits .bm{background:var(--bit-m)}
+.fx-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted)}
+.fx-legend i{display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px;border:1px solid var(--line)}
+.fx dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0;font-size:14.5px;line-height:1.6}
+.fx dt{font-family:var(--f-head);color:var(--muted);font-size:13px;padding-top:1px}
+.fx dd{margin:0;min-width:0;font-family:var(--f-mono);font-size:13.5px;word-break:break-all}
+.fx dd .d{color:var(--err)}
+.fx dd .note2{font-family:var(--f-body);font-size:13.5px;word-break:normal}
+@media (max-width:520px){.fx dl{grid-template-columns:minmax(0,1fr)}.fx dt{padding-top:6px}}
+.fx-verdict{font-size:14.5px;line-height:1.7;border-left:2px solid var(--line);padding-left:12px}
+.fx-verdict.n{border-left-color:var(--err)}
+
+@media (max-width:640px){.try-panel textarea{font-size:16px}}
+/* 指で押す場所を広げる（見た目の大きさはほぼそのまま） */
+@media (max-width:640px),(pointer:coarse){
+  .try-open{min-height:44px;padding:8px 14px}
+  .try-btn{min-height:44px;padding:8px 16px}
+  .fx-chips{gap:8px 10px}
+  .fx-chips button{min-height:40px;padding:6px 10px}
+  .done{padding:12px 10px;margin:-12px -10px}
+  .done input{width:18px;height:18px}
+  .copybtn{min-height:40px}
+}
+.nw{white-space:nowrap}
+/* 用語 */
+.term{border-bottom:1px dotted var(--muted);cursor:help}
+.term:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gpop{position:absolute;z-index:20;max-width:min(320px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--ink);font-size:13.5px;line-height:1.7;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.gpop b{display:block;font-family:var(--f-head);font-size:13.5px;margin-bottom:2px}
+
+/* 済 */
+.done{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-head);font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none}
+.done input{width:14px;height:14px;margin:0;accent-color:var(--accent);cursor:pointer}
+.done:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+details.exr.is-done>summary .tt{color:var(--muted)}
+.prog{display:flex;align-items:center;gap:12px;margin:4px 0 16px;font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.prog .bar{flex:1 1 auto;height:6px;background:var(--line);overflow:hidden;max-width:240px}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.prog b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums}
+
+/* 全15回の一覧 */
+.rounds td:first-child{white-space:nowrap}
+.rounds td.yet{color:var(--muted)}
+.rounds tr.cur td{background:var(--sunken)}
+.rounds .lang{font-size:12px;color:var(--muted);margin-left:6px;white-space:nowrap;display:inline-block}
+.toplink{font-family:var(--f-head);font-size:13.5px;margin:10px 0 0}
+.homelink{font-family:var(--f-head);font-size:13.5px;margin:0 0 6px}
+@media print{.homelink{display:none!important}}
+.homebar{font-family:var(--f-head);font-size:1.25em;font-weight:bold;padding:0 0 12px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.homebar a{text-decoration:none}.homebar a:hover{text-decoration:underline}
+@media print{.homebar{display:none!important}}
+@media (max-width:640px){.rounds thead{display:none}.rounds tr{display:block;border-bottom:1px solid var(--line);padding:8px 10px}.rounds tr:last-child{border-bottom:0}.rounds td{display:block;border:0;padding:0}.rounds td:first-child{min-width:0;font-size:13px;color:var(--muted)}.rounds td:nth-child(3){font-size:14px}}
+
+/* 印刷 */
+@media print{
+  html:root:not([data-theme="none"]){--bg:#fff;--surface:#fff;--sunken:#F2F2F2;--ink:#000;--muted:#333;--line:#BBB;--accent:#23406B;--err:#9B2D2D;--code-bg:#fff;--code-fg:#000;--code-dim:#555;--code-acc:#000;--code-str:#000;--code-num:#000;--code-line:#BBB;--bit-s:#EADCDC;--bit-e:#DCE3EE;--bit-m:#E2EADF;color-scheme:light}
+  body{font-size:10.5pt;line-height:1.7}
+  .wrap{display:block;padding:0;max-width:none}
+  main{max-width:none}
+  #s-rounds,.rounds-wrap,.toplink{display:none!important}
+  nav.toc,nav.toc-m,.hero .quick,.copybtn,.try,.done,.prog,.fx-chips,.gpop,.exr-close,.kbd-hint,.screen-only{display:none!important}
+  pre{white-space:pre-wrap;word-break:break-all}
+  pre,.tbl{background-image:none}
+  .try-out{max-height:none;overflow:visible}
+  /* 1ページ目が白紙にならないよう、大きな塊は途中で分けてよい。行と小さな枠だけ分けない */
+  .mondai,pre,tr{break-inside:avoid}
+  h2,h3,h4,.lbl,.mondai .mh,details.exr>summary,details.ks>summary{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  details.exr>summary .chev{display:none}
+  details.exr[open]>summary{position:static;border-bottom:0}
+  details.ks>summary{min-height:0;padding:0 0 0 8px;margin-bottom:10px;background:none;border-left:3px solid var(--ink)}
+  details.ks>summary span,details.ks>summary::after{display:none}
+  .term{border-bottom:0}
+  #tasks.part-head{break-before:page}
+}
+/* beforeprint が来ない経路でも、印刷では演習と考察の中身を出す（対応ブラウザのみ） */
+@media print{details.exr::details-content,details.ks::details-content{content-visibility:visible}}
+
+/* ===== 見やすさの調整（Version 22。refactoring-ui の考え方: 見出しの段差、余白の段階、ラベルは控えめ、値ははっきり） ===== */
+/* 見出しの段差をはっきりさせる（28 / 21 / 18 / 本文16.5） */
+h2{font-size:28px;letter-spacing:.01em}
+h3{font-size:21px;margin-top:72px;margin-bottom:20px;padding-bottom:8px}
+h4{font-size:18px;margin-top:40px;margin-bottom:8px}
+.kaisetsu h4{font-size:16px;margin-top:28px}
+@media (max-width:640px){h2{font-size:24px}h3{font-size:19.5px;margin-top:56px}h4{font-size:17px;margin-top:32px}}
+/* 部の扉は前とのあいだを広く取る */
+.part-head{margin-top:96px;padding-top:20px}
+.part-head p{color:var(--muted);font-size:15.5px}
+@media (max-width:640px){.part-head{margin-top:72px}}
+/* 表題まわり: 区切りは薄い線にし、導入文は本文に近い濃さで読めるように */
+header.hero{border-bottom-color:var(--line);padding-bottom:24px;margin-bottom:28px}
+.lead{font-size:15px;color:var(--ink);line-height:1.9}
+/* 本文中のコード（code）は薄い地色で本文と区別する */
+:where(p,li,td,dd,.aside,.mondai,.cond) code{background:var(--sunken);border-radius:3px;padding:.08em .38em;font-size:.92em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.aside code,.kousatsu code,th code,tr:has(>th) code{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+/* 表: 見出しは小さく薄く、値ははっきり。行の文字の高さをそろえる */
+th{color:var(--muted);font-size:12.5px;letter-spacing:.04em;padding-block:8px}
+th,td{vertical-align:baseline}
+td{padding-block:10px}
+/* コード欄: 行間を少し詰めて1行ずつ追いやすく */
+pre{line-height:1.7;padding:16px 18px}
+@media (max-width:640px){pre{padding:14px 14px;font-size:13.5px}}
+/* 演習の一覧: 番号と題名のすき間を詰め、開いた演習の中身との間をあける */
+details.exr>summary{gap:12px;padding-block:16px}
+.exr .body{padding-top:8px;padding-bottom:40px}
+.lbl{margin-top:36px}
+details.ks{margin-top:36px}
+/* 目次: いま読んでいる節を示す */
+nav.toc a{border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+nav.toc a.is-cur{color:var(--ink);border-left-color:var(--accent);font-weight:700}
+nav.toc li.sub a{padding-left:10px}
+/* スマホで縦に積んだ表は、1件ごとの区切りをはっきり */
+@media (max-width:640px){table.stack tr{padding:14px 12px}table.stack td::before{color:var(--muted)}}
+
+/* ===== 用語と説明（Version 23）=====
+   用語は左の欄に太字で置き、説明は右の欄にまとめる（用語集の「ぶら下げ」の組み方）。
+   1語ごとに罫線で区切り、説明の左には縦の線を引いて、どこまでがその用語の説明かを目で追えるようにする。 */
+.tdefs{margin:8px 0 28px;border-top:1px solid var(--line)}
+.tdef{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:0 24px;padding:20px 0 6px;border-bottom:1px solid var(--line)}
+.tdef-h{margin:0;font-size:17px;line-height:1.5;color:var(--accent);padding-top:2px}
+.tdef-h span{display:block;margin-top:2px;font-family:var(--f-body);font-weight:400;font-size:12.5px;letter-spacing:.02em;color:var(--muted)}
+.tdef-d{min-width:0;border-left:2px solid var(--line);padding-left:18px}
+.tdef-d>:last-child{margin-bottom:14px}
+.tdef-d .demo{margin-top:-6px}
+@media (max-width:640px){
+  .tdef{grid-template-columns:minmax(0,1fr);padding-top:16px}
+  .tdef-h{margin-bottom:8px}
+  .tdef-h span{display:inline;margin-left:.6em}
+  .tdef-d{padding-left:12px}
+}
+
+/* ===== 見分けやすさ（Version 24） ===== */
+/* コード例の行番号（解説の「1行目」と対応） */
+pre.lnum{counter-reset:ln;padding-left:12px}
+pre.lnum .ln{counter-increment:ln}
+pre.lnum .ln::before{content:counter(ln);display:inline-block;width:1.6em;margin-right:14px;text-align:right;color:var(--code-dim);opacity:.75;user-select:none;-webkit-user-select:none}
+/* 実行例: 自分で打つ行は濃く、返ってきた行は一段下げる */
+pre.io .io-in{font-weight:700}
+pre.io .io-in .p{font-weight:400}
+pre.io .io-out{display:inline-block;padding-left:2ch;color:var(--code-fg)}
+pre.io .io-out .c{font-weight:400}
+@media (max-width:640px){pre.io .io-out{display:inline;padding-left:0}pre.io .io-out::before{content:"  "}}
+/* 本文で初めて出る用語 */
+strong.def{font-weight:700;color:var(--ink)}
+/* 用語欄の詰めた形（記号や短い説明用） */
+.tdefs.compact .tdef{grid-template-columns:7em minmax(0,1fr);padding:14px 0 2px}
+.tdefs.compact .tdef-h{font-size:15.5px}
+.tdefs.compact .tdef-h code{background:none;padding:0;font-size:16px;color:var(--accent)}
+.tdefs.compact .tdef-d>:last-child{margin-bottom:12px}
+@media (max-width:640px){.tdefs.compact .tdef{grid-template-columns:minmax(0,1fr)}.tdefs.compact .tdef-h br{display:none}}
+/* 提出物の中の小見出し（書くこと・アンケート） */
+.tdef-d .sub-h{font-family:var(--f-head);font-weight:700;font-size:13.5px;color:var(--muted);margin:16px 0 4px;letter-spacing:.04em}
+.tdef-d ul,.tdef-d ol{margin-bottom:8px}
+.tdef-d li{margin-bottom:2px}
+.prog small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.prog b{white-space:nowrap}
+pre.io .io-in .c{font-weight:400}
+@media (max-width:640px){.prog{flex-wrap:wrap;row-gap:6px}.prog>span:first-child{flex-basis:100%}.prog .bar{max-width:none}}
+/* ===== 見出し番号と演算子の表（Version 25） ===== */
+h4 .hn{color:var(--accent);margin-right:.65em;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+table.op td{vertical-align:middle;padding-block:12px}
+table.op td:first-child{width:2.2em;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+table.op td:nth-child(2) code{font-size:16px;font-weight:700;padding:2px 8px;margin-right:6px}
+table.op td small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);font-family:var(--f-body)}
+table.op td:nth-child(3){white-space:nowrap}
+table.op .op-s{display:block;color:var(--muted)}
+@media (max-width:640px){table.op th,table.op td{padding-inline:6px}table.op td:nth-child(2) code{font-size:15px;padding:1px 6px;margin-right:4px}table.op td.mono{font-size:14px}table.op td:first-child{width:1.4em;padding-inline:4px}table.op .op-s{white-space:nowrap;font-size:13px}}
+/* ===== 第3回で追加 ===== */
+pre.long{max-height:24em;overflow:auto}
+.mondai .fn{margin-top:4px}
+/* 図3.1 配列の概念 */
+.arrfig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:8px 0 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+@media (max-width:760px){.arrfig{grid-template-columns:minmax(0,1fr)}}
+.af-col{padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.af-col+.af-col{border-left:1px solid var(--line)}
+@media (max-width:760px){.af-col+.af-col{border-left:0;border-top:1px solid var(--line)}}
+.af-cap{font-family:var(--f-head);font-weight:700;font-size:14px}
+.af-row{display:flex;flex-wrap:wrap;gap:10px}
+.af-var{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono)}
+.af-name{font-weight:700}
+.af-box{display:inline-block;min-width:44px;text-align:center;border:1.5px solid var(--ink);border-radius:2px;padding:2px 8px;background:var(--bg);font-family:var(--f-mono);font-weight:700}
+.af-ptr{color:var(--accent);border-color:var(--accent)}
+.af-p2{border-style:dashed}
+.af-arr{display:flex;align-items:stretch;font-family:var(--f-mono);font-size:14px}
+.af-id{display:inline-grid;place-items:center;padding:0 8px;background:var(--accent);color:var(--bg);border-radius:2px 0 0 2px;font-weight:700}
+.af-a2 .af-id{background:var(--bg);color:var(--accent);border:1.5px dashed var(--accent)}
+.af-c{display:inline-grid;place-items:center;min-width:30px;padding:3px 6px;border:1px solid var(--line);border-left:0;background:var(--bg)}
+.af-c:last-child{border-radius:0 2px 2px 0}
+.af-note{font-size:13px;color:var(--muted);line-height:1.6}
+/* 参照の様子を見る */
+.rv{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin:8px 0 20px;display:flex;flex-direction:column;gap:12px}
+.rv-code{font-family:var(--f-mono);font-size:14px;line-height:1.7;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:2px;padding:10px 14px;overflow-x:auto}
+.rv-code div{white-space:pre;color:var(--code-dim);padding:0 6px}
+.rv-code div.rv-done{color:var(--code-fg)}
+.rv-code div.rv-cur{color:var(--bg);background:var(--accent);font-weight:700}
+.rv-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px;align-items:start}
+@media (max-width:640px){.rv-stage{grid-template-columns:minmax(0,1fr)}}
+.rv-vars,.rv-arrs{display:flex;flex-direction:column;gap:8px;min-height:40px}
+.rv-vars{flex-direction:row;flex-wrap:wrap;gap:8px 16px;align-content:flex-start}
+.rv-vars .rv-h{flex:1 0 100%}
+.rv-h{font-family:var(--f-head);font-weight:700;font-size:12.5px;color:var(--muted)}
+.rv-empty{font-size:13px;color:var(--muted)}
+.rv .af-box.chg,.rv .af-c.chg{outline:2px solid var(--accent);outline-offset:2px}
+.rv-msg{margin:0;font-size:14.5px;line-height:1.8;background:var(--sunken);border-left:3px solid var(--accent);padding:10px 14px;min-height:3.6em}
+.rv-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rv-pos{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media print{pre.long{max-height:none;overflow:visible}.rv-ctl{display:none!important}}
+.exr .body>:is(.codewrap,.pic){margin-left:var(--ind)}
+
+/* コマンド一覧ページだけの追加 */
+table.cmd td:first-child{width:40%}
+table.cmd td code{white-space:normal;overflow-wrap:anywhere}
+table.cmd td:last-child{width:28%;font-size:14px}
+.filter{margin:8px 0 4px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-family:var(--f-head);font-size:14px}
+.filter input{font:inherit;font-family:var(--f-mono);font-size:16px;padding:8px 10px;min-height:44px;width:min(100%,22em);border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.filter input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.filter .hits{color:var(--muted)}
+.is-hidden{display:none!important}
+@media (max-width:640px){table.cmd td:first-child,table.cmd td:last-child{width:auto}}
+@media print{.filter{display:none!important}}
+</style>
+<div class="wrap">
+<nav class="toc" aria-label="目次">
+  <div class="label">目次</div>
+  <ol>
+    <li><a class="part" href="#ruby">第1部　Ruby（第1〜10回）</a></li>
+    <li class="sub"><a href="#r1">第1回　プログラム入門＋さまざまな誤差</a></li>
+    <li class="sub"><a href="#r2">第2回　分岐と反復＋数値積分</a></li>
+    <li class="sub"><a href="#r3">第3回　制御構造＋配列とその利用</a></li>
+    <li class="sub"><a href="#r4">第4回　配列（再）＋手続きと再帰</a></li>
+    <li class="sub"><a href="#r5">第5回　2次元配列＋レコード＋画像</a></li>
+    <li class="sub"><a href="#r6">第6回　画像の生成（総合実習）</a></li>
+    <li class="sub"><a href="#r7">第7回　整列アルゴリズム＋時間計測</a></li>
+    <li class="sub"><a href="#r8">第8回　時間計算量＋乱数とランダム性</a></li>
+    <li class="sub"><a href="#r9">第9回　オブジェクト指向</a></li>
+    <li class="sub"><a href="#r10">第10回　動的データ構造＋情報隠蔽</a></li>
+    <li><a class="part" href="#c">第2部　C言語（第11〜15回）</a></li>
+    <li class="sub"><a href="#r11">第11回　C言語入門　型と宣言</a></li>
+    <li class="sub"><a href="#r12">第12回　C言語のさまざまな型</a></li>
+    <li class="sub"><a href="#r13">第13回　構造体とファイルの分割</a></li>
+    <li class="sub"><a href="#r14">第14回　チームによるソフトウェア開発（総合実習）</a></li>
+    <li class="sub"><a href="#r15">第15回　C言語の文字列操作</a></li>
+  </ol>
+</nav>
+
+<main>
+<div class="homebar"><a href="index.html">ホームページへ</a></div>
+<header class="hero">
+  <div class="course">基礎プログラミングおよび演習　第1〜15回</div>
+  <h1>全15回のコマンド一覧</h1>
+  <p class="src">教科書（基本編・完全編）と演習ガイド #01〜#11 に出てくるコマンドを、初めて出てきた回ごとに並べました。全部で 195 項目です。</p>
+  <p class="quick"><a href="#ruby">Ruby（第1〜10回）</a>　<a href="#c">C言語（第11〜15回）</a></p>
+</header>
+
+<nav class="toc-m" aria-label="目次"><details><summary>目次</summary><ol>
+    <li><a class="part" href="#ruby">第1部　Ruby（第1〜10回）</a></li>
+    <li><a href="#r1">第1回　プログラム入門＋さまざまな誤差</a></li>
+    <li><a href="#r2">第2回　分岐と反復＋数値積分</a></li>
+    <li><a href="#r3">第3回　制御構造＋配列とその利用</a></li>
+    <li><a href="#r4">第4回　配列（再）＋手続きと再帰</a></li>
+    <li><a href="#r5">第5回　2次元配列＋レコード＋画像</a></li>
+    <li><a href="#r6">第6回　画像の生成（総合実習）</a></li>
+    <li><a href="#r7">第7回　整列アルゴリズム＋時間計測</a></li>
+    <li><a href="#r8">第8回　時間計算量＋乱数とランダム性</a></li>
+    <li><a href="#r9">第9回　オブジェクト指向</a></li>
+    <li><a href="#r10">第10回　動的データ構造＋情報隠蔽</a></li>
+    <li><a class="part" href="#c">第2部　C言語（第11〜15回）</a></li>
+    <li><a href="#r11">第11回　C言語入門　型と宣言</a></li>
+    <li><a href="#r12">第12回　C言語のさまざまな型</a></li>
+    <li><a href="#r13">第13回　構造体とファイルの分割</a></li>
+    <li><a href="#r14">第14回　チームによるソフトウェア開発（総合実習）</a></li>
+    <li><a href="#r15">第15回　C言語の文字列操作</a></li>
+</ol></details></nav>
+
+<p class="lead">ここでいうコマンドは、メソッド・関数、構文、演算子、値、シェルで打つコマンドのことです。各コマンドは初めて出てきた回にだけ載せ、後の回で使うときは載せていません。第1〜4回の分は各回ノートの「第2部 新しく出てきたコマンド」の表と同じものです。右の列のリンクを押すと、その回のノートが別のタブで開きます。</p>
+
+<div class="filter" role="search"><label for="q">絞り込み</label><input id="q" type="search" placeholder="例: printf、step、struct" autocomplete="off"><span class="hits" id="hits" aria-live="polite"></span></div>
+
+<section class="part-head" id="ruby">
+  <h2>第1部　Ruby（第1〜10回）</h2>
+  <p>第1〜10回は Ruby です。プログラムはファイルに書き、irb で load して動かします。</p>
+</section>
+
+<h3 id="r1">第1回　プログラム入門＋さまざまな誤差 <span class="sec">20個</span></h3>
+<div class="tbl"><table class="stack cmd">
+  <thead><tr><th>書き方</th><th>意味</th><th>説明している節</th></tr></thead>
+  <tbody>
+    <tr><td data-th="書き方"><code>def 名前(x, y)</code> … <code>end</code></td><td data-th="意味">メソッドを作る。x, y は呼び出すときに受け取る値（パラメタ）</td><td data-th="説明している節"><a href="kisopro-01.html#s-method">第1回 3. Rubyのメソッドの書き方</a></td></tr>
+    <tr><td data-th="書き方"><code>return 式</code></td><td data-th="意味">式の値を呼び出し元に返して、メソッドを終える</td><td data-th="説明している節"><a href="kisopro-01.html#s-method">第1回 3. Rubyのメソッドの書き方</a></td></tr>
+    <tr><td data-th="書き方"><code>s = 式</code></td><td data-th="意味">式の値を変数 s に入れる（代入）</td><td data-th="説明している節"><a href="kisopro-01.html#s-algo">第1回 2. アルゴリズム、モデル、変数と代入</a></td></tr>
+    <tr><td data-th="書き方"><code># …</code></td><td data-th="意味">行の終わりまでがコメント。実行されない</td><td data-th="説明している節"><a href="kisopro-01.html#s-method">第1回 3. Rubyのメソッドの書き方</a></td></tr>
+    <tr><td data-th="書き方"><code>irb</code></td><td data-th="意味">Ruby を1行ずつ動かす道具を起動する（シェルで打つ）</td><td data-th="説明している節"><a href="kisopro-01.html#s-irb">第1回 4. irbで動かす</a></td></tr>
+    <tr><td data-th="書き方"><code>load "sample1.rb"</code></td><td data-th="意味">ファイルに書いたメソッドを irb に読み込む</td><td data-th="説明している節"><a href="kisopro-01.html#s-irb">第1回 4. irbで動かす</a></td></tr>
+    <tr><td data-th="書き方"><code>triarea 8, 5</code></td><td data-th="意味">メソッドを呼ぶ。irb ではかっこを省ける</td><td data-th="説明している節"><a href="kisopro-01.html#s-irb">第1回 4. irbで動かす</a></td></tr>
+    <tr><td data-th="書き方"><code>quit</code></td><td data-th="意味">irb を終える</td><td data-th="説明している節"><a href="kisopro-01.html#s-irb">第1回 4. irbで動かす</a></td></tr>
+    <tr><td data-th="書き方"><code>true</code></td><td data-th="意味">「はい」を表す値。load が成功すると返る</td><td data-th="説明している節"><a href="kisopro-01.html#s-irb">第1回 4. irbで動かす</a></td></tr>
+    <tr><td data-th="書き方"><code>nil</code></td><td data-th="意味">「何もない」を表す値。printf や puts は表示するだけで、値としては nil を返す</td><td data-th="説明している節"><a href="kisopro-01.html#s-printf">第1回 8. printf で表示を整える</a></td></tr>
+    <tr><td data-th="書き方"><code>+</code> <code>-</code> <code>*</code> <code>/</code></td><td data-th="意味">四則演算。整数どうしの <code>/</code> は小数点以下を切り捨てる</td><td data-th="説明している節"><a href="kisopro-01.html#s-int">第1回 5. 整数と実数</a></td></tr>
+    <tr><td data-th="書き方"><code>%</code></td><td data-th="意味">割り算の余り</td><td data-th="説明している節"><a href="kisopro-01.html#s-int">第1回 5. 整数と実数</a></td></tr>
+    <tr><td data-th="書き方"><code>**</code></td><td data-th="意味">べき乗（<code>2 ** 3</code> は 8）</td><td data-th="説明している節"><a href="kisopro-01.html#s-int">第1回 5. 整数と実数</a></td></tr>
+    <tr><td data-th="書き方"><code>3.0</code>、<code>1.2e-5</code></td><td data-th="意味">実数の書き方。<code>e-5</code> は ×10<sup>−5</sup></td><td data-th="説明している節"><a href="kisopro-01.html#s-float">第1回 6. 浮動小数点と3種類の誤差</a></td></tr>
+    <tr><td data-th="書き方"><code>Math.sqrt(x)</code></td><td data-th="意味">x の平方根</td><td data-th="説明している節"><a href="kisopro-01.html#s-cancel">第1回 7. 桁落ちを式の変形で避ける</a></td></tr>
+    <tr><td data-th="書き方"><code>Math::PI</code></td><td data-th="意味">円周率 3.141592653589793</td><td data-th="説明している節"><a href="kisopro-01.html#ex-3e">第1回 演習3e</a></td></tr>
+    <tr><td data-th="書き方"><code>printf("書式", 値, …)</code></td><td data-th="意味">書式どおりに表示する。<code>%d</code> 整数、<code>%f</code> <code>%e</code> <code>%g</code> 実数、<code>%s</code> 文字列、<code>\n</code> 改行</td><td data-th="説明している節"><a href="kisopro-01.html#s-printf">第1回 8. printf で表示を整える</a></td></tr>
+    <tr><td data-th="書き方"><code>puts(x)</code></td><td data-th="意味">値を1つ表示して改行する</td><td data-th="説明している節"><a href="kisopro-01.html#ex-3a">第1回 演習3a の別解</a></td></tr>
+    <tr><td data-th="書き方"><code>"… #{式} …"</code></td><td data-th="意味">ダブルクォートの文字列に式の値を埋め込む</td><td data-th="説明している節"><a href="kisopro-01.html#ex-3a">第1回 演習3a の別解</a></td></tr>
+    <tr><td data-th="書き方"><code>[x1, x2]</code></td><td data-th="意味">値を並べた配列。2つ以上の値をまとめて返すときに使う</td><td data-th="説明している節"><a href="kisopro-01.html#ex-g5">第1回 演習5</a></td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="r2">第2回　分岐と反復＋数値積分 <span class="sec">15個</span></h3>
+<div class="tbl"><table class="stack cmd">
+  <thead><tr><th>書き方</th><th>意味</th><th>説明している節</th></tr></thead>
+  <tbody>
+    <tr><td data-th="書き方"><code>if 条件 then ... else ... end</code></td><td data-th="意味">条件が成り立てば then の側、成り立たなければ else の側を実行する。else の側が要らなければ書かない</td><td data-th="説明している節"><a href="kisopro-02.html#s-if">第2回 4. 枝分かれと if 文</a></td></tr>
+    <tr><td data-th="書き方"><code>elsif 条件</code></td><td data-th="意味">if 文の途中で次の条件を調べ、3方向以上に分ける</td><td data-th="説明している節"><a href="kisopro-02.html#s-if">第2回 4. 枝分かれと if 文</a></td></tr>
+    <tr><td data-th="書き方"><code>&gt;</code>、<code>&gt;=</code>、<code>&lt;</code>、<code>&lt;=</code>、<code>==</code>、<code>!=</code></td><td data-th="意味">2つの値を比べる（より大、以上、より小、以下、等しい、等しくない）</td><td data-th="説明している節"><a href="kisopro-02.html#s-if">第2回 4. 枝分かれと if 文</a></td></tr>
+    <tr><td data-th="書き方"><code>条件1 &amp;&amp; 条件2</code>、<code>条件1 || 条件2</code>、<code>! 条件</code></td><td data-th="意味">かつ（両方が成立）、または（少なくとも一方が成立）、否定</td><td data-th="説明している節"><a href="kisopro-02.html#s-if">第2回 4. 枝分かれと if 文</a></td></tr>
+    <tr><td data-th="書き方"><code>while 条件 do ... end</code></td><td data-th="意味">条件が成り立つ間、中の動作を繰り返す</td><td data-th="説明している節"><a href="kisopro-02.html#s-while">第2回 6. 繰り返しと while 文</a></td></tr>
+    <tr><td data-th="書き方"><code>for i in 0..n-1 do ... end</code></td><td data-th="意味">i を 0 から n−1 まで変えながら繰り返す</td><td data-th="説明している節"><a href="kisopro-02.html#s-count">第2回 7. 計数ループ</a></td></tr>
+    <tr><td data-th="書き方"><code>0..n-1</code></td><td data-th="意味">0 から n−1 まで（両端を含む）の範囲</td><td data-th="説明している節"><a href="kisopro-02.html#s-count">第2回 7. 計数ループ</a></td></tr>
+    <tr><td data-th="書き方"><code>n.times do |i| ... end</code></td><td data-th="意味">ブロック（do 〜 end）を n 回実行する。|i| に 0, 1, …, n−1 が順に入る</td><td data-th="説明している節"><a href="kisopro-02.html#s-count">第2回 7. 計数ループ</a></td></tr>
+    <tr><td data-th="書き方"><code>1.step(n) do |i| ... end</code>、<code>N.step(M, d)</code></td><td data-th="意味">i を 1 から n まで変えながら繰り返す。N から M まで d ずつ増やすこともできる</td><td data-th="説明している節"><a href="kisopro-02.html#s-count">第2回 7. 計数ループ</a></td></tr>
+    <tr><td data-th="書き方"><code>(b - a).to_f</code></td><td data-th="意味">値を実数に直す。整数どうしの割り算（整数除算）にならないようにする</td><td data-th="説明している節"><a href="kisopro-02.html#s-integ">第2回 8. 数値的に定積分を求める</a></td></tr>
+    <tr><td data-th="書き方"><code>sleep(1)</code></td><td data-th="意味">1秒待つ</td><td data-th="説明している節"><a href="kisopro-02.html#s-while">第2回 6. 繰り返しと while 文</a></td></tr>
+    <tr><td data-th="書き方"><code>Math.sin(x)</code>、<code>Math.cos(x)</code></td><td data-th="意味">sin x、cos x（x の単位はラジアン）</td><td data-th="説明している節"><a href="kisopro-02.html#ex-2c">第2回 演習2c</a></td></tr>
+    <tr><td data-th="書き方"><code>Math.log(x)</code></td><td data-th="意味">x の自然対数 log x</td><td data-th="説明している節"><a href="kisopro-02.html#ex-4">第2回 演習4</a></td></tr>
+    <tr><td data-th="書き方"><code>return [s, c]</code></td><td data-th="意味">2つの値を [ ] で並べて、まとめて返す（[ ] の並び＝配列は第3回で学ぶ）</td><td data-th="説明している節"><a href="kisopro-02.html#ex-5d">第2回 演習5d</a></td></tr>
+    <tr><td data-th="書き方"><code>Ctrl+C</code></td><td data-th="意味">終わらなくなった繰り返しを irb で止める</td><td data-th="説明している節"><a href="kisopro-02.html#ex-2">第2回 演習2</a></td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="r3">第3回　制御構造＋配列とその利用 <span class="sec">17個</span></h3>
+<div class="tbl"><table class="stack cmd">
+  <thead><tr><th>書き方</th><th>意味</th><th>説明している節</th></tr></thead>
+  <tbody>
+    <tr><td data-th="書き方"><code>[9, 1, 3]</code>、<code>[]</code></td><td data-th="意味">値を並べて書いて配列を作る。<code>[]</code> は要素が0個の配列</td><td data-th="説明している節"><a href="kisopro-03.html#s-ds">第3回 3. データ構造と配列</a></td></tr>
+    <tr><td data-th="書き方"><code>Array.new(10, 0)</code></td><td data-th="意味">要素数10、全部が 0 の配列を作る</td><td data-th="説明している節"><a href="kisopro-03.html#s-new">第3回 4. 配列の生成</a></td></tr>
+    <tr><td data-th="書き方"><code>Array.new(10) do |i| 2*i end</code></td><td data-th="意味">番号 i から計算した値を並べた配列を作る</td><td data-th="説明している節"><a href="kisopro-03.html#s-new">第3回 4. 配列の生成</a></td></tr>
+    <tr><td data-th="書き方"><code>a[i]</code></td><td data-th="意味">a の i 番目の要素（番号は 0 から数える）</td><td data-th="説明している節"><a href="kisopro-03.html#s-index">第3回 5. 配列の参照</a></td></tr>
+    <tr><td data-th="書き方"><code>a[i] = 値</code></td><td data-th="意味">a の i 番目の要素を書き換える</td><td data-th="説明している節"><a href="kisopro-03.html#s-write">第3回 6. 配列の書き換え</a></td></tr>
+    <tr><td data-th="書き方"><code>a.length</code></td><td data-th="意味">a の要素数</td><td data-th="説明している節"><a href="kisopro-03.html#s-new">第3回 4. 配列の生成</a></td></tr>
+    <tr><td data-th="書き方"><code>a.push(x)</code></td><td data-th="意味">a の末尾に x を付け足す</td><td data-th="説明している節"><a href="kisopro-03.html#s-new">第3回 4. 配列の生成</a></td></tr>
+    <tr><td data-th="書き方"><code>b = a.dup</code></td><td data-th="意味">a をコピーした別の配列を作る（<code>b = a</code> だと同じ配列を指すだけ）</td><td data-th="説明している節"><a href="kisopro-03.html#s-ds">第3回 3. データ構造と配列</a></td></tr>
+    <tr><td data-th="書き方"><code>a.each_index do |i| ... end</code></td><td data-th="意味">番号 i を 0, 1, 2, … と順に取り出して繰り返す</td><td data-th="説明している節"><a href="kisopro-03.html#s-index">第3回 5. 配列の参照</a></td></tr>
+    <tr><td data-th="書き方"><code>a.each do |x| ... end</code></td><td data-th="意味">要素の値 x を先頭から順に取り出して繰り返す</td><td data-th="説明している節"><a href="kisopro-03.html#s-index">第3回 5. 配列の参照</a></td></tr>
+    <tr><td data-th="書き方"><code>1.step(9, 2) do |i| ... end</code></td><td data-th="意味">step の2つ目の値で増やす幅を決める（1, 3, 5, 7, 9）</td><td data-th="説明している節"><a href="kisopro-03.html#s-review">第3回 1. 前回までの復習</a></td></tr>
+    <tr><td data-th="書き方"><code>false</code></td><td data-th="意味">「いいえ」を表す値。<code>true</code>（はい）と対になる</td><td data-th="説明している節"><a href="kisopro-03.html#ex-g3">第3回 演習3</a></td></tr>
+    <tr><td data-th="書き方"><code>Time.now</code></td><td data-th="意味">今の時刻。2回取って引き算すると、かかった秒数になる</td><td data-th="説明している節"><a href="kisopro-03.html#ex-g4">第3回 演習4</a></td></tr>
+    <tr><td data-th="書き方"><code>ruby ファイル名.rb 値 …</code></td><td data-th="意味">irb を使わずにプログラムを実行する（シェルで打つ）</td><td data-th="説明している節"><a href="kisopro-03.html#s-ruby">第3回 7. ruby コマンドで実行</a></td></tr>
+    <tr><td data-th="書き方"><code>ARGV</code></td><td data-th="意味">ruby コマンドで渡した値が文字列で入っている配列</td><td data-th="説明している節"><a href="kisopro-03.html#s-ruby">第3回 7. ruby コマンドで実行</a></td></tr>
+    <tr><td data-th="書き方"><code>"12".to_i</code></td><td data-th="意味">文字列や実数を整数に直す（<code>to_f</code> の整数版）</td><td data-th="説明している節"><a href="kisopro-03.html#s-ruby">第3回 7. ruby コマンドで実行</a></td></tr>
+    <tr><td data-th="書き方"><code>#!/usr/bin/ruby</code></td><td data-th="意味">ファイルの1行目に書くインタプリタ指定。ファイルをそのままコマンドとして使える</td><td data-th="説明している節"><a href="kisopro-03.html#s-ruby">第3回 7. ruby コマンドで実行</a></td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="r4">第4回　配列（再）＋手続きと再帰 <span class="sec">8個</span></h3>
+<div class="tbl"><table class="stack cmd">
+  <thead><tr><th>書き方</th><th>意味</th><th>説明している節</th></tr></thead>
+  <tbody>
+    <tr><td data-th="書き方"><code>a.pop</code></td><td data-th="意味">a の末尾の要素を取り除き、その値を返す（<code>push</code> の逆）</td><td data-th="説明している節"><a href="kisopro-04.html#s-array">第4回 2. 配列の復習</a></td></tr>
+    <tr><td data-th="書き方"><code>$x</code></td><td data-th="意味">名前の先頭に <code>$</code> を付けた広域変数。どのメソッドからも使え、プログラムの実行中ずっと値が残る</td><td data-th="説明している節"><a href="kisopro-04.html#s-side">第4回 4. 副作用と広域変数</a></td></tr>
+    <tr><td data-th="書き方"><code>x.to_s</code></td><td data-th="意味">数などを文字列に直す</td><td data-th="説明している節"><a href="kisopro-04.html#s-person">第4回 7. 再帰の興味深い特性</a></td></tr>
+    <tr><td data-th="書き方"><code>"ab" + "cd"</code></td><td data-th="意味">文字列どうしの <code>+</code> はつなげる（連結）。結果は <code>"abcd"</code></td><td data-th="説明している節"><a href="kisopro-04.html#s-person">第4回 7. 再帰の興味深い特性</a></td></tr>
+    <tr><td data-th="書き方"><code>p(x, y)</code></td><td data-th="意味">値を詳しい形で表示する（文字列は <code>""</code> 付き、配列は <code>[ ]</code> のまま）</td><td data-th="説明している節"><a href="kisopro-04.html#ex-g2">第4回 演習2</a></td></tr>
+    <tr><td data-th="書き方"><code>x, y = y, x</code></td><td data-th="意味">2つの変数にまとめて代入する（多重代入）。この形だと x と y の値が入れ替わる</td><td data-th="説明している節"><a href="kisopro-04.html#ex-g2">第4回 演習2</a></td></tr>
+    <tr><td data-th="書き方"><code>next</code></td><td data-th="意味">each などの繰り返しの中で、その回の残りを飛ばして次の回へ進む</td><td data-th="説明している節"><a href="kisopro-04.html#ex-g6">第4回 演習6</a></td></tr>
+    <tr><td data-th="書き方"><code>return</code>（値なし）</td><td data-th="意味">値を返さずに、メソッドをそこで終える</td><td data-th="説明している節"><a href="kisopro-04.html#ex-g6">第4回 演習6</a></td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="r5">第5回　2次元配列＋レコード＋画像 <span class="sec">16個</span></h3>
+<div class="tbl"><table class="stack cmd">
+  <thead><tr><th>書き方</th><th>意味</th><th>説明している節</th></tr></thead>
+  <tbody>
+    <tr><td data-th="書き方"><code>Array.new(3) do Array.new(4, 0) end</code></td><td data-th="意味">2次元配列（配列の配列）を作る。行ごとに別々の配列ができる</td><td data-th="説明している節"><a href="kisopro-05.html#s-array">第5回 2. 2次元配列の作り方</a></td></tr>
+    <tr><td data-th="書き方"><code>a[i][j]</code></td><td data-th="意味">2次元配列の i 行 j 列目の要素</td><td data-th="説明している節"><a href="kisopro-05.html#s-array">第5回 2. 2次元配列の作り方</a></td></tr>
+    <tr><td data-th="書き方"><code>Pixel = Struct.new(:r, :g, :b)</code></td><td data-th="意味">欄 r, g, b をもつレコード型 Pixel を作る。<code>:r</code> は名前を表す記号（シンボル）</td><td data-th="説明している節"><a href="kisopro-05.html#s-record">第5回 3. レコード型</a></td></tr>
+    <tr><td data-th="書き方"><code>Pixel.new(255, 255, 255)</code></td><td data-th="意味">レコードを1つ作る。欄に順に値が入る</td><td data-th="説明している節"><a href="kisopro-05.html#s-record">第5回 3. レコード型</a></td></tr>
+    <tr><td data-th="書き方"><code>p.r</code>、<code>p.r = 値</code></td><td data-th="意味">レコードの欄を読む、書き換える</td><td data-th="説明している節"><a href="kisopro-05.html#s-record">第5回 3. レコード型</a></td></tr>
+    <tr><td data-th="書き方"><code>p.to_a</code></td><td data-th="意味">レコードの欄の値を並べた配列にする</td><td data-th="説明している節"><a href="kisopro-05.html#s-pset">第5回 5. 画像中の点の設定と書き出し</a></td></tr>
+    <tr><td data-th="書き方"><code>open(&quot;t.ppm&quot;, &quot;wb&quot;) do |f| ... end</code></td><td data-th="意味">ファイルを書き込み用（バイナリ）に開く。ブロックが終わると閉じる</td><td data-th="説明している節"><a href="kisopro-05.html#s-pset">第5回 5. 画像中の点の設定と書き出し</a></td></tr>
+    <tr><td data-th="書き方"><code>f.puts(文字列)</code></td><td data-th="意味">開いたファイルに1行書く</td><td data-th="説明している節"><a href="kisopro-05.html#s-pset">第5回 5. 画像中の点の設定と書き出し</a></td></tr>
+    <tr><td data-th="書き方"><code>f.write(文字列)</code></td><td data-th="意味">ファイルにそのまま書く（改行を足さない）</td><td data-th="説明している節"><a href="kisopro-05.html#s-pset">第5回 5. 画像中の点の設定と書き出し</a></td></tr>
+    <tr><td data-th="書き方"><code>[255, 0, 0].pack(&quot;ccc&quot;)</code></td><td data-th="意味">数の配列を1バイトずつのデータ（文字列）に詰める</td><td data-th="説明している節"><a href="kisopro-05.html#s-pset">第5回 5. 画像中の点の設定と書き出し</a></td></tr>
+    <tr><td data-th="書き方"><code>eog t.ppm &amp;</code></td><td data-th="意味">画像を表示する（シェルで打つ）</td><td data-th="説明している節"><a href="kisopro-05.html#s-setup">第5回 1. 毎回の作業の流れ</a></td></tr>
+    <tr><td data-th="書き方"><code>def f(x, r=0, g=0)</code></td><td data-th="意味">パラメタの既定値。呼び出しで省いた値はこの値になる</td><td data-th="説明している節"><a href="kisopro-05.html#s-block">第5回 8. ブロックで塗り方を変える</a></td></tr>
+    <tr><td data-th="書き方"><code>block_given?</code></td><td data-th="意味">メソッドがブロック付きで呼ばれたかどうか（true か false）</td><td data-th="説明している節"><a href="kisopro-05.html#s-block">第5回 8. ブロックで塗り方を変える</a></td></tr>
+    <tr><td data-th="書き方"><code>yield x, y</code></td><td data-th="意味">呼び出しに付いたブロックを、x と y を渡して実行する</td><td data-th="説明している節"><a href="kisopro-05.html#s-block">第5回 8. ブロックで塗り方を変える</a></td></tr>
+    <tr><td data-th="書き方"><code>f(...) do |x, y| ... end</code></td><td data-th="意味">メソッドにブロックを付けて呼ぶ。ブロックは2つの値を受け取る</td><td data-th="説明している節"><a href="kisopro-05.html#s-block">第5回 8. ブロックで塗り方を変える</a></td></tr>
+    <tr><td data-th="書き方"><code>Math.atan2(y, x)</code></td><td data-th="意味">点 (x, y) の偏角（ラジアン、−π〜π）</td><td data-th="説明している節"><a href="kisopro-05.html#s-block">第5回 8. ブロックで塗り方を変える</a></td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="r6">第6回　画像の生成（総合実習） <span class="sec">2個</span></h3>
+<div class="tbl"><table class="stack cmd">
+  <thead><tr><th>書き方</th><th>意味</th><th>説明している節</th></tr></thead>
+  <tbody>
+    <tr><td data-th="書き方"><code>a.max</code>、<code>a.min</code></td><td data-th="意味">配列の最大値、最小値</td><td data-th="説明している節"><a href="kisopro-06.html#s-draw">第6回 5. さまざまな図形の描画</a></td></tr>
+    <tr><td data-th="書き方"><code>d = (if x &gt; y then x else y end)</code></td><td data-th="意味">if も値をもつ。成り立った側の値が全体の値になる</td><td data-th="説明している節"><a href="kisopro-06.html#s-draw">第6回 5. さまざまな図形の描画</a></td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="r7">第7回　整列アルゴリズム＋時間計測 <span class="sec">3個</span></h3>
+<div class="tbl"><table class="stack cmd">
+  <thead><tr><th>書き方</th><th>意味</th><th>説明している節</th></tr></thead>
+  <tbody>
+    <tr><td data-th="書き方"><code>rand(10000)</code></td><td data-th="意味">0 以上 10000 未満の整数を1つでたらめに返す（乱数）</td><td data-th="説明している節"><a href="kisopro-07.html#s-bench">第7回 6. 時間の計測</a></td></tr>
+    <tr><td data-th="書き方"><code>Process.times.utime</code></td><td data-th="意味">プログラムがそれまでに使った CPU 時間（秒）。前後の差で計算時間がわかる</td><td data-th="説明している節"><a href="kisopro-07.html#s-bench">第7回 6. 時間の計測</a></td></tr>
+    <tr><td data-th="書き方"><code>def mergesort(a, i = 0, j = a.length-1)</code></td><td data-th="意味">既定値には前のパラメタを使った式も書ける</td><td data-th="説明している節"><a href="kisopro-07.html#s-merge">第7回 8. マージソート</a></td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="r8">第8回　時間計算量＋乱数とランダム性 <span class="sec">8個</span></h3>
+<div class="tbl"><table class="stack cmd">
+  <thead><tr><th>書き方</th><th>意味</th><th>説明している節</th></tr></thead>
+  <tbody>
+    <tr><td data-th="書き方"><code>rand</code></td><td data-th="意味">0 以上 1 未満の実数の乱数</td><td data-th="説明している節"><a href="kisopro-08.html#s-mc">第8回 7. モンテカルロ法</a></td></tr>
+    <tr><td data-th="書き方"><code>(a.length-1).step(1, -1) do |i| ... end</code></td><td data-th="意味">増やす幅を負にすると、数を減らしながら繰り返す</td><td data-th="説明している節"><a href="kisopro-08.html#s-shuffle">第8回 10. 配列のシャッフル</a></td></tr>
+    <tr><td data-th="書き方"><code>x += 1</code></td><td data-th="意味"><code>x = x + 1</code> の短い書き方。<code>-=</code> なども同じ</td><td data-th="説明している節"><a href="kisopro-08.html#s-kazuate">第8回 11. 数当てゲーム</a></td></tr>
+    <tr><td data-th="書き方"><code>s[i]</code>（文字列）</td><td data-th="意味">文字列の i 番目の1文字</td><td data-th="説明している節"><a href="kisopro-08.html#s-kazuate">第8回 11. 数当てゲーム</a></td></tr>
+    <tr><td data-th="書き方"><code>a[0..3]</code></td><td data-th="意味">0〜3 番目を取り出した部分（文字列でも配列でも）</td><td data-th="説明している節"><a href="kisopro-08.html#s-kazuate">第8回 11. 数当てゲーム</a></td></tr>
+    <tr><td data-th="書き方"><code>gets</code></td><td data-th="意味">キーボードから1行読み込んだ文字列（末尾に改行が付く）</td><td data-th="説明している節"><a href="kisopro-08.html#s-kazuate">第8回 11. 数当てゲーム</a></td></tr>
+    <tr><td data-th="書き方"><code>print(&quot;...&quot;)</code></td><td data-th="意味">改行せずに表示する</td><td data-th="説明している節"><a href="kisopro-08.html#s-kazuate">第8回 11. 数当てゲーム</a></td></tr>
+    <tr><td data-th="書き方"><code>Math.exp(x)</code></td><td data-th="意味">e の x 乗</td><td data-th="説明している節"><a href="kisopro-08.html#ex-3f">第8回 演習3f</a></td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="r9">第9回　オブジェクト指向 <span class="sec">8個</span></h3>
+<div class="tbl"><table class="stack cmd">
+  <thead><tr><th>書き方</th><th>意味</th><th>説明している節</th></tr></thead>
+  <tbody>
+    <tr><td data-th="書き方"><code>class Dog ... end</code></td><td data-th="意味">クラスを定義する。中に書いた def がそのクラスのメソッドになる</td><td data-th="説明している節"><a href="kisopro-09.html#s-def">第9回 4. Ruby による簡単なクラスの定義</a></td></tr>
+    <tr><td data-th="書き方"><code>def initialize(name)</code></td><td data-th="意味"><code>Dog.new</code> のときに呼ばれ、インスタンスを初期設定する</td><td data-th="説明している節"><a href="kisopro-09.html#s-def">第9回 4. Ruby による簡単なクラスの定義</a></td></tr>
+    <tr><td data-th="書き方"><code>@name</code></td><td data-th="意味">インスタンス変数。インスタンスごとに別の値をもち、そのクラスのどのメソッドからも使える</td><td data-th="説明している節"><a href="kisopro-09.html#s-def">第9回 4. Ruby による簡単なクラスの定義</a></td></tr>
+    <tr><td data-th="書き方"><code>Dog.new(&quot;pochi&quot;)</code></td><td data-th="意味">クラスからインスタンスを作る</td><td data-th="説明している節"><a href="kisopro-09.html#s-def">第9回 4. Ruby による簡単なクラスの定義</a></td></tr>
+    <tr><td data-th="書き方"><code>a.talk</code></td><td data-th="意味">インスタンス a のメソッド talk を呼ぶ</td><td data-th="説明している節"><a href="kisopro-09.html#s-def">第9回 4. Ruby による簡単なクラスの定義</a></td></tr>
+    <tr><td data-th="書き方"><code>def to_s</code></td><td data-th="意味">文字列に直すメソッドを自分で決める。<code>puts</code> はこれを使って表示する</td><td data-th="説明している節"><a href="kisopro-09.html#s-ratio">第9回 5. 例題：有理数クラス</a></td></tr>
+    <tr><td data-th="書き方"><code>def +(r)</code></td><td data-th="意味">演算子 + を自分のクラス用に定義する。<code>a + b</code> と書ける</td><td data-th="説明している節"><a href="kisopro-09.html#s-ratio">第9回 5. 例題：有理数クラス</a></td></tr>
+    <tr><td data-th="書き方"><code>x.abs</code></td><td data-th="意味">x の絶対値</td><td data-th="説明している節"><a href="kisopro-09.html#s-ratio">第9回 5. 例題：有理数クラス</a></td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="r10">第10回　動的データ構造＋情報隠蔽 <span class="sec">10個</span></h3>
+<div class="tbl"><table class="stack cmd">
+  <thead><tr><th>書き方</th><th>意味</th><th>説明している節</th></tr></thead>
+  <tbody>
+    <tr><td data-th="書き方"><code>p.next.next = nil</code></td><td data-th="意味">レコードの欄に別のレコード（セル）を入れてつなぐ。<code>nil</code> で終わりにする</td><td data-th="説明している節"><a href="kisopro-10.html#s-irb">第10回 3. 単連結リストを irb で操作する</a></td></tr>
+    <tr><td data-th="書き方"><code>@tail = @cur = 値</code></td><td data-th="意味">代入をつなげて、同じ値を2つの変数に入れる</td><td data-th="説明している節"><a href="kisopro-10.html#s-buf">第10回 6. エディタバッファと情報隠蔽</a></td></tr>
+    <tr><td data-th="書き方"><code>line[1..-2]</code></td><td data-th="意味">負の番号は後ろから数える（-1 が最後）。ここでは先頭の1文字と末尾の改行を除いた部分</td><td data-th="説明している節"><a href="kisopro-10.html#s-drv">第10回 7. エディタドライバ</a></td></tr>
+    <tr><td data-th="書き方"><code>str.split(&quot;/&quot;)</code></td><td data-th="意味">文字列を / で区切って配列にする</td><td data-th="説明している節"><a href="kisopro-10.html#s-file">第10回 8. 文字列置換とファイル入出力</a></td></tr>
+    <tr><td data-th="書き方"><code>Regexp.new(s)</code></td><td data-th="意味">文字列 s から正規表現（パターン）を作る</td><td data-th="説明している節"><a href="kisopro-10.html#s-file">第10回 8. 文字列置換とファイル入出力</a></td></tr>
+    <tr><td data-th="書き方"><code>s[パターン] = t</code></td><td data-th="意味">s の中でパターンに合う部分を t に置き換える</td><td data-th="説明している節"><a href="kisopro-10.html#s-file">第10回 8. 文字列置換とファイル入出力</a></td></tr>
+    <tr><td data-th="書き方"><code>open(file, &quot;r&quot;) do |f| ... end</code></td><td data-th="意味">ファイルを読み込み用に開く</td><td data-th="説明している節"><a href="kisopro-10.html#s-file">第10回 8. 文字列置換とファイル入出力</a></td></tr>
+    <tr><td data-th="書き方"><code>f.each do |s| ... end</code></td><td data-th="意味">開いたファイルから1行ずつ取り出して繰り返す</td><td data-th="説明している節"><a href="kisopro-10.html#s-file">第10回 8. 文字列置換とファイル入出力</a></td></tr>
+    <tr><td data-th="書き方"><code>open(file, &quot;w&quot;)</code></td><td data-th="意味">ファイルを書き込み用に開く（前の中身は消える）</td><td data-th="説明している節"><a href="kisopro-10.html#s-file">第10回 8. 文字列置換とファイル入出力</a></td></tr>
+    <tr><td data-th="書き方"><code>while not 条件 do</code></td><td data-th="意味"><code>not</code> は条件の否定（<code>!</code> と同じ）</td><td data-th="説明している節"><a href="kisopro-10.html#s-file">第10回 8. 文字列置換とファイル入出力</a></td></tr>
+  </tbody>
+</table></div>
+
+<section class="part-head" id="c">
+  <h2>第2部　C言語（第11〜15回）</h2>
+  <p>第11回から C 言語になります。Ruby と同じ働きのもの（printf の書式、if の考え方など）は改めて載せず、C で新しく書き方を覚えるものだけを並べました。</p>
+</section>
+
+<h3 id="r11">第11回　C言語入門　型と宣言 <span class="sec">25個</span></h3>
+<div class="tbl"><table class="stack cmd">
+  <thead><tr><th>書き方</th><th>意味</th><th>説明している節</th></tr></thead>
+  <tbody>
+    <tr><td data-th="書き方"><code>// ...</code></td><td data-th="意味">行の終わりまでがコメント</td><td data-th="説明している節"><a href="kisopro-11.html#s-first">第11回 4. 最初のCプログラム</a></td></tr>
+    <tr><td data-th="書き方"><code>#include &lt;stdio.h&gt;</code></td><td data-th="意味"><code>printf</code>・<code>scanf</code> などを使うためにヘッダファイルを取り込む</td><td data-th="説明している節"><a href="kisopro-11.html#s-first">第11回 4. 最初のCプログラム</a></td></tr>
+    <tr><td data-th="書き方"><code>int</code>、<code>double</code></td><td data-th="意味">整数型、実数型</td><td data-th="説明している節"><a href="kisopro-11.html#s-first">第11回 4. 最初のCプログラム</a></td></tr>
+    <tr><td data-th="書き方"><code>double w, h, s;</code></td><td data-th="意味">変数の宣言。使う前に型と名前を書く。文の終わりには <code>;</code></td><td data-th="説明している節"><a href="kisopro-11.html#s-first">第11回 4. 最初のCプログラム</a></td></tr>
+    <tr><td data-th="書き方"><code>double triarea(double w, double h) { ... }</code></td><td data-th="意味">関数の定義。返す値の型、名前、パラメタの型を書く</td><td data-th="説明している節"><a href="kisopro-11.html#s-first">第11回 4. 最初のCプログラム</a></td></tr>
+    <tr><td data-th="書き方"><code>int main(void) { ... return 0; }</code></td><td data-th="意味">実行はここから始まる。<code>void</code> はパラメタなし。0 を返すと正常終了</td><td data-th="説明している節"><a href="kisopro-11.html#s-first">第11回 4. 最初のCプログラム</a></td></tr>
+    <tr><td data-th="書き方"><code>scanf(&quot;%d&quot;, &amp;x)</code>、<code>scanf(&quot;%lf&quot;, &amp;x)</code></td><td data-th="意味">整数、実数を読み込んで変数 x に入れる</td><td data-th="説明している節"><a href="kisopro-11.html#s-first">第11回 4. 最初のCプログラム</a></td></tr>
+    <tr><td data-th="書き方"><code>if(条件) { ... } else if(条件) { ... } else { ... }</code></td><td data-th="意味">枝分かれ。条件は ( ) で囲む</td><td data-th="説明している節"><a href="kisopro-11.html#s-first">第11回 4. 最初のCプログラム</a></td></tr>
+    <tr><td data-th="書き方"><code>gcc triarea.c</code>、<code>./a.out</code></td><td data-th="意味">コンパイルして a.out を作り、実行する（シェルで打つ）</td><td data-th="説明している節"><a href="kisopro-11.html#s-first">第11回 4. 最初のCプログラム</a></td></tr>
+    <tr><td data-th="書き方"><code>#include &lt;math.h&gt;</code>、<code>gcc ファイル.c -lm</code></td><td data-th="意味">数学関数を使うときに付ける</td><td data-th="説明している節"><a href="kisopro-11.html#s-first">第11回 4. 最初のCプログラム</a></td></tr>
+    <tr><td data-th="書き方"><code>sqrt(x)</code>、<code>cbrt(x)</code>、<code>pow(x, y)</code></td><td data-th="意味">平方根、立方根、x の y 乗（実数）</td><td data-th="説明している節"><a href="kisopro-11.html#s-first">第11回 4. 最初のCプログラム</a></td></tr>
+    <tr><td data-th="書き方"><code>abs(x)</code>、<code>fabs(x)</code></td><td data-th="意味">絶対値（整数）、絶対値（実数）</td><td data-th="説明している節"><a href="kisopro-11.html#s-first">第11回 4. 最初のCプログラム</a></td></tr>
+    <tr><td data-th="書き方"><code>exp(x)</code>、<code>log(x)</code>、<code>log10(x)</code></td><td data-th="意味">e の x 乗、自然対数、常用対数</td><td data-th="説明している節"><a href="kisopro-11.html#s-first">第11回 4. 最初のCプログラム</a></td></tr>
+    <tr><td data-th="書き方"><code>sin(x)</code>、<code>cos(x)</code>、<code>tan(x)</code>、<code>asin</code>、<code>acos</code>、<code>atan</code>、<code>atan2(y, x)</code></td><td data-th="意味">三角関数と逆三角関数</td><td data-th="説明している節"><a href="kisopro-11.html#s-first">第11回 4. 最初のCプログラム</a></td></tr>
+    <tr><td data-th="書き方"><code>cp triarea.c max2.c</code></td><td data-th="意味">ファイルをコピーする（シェルで打つ）</td><td data-th="説明している節"><a href="kisopro-11.html#ex-1">第11回 演習1</a></td></tr>
+    <tr><td data-th="書き方"><code>++i</code>、<code>i++</code>、<code>--i</code>、<code>i--</code></td><td data-th="意味">1増やす、1減らす。前置は増減した後、後置は増減する前の値が式の値になる</td><td data-th="説明している節"><a href="kisopro-11.html#s-op">第11回 5. C言語の演算子</a></td></tr>
+    <tr><td data-th="書き方"><code>~</code>、<code>&amp;</code>、<code>|</code></td><td data-th="意味">ビットごとの NOT、AND、OR</td><td data-th="説明している節"><a href="kisopro-11.html#s-op">第11回 5. C言語の演算子</a></td></tr>
+    <tr><td data-th="書き方"><code>&lt;&lt;</code>、<code>&gt;&gt;</code></td><td data-th="意味">ビットを左、右にずらす（シフト）</td><td data-th="説明している節"><a href="kisopro-11.html#s-op">第11回 5. C言語の演算子</a></td></tr>
+    <tr><td data-th="書き方"><code>x ? y : z</code></td><td data-th="意味">x が成り立てば y、そうでなければ z（3項演算子）</td><td data-th="説明している節"><a href="kisopro-11.html#s-op">第11回 5. C言語の演算子</a></td></tr>
+    <tr><td data-th="書き方"><code>+=</code>、<code>-=</code>、<code>*=</code>、<code>/=</code>、<code>%=</code></td><td data-th="意味">計算して代入する（複合代入）</td><td data-th="説明している節"><a href="kisopro-11.html#s-op">第11回 5. C言語の演算子</a></td></tr>
+    <tr><td data-th="書き方"><code>x = 1, y = 2</code></td><td data-th="意味"><code>,</code> は左から順に計算し、右の値が全体の値になる（順次評価）</td><td data-th="説明している節"><a href="kisopro-11.html#s-op">第11回 5. C言語の演算子</a></td></tr>
+    <tr><td data-th="書き方"><code>#include &lt;stdbool.h&gt;</code>、<code>bool</code>、<code>true</code>、<code>false</code></td><td data-th="意味">論理型とその値。C の比較は「はい」を 1、「いいえ」を 0 で返す</td><td data-th="説明している節"><a href="kisopro-11.html#s-op">第11回 5. C言語の演算子</a></td></tr>
+    <tr><td data-th="書き方"><code>while(条件) { ... }</code></td><td data-th="意味">条件が成り立つ間繰り返す</td><td data-th="説明している節"><a href="kisopro-11.html#s-loop">第11回 6. 繰り返しの構文</a></td></tr>
+    <tr><td data-th="書き方"><code>for(i = 0; i &lt; n; ++i) { ... }</code></td><td data-th="意味">計数ループ。初期設定、続ける条件、毎回の更新を <code>;</code> で区切る</td><td data-th="説明している節"><a href="kisopro-11.html#s-loop">第11回 6. 繰り返しの構文</a></td></tr>
+    <tr><td data-th="書き方"><code>void times1(int n)</code></td><td data-th="意味">値を返さない関数</td><td data-th="説明している節"><a href="kisopro-11.html#s-loop">第11回 6. 繰り返しの構文</a></td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="r12">第12回　C言語のさまざまな型 <span class="sec">16個</span></h3>
+<div class="tbl"><table class="stack cmd">
+  <thead><tr><th>書き方</th><th>意味</th><th>説明している節</th></tr></thead>
+  <tbody>
+    <tr><td data-th="書き方"><code>&amp;x</code></td><td data-th="意味">変数 x のアドレス（番地）</td><td data-th="説明している節"><a href="kisopro-12.html#s-ptr">第12回 2. アドレスとポインタ型</a></td></tr>
+    <tr><td data-th="書き方"><code>double *p</code></td><td data-th="意味">ポインタ型の変数。double が入っている場所のアドレスを入れる</td><td data-th="説明している節"><a href="kisopro-12.html#s-ptr">第12回 2. アドレスとポインタ型</a></td></tr>
+    <tr><td data-th="書き方"><code>*p = 値</code>、<code>*p</code></td><td data-th="意味">p が指す場所に書く、読む</td><td data-th="説明している節"><a href="kisopro-12.html#s-ptr">第12回 2. アドレスとポインタ型</a></td></tr>
+    <tr><td data-th="書き方"><code>long</code>、<code>float</code></td><td data-th="意味">64ビットの整数型、32ビットの実数型</td><td data-th="説明している節"><a href="kisopro-12.html#s-ptr">第12回 2. アドレスとポインタ型</a></td></tr>
+    <tr><td data-th="書き方"><code>%ld</code></td><td data-th="意味">long の入出力の書式</td><td data-th="説明している節"><a href="kisopro-12.html#s-ptr">第12回 2. アドレスとポインタ型</a></td></tr>
+    <tr><td data-th="書き方"><code>int a[24] = {1, 2, 3};</code></td><td data-th="意味">配列の宣言と初期値。<code>型名 変数名[要素数];</code></td><td data-th="説明している節"><a href="kisopro-12.html#s-arr">第12回 3. 配列型とポインタ演算</a></td></tr>
+    <tr><td data-th="書き方"><code>void f(int n, int a[])</code></td><td data-th="意味">配列を受け取るパラメタ。要素数は別に渡す</td><td data-th="説明している節"><a href="kisopro-12.html#s-arr">第12回 3. 配列型とポインタ演算</a></td></tr>
+    <tr><td data-th="書き方"><code>a + 2</code></td><td data-th="意味">配列 a の2番目から先を指すアドレス（ポインタ演算）</td><td data-th="説明している節"><a href="kisopro-12.html#s-arr">第12回 3. 配列型とポインタ演算</a></td></tr>
+    <tr><td data-th="書き方"><code>scanf(&quot;%d&quot;, a + i)</code>、<code>&amp;a[i]</code></td><td data-th="意味">配列の i 番目に読み込む</td><td data-th="説明している節"><a href="kisopro-12.html#s-read">第12回 4. 配列への入力</a></td></tr>
+    <tr><td data-th="書き方"><code>#define RMAX 1000</code></td><td data-th="意味">名前に値を割り当てる（定数）</td><td data-th="説明している節"><a href="kisopro-12.html#s-room">第12回 6. 部屋割り問題</a></td></tr>
+    <tr><td data-th="書き方"><code>continue</code></td><td data-th="意味">ループの残りを飛ばして次の回へ進む</td><td data-th="説明している節"><a href="kisopro-12.html#s-room">第12回 6. 部屋割り問題</a></td></tr>
+    <tr><td data-th="書き方"><code>(int)x</code></td><td data-th="意味">値を指定した型に変換する（キャスト）</td><td data-th="説明している節"><a href="kisopro-12.html#s-appx">第12回 7. 付録の補足説明</a></td></tr>
+    <tr><td data-th="書き方"><code>%lx</code></td><td data-th="意味">long を16進で表示する</td><td data-th="説明している節"><a href="kisopro-12.html#s-appx">第12回 7. 付録の補足説明</a></td></tr>
+    <tr><td data-th="書き方"><code>int globx;</code>（関数の外）</td><td data-th="意味">広域変数。関数や { } の中で宣言した変数はその中だけで使える</td><td data-th="説明している節"><a href="kisopro-12.html#s-appx">第12回 7. 付録の補足説明</a></td></tr>
+    <tr><td data-th="書き方"><code>int main(int argc, char *argv[])</code></td><td data-th="意味">コマンドの引数を受け取る。argc は個数、<code>argv[i]</code> は i 番目の文字列</td><td data-th="説明している節"><a href="kisopro-12.html#s-appx">第12回 7. 付録の補足説明</a></td></tr>
+    <tr><td data-th="書き方"><code>atof(s)</code>（<code>#include &lt;stdlib.h&gt;</code>）</td><td data-th="意味">文字列を実数に直す</td><td data-th="説明している節"><a href="kisopro-12.html#s-appx">第12回 7. 付録の補足説明</a></td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="r13">第13回　構造体とファイルの分割 <span class="sec">25個</span></h3>
+<div class="tbl"><table class="stack cmd">
+  <thead><tr><th>書き方</th><th>意味</th><th>説明している節</th></tr></thead>
+  <tbody>
+    <tr><td data-th="書き方"><code>struct color { unsigned char r, g, b; };</code></td><td data-th="意味">構造体の型を定義する</td><td data-th="説明している節"><a href="kisopro-13.html#s-def">第13回 3. 構造体の書き方</a></td></tr>
+    <tr><td data-th="書き方"><code>unsigned char</code></td><td data-th="意味">0〜255 の8ビット符号なし整数</td><td data-th="説明している節"><a href="kisopro-13.html#s-def">第13回 3. 構造体の書き方</a></td></tr>
+    <tr><td data-th="書き方"><code>struct color c3 = { 100, 200, 50 };</code></td><td data-th="意味">構造体の変数を宣言し、初期値を入れる</td><td data-th="説明している節"><a href="kisopro-13.html#s-def">第13回 3. 構造体の書き方</a></td></tr>
+    <tr><td data-th="書き方"><code>c3.g = 80</code></td><td data-th="意味">構造体のメンバ（欄）を読む、書く</td><td data-th="説明している節"><a href="kisopro-13.html#s-def">第13回 3. 構造体の書き方</a></td></tr>
+    <tr><td data-th="書き方"><code>printf(&quot;%02x&quot;, c.r)</code></td><td data-th="意味">2桁の16進で表示し、足りない桁は 0 で埋める</td><td data-th="説明している節"><a href="kisopro-13.html#s-color1">第13回 4. 例題 color1.c</a></td></tr>
+    <tr><td data-th="書き方"><code>p-&gt;r</code></td><td data-th="意味">ポインタ p が指す構造体のメンバ。<code>(*p).r</code> と同じ</td><td data-th="説明している節"><a href="kisopro-13.html#s-ptr">第13回 5. 構造体のポインタ</a></td></tr>
+    <tr><td data-th="書き方"><code>#include &quot;color.h&quot;</code></td><td data-th="意味">自分で作ったヘッダファイルを取り込む</td><td data-th="説明している節"><a href="kisopro-13.html#s-split">第13回 6. ファイルの分割とヘッダファイル</a></td></tr>
+    <tr><td data-th="書き方"><code>void showcolor(struct color c);</code></td><td data-th="意味">プロトタイプ宣言。関数の形だけを先に書く</td><td data-th="説明している節"><a href="kisopro-13.html#s-split">第13回 6. ファイルの分割とヘッダファイル</a></td></tr>
+    <tr><td data-th="書き方"><code>gcc colortest.c color.c</code></td><td data-th="意味">分けたファイルをまとめてコンパイルする</td><td data-th="説明している節"><a href="kisopro-13.html#s-split">第13回 6. ファイルの分割とヘッダファイル</a></td></tr>
+    <tr><td data-th="書き方"><code>char *k</code></td><td data-th="意味">文字列を受け取る（文字の並びの先頭アドレス）</td><td data-th="説明している節"><a href="kisopro-13.html#s-table">第13回 7. 表と探索</a></td></tr>
+    <tr><td data-th="書き方"><code>strcmp(s, t)</code>、<code>strlen(s)</code>、<code>strcpy(s, t)</code></td><td data-th="意味">比較（等しければ 0）、長さ、コピー。<code>#include &lt;string.h&gt;</code> が要る</td><td data-th="説明している節"><a href="kisopro-13.html#s-table">第13回 7. 表と探索</a></td></tr>
+    <tr><td data-th="書き方"><code>malloc(n)</code></td><td data-th="意味">n バイトの領域を新しく確保し、その先頭アドレスを返す（<code>#include &lt;stdlib.h&gt;</code>）</td><td data-th="説明している節"><a href="kisopro-13.html#s-table">第13回 7. 表と探索</a></td></tr>
+    <tr><td data-th="書き方"><code>NULL</code></td><td data-th="意味">どこも指していないポインタ</td><td data-th="説明している節"><a href="kisopro-13.html#s-table">第13回 7. 表と探索</a></td></tr>
+    <tr><td data-th="書き方"><code>getchar()</code>、<code>EOF</code></td><td data-th="意味">1文字読み込む、入力の終わりを表す値</td><td data-th="説明している節"><a href="kisopro-13.html#s-table">第13回 7. 表と探索</a></td></tr>
+    <tr><td data-th="書き方"><code>&#x27;\n&#x27;</code>、<code>&#x27;\0&#x27;</code></td><td data-th="意味">文字定数（改行、ナル文字）</td><td data-th="説明している節"><a href="kisopro-13.html#s-table">第13回 7. 表と探索</a></td></tr>
+    <tr><td data-th="書き方"><code>break</code></td><td data-th="意味">ループをそこで抜ける</td><td data-th="説明している節"><a href="kisopro-13.html#s-table">第13回 7. 表と探索</a></td></tr>
+    <tr><td data-th="書き方"><code>atoi(s)</code></td><td data-th="意味">文字列を整数に直す</td><td data-th="説明している節"><a href="kisopro-13.html#s-table">第13回 7. 表と探索</a></td></tr>
+    <tr><td data-th="書き方"><code>fprintf(stderr, &quot;...&quot;)</code></td><td data-th="意味">エラーの出力先に表示する</td><td data-th="説明している節"><a href="kisopro-13.html#s-time">第13回 8. C言語における時間計測</a></td></tr>
+    <tr><td data-th="書き方"><code>srand(time(NULL))</code>、<code>rand()</code></td><td data-th="意味">乱数の種を今の時刻で決める、整数の乱数を返す</td><td data-th="説明している節"><a href="kisopro-13.html#s-time">第13回 8. C言語における時間計測</a></td></tr>
+    <tr><td data-th="書き方"><code>clock_gettime(CLOCK_REALTIME, &amp;t)</code>、<code>struct timespec</code></td><td data-th="意味">今の時刻を秒（<code>tv_sec</code>）とナノ秒（<code>tv_nsec</code>）で得る（<code>#include &lt;time.h&gt;</code>）</td><td data-th="説明している節"><a href="kisopro-13.html#s-time">第13回 8. C言語における時間計測</a></td></tr>
+    <tr><td data-th="書き方"><code>sprintf(buf, &quot;s%d&quot;, n)</code></td><td data-th="意味">書式どおりの文字列を配列 buf に作る</td><td data-th="説明している節"><a href="kisopro-13.html#s-time">第13回 8. C言語における時間計測</a></td></tr>
+    <tr><td data-th="書き方"><code>static</code></td><td data-th="意味">その関数や変数を、そのファイルの中だけで使えるようにする</td><td data-th="説明している節"><a href="kisopro-13.html#s-hash">第13回 9. ハッシュ表と動的データ構造</a></td></tr>
+    <tr><td data-th="書き方"><code>sizeof(struct ent)</code></td><td data-th="意味">型の大きさ（バイト数）</td><td data-th="説明している節"><a href="kisopro-13.html#s-hash">第13回 9. ハッシュ表と動的データ構造</a></td></tr>
+    <tr><td data-th="書き方"><code>struct ent **p</code></td><td data-th="意味">ポインタを指すポインタ</td><td data-th="説明している節"><a href="kisopro-13.html#s-hash">第13回 9. ハッシュ表と動的データ構造</a></td></tr>
+    <tr><td data-th="書き方"><code>*s++</code></td><td data-th="意味">s が指す文字を取り出してから、s を次の文字へ進める</td><td data-th="説明している節"><a href="kisopro-13.html#s-hash">第13回 9. ハッシュ表と動的データ構造</a></td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="r14">第14回　チームによるソフトウェア開発（総合実習） <span class="sec">6個</span></h3>
+<div class="tbl"><table class="stack cmd">
+  <thead><tr><th>書き方</th><th>意味</th><th>説明している節</th></tr></thead>
+  <tbody>
+    <tr><td data-th="書き方"><code>FILE *f = fopen(name, &quot;wb&quot;)</code></td><td data-th="意味">ファイルを開く。開けなければ <code>NULL</code> が返る</td><td data-th="説明している節"><a href="kisopro-14.html#s-impl">第14回 5. APIの実装</a></td></tr>
+    <tr><td data-th="書き方"><code>fprintf(f, ...)</code>、<code>fwrite(buf, sizeof(buf), 1, f)</code>、<code>fclose(f)</code></td><td data-th="意味">ファイルに書式付きで書く、データをそのまま書く、閉じる</td><td data-th="説明している節"><a href="kisopro-14.html#s-impl">第14回 5. APIの実装</a></td></tr>
+    <tr><td data-th="書き方"><code>exit(1)</code></td><td data-th="意味">プログラムをその場で終える</td><td data-th="説明している節"><a href="kisopro-14.html#s-impl">第14回 5. APIの実装</a></td></tr>
+    <tr><td data-th="書き方"><code>unsigned char buf[200][300][3]</code></td><td data-th="意味">3次元配列</td><td data-th="説明している節"><a href="kisopro-14.html#s-impl">第14回 5. APIの実装</a></td></tr>
+    <tr><td data-th="書き方"><code>&quot;img%04d.ppm&quot;</code></td><td data-th="意味">4桁で、足りない桁を 0 で埋める書式</td><td data-th="説明している節"><a href="kisopro-14.html#s-impl">第14回 5. APIの実装</a></td></tr>
+    <tr><td data-th="書き方"><code>convert -delay 5 img*.ppm out.gif</code></td><td data-th="意味">連番の画像をアニメーションGIFにまとめる（シェルで打つ）</td><td data-th="説明している節"><a href="kisopro-14.html#s-movie">第14回 6. 動画を作り出す</a></td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="r15">第15回　C言語の文字列操作 <span class="sec">16個</span></h3>
+<div class="tbl"><table class="stack cmd">
+  <thead><tr><th>書き方</th><th>意味</th><th>説明している節</th></tr></thead>
+  <tbody>
+    <tr><td data-th="書き方"><code>char</code></td><td data-th="意味">文字型（中身は8ビットの整数）</td><td data-th="説明している節"><a href="kisopro-15.html#s-type">第15回 1. 基本型の整理と文字型</a></td></tr>
+    <tr><td data-th="書き方"><code>&#x27;a&#x27;</code></td><td data-th="意味">文字定数。値は文字コード（<code>&#x27;a&#x27;</code> は 97）</td><td data-th="説明している節"><a href="kisopro-15.html#s-type">第15回 1. 基本型の整理と文字型</a></td></tr>
+    <tr><td data-th="書き方"><code>&#x27;\t&#x27;</code>、<code>&#x27;\r&#x27;</code>、<code>&#x27;\\&#x27;</code>、<code>&#x27;\&#x27;&#x27;</code></td><td data-th="意味">エスケープシーケンス（タブ、復帰、\ そのもの、シングルクォート）</td><td data-th="説明している節"><a href="kisopro-15.html#s-type">第15回 1. 基本型の整理と文字型</a></td></tr>
+    <tr><td data-th="書き方"><code>0x61</code>、<code>0141</code></td><td data-th="意味">16進、8進の整数定数（どちらも 97）</td><td data-th="説明している節"><a href="kisopro-15.html#s-type">第15回 1. 基本型の整理と文字型</a></td></tr>
+    <tr><td data-th="書き方"><code>1L</code>、<code>1.0F</code></td><td data-th="意味">long の定数、float の定数</td><td data-th="説明している節"><a href="kisopro-15.html#s-type">第15回 1. 基本型の整理と文字型</a></td></tr>
+    <tr><td data-th="書き方"><code>unsigned int</code>、<code>unsigned long</code></td><td data-th="意味">符号なしの整数型</td><td data-th="説明している節"><a href="kisopro-15.html#s-type">第15回 1. 基本型の整理と文字型</a></td></tr>
+    <tr><td data-th="書き方"><code>char str[] = &quot;abcde&quot;;</code></td><td data-th="意味">文字列で初期化した文字の配列。最後に <code>&#x27;\0&#x27;</code> が入るので大きさは 6</td><td data-th="説明している節"><a href="kisopro-15.html#s-str">第15回 2. 文字列の扱い</a></td></tr>
+    <tr><td data-th="書き方"><code>printf(&quot;%s&quot;, s)</code></td><td data-th="意味">文字列を表示する</td><td data-th="説明している節"><a href="kisopro-15.html#s-str">第15回 2. 文字列の扱い</a></td></tr>
+    <tr><td data-th="書き方"><code>scanf(&quot;%c&quot;, &amp;c)</code></td><td data-th="意味">1文字読み込む</td><td data-th="説明している節"><a href="kisopro-15.html#s-str">第15回 2. 文字列の扱い</a></td></tr>
+    <tr><td data-th="書き方"><code>strncpy</code>、<code>strcat</code>、<code>strncat</code>、<code>strncmp</code>、<code>strnlen</code></td><td data-th="意味">n 付きは長さの上限を渡す版。strcat は連結</td><td data-th="説明している節"><a href="kisopro-15.html#s-lib">第15回 4. 文字列ライブラリ</a></td></tr>
+    <tr><td data-th="書き方"><code>size_t</code></td><td data-th="意味">長さなどを表す型。int に代入してよい</td><td data-th="説明している節"><a href="kisopro-15.html#s-lib">第15回 4. 文字列ライブラリ</a></td></tr>
+    <tr><td data-th="書き方"><code>switch(式) { case 値: ... break; default: ... }</code></td><td data-th="意味">式の値で行き先を選ぶ。break がないと次の case へ続けて進む</td><td data-th="説明している節"><a href="kisopro-15.html#s-switch">第15回 6. switch 文</a></td></tr>
+    <tr><td data-th="書き方"><code>putchar(c)</code></td><td data-th="意味">1文字出力する</td><td data-th="説明している節"><a href="kisopro-15.html#s-find">第15回 7. 部分文字列の検索</a></td></tr>
+    <tr><td data-th="書き方"><code>int c[5][5] = { {1, 2, 3, 4, 5}, ... };</code></td><td data-th="意味">2次元配列の宣言と初期値</td><td data-th="説明している節"><a href="kisopro-15.html#s-parr">第15回 9. ポインタ配列と多次元配列</a></td></tr>
+    <tr><td data-th="書き方"><code>void f(int a[][5])</code></td><td data-th="意味">2次元配列を受け取るパラメタ。2つ目の大きさは書く</td><td data-th="説明している節"><a href="kisopro-15.html#s-parr">第15回 9. ポインタ配列と多次元配列</a></td></tr>
+    <tr><td data-th="書き方"><code>char *argv[]</code>、<code>argv[1][2]</code></td><td data-th="意味">ポインタの配列。文字列の配列として使う</td><td data-th="説明している節"><a href="kisopro-15.html#s-parr">第15回 9. ポインタ配列と多次元配列</a></td></tr>
+  </tbody>
+</table></div>
+
+</main>
+</div>
+<script>
+(function(){
+  var q = document.getElementById('q'), hits = document.getElementById('hits');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('table.cmd tbody tr'));
+  function run(){
+    var t = q.value.trim().toLowerCase(), n = 0;
+    rows.forEach(function(r){
+      var ok = !t || r.textContent.toLowerCase().indexOf(t) >= 0;
+      r.classList.toggle('is-hidden', !ok); if (ok) n++;
+    });
+    document.querySelectorAll('h3[id^="r"]').forEach(function(h){
+      var box = h.nextElementSibling;
+      var any = box.querySelectorAll('tbody tr:not(.is-hidden)').length > 0;
+      h.classList.toggle('is-hidden', !any); box.classList.toggle('is-hidden', !any);
+    });
+    hits.textContent = t ? n + ' 件' : '';
+  }
+  q.addEventListener('input', run);
+})();
+</script>
+
+</body></html>

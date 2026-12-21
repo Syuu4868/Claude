@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>情報領域演習 第5回　課題E（2次元配列）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+:root{--bg:#f7f8f6;--paper:#fff;--fg:#1d2321;--muted:#5c6764;--rule:#d9dfdc;--accent:#1f6f62;
+--def:#2f5f9e;--defbg:#eef3fa;--thm:#2e7d4f;--thmbg:#edf6f0;--note:#b8650f;--notebg:#fbf3e8;--ex:#6b7280;--exbg:#f2f3f4;--proc:#6b4fa0;--procbg:#f3effa;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141917;--paper:#1b211f;--fg:#e4e9e6;--muted:#9aa6a2;--rule:#2e3734;--accent:#6cc2b1;
+--def:#86aee6;--defbg:#1b2533;--thm:#7cc79a;--thmbg:#1a2a20;--note:#e9a55a;--notebg:#2e2418;--ex:#a8b0ba;--exbg:#22262a;--proc:#b9a3e6;--procbg:#241f30;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141917;--paper:#1b211f;--fg:#e4e9e6;--muted:#9aa6a2;--rule:#2e3734;--accent:#6cc2b1;
+--def:#86aee6;--defbg:#1b2533;--thm:#7cc79a;--thmbg:#1a2a20;--note:#e9a55a;--notebg:#2e2418;--ex:#a8b0ba;--exbg:#22262a;--proc:#b9a3e6;--procbg:#241f30;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.85;padding:0 16px}
+main{max-width:46rem;margin:0 auto;padding-block:1.2rem 4rem}
+.home{display:inline-block;font-weight:700;font-size:1.25em;margin:.2rem 0 .8rem;color:var(--accent)}
+header{border-bottom:2px solid var(--fg);padding-bottom:.8rem;margin-bottom:1.2rem}
+header .meta{color:var(--muted);font-size:.85rem;letter-spacing:.06em}
+h1{font-size:1.75rem;margin:.2rem 0;text-wrap:balance;line-height:1.4}
+h2{font-size:1.35rem;margin:2.6rem 0 1rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule);text-wrap:balance}
+h3{font-size:1.05rem;margin:1.8rem 0 .4rem;color:var(--accent)}
+p{margin:.5rem 0}
+.box{border-left:4px solid var(--c);background:var(--b);padding:.6rem 1rem;margin:.9rem 0;border-radius:2px}
+.box .lbl{font-weight:700;font-size:.85rem;color:var(--c);letter-spacing:.04em}
+.box.def{--c:var(--def);--b:var(--defbg)} .box.thm{--c:var(--thm);--b:var(--thmbg)} .box.note{--c:var(--note);--b:var(--notebg)}
+.box.ex{--c:var(--ex);--b:var(--exbg)} .box.proc{--c:var(--proc);--b:var(--procbg)}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.8rem;color:var(--muted);margin-top:.5rem}
+.legend span::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.3rem;vertical-align:-1px;background:var(--c)}
+.eq{overflow-x:auto;overflow-y:hidden;padding:.15rem 0;max-width:100%}
+mjx-container{color:var(--fg)} mjx-container[display="true"]{margin:.4rem 0!important}
+mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;margin:.3rem 0;max-width:100%}
+.stp{margin:1.1rem 0;padding:.2rem 0 .4rem 1rem;border-left:2px solid var(--rule)}
+.sh{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.ans{border:1.5px solid var(--accent);border-radius:4px;padding:.3rem .8rem;margin:.6rem 0;overflow-x:auto}
+.hw{margin-top:1.4rem;padding:.5rem 1rem;border:1px dashed var(--rule);color:var(--muted);font-size:.92rem}
+details{margin:.6rem 0} summary{cursor:pointer;color:var(--accent);font-weight:700}
+a{color:var(--accent)}
+pre.code{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:.7rem .9rem;overflow-x:auto;font-size:.86rem;line-height:1.6;margin:.6rem 0}
+pre.code code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+h4{font-size:.98rem;margin:1.4rem 0 .3rem}
+.imgnote{color:var(--muted);font-size:.88rem;margin:.6rem 0}
+nav.toc{background:var(--paper);padding:.7rem 1rem;border-radius:4px;margin-bottom:1rem;font-size:.92rem}
+nav.toc ol{margin:.2rem 0;padding-left:1.2rem}
+</style><style id="MJX-SVG-styles">
+mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+  min-height: 1px;
+  min-width: 1px;
+}
+
+mjx-container[jax="SVG"] > svg a {
+  fill: blue;
+  stroke: blue;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][display="true"][width="full"] {
+  display: flex;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line], svg[data-table] > g > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame], svg[data-table] > g > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed, svg[data-table] > g > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted, svg[data-table] > g > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > g > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
+  stroke-width: 3;
+}
+</style></head><body><main>
+<a class="home" href="index.html">ホームページへ</a>
+<header><div class="meta">情報領域演習第一：P演習　第5回　課題E1〜E5（Ruby、2次元配列）　電気通信大学 情報理工学域 I類（情報系）2026年度後学期</div><h1>情報領域演習 第5回　課題E（2次元配列）</h1>
+<div class="legend"><span style="--c:var(--def)">定義</span><span style="--c:var(--thm)">定理・命題</span><span style="--c:var(--proc)">手順</span><span style="--c:var(--note)">注意・補足</span><span style="--c:var(--ex)">例</span></div></header>
+<h2>課題E　Ruby: 2次元配列</h2>
+<p>課題ごとに、問題文、コード例とその解説、実行例、考察を載せています。実行例は Ruby 3.3 で実際に動かしたものです。課題Eはどれも2次元配列（配列の中に配列が入ったもの）を、二重の繰り返しで1マスずつたどる問題です。E5 だけは課題Dと同じく広域変数 $board に盤面を入れておきます。</p>
+
+<h2>1. 取り組み方と提出のしかた</h2>
+<p>課題ごとにファイル（例：e1.rb）を作ってメソッドを書き、irb で load "e1.rb" としてから、問題文の「例」と同じ呼び出しをして結果を見比べます。</p>
+<p>提出は CED で、プログラムを作ったディレクトリで次のように課題ごとのチェッカーを実行します（e1 を課題の番号に変える）。「Submission successfully completed.」と出れば提出完了です。</p>
+<pre class="code"><code>% /ced-home/staff/enshu1p/checker_e1.rb ファイル名</code></pre>
+<p>課題Dのときは、チェッカーの実際の場所が orange21 の /home3/staff/ca004966/enshu1p-checker/checker_dN.rb でした。課題Eも同じ場所に checker_eN.rb があるかどうかは（未確認）です。</p>
+<div class="box note"><div class="lbl">注意　出力の形</div>
+<p>出力仕様の書き方は課題によって違います。E1 は「整数として返す」、E4 は「返り値として返す」と書かれています。E2・E3・E5 は「そのまま出力する」と書かれていますが、例はどれも =&gt; の行だけで、画面に出した文字の行がありません（E5 の例で盤面が2回出ているのは、irb の pp が戻り値を整形して表示し、そのあと irb 自身が =&gt; で戻り値を表示しているためです）。</p>
+<p>そこでこのページでは、課題B・課題Dと同じく print も puts も使わず、答えの2次元配列をメソッドの最後の式に置いて戻り値として返す形にしました。課題Dはこの形でチェッカーに通っています。課題Eで通るかどうかは（未確認）です。通らなかったときは、チェッカーの Your output に出た文字を見てください。</p>
+
+</div>
+<h2>2. 2次元配列をたどる</h2>
+<p>2次元配列 mat の i 行 j 列の要素は mat[i][j] です。行の数は mat.length、列の数は mat[0].length で分かります。全部のマスを1回ずつ見るには、行の番号 i の繰り返しの中に列の番号 j の繰り返しを入れます。</p>
+<pre class="code"><code>i = 0  # 行の番号
+while i &lt; m  # すべての行について
+  j = 0  # 列の番号（行が変わるたびに 0 に戻す）
+  while j &lt; n  # すべての列について
+    # ここで mat[i][j] を使う
+    j = j + 1  # 次の列へ
+  end  # 列の繰り返しの終わり
+  i = i + 1  # 次の行へ
+end  # 行の繰り返しの終わり</code></pre>
+<p>j = 0 を内側の while の直前（外側の繰り返しの中）に書くのが大事です。外に出してしまうと、2行目以降は j が n のまま始まり、何も見ずに終わります。</p>
+<p>答えとして新しい m×n の2次元配列を作るときは、行ごとに別の配列を作ります。</p>
+<pre class="code"><code>ans = Array.new(m)  # 行の入れ物を m 個
+i = 0  # 行の番号
+while i &lt; m  # すべての行について
+  ans[i] = Array.new(n, 0)  # 0 が n 個の配列を行ごとに新しく作る
+  i = i + 1  # 次の行へ
+end  # 繰り返しの終わり</code></pre>
+<div class="box note"><div class="lbl">注意　Array.new(m, Array.new(n, 0)) の落とし穴</div>
+<p>Array.new(m, Array.new(n, 0)) と1行で書くと、m 個の行がすべて同じ1つの配列を指します。1か所を書き換えると全部の行が変わります。実際に動かすと次のようになります。</p>
+<pre class="code"><code>irb&gt; a = Array.new(2, Array.new(3, 0))
+irb&gt; a[0][0] = 5
+irb&gt; a
+=&gt; [[5, 0, 0], [5, 0, 0]]</code></pre>
+<p>0 行目だけを書き換えたのに、1 行目も 5 になっています。上のように行ごとに Array.new(n, 0) を呼んで作れば、この問題は起きません。</p>
+
+</div>
+<h2>3. 課題E</h2>
+<p>ここのコードは解き方の一例です。使っているのは while、if、&amp;&amp;・||、配列の a[i]・a.length・Array.new などの基本の書き方だけです。まず自分で書いてみて、提出するのは自分で打ち込んで動かしたプログラムにしてください。</p>
+
+<h3>E1　部分行列の和　block_sum(mat, r1, c1, r2, c2)</h3>
+<div class="box ex"><div class="lbl">問題文（課題E1）</div>
+<p><b>問題</b></p>
+<p>整数を要素とする m × n の2次元配列 mat と，4つの整数 r1, c1, r2, c2 が与えられたとき， mat の第 r1 行から第 r2 行まで，かつ第 c1 列から第 c2 列までの部分（部分行列）にある要素をすべて足し合わせた結果を返すメソッド block_sum(mat, r1, c1, r2, c2) を作成せよ．</p>
+<p>行と列の番号は0から数える．つまり，求めるのは mat[i][j]（r1 ≦ i ≦ r2，c1 ≦ j ≦ c2）の和であり， 両端の行と列も含む．</p>
+<p>例えば，</p>
+<pre class="code"><code>mat = [[1, 2, 3],
+       [4, 5, 6],
+       [7, 8, 9]]</code></pre>
+<p>のとき，block_sum(mat, 1, 1, 2, 2) は左上が mat[1][1]，右下が mat[2][2] である部分 5, 6, 8, 9 の和 28 となる．</p>
+<p><b>入力仕様</b></p>
+<ul>
+<li>mat は m × n の2次元配列であり，その要素は-1000以上1000以下の整数である．</li>
+<li>m と n はともに1以上100以下である．</li>
+<li>0 ≦ r1 ≦ r2 ≦ m-1，0 ≦ c1 ≦ c2 ≦ n-1 である．</li>
+<li>mat, r1, c1, r2, c2 はこの順で与えられる．</li>
+</ul>
+<p><b>出力仕様</b></p>
+<ul>
+<li>部分行列の要素の和を整数として返す．</li>
+</ul>
+<p><b>使用できないメソッド</b></p>
+<p>この課題は，2次元配列の要素を二重の繰り返しでたどる練習である．そのため，和を一度に求める sum， inject などは使用できない． チェッカは，提出されたプログラムで次のメソッド等が呼び出されていないかを実行前に検査し，呼び出されていれば提出を受け付けない （変数名やコメントの中は検査しない．例えば，変数名として sum を使うことは問題ない）．</p>
+<pre class="code"><code>sum, inject, reduce, flatten, eval, instance_eval, class_eval, module_eval, instance_exec, class_exec, binding, RubyVM, send, __send__, public_send, method, public_method, instance_method, define_method, to_proc, `, system, exec, spawn, popen, require, require_relative, load, ObjectSpace</code></pre>
+<p><b>例</b></p>
+<pre class="code"><code>irb&gt; block_sum [[1, 2, 3], [4, 5, 6], [7, 8, 9]], 0, 0, 1, 1
+=&gt; 12
+irb&gt; block_sum [[1, 2, 3], [4, 5, 6], [7, 8, 9]], 1, 1, 2, 2
+=&gt; 28
+irb&gt; block_sum [[1, 2, 3], [4, 5, 6], [7, 8, 9]], 0, 2, 2, 2
+=&gt; 18
+irb&gt; block_sum [[1, 2, 3], [4, 5, 6], [7, 8, 9]], 1, 0, 1, 2
+=&gt; 15
+irb&gt; block_sum [[1, 2, 3], [4, 5, 6], [7, 8, 9]], 0, 0, 2, 2
+=&gt; 45
+irb&gt; block_sum [[5]], 0, 0, 0, 0
+=&gt; 5
+irb&gt; block_sum [[1, -2, 3, -4, 5]], 0, 1, 0, 3
+=&gt; -3</code></pre>
+<p><b>提出法</b></p>
+<p>CEDにて，プログラムを作成したディレクトリで以下を実行せよ．</p>
+<pre class="code"><code>% /ced-home/staff/enshu1p/checker_e1.rb ファイル名</code></pre>
+<p>「Submission successfully completed.」と表示されれば，提出が完了したことになる．</p>
+
+</div>
+<h4>コード例</h4>
+<pre class="code"><code>def block_sum(mat, r1, c1, r2, c2)  # 部分行列の和を返す
+  s = 0  # 和を入れる変数
+  i = r1  # 行の番号を r1 から始める
+  while i &lt;= r2  # r2 行目まで（r2 も含む）
+    j = c1  # 列の番号を c1 から始める
+    while j &lt;= c2  # c2 列目まで（c2 も含む）
+      s = s + mat[i][j]  # 1つずつ足す
+      j = j + 1  # 次の列へ
+    end  # 列の繰り返しの終わり
+    i = i + 1  # 次の行へ
+  end  # 行の繰り返しの終わり
+  s  # 和を返す
+end  # メソッドの終わり</code></pre>
+
+<h4>解説</h4>
+<p>2節の二重の繰り返しを、全体ではなく r1〜r2 行、c1〜c2 列だけに絞った形です。i を r1 から始めて i &lt;= r2 の間続けるので、両端の r1 行目と r2 行目も足されます。列も同じで、j = c1 を外側の while の中に書いているので、行が変わるたびに c1 列目から数え直します。</p>
+<p>和は変数 s に1つずつ足していき、最後の行の s で返します。sum や inject は使っていません。変数名に sum を使うことは許されていますが、メソッドの sum と見分けにくいので、ここでは s にしました。</p>
+
+<h4>実行例</h4>
+<pre class="code"><code>irb&gt; load "e1.rb"
+irb&gt; block_sum [[1, 2, 3], [4, 5, 6], [7, 8, 9]], 0, 0, 1, 1
+=&gt; 12
+irb&gt; block_sum [[1, 2, 3], [4, 5, 6], [7, 8, 9]], 1, 1, 2, 2
+=&gt; 28
+irb&gt; block_sum [[1, 2, 3], [4, 5, 6], [7, 8, 9]], 0, 2, 2, 2
+=&gt; 18
+irb&gt; block_sum [[1, 2, 3], [4, 5, 6], [7, 8, 9]], 1, 0, 1, 2
+=&gt; 15
+irb&gt; block_sum [[1, 2, 3], [4, 5, 6], [7, 8, 9]], 0, 0, 2, 2
+=&gt; 45
+irb&gt; block_sum [[5]], 0, 0, 0, 0
+=&gt; 5
+irb&gt; block_sum [[1, -2, 3, -4, 5]], 0, 1, 0, 3
+=&gt; -3</code></pre>
+<p>問題文の例と1文字まで同じです。</p>
+
+<h4>考察</h4>
+<p>条件を i &lt; r2 と書くと、r2 行目が足されません。例の block_sum(mat, 1, 1, 2, 2) なら 1 行目の 5, 6 だけを足して 11 になり、28 になりません。問題文の「両端の行と列も含む」はこの &lt;= のことです。</p>
+<p>足す要素の数は (r2 − r1 + 1) × (c2 − c1 + 1) 個です。例の最後の block_sum [[1, -2, 3, -4, 5]], 0, 1, 0, 3 は 1 × 3 個で、−2 + 3 + (−4) = −3 になります。負の数が入っていても、足し算のやり方は変わりません。</p>
+
+<h3>E2　マインスイーパ　sweep(board)</h3>
+<div class="box ex"><div class="lbl">問題文（課題E2）</div>
+<p><b>問題</b></p>
+<p>マインスイーパというゲームでは，長方形状の盤面の上に隠された地雷をすべて見つけ出すことが目標である．盤面上のマスをクリックすると，そのマスに隣接するたてよこ斜めの位置にある8個のマスの中で地雷のあるマスの数が分かる．それを手がかりとしてすべての地雷を見つけ出すのである．地雷のあるマスをクリックするとゲームオーバーとなる．</p>
+<p>この問題では，既にすべての地雷の場所が分かっているものとする．そのときに，各マスをクリックしたときに表示すべき数が何であるのか，その表を2次元配列として計算することを目標とする．ただし，地雷のあるマスをクリックした際には0が表示されるものとする．(つまり，下の図で空白となっているマスと地雷が置かれているマスには「0」が書かれていると見なす．)</p>
+<p class="imgnote">［画像：問題ページのマインスイーパ盤面（16×16）。地雷のマスに地雷の絵、ほかのマスに周りの地雷の数（1〜4）、0 のマスは空白］</p>
+<p>マインスイーパの盤面 board を入力として受け取って， この目標を達成するメソッド sweep(board) を作成せよ．</p>
+<p><b>入力仕様</b></p>
+<ul>
+<li>与えられる盤面は m × n の2次元配列として表現される．</li>
+<li>mとnはともに1以上100以下である．</li>
+<li>配列の各要素は，対応するマスに地雷がある場合に「1」，地雷が無い場合に「0」となる．</li>
+</ul>
+<p><b>出力仕様</b></p>
+<ul>
+<li>m × nの2次元配列をそのまま出力する．</li>
+<li>配列の各要素は盤面の各マスにそのまま対応する．</li>
+<li>配列の各要素は，対応するマスの周囲 (上下左右と斜めの最大8か所) にある地雷の総数を表す整数であるが，対応するマスに地雷がある場合は「0」とする．</li>
+</ul>
+<p><b>例</b></p>
+<pre class="code"><code>irb&gt; sweep [[0, 0, 0], [0, 1, 0], [0, 0, 0]]
+=&gt; [[1, 1, 1], [1, 0, 1], [1, 1, 1]]
+irb&gt; sweep [[1, 0, 0, 1], [0, 1, 0, 1], [0, 0, 1, 1]]
+=&gt; [[0, 2, 3, 0], [2, 0, 5, 0], [1, 2, 0, 0]]
+irb&gt; sweep [[1, 1, 1], [1, 0, 1], [1, 1, 1]]
+=&gt; [[0, 0, 0], [0, 8, 0], [0, 0, 0]]
+irb&gt; sweep [[1, 0, 1, 1]]
+=&gt; [[0, 2, 0, 0]]
+irb&gt; sweep [[1, 0, 1, 0]]
+=&gt; [[0, 2, 0, 1]]
+irb&gt; sweep [[1], [0], [1], [0]]
+=&gt; [[0], [2], [0], [1]]
+irb&gt; sweep [[0]]
+=&gt; [[0]]</code></pre>
+<p><b>提出法</b></p>
+<p>CEDにて，プログラムを作成したディレクトリで以下を実行せよ．</p>
+<pre class="code"><code>% /ced-home/staff/enshu1p/checker_e2.rb ファイル名</code></pre>
+<p>「Submission successfully completed.」と表示されれば，提出が完了したことになる．</p>
+
+</div>
+<h4>コード例</h4>
+<pre class="code"><code>def sweep(board)  # 各マスに表示する数の表を返す
+  m = board.length  # 行の数
+  n = board[0].length  # 列の数
+  ans = Array.new(m)  # 答えの表（行の入れ物）
+  i = 0  # 行の番号
+  while i &lt; m  # すべての行について
+    ans[i] = Array.new(n, 0)  # 行ごとに別の配列を作る
+    j = 0  # 列の番号
+    while j &lt; n  # すべての列について
+      if board[i][j] == 0  # 地雷の無いマスだけ数える
+        c = 0  # 周りの地雷の数
+        di = -1  # 縦のずれ
+        while di &lt;= 1  # -1, 0, 1
+          dj = -1  # 横のずれ
+          while dj &lt;= 1  # -1, 0, 1
+            y = i + di  # 調べるマスの行
+            x = j + dj  # 調べるマスの列
+            if 0 &lt;= y &amp;&amp; y &lt; m &amp;&amp; 0 &lt;= x &amp;&amp; x &lt; n  # 盤面の中なら
+              c = c + board[y][x]  # 地雷なら 1 増える
+            end  # if の終わり
+            dj = dj + 1  # 次の横のずれへ
+          end  # dj の繰り返しの終わり
+          di = di + 1  # 次の縦のずれへ
+        end  # di の繰り返しの終わり
+        ans[i][j] = c  # 数を書き込む
+      end  # 地雷のマスは 0 のまま
+      j = j + 1  # 次の列へ
+    end  # 列の繰り返しの終わり
+    i = i + 1  # 次の行へ
+  end  # 行の繰り返しの終わり
+  ans  # 表を返す
+end  # メソッドの終わり</code></pre>
+
+<h4>解説</h4>
+<p>答えの表 ans は、2節のやり方で行ごとに Array.new(n, 0) を作るので、最初は全部 0 です。地雷のあるマス（board[i][j] が 1）は何もしないので 0 のまま残り、問題文の「地雷がある場合は0」になります。</p>
+<p>地雷の無いマスでは、縦のずれ di と横のずれ dj をそれぞれ −1, 0, 1 と動かして、周りの (i + di, j + dj) を見ます。地雷は 1、無ければ 0 なので、c に board[y][x] を足していけば地雷の数になります。di = 0, dj = 0 のときは自分自身を見ますが、ここに来るのは自分が 0 のマスだけなので、足しても数は変わりません。</p>
+<p>盤面の端のマスでは、周りの一部が盤面の外になります。0 &lt;= y &amp;&amp; y &lt; m &amp;&amp; 0 &lt;= x &amp;&amp; x &lt; n で中にあるときだけ足します。</p>
+
+<h4>実行例</h4>
+<pre class="code"><code>irb&gt; load "e2.rb"
+irb&gt; sweep [[0, 0, 0], [0, 1, 0], [0, 0, 0]]
+=&gt; [[1, 1, 1], [1, 0, 1], [1, 1, 1]]
+irb&gt; sweep [[1, 0, 0, 1], [0, 1, 0, 1], [0, 0, 1, 1]]
+=&gt; [[0, 2, 3, 0], [2, 0, 5, 0], [1, 2, 0, 0]]
+irb&gt; sweep [[1, 1, 1], [1, 0, 1], [1, 1, 1]]
+=&gt; [[0, 0, 0], [0, 8, 0], [0, 0, 0]]
+irb&gt; sweep [[1, 0, 1, 1]]
+=&gt; [[0, 2, 0, 0]]
+irb&gt; sweep [[1, 0, 1, 0]]
+=&gt; [[0, 2, 0, 1]]
+irb&gt; sweep [[1], [0], [1], [0]]
+=&gt; [[0], [2], [0], [1]]
+irb&gt; sweep [[0]]
+=&gt; [[0]]</code></pre>
+<p>問題文の例と1文字まで同じです。</p>
+
+<h4>考察</h4>
+<p>範囲の確かめを抜くと、Ruby では困ったことが2つ起きます。左や上にはみ出すと y や x が −1 になり、board[-1] は「最後の行」を指すので、反対側の端の地雷を数えてしまいます。右や下にはみ出すと board[m] は nil になり、nil[x] でエラーになります。−1 がエラーにならずに別のマスを読むので、間違いに気づきにくい点に注意します。</p>
+<p>1行だけの盤面（例の [[1, 0, 1, 0]]）や1列だけの盤面（[[1], [0], [1], [0]]）も、同じ範囲の確かめで正しく数えられます。真ん中のマスの最大値は、周りが全部地雷の 8 です（例の [[1, 1, 1], [1, 0, 1], [1, 1, 1]]）。</p>
+
+<h3>E3　ラプラシアンフィルタ　laplacian(img1)</h3>
+<div class="box ex"><div class="lbl">問題文（課題E3）</div>
+<p><b>問題</b></p>
+<p>画像の輪郭を抽出するための古典的な手法として，ラプラシアンフィルタというものがある．それは以下のようなものである．</p>
+<p>例えば，ラプラシアンフィルタを適用する前の原画像が左のものであるとき， ラプラシアンフィルタを適用した後の画像は右になる．</p>
+<p class="imgnote">［画像：問題ページの車の画像。右はラプラシアンフィルタ適用後（黒地に輪郭が白く出る）。左の原画像は問題ページでも表示されていない］</p>
+<p>説明を簡単にするため，画像は255階調のグレースケールで表されているとする．つまり，画像は2次元配列で， その各要素は0以上255以下の整数であるとする．</p>
+<p>画像を表すm × nの2次元配列 img1 に対して，次のように新しい m × nの2次元配列 img2 を作成する．
+まず，i = 0またはm-1， であるか，j = 0またはn-1 であるとき，</p>
+<p>img2[i][j] = 0</p>
+<p>とする． 一方で，その条件をi と j が満たさないとき，</p>
+<p>img2[i][j] = min{ | img1[i-1][j] + img1[i+1][j] + img1[i][j-1] + img1[i][j+1] - 4 img1[i][j] |, 255}</p>
+<p>とする． つまり，img2[i][j] は img1[i-1][j] + img1[i+1][j] + img1[i][j-1] + img1[i][j+1] - 4 img1[i][j] の絶対値と255の小さい方である．</p>
+<p>img1 にラプラシアンフィルタを適用した後で得られる画像が img2 である．</p>
+<p>画像を表す2次元配列 img1 から，それにラプラシアンフィルタを適用した後で得られる画像を得るためのメソッド laplacian(img1) を作成せよ．</p>
+<p><b>入力仕様</b></p>
+<ul>
+<li>img1 は m × n の2次元配列であり，その要素は0以上255以下の整数である．</li>
+<li>mとnはともに1以上100以下である．</li>
+<li>img1 は2次元配列として与えられる．</li>
+</ul>
+<p><b>出力仕様</b></p>
+<ul>
+<li>img1 にラプラシアンフィルタを適用した後で得られる画像を表す2次元配列をそのまま出力する．</li>
+</ul>
+<p><b>例</b></p>
+<pre class="code"><code>irb&gt; laplacian [[1, 1, 1], [1, 0, 1], [1, 1, 1]]
+=&gt; [[0, 0, 0], [0, 4, 0], [0, 0, 0]]
+irb&gt; laplacian [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]]
+=&gt; [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
+irb&gt; laplacian [[1], [2], [3]]
+=&gt; [[0], [0], [0]]
+irb&gt; laplacian [[255, 255, 255], [254, 0, 253], [255, 255, 255]]
+=&gt; [[0, 0, 0], [0, 255, 0], [0, 0, 0]]
+irb&gt; laplacian [[0, 0, 0], [0, 255, 0], [0, 0, 0]]
+=&gt; [[0, 0, 0], [0, 255, 0], [0, 0, 0]]
+irb&gt; laplacian [[255, 255, 255, 255, 255, 255], [255, 0, 0, 0, 0, 255], [255, 0, 0, 0, 0, 255], [255, 0, 0, 0, 0, 255], [255, 255, 255, 255, 255, 255]]
+=&gt;  [[0, 0, 0, 0, 0, 0], [0, 255, 255, 255, 255, 0], [0, 255, 0, 0, 255, 0], [0, 255, 255, 255, 255, 0], [0, 0, 0, 0, 0, 0]]
+irb&gt; laplacian [[0, 0, 0, 0, 0, 0], [0, 255, 255, 255, 255, 0], [0, 255, 255, 255, 255, 0], [0, 255, 255, 255, 255, 0], [0, 0, 0, 0, 0, 0]]
+=&gt;  [[0, 0, 0, 0, 0, 0], [0, 255, 255, 255, 255, 0], [0, 255, 0, 0, 255, 0], [0, 255, 255, 255, 255, 0], [0, 0, 0, 0, 0, 0]]</code></pre>
+<p><b>提出法</b></p>
+<p>CEDにて，プログラムを作成したディレクトリで以下を実行せよ．</p>
+<pre class="code"><code>% /ced-home/staff/enshu1p/checker_e3.rb ファイル名</code></pre>
+<p>「Submission successfully completed.」と表示されれば，提出が完了したことになる．</p>
+
+</div>
+<h4>コード例</h4>
+<pre class="code"><code>def laplacian(img1)  # ラプラシアンフィルタを適用した画像を返す
+  m = img1.length  # 行の数
+  n = img1[0].length  # 列の数
+  img2 = Array.new(m)  # 新しい画像（行の入れ物）
+  i = 0  # 行の番号
+  while i &lt; m  # すべての行について
+    img2[i] = Array.new(n, 0)  # 行ごとに別の配列を作る（最初は全部 0）
+    j = 0  # 列の番号
+    while j &lt; n  # すべての列について
+      if 0 &lt; i &amp;&amp; i &lt; m - 1 &amp;&amp; 0 &lt; j &amp;&amp; j &lt; n - 1  # 端でないマスだけ計算する
+        v = img1[i-1][j] + img1[i+1][j] + img1[i][j-1] + img1[i][j+1] - 4 * img1[i][j]  # 上下左右の和 − 4×中央
+        if v &lt; 0  # 負なら
+          v = -v  # 絶対値にする
+        end  # if の終わり
+        if v &gt; 255  # 255 を超えたら
+          v = 255  # 255 にそろえる
+        end  # if の終わり
+        img2[i][j] = v  # 書き込む
+      end  # 端は 0 のまま
+      j = j + 1  # 次の列へ
+    end  # 列の繰り返しの終わり
+    i = i + 1  # 次の行へ
+  end  # 行の繰り返しの終わり
+  img2  # 新しい画像を返す
+end  # メソッドの終わり</code></pre>
+
+<h4>解説</h4>
+<p>問題文の式を、内側のマス（端でないマス）について数式で書くと次のとおりです。</p>
+<div class="eq"><mjx-container class="MathJax" jax="SVG" display="true"><svg style="vertical-align: -0.791ex;" xmlns="http://www.w3.org/2000/svg" width="98.404ex" height="2.713ex" role="img" focusable="false" viewBox="0 -849.5 43494.8 1199" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="TeXAtom" data-mjx-texclass="ORD"><g data-mml-node="mi"><use data-c="69" xlink:href="#MJX-TEX-N-69"></use><use data-c="6D" xlink:href="#MJX-TEX-N-6D" transform="translate(278,0)"></use><use data-c="67" xlink:href="#MJX-TEX-N-67" transform="translate(1111,0)"></use></g><g data-mml-node="mn" transform="translate(1611,0)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g><g data-mml-node="mo" transform="translate(2111,0)"><use data-c="5B" xlink:href="#MJX-TEX-N-5B"></use></g><g data-mml-node="mi" transform="translate(2389,0)"><use data-c="1D456" xlink:href="#MJX-TEX-I-1D456"></use></g><g data-mml-node="mo" transform="translate(2734,0)"><use data-c="5D" xlink:href="#MJX-TEX-N-5D"></use></g><g data-mml-node="mo" transform="translate(3012,0)"><use data-c="5B" xlink:href="#MJX-TEX-N-5B"></use></g><g data-mml-node="mi" transform="translate(3290,0)"><use data-c="1D457" xlink:href="#MJX-TEX-I-1D457"></use></g><g data-mml-node="mo" transform="translate(3702,0)"><use data-c="5D" xlink:href="#MJX-TEX-N-5D"></use></g><g data-mml-node="mo" transform="translate(4257.8,0)"><use data-c="3D" xlink:href="#MJX-TEX-N-3D"></use></g><g data-mml-node="mo" transform="translate(5313.6,0)"><use data-c="6D" xlink:href="#MJX-TEX-N-6D"></use><use data-c="69" xlink:href="#MJX-TEX-N-69" transform="translate(833,0)"></use><use data-c="6E" xlink:href="#MJX-TEX-N-6E" transform="translate(1111,0)"></use></g><g data-mml-node="TeXAtom" data-mjx-texclass="OPEN" transform="translate(6980.6,0)"><g data-mml-node="mo" transform="translate(0 -0.5)"><use data-c="28" xlink:href="#MJX-TEX-SO-28"></use></g></g><g data-mml-node="mstyle" transform="translate(7438.6,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="mo" transform="translate(7605.6,0) translate(0 -0.5)"><use data-c="7C" xlink:href="#MJX-TEX-N-7C"></use></g><g data-mml-node="mstyle" transform="translate(7883.6,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="TeXAtom" data-mjx-texclass="ORD" transform="translate(8050.6,0)"><g data-mml-node="mi"><use data-c="69" xlink:href="#MJX-TEX-N-69"></use><use data-c="6D" xlink:href="#MJX-TEX-N-6D" transform="translate(278,0)"></use><use data-c="67" xlink:href="#MJX-TEX-N-67" transform="translate(1111,0)"></use></g><g data-mml-node="mn" transform="translate(1611,0)"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use></g></g><g data-mml-node="mo" transform="translate(10161.6,0)"><use data-c="5B" xlink:href="#MJX-TEX-N-5B"></use></g><g data-mml-node="mi" transform="translate(10439.6,0)"><use data-c="1D456" xlink:href="#MJX-TEX-I-1D456"></use></g><g data-mml-node="mo" transform="translate(11006.8,0)"><use data-c="2212" xlink:href="#MJX-TEX-N-2212"></use></g><g data-mml-node="mn" transform="translate(12007,0)"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use></g><g data-mml-node="mo" transform="translate(12507,0)"><use data-c="5D" xlink:href="#MJX-TEX-N-5D"></use></g><g data-mml-node="mo" transform="translate(12785,0)"><use data-c="5B" xlink:href="#MJX-TEX-N-5B"></use></g><g data-mml-node="mi" transform="translate(13063,0)"><use data-c="1D457" xlink:href="#MJX-TEX-I-1D457"></use></g><g data-mml-node="mo" transform="translate(13475,0)"><use data-c="5D" xlink:href="#MJX-TEX-N-5D"></use></g><g data-mml-node="mo" transform="translate(13975.2,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="TeXAtom" data-mjx-texclass="ORD" transform="translate(14975.4,0)"><g data-mml-node="mi"><use data-c="69" xlink:href="#MJX-TEX-N-69"></use><use data-c="6D" xlink:href="#MJX-TEX-N-6D" transform="translate(278,0)"></use><use data-c="67" xlink:href="#MJX-TEX-N-67" transform="translate(1111,0)"></use></g><g data-mml-node="mn" transform="translate(1611,0)"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use></g></g><g data-mml-node="mo" transform="translate(17086.4,0)"><use data-c="5B" xlink:href="#MJX-TEX-N-5B"></use></g><g data-mml-node="mi" transform="translate(17364.4,0)"><use data-c="1D456" xlink:href="#MJX-TEX-I-1D456"></use></g><g data-mml-node="mo" transform="translate(17931.7,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="mn" transform="translate(18931.9,0)"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use></g><g data-mml-node="mo" transform="translate(19431.9,0)"><use data-c="5D" xlink:href="#MJX-TEX-N-5D"></use></g><g data-mml-node="mo" transform="translate(19709.9,0)"><use data-c="5B" xlink:href="#MJX-TEX-N-5B"></use></g><g data-mml-node="mi" transform="translate(19987.9,0)"><use data-c="1D457" xlink:href="#MJX-TEX-I-1D457"></use></g><g data-mml-node="mo" transform="translate(20399.9,0)"><use data-c="5D" xlink:href="#MJX-TEX-N-5D"></use></g><g data-mml-node="mo" transform="translate(20900.1,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="TeXAtom" data-mjx-texclass="ORD" transform="translate(21900.3,0)"><g data-mml-node="mi"><use data-c="69" xlink:href="#MJX-TEX-N-69"></use><use data-c="6D" xlink:href="#MJX-TEX-N-6D" transform="translate(278,0)"></use><use data-c="67" xlink:href="#MJX-TEX-N-67" transform="translate(1111,0)"></use></g><g data-mml-node="mn" transform="translate(1611,0)"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use></g></g><g data-mml-node="mo" transform="translate(24011.3,0)"><use data-c="5B" xlink:href="#MJX-TEX-N-5B"></use></g><g data-mml-node="mi" transform="translate(24289.3,0)"><use data-c="1D456" xlink:href="#MJX-TEX-I-1D456"></use></g><g data-mml-node="mo" transform="translate(24634.3,0)"><use data-c="5D" xlink:href="#MJX-TEX-N-5D"></use></g><g data-mml-node="mo" transform="translate(24912.3,0)"><use data-c="5B" xlink:href="#MJX-TEX-N-5B"></use></g><g data-mml-node="mi" transform="translate(25190.3,0)"><use data-c="1D457" xlink:href="#MJX-TEX-I-1D457"></use></g><g data-mml-node="mo" transform="translate(25824.6,0)"><use data-c="2212" xlink:href="#MJX-TEX-N-2212"></use></g><g data-mml-node="mn" transform="translate(26824.8,0)"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use></g><g data-mml-node="mo" transform="translate(27324.8,0)"><use data-c="5D" xlink:href="#MJX-TEX-N-5D"></use></g><g data-mml-node="mo" transform="translate(27825,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="TeXAtom" data-mjx-texclass="ORD" transform="translate(28825.2,0)"><g data-mml-node="mi"><use data-c="69" xlink:href="#MJX-TEX-N-69"></use><use data-c="6D" xlink:href="#MJX-TEX-N-6D" transform="translate(278,0)"></use><use data-c="67" xlink:href="#MJX-TEX-N-67" transform="translate(1111,0)"></use></g><g data-mml-node="mn" transform="translate(1611,0)"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use></g></g><g data-mml-node="mo" transform="translate(30936.2,0)"><use data-c="5B" xlink:href="#MJX-TEX-N-5B"></use></g><g data-mml-node="mi" transform="translate(31214.2,0)"><use data-c="1D456" xlink:href="#MJX-TEX-I-1D456"></use></g><g data-mml-node="mo" transform="translate(31559.2,0)"><use data-c="5D" xlink:href="#MJX-TEX-N-5D"></use></g><g data-mml-node="mo" transform="translate(31837.2,0)"><use data-c="5B" xlink:href="#MJX-TEX-N-5B"></use></g><g data-mml-node="mi" transform="translate(32115.2,0)"><use data-c="1D457" xlink:href="#MJX-TEX-I-1D457"></use></g><g data-mml-node="mo" transform="translate(32749.4,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="mn" transform="translate(33749.7,0)"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use></g><g data-mml-node="mo" transform="translate(34249.7,0)"><use data-c="5D" xlink:href="#MJX-TEX-N-5D"></use></g><g data-mml-node="mo" transform="translate(34749.9,0)"><use data-c="2212" xlink:href="#MJX-TEX-N-2212"></use></g><g data-mml-node="mn" transform="translate(35750.1,0)"><use data-c="34" xlink:href="#MJX-TEX-N-34"></use></g><g data-mml-node="mstyle" transform="translate(36250.1,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="TeXAtom" data-mjx-texclass="ORD" transform="translate(36417.1,0)"><g data-mml-node="mi"><use data-c="69" xlink:href="#MJX-TEX-N-69"></use><use data-c="6D" xlink:href="#MJX-TEX-N-6D" transform="translate(278,0)"></use><use data-c="67" xlink:href="#MJX-TEX-N-67" transform="translate(1111,0)"></use></g><g data-mml-node="mn" transform="translate(1611,0)"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use></g></g><g data-mml-node="mo" transform="translate(38528.1,0)"><use data-c="5B" xlink:href="#MJX-TEX-N-5B"></use></g><g data-mml-node="mi" transform="translate(38806.1,0)"><use data-c="1D456" xlink:href="#MJX-TEX-I-1D456"></use></g><g data-mml-node="mo" transform="translate(39151.1,0)"><use data-c="5D" xlink:href="#MJX-TEX-N-5D"></use></g><g data-mml-node="mo" transform="translate(39429.1,0)"><use data-c="5B" xlink:href="#MJX-TEX-N-5B"></use></g><g data-mml-node="mi" transform="translate(39707.1,0)"><use data-c="1D457" xlink:href="#MJX-TEX-I-1D457"></use></g><g data-mml-node="mo" transform="translate(40119.1,0)"><use data-c="5D" xlink:href="#MJX-TEX-N-5D"></use></g><g data-mml-node="mstyle" transform="translate(40397.1,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="mo" transform="translate(40564.1,0) translate(0 -0.5)"><use data-c="7C" xlink:href="#MJX-TEX-N-7C"></use></g><g data-mml-node="mo" transform="translate(40842.1,0)"><use data-c="2C" xlink:href="#MJX-TEX-N-2C"></use></g><g data-mml-node="mtext" transform="translate(41286.8,0)"><use data-c="A0" xlink:href="#MJX-TEX-N-A0"></use></g><g data-mml-node="mn" transform="translate(41536.8,0)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use><use data-c="35" xlink:href="#MJX-TEX-N-35" transform="translate(500,0)"></use><use data-c="35" xlink:href="#MJX-TEX-N-35" transform="translate(1000,0)"></use></g><g data-mml-node="TeXAtom" data-mjx-texclass="CLOSE" transform="translate(43036.8,0)"><g data-mml-node="mo" transform="translate(0 -0.5)"><use data-c="29" xlink:href="#MJX-TEX-SO-29"></use></g></g></g></g></svg></mjx-container></div>
+<p>新しい画像 img2 を行ごとに Array.new(n, 0) で作るので、最初は全部 0 です。端のマス（i が 0 か m − 1、または j が 0 か n − 1）は何もしないので 0 のまま残ります。端でない条件は 0 &lt; i &amp;&amp; i &lt; m - 1 &amp;&amp; 0 &lt; j &amp;&amp; j &lt; n - 1 で、これが成り立つマスだけ式を計算します。</p>
+<p>v に上下左右の和から中央の4倍を引いた値を入れ、負なら −v にして絶対値にし、255 を超えたら 255 にします。この2つの if が式の <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.564ex;" xmlns="http://www.w3.org/2000/svg" width="1.824ex" height="2.26ex" role="img" focusable="false" viewBox="0 -749.5 806 999" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mo" transform="translate(0 -0.5)"><use data-c="7C" xlink:href="#MJX-TEX-N-7C"></use></g><g data-mml-node="mtext" transform="translate(278,0)"><use data-c="A0" xlink:href="#MJX-TEX-N-A0"></use></g><g data-mml-node="mo" transform="translate(528,0) translate(0 -0.5)"><use data-c="7C" xlink:href="#MJX-TEX-N-7C"></use></g></g></g></svg></mjx-container> と <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: 0;" xmlns="http://www.w3.org/2000/svg" width="3.771ex" height="1.514ex" role="img" focusable="false" viewBox="0 -669 1667 669" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mo"><use data-c="6D" xlink:href="#MJX-TEX-N-6D"></use><use data-c="69" xlink:href="#MJX-TEX-N-69" transform="translate(833,0)"></use><use data-c="6E" xlink:href="#MJX-TEX-N-6E" transform="translate(1111,0)"></use></g></g></g></svg></mjx-container> にあたります。</p>
+<p>元の img1 は書き換えず、結果は新しい img2 に書きます。img1 を書き換えながら進めると、次のマスの計算で書き換えた後の値を使ってしまうからです。</p>
+
+<h4>実行例</h4>
+<pre class="code"><code>irb&gt; load "e3.rb"
+irb&gt; laplacian [[1, 1, 1], [1, 0, 1], [1, 1, 1]]
+=&gt; [[0, 0, 0], [0, 4, 0], [0, 0, 0]]
+irb&gt; laplacian [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]]
+=&gt; [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
+irb&gt; laplacian [[1], [2], [3]]
+=&gt; [[0], [0], [0]]
+irb&gt; laplacian [[255, 255, 255], [254, 0, 253], [255, 255, 255]]
+=&gt; [[0, 0, 0], [0, 255, 0], [0, 0, 0]]
+irb&gt; laplacian [[0, 0, 0], [0, 255, 0], [0, 0, 0]]
+=&gt; [[0, 0, 0], [0, 255, 0], [0, 0, 0]]</code></pre>
+<p>問題文の例と1文字まで同じです（問題文の最後の2つの例も、このコードで同じ結果になることを確かめました）。</p>
+
+<h4>考察</h4>
+<p>例の [[1, 2, 3, 4], [5, 6, 7, 8], …] が全部 0 になるのは、値が一定の割合で増えているからです。内側のどのマスでも、上下の和は中央の2倍、左右の和も中央の2倍になるので、4倍を引くと 0 です。明るさが一様に変わるだけの所は 0（黒）になり、急に変わる所（輪郭）だけが残ります。これが「輪郭を抽出する」の意味です。</p>
+<p>255 で抑えないとどうなるかを、min を外して試しました。例の [[255, 255, 255], [254, 0, 253], [255, 255, 255]] では中央が 255 + 255 + 254 + 253 − 0 = 1017 になり、[[0, 0, 0], [0, 1017, 0], [0, 0, 0]] が返りました。画素は 0〜255 なので、そろえる必要があります。</p>
+<p>m か n が 1 や 2 のときは、内側のマスが1つもありません。例の [[1], [2], [3]] のように全部 0 になります。0 &lt; i &amp;&amp; i &lt; m - 1 は m が 2 以下なら成り立たないので、範囲外を読むことも起きません。</p>
+
+<h3>E4　その場で転置　trans!(mat)</h3>
+<div class="box ex"><div class="lbl">問題文（課題E4）</div>
+<p><b>問題</b></p>
+<p>整数を要素とする n × n の正方行列 mat が2次元配列として与えられたとき， mat を<b>その場で</b>転置するメソッド trans!(mat) を作成せよ．</p>
+<p>「その場で転置する」とは，新しい2次元配列を作るのではなく，引数として与えられた mat の要素を書き換えて， mat そのものを転置行列にすることである．つまり，trans!(mat) の実行後，すべての i, j について， mat[i][j] の値は実行前の mat[j][i] の値になっていなくてはならない． trans!(mat) は，書き換えた mat そのものを返り値として返す．</p>
+<p>Ruby では，メソッド名の末尾の ! は「引数や自分自身を書き換えるメソッド」であることを示す慣習である （例えば，sort は並べ替えた新しい配列を返すが，sort! は配列そのものを並べ替える）．</p>
+<p><b>入力仕様</b></p>
+<ul>
+<li>mat は n × n の2次元配列であり，その要素は-1000以上1000以下の整数である．</li>
+<li>n は1以上100以下である．</li>
+</ul>
+<p><b>出力仕様</b></p>
+<ul>
+<li>引数の mat そのものを書き換えて転置行列とし，その mat を返り値として返す．</li>
+<li>新しい2次元配列を返したり，mat の各行を別の配列に置き換えたりしてはならない．</li>
+</ul>
+<p><b>使用できないメソッド</b></p>
+<p>この課題では，転置を一度に行う transpose， zip などは使用できない． チェッカは，提出されたプログラムで次のメソッド等が呼び出されていないかを実行前に検査し，呼び出されていれば提出を受け付けない （変数名やコメントの中は検査しない）．</p>
+<pre class="code"><code>transpose, zip, eval, instance_eval, class_eval, module_eval, instance_exec, class_exec, binding, RubyVM, send, __send__, public_send, method, public_method, instance_method, define_method, to_proc, `, system, exec, spawn, popen, require, require_relative, load, ObjectSpace</code></pre>
+<p><b>採点について</b></p>
+<p>チェッカは，trans!(mat) の返り値が引数として渡した配列そのものであるか，mat の各行が元の配列のままであるか（別の配列に置き換えられていないか）， そして mat が転置行列になっているかを確かめる．</p>
+<p><b>例</b></p>
+<pre class="code"><code>irb&gt; a = [[1, 2], [3, 4]]
+=&gt; [[1, 2], [3, 4]]
+irb&gt; trans! a
+=&gt; [[1, 3], [2, 4]]
+irb&gt; a
+=&gt; [[1, 3], [2, 4]]
+irb&gt; b = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+=&gt; [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+irb&gt; trans! b
+=&gt; [[1, 4, 7], [2, 5, 8], [3, 6, 9]]
+irb&gt; trans! b
+=&gt; [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+irb&gt; trans! [[7]]
+=&gt; [[7]]</code></pre>
+<p>例のように，同じ配列 b に trans! を2回適用すると元に戻る．</p>
+<p><b>ヒント</b></p>
+<p>mat[i][j] と mat[j][i] を交換すればよいが，すべての (i, j) の組について交換すると何が起こるか考えてみよ．</p>
+<p><b>提出法</b></p>
+<p>CEDにて，プログラムを作成したディレクトリで以下を実行せよ．</p>
+<pre class="code"><code>% /ced-home/staff/enshu1p/checker_e4.rb ファイル名</code></pre>
+<p>「Submission successfully completed.」と表示されれば，提出が完了したことになる．</p>
+
+</div>
+<h4>コード例</h4>
+<pre class="code"><code>def trans!(mat)  # mat をその場で転置する
+  n = mat.length  # 行（＝列）の数
+  i = 0  # 行の番号
+  while i &lt; n  # すべての行について
+    j = i + 1  # 対角線より右だけを見る
+    while j &lt; n  # 行の終わりまで
+      t = mat[i][j]  # 一時変数に退避する
+      mat[i][j] = mat[j][i]  # 左下の値を右上へ
+      mat[j][i] = t  # 退避した値を左下へ
+      j = j + 1  # 次の列へ
+    end  # 列の繰り返しの終わり
+    i = i + 1  # 次の行へ
+  end  # 行の繰り返しの終わり
+  mat  # 書き換えた mat そのものを返す
+end  # メソッドの終わり</code></pre>
+
+<h4>解説</h4>
+<p>転置は、対角線（mat[i][i] の並び）をはさんで右上と左下を入れ替えることです。そこで、対角線より右上のマス（j &gt; i）だけを見て、mat[i][j] と mat[j][i] を入れ替えます。内側の繰り返しを j = i + 1 から始めているのはこのためです。対角線上のマスは入れ替えても同じなので、触りません。</p>
+<p>入れ替えは、一時変数 t に mat[i][j] を退避してから、mat[i][j] に mat[j][i] を入れ、最後に t を mat[j][i] に入れる3行です（課題D3 の swap と同じ形です）。</p>
+<p>要素を書き換えるだけで、新しい配列も新しい行も作っていません。最後の行の mat は引数として受け取った配列そのものなので、採点の「返り値が引数として渡した配列そのものであるか」「各行が元の配列のままであるか」の両方を満たします。</p>
+
+<h4>実行例</h4>
+<pre class="code"><code>irb&gt; load "e4.rb"
+irb&gt; a = [[1, 2], [3, 4]]
+=&gt; [[1, 2], [3, 4]]
+irb&gt; trans! a
+=&gt; [[1, 3], [2, 4]]
+irb&gt; a
+=&gt; [[1, 3], [2, 4]]
+irb&gt; b = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+=&gt; [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+irb&gt; trans! b
+=&gt; [[1, 4, 7], [2, 5, 8], [3, 6, 9]]
+irb&gt; trans! b
+=&gt; [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+irb&gt; trans! [[7]]
+=&gt; [[7]]
+irb&gt; r = a[0]
+=&gt; [1, 3]
+irb&gt; trans! a
+=&gt; [[1, 2], [3, 4]]
+irb&gt; a[0].equal?(r)
+=&gt; true</code></pre>
+<p>問題文の例と1文字まで同じです。最後の3行は、採点の2つ目の条件を確かめたものです。r = a[0] で行の配列を覚えておき、trans! のあとの a[0] が同じもの（equal? が true）であることを見ています。</p>
+
+<h4>考察</h4>
+<p>ヒントの「すべての (i, j) の組について交換すると何が起こるか」を、内側の繰り返しを j = 0 から始めて試しました。[[1, 2, 3], [4, 5, 6], [7, 8, 9]] を渡すと、[[1, 2, 3], [4, 5, 6], [7, 8, 9]] と元のままの配列が返りました。(i, j) = (0, 1) で 2 と 4 を入れ替えたあと、(1, 0) でもう一度入れ替えて元に戻すからです。どの組も2回ずつ入れ替わるので、結局何も変わりません。だから j &gt; i の半分だけを入れ替えます。</p>
+<p>新しい配列 ans を作って ans[i][j] = mat[j][i] と書けば転置自体はできますが、それは「その場で」ではありません。mat に ans を代入し直しても、それはメソッドの中の変数 mat が別の配列を指すようになるだけで、呼んだ側の a は変わりません。</p>
+
+<h3>E5　オセロ　initialize_othello・move_othello(p, i, j)</h3>
+<div class="box ex"><div class="lbl">問題文（課題E5）</div>
+<p><b>問題</b></p>
+<p>オセロの操作を模倣するプログラムを以下のように作成せよ．</p>
+<p>まず，オセロは8×8のマス目から成る盤面を用いる2人ゲームで，先手は黒，後手は白の丸い石を盤面に交互に置いていく．</p>
+<p>初期盤面は以下のとおりであり，予め黒石が2つ，白石が2つ置かれている．</p>
+<svg viewBox="0 0 316 316" width="100%" style="max-width:340px;display:block;margin:.6rem auto" role="img" aria-label="オセロの初期盤面。(3,3) と (4,4) に白石、(3,4) と (4,3) に黒石"><rect x="24" y="24" width="288" height="288" fill="#2e7d4f"></rect><line x1="24" y1="24" x2="24" y2="312" stroke="#123d26" stroke-width="1.5"></line><line x1="24" y1="24" x2="312" y2="24" stroke="#123d26" stroke-width="1.5"></line><line x1="60" y1="24" x2="60" y2="312" stroke="#123d26" stroke-width="1.5"></line><line x1="24" y1="60" x2="312" y2="60" stroke="#123d26" stroke-width="1.5"></line><line x1="96" y1="24" x2="96" y2="312" stroke="#123d26" stroke-width="1.5"></line><line x1="24" y1="96" x2="312" y2="96" stroke="#123d26" stroke-width="1.5"></line><line x1="132" y1="24" x2="132" y2="312" stroke="#123d26" stroke-width="1.5"></line><line x1="24" y1="132" x2="312" y2="132" stroke="#123d26" stroke-width="1.5"></line><line x1="168" y1="24" x2="168" y2="312" stroke="#123d26" stroke-width="1.5"></line><line x1="24" y1="168" x2="312" y2="168" stroke="#123d26" stroke-width="1.5"></line><line x1="204" y1="24" x2="204" y2="312" stroke="#123d26" stroke-width="1.5"></line><line x1="24" y1="204" x2="312" y2="204" stroke="#123d26" stroke-width="1.5"></line><line x1="240" y1="24" x2="240" y2="312" stroke="#123d26" stroke-width="1.5"></line><line x1="24" y1="240" x2="312" y2="240" stroke="#123d26" stroke-width="1.5"></line><line x1="276" y1="24" x2="276" y2="312" stroke="#123d26" stroke-width="1.5"></line><line x1="24" y1="276" x2="312" y2="276" stroke="#123d26" stroke-width="1.5"></line><line x1="312" y1="24" x2="312" y2="312" stroke="#123d26" stroke-width="1.5"></line><line x1="24" y1="312" x2="312" y2="312" stroke="#123d26" stroke-width="1.5"></line><text x="42.0" y="17" text-anchor="middle" font-size="14" fill="currentColor">0</text><text x="15" y="47.0" text-anchor="middle" font-size="14" fill="currentColor">0</text><text x="78.0" y="17" text-anchor="middle" font-size="14" fill="currentColor">1</text><text x="15" y="83.0" text-anchor="middle" font-size="14" fill="currentColor">1</text><text x="114.0" y="17" text-anchor="middle" font-size="14" fill="currentColor">2</text><text x="15" y="119.0" text-anchor="middle" font-size="14" fill="currentColor">2</text><text x="150.0" y="17" text-anchor="middle" font-size="14" fill="currentColor">3</text><text x="15" y="155.0" text-anchor="middle" font-size="14" fill="currentColor">3</text><text x="186.0" y="17" text-anchor="middle" font-size="14" fill="currentColor">4</text><text x="15" y="191.0" text-anchor="middle" font-size="14" fill="currentColor">4</text><text x="222.0" y="17" text-anchor="middle" font-size="14" fill="currentColor">5</text><text x="15" y="227.0" text-anchor="middle" font-size="14" fill="currentColor">5</text><text x="258.0" y="17" text-anchor="middle" font-size="14" fill="currentColor">6</text><text x="15" y="263.0" text-anchor="middle" font-size="14" fill="currentColor">6</text><text x="294.0" y="17" text-anchor="middle" font-size="14" fill="currentColor">7</text><text x="15" y="299.0" text-anchor="middle" font-size="14" fill="currentColor">7</text><circle cx="150.0" cy="150.0" r="14.4" fill="#fff" stroke="#111" stroke-width="1.2"></circle><circle cx="186.0" cy="186.0" r="14.4" fill="#fff" stroke="#111" stroke-width="1.2"></circle><circle cx="186.0" cy="150.0" r="14.4" fill="#111" stroke="#111" stroke-width="1.2"></circle><circle cx="150.0" cy="186.0" r="14.4" fill="#111" stroke="#111" stroke-width="1.2"></circle></svg><p class="imgnote">初期盤面（行番号 i を左に、列番号 j を上に書いています）</p>
+<p>各プレイヤーは自分の番に，まだ石が置かれていないマスに自分の石を1つ置くが， その際，相手プレイヤーの石を自分の色の石で挟むように置かなければならない． 挟む方向は縦・横・斜めのいずれでもよく，その中の複数でもよい． そして，挟まれた石の色を自分の石の色に変える (変えなくてはならない)． これで自分の番が終わる． もし，その規則を満たすように石を置けない場合は，パスをする．</p>
+<p class="imgnote">［画像：問題ページの石を置く前と後の盤面（左の赤い枠のマスに置くと、縦・横・斜めの複数の方向で挟んだ石の色が変わる）］</p>
+<p>まず，盤面は要素数 8×8 の2次元配列で表現する．空白のマスは0，黒石は1，白石は2で表す． 盤面を表す配列は広域変数 $board とする．左上隅のマスが$board[0][0] であり，右上隅のマスが$board[0][7]，左下隅が$board[7][0]，右下隅が$board[7][7] である．</p>
+<p>そして，次のメソッドを用いて $board の内容を変更する．</p>
+<ul>
+<li>盤面を初期化する initialize_othello．これによって，初期盤面を作り，それを$boardとする．初期盤面には所定の位置に黒石が2つ，白石が2つ置かれていることに注意する．</li>
+<li>石を置く move_othello(p, i, j)． pはプレイヤーの番号で，先手は1，後手は2で表される．先手の石が黒石であり，後手の石が白石であることに注意する．i, j は配列の添え字を表し， 0以上7以下の整数である．move_othello(p, i, j) によって，$board[i][j] にプレイヤーpの石が置ける場合には， そこに置き，挟んだ石の色を変えた後の盤面を新たに $board とする．$board[i][j] にプレイヤーpの石が置けない場合や既に石が置かれている場合には，$board を変更せず，他に何もしない．</li>
+</ul>
+<p><b>入力仕様</b></p>
+<ul>
+<li>pは整数1か2である．</li>
+<li>iとj は0以上7以下の整数である．</li>
+<li>initialize_othelloの実行後にのみ，move_othello(p, i, j)は実行される．</li>
+</ul>
+<p><b>出力仕様</b></p>
+<ul>
+<li>initialize_othello, move_othello(p, i, j) を実行したとき，実行後の $board をそのまま出力する．</li>
+</ul>
+<p><b>例</b></p>
+<p>問題文の例は、pp の表示（8行）と irb の =&gt; の行（1行）がそれぞれの呼び出しのあとに出ます。ここでは =&gt; の行を省き、pp の表示だけを写します（=&gt; の行は pp の表示を1行にしたものと同じです）。</p>
+<pre class="code"><code>irb&gt; require 'pp'
+=&gt; true
+irb&gt; pp initialize_othello
+[[0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 2, 1, 0, 0, 0],
+ [0, 0, 0, 1, 2, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0]]
+irb&gt; pp move_othello 1, 3, 2
+[[0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 1, 1, 1, 0, 0, 0],
+ [0, 0, 0, 1, 2, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0]]
+irb&gt; pp move_othello 2, 2, 4
+[[0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 2, 0, 0, 0],
+ [0, 0, 1, 1, 2, 0, 0, 0],
+ [0, 0, 0, 1, 2, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0]]
+irb&gt; pp move_othello 1, 3, 5
+[[0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 2, 0, 0, 0],
+ [0, 0, 1, 1, 1, 1, 0, 0],
+ [0, 0, 0, 1, 2, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0]]
+irb&gt; pp move_othello 2, 4, 2
+[[0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 2, 0, 0, 0],
+ [0, 0, 1, 2, 1, 1, 0, 0],
+ [0, 0, 2, 2, 2, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0]]
+irb&gt; pp move_othello 1, 5, 4
+[[0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 2, 0, 0, 0],
+ [0, 0, 1, 2, 1, 1, 0, 0],
+ [0, 0, 2, 1, 1, 0, 0, 0],
+ [0, 0, 0, 0, 1, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0]]
+irb&gt; pp move_othello 2, 2, 3
+[[0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 2, 0, 0, 0],
+ [0, 0, 1, 2, 1, 1, 0, 0],
+ [0, 0, 2, 1, 1, 0, 0, 0],
+ [0, 0, 0, 0, 1, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0]]
+irb&gt; pp move_othello 2, 6, 6
+[[0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 2, 0, 0, 0],
+ [0, 0, 1, 2, 1, 1, 0, 0],
+ [0, 0, 2, 1, 1, 0, 0, 0],
+ [0, 0, 0, 0, 1, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0]]</code></pre>
+<p><b>提出法</b></p>
+<p>CEDにて，プログラムを作成したディレクトリで以下を実行せよ．</p>
+<pre class="code"><code>% /ced-home/staff/enshu1p/checker_e5.rb ファイル名</code></pre>
+<p>「Submission successfully completed.」と表示されれば，提出が完了したことになる．</p>
+
+</div>
+<h4>コード例</h4>
+<pre class="code"><code>$board = []  # 盤面を表す広域変数
+
+def initialize_othello  # 初期盤面を作る
+  $board = Array.new(8)  # 8 行の入れ物
+  i = 0  # 行の番号
+  while i &lt; 8  # 8 行それぞれ
+    $board[i] = Array.new(8, 0)  # 行ごとに別の配列（全部空き）
+    i = i + 1  # 次の行へ
+  end  # 繰り返しの終わり
+  $board[3][3] = 2  # 白
+  $board[3][4] = 1  # 黒
+  $board[4][3] = 1  # 黒
+  $board[4][4] = 2  # 白
+  $board  # 実行後の盤面を返す
+end  # メソッドの終わり
+
+def move_othello(p, i, j)  # プレイヤー p が (i, j) に石を置く
+  if $board[i][j] == 0  # 空いているマスのときだけ調べる
+    q = 3 - p  # 相手の番号（1 なら 2、2 なら 1）
+    placed = false  # 1 枚でも裏返したか
+    di = -1  # 縦の向き
+    while di &lt;= 1  # -1, 0, 1
+      dj = -1  # 横の向き
+      while dj &lt;= 1  # -1, 0, 1
+        if di != 0 || dj != 0  # (0, 0) は向きではないので除く
+          y = i + di  # 隣のマスの行
+          x = j + dj  # 隣のマスの列
+          k = 0  # 相手の石が続いた数
+          while 0 &lt;= y &amp;&amp; y &lt; 8 &amp;&amp; 0 &lt;= x &amp;&amp; x &lt; 8 &amp;&amp; $board[y][x] == q  # 相手の石が続く間
+            y = y + di  # さらに先へ
+            x = x + dj  # さらに先へ
+            k = k + 1  # 数える
+          end  # 繰り返しの終わり
+          if k &gt; 0 &amp;&amp; 0 &lt;= y &amp;&amp; y &lt; 8 &amp;&amp; 0 &lt;= x &amp;&amp; x &lt; 8 &amp;&amp; $board[y][x] == p  # 自分の石で挟めたら
+            t = 1  # 何枚目か
+            while t &lt;= k  # 挟んだ k 枚を
+              $board[i + di * t][j + dj * t] = p  # 自分の色に変える
+              t = t + 1  # 次の石へ
+            end  # 繰り返しの終わり
+            placed = true  # 裏返した印
+          end  # if の終わり
+        end  # if の終わり
+        dj = dj + 1  # 次の横の向きへ
+      end  # dj の繰り返しの終わり
+      di = di + 1  # 次の縦の向きへ
+    end  # di の繰り返しの終わり
+    if placed  # 1 枚でも裏返せたら
+      $board[i][j] = p  # そこに石を置く
+    end  # if の終わり
+  end  # 石があるマスなら何もしない
+  $board  # 実行後の盤面を返す
+end  # メソッドの終わり</code></pre>
+
+<h4>解説</h4>
+<p>initialize_othello（3〜15行目）は、2節のやり方で 0 が8個の行を8つ作り、真ん中の4マスに石を置きます。問題文の図のとおり (3, 3) と (4, 4) が白（2）、(3, 4) と (4, 3) が黒（1）です。</p>
+<p>move_othello は、まず置こうとするマスが空いているかを見ます。石があれば何もせずに最後の $board を返します。空いていれば、8つの向きそれぞれについて次のことをします。向きは縦のずれ di と横のずれ dj の組で、それぞれ −1, 0, 1 を動かし、(0, 0) だけを除きます。</p>
+<div class="stp"><div class="sh">ステップ1　隣から先へ、相手の石（q = 3 − p）が続く間だけ進み、その数を k に数えます。</div></div>
+<div class="stp"><div class="sh">ステップ2　止まった所が盤面の中で、しかも自分の石（p）であり、k が 1 以上なら、その向きでは k 枚を挟めています。置くマスから t = 1, 2, …, k 枚目の石を自分の色に変えます。t 枚目の位置は (i + di × t, j + dj × t) です。</div></div>
+<div class="stp"><div class="sh">ステップ3　8つの向きのどれかで1枚でも裏返せたら（placed が true）、最後に (i, j) に自分の石を置きます。どの向きでも挟めなければ、何も変えずに終わります。これが「置けない場合は $board を変更せず」にあたります。</div></div>
+<p>相手の番号は q = 3 − p で求めています。p が 1 なら 2、p が 2 なら 1 になります。最後の行の $board で、実行後の盤面を返します。</p>
+
+<h4>実行例</h4>
+<pre class="code"><code>irb&gt; load "e5.rb"
+irb&gt; pp initialize_othello
+[[0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 2, 1, 0, 0, 0],
+ [0, 0, 0, 1, 2, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0]]
+irb&gt; pp move_othello 1, 3, 2
+[[0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 1, 1, 1, 0, 0, 0],
+ [0, 0, 0, 1, 2, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0]]
+irb&gt; pp move_othello 2, 2, 4
+[[0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 2, 0, 0, 0],
+ [0, 0, 1, 1, 2, 0, 0, 0],
+ [0, 0, 0, 1, 2, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0]]
+irb&gt; pp move_othello 2, 6, 6
+[[0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 2, 0, 0, 0],
+ [0, 0, 1, 1, 2, 0, 0, 0],
+ [0, 0, 0, 1, 2, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0],
+ [0, 0, 0, 0, 0, 0, 0, 0]]</code></pre>
+<p>最初の3回の呼び出しです。問題文の例の8回すべてについて、盤面がすべて同じになることを確かめました。最後の move_othello 2, 6, 6 は、(6, 6) の周りに石がないので置けず、盤面は変わりません。例の move_othello 2, 2, 3 も、白がどの向きでも黒を挟めないので変わりません。</p>
+
+<h4>考察</h4>
+<p>一番間違えやすいのは、ステップ2の「止まった所が自分の石か」を確かめ忘れることです。この条件を抜いた move_ng を作り、初期盤面で黒が (2, 2) に置いてみました。右下の向きには白が (3, 3)、(4, 4) と続き、その先の (5, 5) は空きなので、本当は挟めていません（ほかの向きでも挟めないので、正しいコードでは盤面は変わりません）。move_ng では (3, 3) と (4, 4) が黒に変わり、(2, 2) に黒が置かれてしまいました。相手の石が続いたことだけでなく、その先に自分の石があることまで確かめて、初めて「挟んだ」ことになります。</p>
+<p>もう1つは、裏返すのを数え終わってからにする点です。相手の石を見つけるたびにすぐ色を変えていくと、その先に自分の石がなかったとき、元に戻せません。このコードでは、まず k を数えるだけにして、挟めたと分かってから k 枚を変えています。</p>
+<p>盤面の外に出たかの確かめ（0 &lt;= y &amp;&amp; y &lt; 8 &amp;&amp; 0 &lt;= x &amp;&amp; x &lt; 8）は、E2 と同じ理由で必要です。−1 は反対側の端を読んでしまい、8 は nil になってエラーになります。&amp;&amp; は左から順に調べて、偽になった所で止まるので、範囲の確かめを $board[y][x] より前に書いておけば、範囲外を読むことはありません。</p>
+
+<h2>確認してほしい点</h2>
+<ul>
+<li>課題Eのチェッカーが値を返す形で通るか（特に「そのまま出力する」と書かれた E2・E3・E5）。</li>
+<li>課題Eのチェッカーが orange21 の /home3/staff/ca004966/enshu1p-checker/ にもあるか。</li>
+<li>授業日（A・B・Cクラス）。問題ページに書かれていないので、説明行に入れていません。</li>
+<li>使ってよい書き方の範囲。このページのコードは while・if・&amp;&amp;・||・Array.new・length だけで書き、return は使っていません。</li>
+</ul>
+
+
+</main>
+<script>
+function fitMath(){document.querySelectorAll('p mjx-container:not([display]),li mjx-container:not([display]),.sh mjx-container:not([display]),td mjx-container:not([display])').forEach(function(m){m.classList.remove('wide');var s=m.firstElementChild,p=m.parentElement;if(s&&s.getBoundingClientRect().width>p.clientWidth)m.classList.add('wide');});}
+fitMath();addEventListener('resize',fitMath);
+</script><svg style="display: none;" id="MJX-SVG-global-cache"><defs><path id="MJX-TEX-N-69" d="M69 609Q69 637 87 653T131 669Q154 667 171 652T188 609Q188 579 171 564T129 549Q104 549 87 564T69 609ZM247 0Q232 3 143 3Q132 3 106 3T56 1L34 0H26V46H42Q70 46 91 49Q100 53 102 60T104 102V205V293Q104 345 102 359T88 378Q74 385 41 385H30V408Q30 431 32 431L42 432Q52 433 70 434T106 436Q123 437 142 438T171 441T182 442H185V62Q190 52 197 50T232 46H255V0H247Z"></path><path id="MJX-TEX-N-6D" d="M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q351 442 364 440T387 434T406 426T421 417T432 406T441 395T448 384T452 374T455 366L457 361L460 365Q463 369 466 373T475 384T488 397T503 410T523 422T546 432T572 439T603 442Q729 442 740 329Q741 322 741 190V104Q741 66 743 59T754 49Q775 46 803 46H819V0H811L788 1Q764 2 737 2T699 3Q596 3 587 0H579V46H595Q656 46 656 62Q657 64 657 200Q656 335 655 343Q649 371 635 385T611 402T585 404Q540 404 506 370Q479 343 472 315T464 232V168V108Q464 78 465 68T468 55T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z"></path><path id="MJX-TEX-N-67" d="M329 409Q373 453 429 453Q459 453 472 434T485 396Q485 382 476 371T449 360Q416 360 412 390Q410 404 415 411Q415 412 416 414V415Q388 412 363 393Q355 388 355 386Q355 385 359 381T368 369T379 351T388 325T392 292Q392 230 343 187T222 143Q172 143 123 171Q112 153 112 133Q112 98 138 81Q147 75 155 75T227 73Q311 72 335 67Q396 58 431 26Q470 -13 470 -72Q470 -139 392 -175Q332 -206 250 -206Q167 -206 107 -175Q29 -140 29 -75Q29 -39 50 -15T92 18L103 24Q67 55 67 108Q67 155 96 193Q52 237 52 292Q52 355 102 398T223 442Q274 442 318 416L329 409ZM299 343Q294 371 273 387T221 404Q192 404 171 388T145 343Q142 326 142 292Q142 248 149 227T179 192Q196 182 222 182Q244 182 260 189T283 207T294 227T299 242Q302 258 302 292T299 343ZM403 -75Q403 -50 389 -34T348 -11T299 -2T245 0H218Q151 0 138 -6Q118 -15 107 -34T95 -74Q95 -84 101 -97T122 -127T170 -155T250 -167Q319 -167 361 -139T403 -75Z"></path><path id="MJX-TEX-N-32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"></path><path id="MJX-TEX-N-5B" d="M118 -250V750H255V710H158V-210H255V-250H118Z"></path><path id="MJX-TEX-I-1D456" d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z"></path><path id="MJX-TEX-N-5D" d="M22 710V750H159V-250H22V-210H119V710H22Z"></path><path id="MJX-TEX-I-1D457" d="M297 596Q297 627 318 644T361 661Q378 661 389 651T403 623Q403 595 384 576T340 557Q322 557 310 567T297 596ZM288 376Q288 405 262 405Q240 405 220 393T185 362T161 325T144 293L137 279Q135 278 121 278H107Q101 284 101 286T105 299Q126 348 164 391T252 441Q253 441 260 441T272 442Q296 441 316 432Q341 418 354 401T367 348V332L318 133Q267 -67 264 -75Q246 -125 194 -164T75 -204Q25 -204 7 -183T-12 -137Q-12 -110 7 -91T53 -71Q70 -71 82 -81T95 -112Q95 -148 63 -167Q69 -168 77 -168Q111 -168 139 -140T182 -74L193 -32Q204 11 219 72T251 197T278 308T289 365Q289 372 288 376Z"></path><path id="MJX-TEX-N-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path><path id="MJX-TEX-N-6E" d="M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q450 438 463 329Q464 322 464 190V104Q464 66 466 59T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z"></path><path id="MJX-TEX-SO-28" d="M152 251Q152 646 388 850H416Q422 844 422 841Q422 837 403 816T357 753T302 649T255 482T236 250Q236 124 255 19T301 -147T356 -251T403 -315T422 -340Q422 -343 416 -349H388Q359 -325 332 -296T271 -213T212 -97T170 56T152 251Z"></path><path id="MJX-TEX-N-7C" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"></path><path id="MJX-TEX-N-31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path id="MJX-TEX-N-2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"></path><path id="MJX-TEX-N-2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path><path id="MJX-TEX-N-34" d="M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z"></path><path id="MJX-TEX-N-2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z"></path><path id="MJX-TEX-N-A0" d=""></path><path id="MJX-TEX-N-35" d="M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z"></path><path id="MJX-TEX-SO-29" d="M305 251Q305 -145 69 -349H56Q43 -349 39 -347T35 -338Q37 -333 60 -307T108 -239T160 -136T204 27T221 250T204 473T160 636T108 740T60 807T35 839Q35 850 50 850H56H69Q197 743 256 566Q305 425 305 251Z"></path></defs></svg></body></html>

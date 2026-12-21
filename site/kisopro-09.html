@@ -1,0 +1,2334 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>基礎プログラミング 第9回ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* 講義ノート型。白地に黒、差し色は紺だけ。読みやすさのための区切り（薄い地色、罫線）は残す。 */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --sunken:#F2F4F7; --ink:#1B1F27; --muted:#535B67; --line:#D7DBE2;
+  --accent:#23406B; --err:#9B2D2D;
+  --code-bg:#F6F7F9; --code-fg:#1B1F27; --code-dim:#646B76; --code-acc:#23406B; --code-str:#3E6B3A; --code-num:#7A4A12; --code-line:#DDE1E7;
+  --bit-s:#EADCDC; --bit-e:#DCE3EE; --bit-m:#E2EADF;
+  --f-head:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --f-mono:"BIZ UDGothic","Menlo","Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  --bit-s:#4A3434; --bit-e:#2F3A4C; --bit-m:#33402F;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  --bit-s:#4A3434; --bit-e:#2F3A4C; --bit-m:#33402F;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.95;letter-spacing:.02em;margin:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px;padding-block:32px 80px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:56px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-inline:16px}}
+@media (max-width:640px){body{font-size:16px;line-height:1.9}h3{margin-top:52px}}
+main{min-width:0;max-width:720px}
+
+/* 目次 */
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 28px);align-self:start;font-family:var(--f-head);font-size:13px;line-height:1.6}
+nav.toc .label{font-weight:700;color:var(--muted);margin-bottom:8px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{color:var(--muted);text-decoration:none;display:block;padding:3px 0}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);text-decoration:underline}
+nav.toc .part{color:var(--ink);font-weight:700;margin-top:12px}
+@media (max-width:860px){nav.toc{display:none}}
+/* スマホ用の目次（860px 以下だけ） */
+nav.toc-m{display:none}
+@media (max-width:860px){nav.toc-m{display:block;margin:-8px 0 20px;border-bottom:1px solid var(--line);font-family:var(--f-head)}}
+nav.toc-m summary{list-style:none;cursor:pointer;font-size:14.5px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:10px}
+nav.toc-m summary::-webkit-details-marker{display:none}
+nav.toc-m summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+nav.toc-m details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+nav.toc-m summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.toc-m ol{list-style:none;margin:0 0 12px;padding:0;font-size:14.5px;line-height:1.5}
+nav.toc-m li{margin:0}
+nav.toc-m a{display:block;padding:8px 0;color:var(--ink);text-decoration:none}
+nav.toc-m a.part{font-weight:700;margin-top:6px}
+nav.toc-m a:not(.part){color:var(--muted)}
+nav.toc li.sub,nav.toc-m li.sub{padding-left:1em}
+nav.toc-m a:hover,nav.toc-m a:focus-visible{color:var(--ink);text-decoration:underline}
+
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.45;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:26px}
+@media (max-width:640px){h2{font-size:23px}}
+p{text-wrap:pretty}
+h3{font-size:20px;margin-top:64px;margin-bottom:18px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;scroll-margin-top:16px}
+h3 .sec{font-family:var(--f-head);font-size:12px;color:var(--muted);font-weight:400;margin-left:auto}
+h4{font-size:17px;margin-top:34px;margin-bottom:10px;scroll-margin-top:16px}
+p{margin:0 0 18px}
+ul,ol{margin:0 0 18px;padding-left:1.5em}
+li{margin-bottom:6px}
+a{color:var(--accent)}
+strong{font-weight:700}
+sup{line-height:0}
+code{font-family:var(--f-mono);font-size:.95em}
+.ex{display:inline-block;font-family:var(--f-mono);font-size:11px;font-weight:400;color:var(--muted);border:1px solid var(--muted);border-radius:2px;padding:0 4px;line-height:1.5;vertical-align:2px}
+
+/* 表題 */
+header.hero{padding-bottom:20px;border-bottom:1px solid var(--ink);margin-bottom:24px}
+.hero .course{font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.hero h1{font-size:clamp(24px,4vw,30px);margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
+/* 冒頭の近道（文字リンクだけ） */
+.hero .quick{margin:8px 0 0;font-family:var(--f-head);font-size:14px;line-height:1.6}
+.hero .quick a{display:inline-block;padding:9px 0;margin-right:.6em;text-underline-offset:3px}
+.hero .quick~.toplink{display:none}
+.hero .src{margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+.lead{font-size:14.5px;color:var(--muted)}
+
+/* 部の扉 */
+.part-head{margin-top:64px;padding-top:14px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.part-head p{margin-top:8px}
+
+/* コード */
+pre{font-family:var(--f-mono);font-size:14px;line-height:1.75;letter-spacing:0;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:3px;padding:14px 16px;margin:0 0 20px;overflow-x:auto;tab-size:2}
+pre .c{color:var(--code-dim)} pre .k{color:var(--code-acc)} pre .s{color:var(--code-str)} pre .n{color:var(--code-num)} pre .p{color:var(--code-dim);user-select:none}
+pre .o{color:var(--code-fg)} pre .er{color:var(--code-fg)}
+/* 横にスクロールできるときだけ、右端（左端）に薄い影を出す。端まで送ると消える。 */
+pre,.tbl{background-repeat:no-repeat;background-size:28px 100%,28px 100%,12px 100%,12px 100%;background-position:left center,right center,left center,right center;background-attachment:local,local,scroll,scroll}
+pre{background-image:linear-gradient(to right,var(--code-bg) 40%,transparent),linear-gradient(to left,var(--code-bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 16%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 16%,transparent),transparent)}
+.tbl{background-color:var(--bg);background-image:linear-gradient(to right,var(--bg) 40%,transparent),linear-gradient(to left,var(--bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 14%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 14%,transparent),transparent)}
+/* スマホでは irb の実行例と実行結果だけ折り返して、エラー名や値が画面の外に出ないようにする */
+@media (max-width:640px){pre:has(.p),.try-out{white-space:pre-wrap;overflow-wrap:break-word}}
+/* スマホでは実行例の行末コメントを次の行に回し、字下げして読む */
+@media (max-width:640px){pre:has(.p) .c{display:inline-block;width:100%;box-sizing:border-box;padding-left:2em}}
+
+/* 表 */
+.tbl{overflow-x:auto;margin-bottom:22px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7;letter-spacing:0}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--f-head);font-weight:700;font-size:13px;white-space:nowrap;border-bottom:1px solid var(--ink);background:var(--sunken)}
+td.mono,td code{font-family:var(--f-mono)}
+@media (min-width:641px){td.mono{white-space:nowrap}}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--f-mono);white-space:nowrap}
+.bad{color:var(--err);font-weight:700;text-decoration:underline 1px;text-underline-offset:3px}
+.good{color:inherit}
+td code{white-space:nowrap}
+td:first-child{min-width:4.5em}
+/* スマホでは table.stack を1行ずつ縦に積む（JS が各 td に data-th を入れる） */
+@media (max-width:640px){
+  table.stack thead,table.stack tr:has(>th){display:none}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:auto}
+  table.stack tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{border:0;padding:1px 0;min-width:0}
+  table.stack td::before{content:attr(data-th);display:block;font-family:var(--f-head);font-size:12px;font-weight:400;color:var(--muted);line-height:1.5;margin-top:4px;letter-spacing:.02em}
+  table.stack td:first-child::before{margin-top:0}
+  table.stack td:not([data-th])::before,table.stack td[data-th=""]::before{content:none}
+  table.stack td:first-child:not([data-th]){font-family:var(--f-head);font-weight:700}
+  table.stack td.num{white-space:normal;overflow-wrap:normal}
+}
+
+/* 64ビット図 */
+.bits{margin-block:10px 8px}
+.bits .bar{display:flex;height:38px;border:1px solid var(--ink);font-family:var(--f-mono);font-size:12px}
+.bits .bar div{display:grid;place-items:center;color:var(--ink);min-width:0;white-space:nowrap;overflow:hidden}
+.bits .s{flex:1 1 0;background:var(--bit-s);min-width:22px!important}
+.bits .e{flex:11 1 0;background:var(--bit-e);border-left:1px solid var(--ink)}
+.bits .m{flex:52 1 0;background:var(--bit-m);border-left:1px solid var(--ink)}
+.bits .scale{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:4px}
+
+/* 補足（注意・ヒントを1種類にまとめた控えめな書き方） */
+.aside{font-size:15.5px;line-height:1.85;color:var(--ink);background:var(--sunken);border-left:3px solid var(--accent);padding:12px 16px;margin:0 0 20px}
+.aside ul{margin-bottom:0}
+.small{font-size:14px;color:var(--muted)}
+
+/* 小さな例 */
+.demo{font-family:var(--f-mono);font-size:14px;line-height:1.7;margin:-8px 0 20px;padding-left:14px;white-space:pre;overflow-x:auto;color:var(--ink)}
+
+/* 演習 */
+details.exr{border-top:1px solid var(--line)}
+details.exr:last-of-type,details.exr:has(+h4.exg){border-bottom:1px solid var(--line)}
+details.exr>summary{list-style:none;cursor:pointer;padding:14px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:baseline}
+details.exr>summary::-webkit-details-marker{display:none}
+details.exr>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.exr>summary:hover{background:var(--sunken)}
+.exr .no{font-family:var(--f-head);font-weight:700;font-size:16px;color:var(--accent);white-space:nowrap;min-width:4.2em}
+.exr .tt{font-family:var(--f-head);font-weight:700;font-size:16px;line-height:1.55}
+.exr .tt small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
+.exr .tt{text-wrap:balance}
+.exr .done{align-self:center}
+/* 開いている演習の見出し行は、読み進めても上に残す */
+details.exr[open]>summary{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+details.exr[open]>summary:hover{background:var(--sunken)}
+@media (max-width:640px){
+  details.exr>summary{grid-template-columns:minmax(0,1fr) auto auto;gap:0 10px;padding:10px 4px 12px}
+  .exr .no{grid-column:1;grid-row:1;font-size:13.5px;min-width:0;line-height:1.5}
+  .exr .tt{grid-column:1;grid-row:2}
+  .exr .done{grid-column:2;grid-row:1/3}
+  .exr .chev{grid-column:3;grid-row:1/3}
+}
+/* 大問の見出し（3a・4a・5a・6a の前に1回だけ） */
+h4.exg{font-size:17px;margin:48px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;scroll-margin-top:16px}
+h4.exg span{font-size:12.5px;font-weight:400;color:var(--muted)}
+p.rel{margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+p.rel a{color:var(--muted);text-underline-offset:3px}
+p.rel a:hover,p.rel a:focus-visible{color:var(--ink)}
+@media (pointer:coarse){p.rel a{display:inline-block;padding:12px 0;margin:-12px 0}}
+/* 演習の最後の「閉じる」（JS が入れる） */
+.exr-close{display:inline-flex;align-items:center;min-height:44px;margin:20px 0 -12px;padding:0 4px;font-family:var(--f-head);font-size:13.5px;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.exr-close:hover{color:var(--ink)}
+.exr-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.exr .chev{width:16px;height:16px;transition:transform .2s;color:var(--muted);align-self:center}
+details.exr[open] .chev{transform:rotate(180deg)}
+.exr .body{padding:4px 8px 32px}
+.lbl{font-family:var(--f-head);font-weight:700;font-size:14.5px;margin:30px 0 10px;padding-left:8px;border-left:3px solid var(--ink);line-height:1.3}
+.kaisetsu,.kousatsu{font-size:16px}
+/* 字下げ: 演習の中は「コード例」「解説」などのラベルを左端に置き、その中身を1段下げる */
+:root{--ind:18px}
+@media (max-width:640px){:root{--ind:10px}}
+.exr .body>:is(pre,.codewrap,.pic,.kaisetsu,.tbl,.aside,.try,.demo,ul,ol,p:not(.cond):not(.rel)),
+.exr .body>details.ks>.kousatsu{margin-left:var(--ind)}
+.kaisetsu ul,.kaisetsu ol,.kousatsu ul,.kousatsu ol{padding-left:1.3em}
+.kousatsu{background:var(--sunken);padding:16px 18px}
+/* 考察は畳んでおく（.lbl と同じ格の小見出し。開くと .kousatsu） */
+details.ks{margin:30px 0 0}
+details.ks>summary{list-style:none;cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;min-height:44px;padding:4px 0 4px 11px;font-family:var(--f-head);font-weight:700;font-size:14.5px;line-height:1.3;background:linear-gradient(var(--ink),var(--ink)) left center/3px 1.3em no-repeat}
+details.ks>summary::-webkit-details-marker{display:none}
+details.ks>summary span{font-weight:400;font-size:12.5px;color:var(--muted)}
+details.ks>summary::after{content:"";width:6px;height:6px;margin-left:2px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+details.ks[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+details.ks>summary:hover span{color:var(--ink)}
+details.ks>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.ks>.kousatsu{margin-top:6px}
+.kousatsu p:last-child{margin-bottom:0}
+.kousatsu .tbl{background-color:var(--bg)}
+.kaisetsu h4{font-size:15px}
+.mondai{border:1px solid var(--line);border-left:3px solid var(--ink);padding:14px 18px;margin:8px 0 6px;font-size:15.5px;line-height:1.9}
+.mondai .mh{font-family:var(--f-head);font-weight:700;font-size:13px;margin-bottom:2px}
+.mondai .mh span{font-weight:400;color:var(--muted);margin-left:8px}
+.mondai p{margin:0 0 6px}.mondai p:last-child{margin:0}
+.mondai .stem{font-size:14px}
+/* 小問の文は「a.」をぶら下げて、折り返しても本文の頭がそろうようにする */
+.mondai p.item{padding-left:2.5em;text-indent:-1.5em}
+.mondai .fn{font-size:13px;color:var(--muted)}
+.mondai .mpre{font-family:var(--f-mono);font-size:13px;background:none;border:0;color:var(--ink);padding:4px 0 0 1em;margin:0;white-space:pre;overflow-x:auto}
+.cond{font-size:14px;color:var(--muted);margin:10px 0 0}
+
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== 追加機能 ===== */
+/* コピー */
+.codewrap{position:relative;margin:0 0 16px;min-width:0}
+.codewrap>pre{margin:0}
+.copybtn{position:absolute;top:6px;right:6px;font-family:var(--f-head);font-size:11.5px;line-height:1;padding:5px 8px;border-radius:2px;border:1px solid var(--code-line);background:var(--code-bg);color:var(--code-dim);cursor:pointer}
+.copybtn:hover,.copybtn:focus-visible{color:var(--code-fg);border-color:var(--code-dim)}
+.copybtn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+/* 本文欄が 720px より狭くなる幅では、ボタンをコード欄の上に出し、1行目と重ねない */
+@media (max-width:1020px){
+  .codewrap{display:flex;flex-direction:column}
+  .codewrap>pre{order:2}
+  .copybtn{position:static;order:1;align-self:flex-end;min-height:40px;padding:0 12px;margin:0 0 4px;font-size:12.5px;background:var(--bg);border-color:var(--line)}
+}
+
+/* ページ上で実行 */
+.try{margin:-8px 0 16px}
+.try-open{font-family:var(--f-head);font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--accent);border-radius:3px;background:var(--bg);color:var(--accent);cursor:pointer}
+.try-open:hover{background:var(--sunken)}
+.try-open:focus-visible,.try-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.try-open svg{flex:none;width:11px;height:11px}
+.try-panel{border:1px solid var(--line);padding:12px 14px;margin-top:6px;display:flex;flex-direction:column;gap:8px}
+.try-panel[hidden],.try-out[hidden]{display:none!important}
+.try-panel label{font-family:var(--f-head);font-size:12.5px;color:var(--muted)}
+.try-panel textarea{width:100%;font-family:var(--f-mono);font-size:13.5px;line-height:1.6;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:2px;padding:8px 10px;resize:vertical;tab-size:2;white-space:pre;overflow-x:auto}
+.try-panel textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.try-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.try-btn{font-family:var(--f-head);font-size:13px;padding:5px 14px;border-radius:2px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.try-btn.run{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.try-btn:disabled{opacity:.55;cursor:default}
+.try-status{font-size:13px;color:var(--muted)}
+.try-out{margin:0;max-height:24em;overflow:auto}
+.try-out .p{color:var(--code-dim)}
+.try-out .e{color:var(--err)}
+.try-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:0}
+@media (hover:none){.kbd-hint{display:none}}
+
+/* 実数の中身を見る */
+.fx{border:1px solid var(--line);padding:14px 16px;margin-bottom:18px;display:flex;flex-direction:column;gap:12px}
+.fx-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fx-in label{font-family:var(--f-head);font-size:14px}
+.fx-in input{flex:1 1 220px;min-width:0;font-family:var(--f-mono);font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink)}
+.fx-in input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.fx-chips{display:flex;flex-wrap:wrap;gap:4px 12px}
+.fx-chips button{font-family:var(--f-mono);font-size:12.5px;padding:2px 8px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);cursor:pointer}
+.fx-chips button:hover{border-color:var(--accent);color:var(--accent)}
+.fx-chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fx-bits{font-family:var(--f-mono);font-size:13px;line-height:1.7;word-break:break-all;letter-spacing:.04em;background:var(--code-bg);padding:8px 10px}
+.fx-bits .bs{background:var(--bit-s)}
+.fx-bits .be{background:var(--bit-e)}
+.fx-bits .bm{background:var(--bit-m)}
+.fx-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted)}
+.fx-legend i{display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px;border:1px solid var(--line)}
+.fx dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0;font-size:14.5px;line-height:1.6}
+.fx dt{font-family:var(--f-head);color:var(--muted);font-size:13px;padding-top:1px}
+.fx dd{margin:0;min-width:0;font-family:var(--f-mono);font-size:13.5px;word-break:break-all}
+.fx dd .d{color:var(--err)}
+.fx dd .note2{font-family:var(--f-body);font-size:13.5px;word-break:normal}
+@media (max-width:520px){.fx dl{grid-template-columns:minmax(0,1fr)}.fx dt{padding-top:6px}}
+.fx-verdict{font-size:14.5px;line-height:1.7;border-left:2px solid var(--line);padding-left:12px}
+.fx-verdict.n{border-left-color:var(--err)}
+
+@media (max-width:640px){.try-panel textarea{font-size:16px}}
+/* 指で押す場所を広げる（見た目の大きさはほぼそのまま） */
+@media (max-width:640px),(pointer:coarse){
+  .try-open{min-height:44px;padding:8px 14px}
+  .try-btn{min-height:44px;padding:8px 16px}
+  .fx-chips{gap:8px 10px}
+  .fx-chips button{min-height:40px;padding:6px 10px}
+  .done{padding:12px 10px;margin:-12px -10px}
+  .done input{width:18px;height:18px}
+  .copybtn{min-height:40px}
+}
+.nw{white-space:nowrap}
+/* 用語 */
+.term{border-bottom:1px dotted var(--muted);cursor:help}
+.term:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gpop{position:absolute;z-index:20;max-width:min(320px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--ink);font-size:13.5px;line-height:1.7;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.gpop b{display:block;font-family:var(--f-head);font-size:13.5px;margin-bottom:2px}
+
+/* 済 */
+.done{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-head);font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none}
+.done input{width:14px;height:14px;margin:0;accent-color:var(--accent);cursor:pointer}
+.done:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+details.exr.is-done>summary .tt{color:var(--muted)}
+.prog{display:flex;align-items:center;gap:12px;margin:4px 0 16px;font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.prog .bar{flex:1 1 auto;height:6px;background:var(--line);overflow:hidden;max-width:240px}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.prog b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums}
+
+/* 全15回の一覧 */
+.rounds td:first-child{white-space:nowrap}
+.rounds td.yet{color:var(--muted)}
+.rounds tr.cur td{background:var(--sunken)}
+.rounds .lang{font-size:12px;color:var(--muted);margin-left:6px;white-space:nowrap;display:inline-block}
+.toplink{font-family:var(--f-head);font-size:13.5px;margin:10px 0 0}
+.homelink{font-family:var(--f-head);font-size:13.5px;margin:0 0 6px}
+@media print{.homelink{display:none!important}}
+@media (max-width:640px){.rounds thead{display:none}.rounds tr{display:block;border-bottom:1px solid var(--line);padding:8px 10px}.rounds tr:last-child{border-bottom:0}.rounds td{display:block;border:0;padding:0}.rounds td:first-child{min-width:0;font-size:13px;color:var(--muted)}.rounds td:nth-child(3){font-size:14px}}
+
+/* 印刷 */
+@media print{
+  html:root:not([data-theme="none"]){--bg:#fff;--surface:#fff;--sunken:#F2F2F2;--ink:#000;--muted:#333;--line:#BBB;--accent:#23406B;--err:#9B2D2D;--code-bg:#fff;--code-fg:#000;--code-dim:#555;--code-acc:#000;--code-str:#000;--code-num:#000;--code-line:#BBB;--bit-s:#EADCDC;--bit-e:#DCE3EE;--bit-m:#E2EADF;color-scheme:light}
+  body{font-size:10.5pt;line-height:1.7}
+  .wrap{display:block;padding:0;max-width:none}
+  main{max-width:none}
+  #s-rounds,.rounds-wrap,.toplink{display:none!important}
+  nav.toc,nav.toc-m,.hero .quick,.copybtn,.try,.done,.prog,.fx-chips,.gpop,.exr-close,.kbd-hint,.screen-only{display:none!important}
+  pre{white-space:pre-wrap;word-break:break-all}
+  pre,.tbl{background-image:none}
+  .try-out{max-height:none;overflow:visible}
+  /* 1ページ目が白紙にならないよう、大きな塊は途中で分けてよい。行と小さな枠だけ分けない */
+  .mondai,pre,tr{break-inside:avoid}
+  h2,h3,h4,.lbl,.mondai .mh,details.exr>summary,details.ks>summary{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  details.exr>summary .chev{display:none}
+  details.exr[open]>summary{position:static;border-bottom:0}
+  details.ks>summary{min-height:0;padding:0 0 0 8px;margin-bottom:10px;background:none;border-left:3px solid var(--ink)}
+  details.ks>summary span,details.ks>summary::after{display:none}
+  .term{border-bottom:0}
+  #tasks.part-head{break-before:page}
+}
+/* beforeprint が来ない経路でも、印刷では演習と考察の中身を出す（対応ブラウザのみ） */
+@media print{details.exr::details-content,details.ks::details-content{content-visibility:visible}}
+
+/* ===== 見やすさの調整（Version 22。refactoring-ui の考え方: 見出しの段差、余白の段階、ラベルは控えめ、値ははっきり） ===== */
+/* 見出しの段差をはっきりさせる（28 / 21 / 18 / 本文16.5） */
+h2{font-size:28px;letter-spacing:.01em}
+h3{font-size:21px;margin-top:72px;margin-bottom:20px;padding-bottom:8px}
+h4{font-size:18px;margin-top:40px;margin-bottom:8px}
+.kaisetsu h4{font-size:16px;margin-top:28px}
+@media (max-width:640px){h2{font-size:24px}h3{font-size:19.5px;margin-top:56px}h4{font-size:17px;margin-top:32px}}
+/* 部の扉は前とのあいだを広く取る */
+.part-head{margin-top:96px;padding-top:20px}
+.part-head p{color:var(--muted);font-size:15.5px}
+@media (max-width:640px){.part-head{margin-top:72px}}
+/* 表題まわり: 区切りは薄い線にし、導入文は本文に近い濃さで読めるように */
+header.hero{border-bottom-color:var(--line);padding-bottom:24px;margin-bottom:28px}
+.lead{font-size:15px;color:var(--ink);line-height:1.9}
+/* 本文中のコード（code）は薄い地色で本文と区別する */
+:where(p,li,td,dd,.aside,.mondai,.cond) code{background:var(--sunken);border-radius:3px;padding:.08em .38em;font-size:.92em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.aside code,.kousatsu code,th code,tr:has(>th) code{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+/* 表: 見出しは小さく薄く、値ははっきり。行の文字の高さをそろえる */
+th{color:var(--muted);font-size:12.5px;letter-spacing:.04em;padding-block:8px}
+th,td{vertical-align:baseline}
+td{padding-block:10px}
+/* コード欄: 行間を少し詰めて1行ずつ追いやすく */
+pre{line-height:1.7;padding:16px 18px}
+@media (max-width:640px){pre{padding:14px 14px;font-size:13.5px}}
+/* 演習の一覧: 番号と題名のすき間を詰め、開いた演習の中身との間をあける */
+details.exr>summary{gap:12px;padding-block:16px}
+.exr .body{padding-top:8px;padding-bottom:40px}
+.lbl{margin-top:36px}
+details.ks{margin-top:36px}
+/* 目次: いま読んでいる節を示す */
+nav.toc a{border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+nav.toc a.is-cur{color:var(--ink);border-left-color:var(--accent);font-weight:700}
+nav.toc li.sub a{padding-left:10px}
+/* スマホで縦に積んだ表は、1件ごとの区切りをはっきり */
+@media (max-width:640px){table.stack tr{padding:14px 12px}table.stack td::before{color:var(--muted)}}
+
+/* ===== 用語と説明（Version 23）=====
+   用語は左の欄に太字で置き、説明は右の欄にまとめる（用語集の「ぶら下げ」の組み方）。
+   1語ごとに罫線で区切り、説明の左には縦の線を引いて、どこまでがその用語の説明かを目で追えるようにする。 */
+.tdefs{margin:8px 0 28px;border-top:1px solid var(--line)}
+.tdef{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:0 24px;padding:20px 0 6px;border-bottom:1px solid var(--line)}
+.tdef-h{margin:0;font-size:17px;line-height:1.5;color:var(--accent);padding-top:2px}
+.tdef-h span{display:block;margin-top:2px;font-family:var(--f-body);font-weight:400;font-size:12.5px;letter-spacing:.02em;color:var(--muted)}
+.tdef-d{min-width:0;border-left:2px solid var(--line);padding-left:18px}
+.tdef-d>:last-child{margin-bottom:14px}
+.tdef-d .demo{margin-top:-6px}
+@media (max-width:640px){
+  .tdef{grid-template-columns:minmax(0,1fr);padding-top:16px}
+  .tdef-h{margin-bottom:8px}
+  .tdef-h span{display:inline;margin-left:.6em}
+  .tdef-d{padding-left:12px}
+}
+
+/* ===== 見分けやすさ（Version 24） ===== */
+/* コード例の行番号（解説の「1行目」と対応） */
+pre.lnum{counter-reset:ln;padding-left:12px}
+pre.lnum .ln{counter-increment:ln}
+pre.lnum .ln::before{content:counter(ln);display:inline-block;width:1.6em;margin-right:14px;text-align:right;color:var(--code-dim);opacity:.75;user-select:none;-webkit-user-select:none}
+/* 実行例: 自分で打つ行は濃く、返ってきた行は一段下げる */
+pre.io .io-in{font-weight:700}
+pre.io .io-in .p{font-weight:400}
+pre.io .io-out{display:inline-block;padding-left:2ch;color:var(--code-fg)}
+pre.io .io-out .c{font-weight:400}
+@media (max-width:640px){pre.io .io-out{display:inline;padding-left:0}pre.io .io-out::before{content:"  "}}
+/* 本文で初めて出る用語 */
+strong.def{font-weight:700;color:var(--ink)}
+/* 用語欄の詰めた形（記号や短い説明用） */
+.tdefs.compact .tdef{grid-template-columns:7em minmax(0,1fr);padding:14px 0 2px}
+.tdefs.compact .tdef-h{font-size:15.5px}
+.tdefs.compact .tdef-h code{background:none;padding:0;font-size:16px;color:var(--accent)}
+.tdefs.compact .tdef-d>:last-child{margin-bottom:12px}
+@media (max-width:640px){.tdefs.compact .tdef{grid-template-columns:minmax(0,1fr)}.tdefs.compact .tdef-h br{display:none}}
+/* 提出物の中の小見出し（書くこと・アンケート） */
+.tdef-d .sub-h{font-family:var(--f-head);font-weight:700;font-size:13.5px;color:var(--muted);margin:16px 0 4px;letter-spacing:.04em}
+.tdef-d ul,.tdef-d ol{margin-bottom:8px}
+.tdef-d li{margin-bottom:2px}
+.prog small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.prog b{white-space:nowrap}
+pre.io .io-in .c{font-weight:400}
+@media (max-width:640px){.prog{flex-wrap:wrap;row-gap:6px}.prog>span:first-child{flex-basis:100%}.prog .bar{max-width:none}}
+/* ===== 見出し番号と演算子の表（Version 25） ===== */
+h4 .hn{color:var(--accent);margin-right:.65em;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+table.op td{vertical-align:middle;padding-block:12px}
+table.op td:first-child{width:2.2em;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+table.op td:nth-child(2) code{font-size:16px;font-weight:700;padding:2px 8px;margin-right:6px}
+table.op td small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);font-family:var(--f-body)}
+table.op td:nth-child(3){white-space:nowrap}
+table.op .op-s{display:block;color:var(--muted)}
+@media (max-width:640px){table.op th,table.op td{padding-inline:6px}table.op td:nth-child(2) code{font-size:15px;padding:1px 6px;margin-right:4px}table.op td.mono{font-size:14px}table.op td:first-child{width:1.4em;padding-inline:4px}table.op .op-s{white-space:nowrap;font-size:13px}}
+/* ===== 第9回で追加 ===== */
+.mondai .fn{margin-top:6px;font-size:13.5px;color:var(--muted)}
+.mondai sup{font-size:.7em}
+p.figcap{font-size:13.5px;color:var(--muted);margin-top:-6px}
+/* 図（図9.1・9.3 をもとにした図） */
+.iv-fig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:8px 0 14px}
+@media (max-width:640px){.iv-fig{grid-template-columns:minmax(0,1fr)}}
+.iv-figcol{padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.iv-figcol+.iv-figcol{border-left:1px solid var(--line)}
+@media (max-width:640px){.iv-figcol+.iv-figcol{border-left:0;border-top:1px solid var(--line)}}
+.iv-figcap{font-family:var(--f-head);font-weight:700;font-size:14px}
+.iv-figrow{display:flex;flex-wrap:wrap;gap:8px}
+.iv-fignote{font-size:13px;color:var(--muted);line-height:1.6}
+.iv-chip{display:inline-block;border:1.5px solid var(--ink);border-radius:2px;padding:2px 8px;font-size:13.5px;font-family:var(--f-mono);background:var(--bg)}
+.iv-chip.iv-data{border-color:var(--accent);color:var(--accent)}
+.iv-obj{display:inline-flex;flex-direction:column;gap:4px;padding:6px;border:1px dashed var(--muted);border-radius:2px}
+/* インスタンスの中身を見る */
+.iv-tool{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin:8px 0 20px;display:flex;flex-direction:column;gap:12px}
+.iv-code{font-family:var(--f-mono);font-size:14px;line-height:1.7;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:2px;padding:10px 14px;overflow-x:auto}
+.iv-code div{white-space:pre;color:var(--code-dim);padding:0 6px}
+.iv-code div.iv-past{color:var(--code-fg)}
+.iv-code div.iv-cur{color:var(--bg);background:var(--accent);font-weight:700}
+.iv-stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:640px){.iv-stage{grid-template-columns:minmax(0,1fr)}}
+.iv-objs{display:flex;flex-wrap:wrap;gap:12px;min-height:3em}
+.iv-empty{color:var(--muted);font-size:14px}
+.iv-box{border:1.5px solid var(--ink);border-radius:2px;min-width:12em;background:var(--bg)}
+.iv-box-h{font-family:var(--f-mono);font-size:13.5px;padding:4px 10px;border-bottom:1px solid var(--line);background:var(--sunken)}
+.iv-box-h b{font-size:15px}
+.iv-row{display:flex;gap:10px;padding:4px 10px;font-family:var(--f-mono);font-size:14px}
+.iv-row span:first-child{color:var(--muted);min-width:4.5em}
+.iv-row.iv-chg span:last-child{color:var(--accent);font-weight:700}
+.iv-out{font-family:var(--f-mono);font-size:14px;line-height:1.7;white-space:pre-wrap;border-left:2px solid var(--line);padding-left:10px;min-height:3em;color:var(--ink)}
+.iv-out .iv-ret{color:var(--muted)}
+.iv-btns{display:flex;gap:10px;flex-wrap:wrap}
+.iv-btn{font:inherit;font-size:14px;padding:6px 14px;border:1px solid var(--accent);color:var(--accent);background:var(--bg);border-radius:2px;cursor:pointer}
+.iv-btn:disabled{opacity:.45;cursor:default}
+@media print{.iv-tool{display:none}}
+.homebar{font-family:var(--f-head);font-size:1.25em;font-weight:bold;padding:0 0 12px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.homebar a{text-decoration:none}.homebar a:hover{text-decoration:underline}
+@media print{.homebar{display:none!important}}
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="目次">
+  <div class="label">目次</div>
+  <ol>
+    <li><a class="part" href="#lesson">第1部　授業内容</a></li>
+    <li><a href="#s-setup">1. 作業の流れ</a></li>
+    <li><a href="#s-oo">2. オブジェクト指向とは</a></li>
+    <li><a href="#s-class">3. クラスとインスタンス</a></li>
+    <li><a href="#s-def">4. Rubyでのクラス定義</a></li>
+    <li class="sub"><a href="#s-iv">4.5 インスタンスの中身を見る</a></li>
+    <li><a href="#s-ratio">5. 例題：有理数クラス</a></li>
+    <li><a class="part" href="#cmds">第2部　新しく出てきたコマンド</a></li>
+    <li><a class="part" href="#tasks">第3部　課題のやり方</a></li>
+    <li><a href="#s-submit">1. 提出物の条件</a></li>
+    <li><a href="#s-ex">2. 演習1〜5</a></li>
+    <li class="sub"><a href="#ex-g1">演習1</a></li>
+    <li class="sub"><a href="#ex-g2">演習2</a></li>
+    <li class="sub"><a href="#ex-g3">演習3</a></li>
+    <li class="sub"><a href="#ex-g4">演習4</a></li>
+    <li class="sub"><a href="#ex-g5">演習5</a></li>
+  </ol>
+</nav>
+
+<main>
+<div class="homebar"><a href="index.html">ホームページへ</a></div>
+<header class="hero">
+  <div class="course">基礎プログラミングおよび演習　第9回</div>
+  <h1>オブジェクト指向</h1>
+  <p class="src">教科書：基本編 p.69–76、解説編 p.235–237（この回は完全編がありません）、演習ガイド #09。言語は Ruby。</p>
+  <p class="quick"><a href="#cmds">新しいコマンド一覧</a>　<a href="#s-submit">提出物の条件</a>　<a href="#s-ex">演習1〜5</a></p>
+</header>
+
+<nav class="toc-m" aria-label="目次"><details><summary>目次</summary><ol>
+    <li><a class="part" href="#lesson">第1部　授業内容</a></li>
+    <li><a href="#s-setup">1. 作業の流れ</a></li>
+    <li><a href="#s-oo">2. オブジェクト指向とは</a></li>
+    <li><a href="#s-class">3. クラスとインスタンス</a></li>
+    <li><a href="#s-def">4. Rubyでのクラス定義</a></li>
+    <li class="sub"><a href="#s-iv">4.5 インスタンスの中身を見る</a></li>
+    <li><a href="#s-ratio">5. 例題：有理数クラス</a></li>
+    <li><a class="part" href="#cmds">第2部　新しく出てきたコマンド</a></li>
+    <li><a class="part" href="#tasks">第3部　課題のやり方</a></li>
+    <li><a href="#s-submit">1. 提出物の条件</a></li>
+    <li><a href="#s-ex">2. 演習1〜5</a></li>
+    <li class="sub"><a href="#ex-g1">演習1</a></li>
+    <li class="sub"><a href="#ex-g2">演習2</a></li>
+    <li class="sub"><a href="#ex-g3">演習3</a></li>
+    <li class="sub"><a href="#ex-g4">演習4</a></li>
+    <li class="sub"><a href="#ex-g5">演習5</a></li>
+</ol></details></nav>
+
+<p class="lead">第1部が授業の内容、第2部が第9回で新しく出てきたコマンドの一覧、第3部が課題（演習1〜5）のやり方です。見出しに <span class="ex">ex</span> とある節は、教科書で「特に重要な必須内容（試験範囲など）」とされている部分です。<span class="screen-only">点線の下線が付いた用語は、触れると説明が出ます。実行例の下の「このページ上で実行してみる」を押すと、その場で Ruby が動き、値を変えて試せます。</span></p>
+
+<!-- ======================= 第1部 ======================= -->
+<section class="part-head" id="lesson">
+  <h2>第1部　授業内容</h2>
+  <p>第8回までは、データ（配列やレコード）とそれを扱うメソッドを別々に作ってきました。この回では、データとメソッドをひとまとめにした「クラス」を自分で定義します。基本編の順に沿って進めます。</p>
+</section>
+
+<h3 id="s-setup">1. 毎回の作業の流れ <span class="sec">演習ガイド#09</span></h3>
+<p>やり方はこれまでと同じです。エディタでクラスの定義を <code>sample9.rb</code> のようなファイルに書いて保存し、irb で <code>load</code> してから試します。</p>
+<pre><span class="p">$ </span>cd FPRO
+<span class="p">~/FPRO$ </span>irb
+<span class="p">irb&gt; </span>load <span class="s">"sample9.rb"</span>
+<span class="o">=&gt; true</span>                 <span class="c"># true なら読み込み成功</span></pre>
+<p>ファイルにメソッドやクラスを書き足したら、保存してからもう一度 <code>load</code> します。<code>load</code> し直さないと、irb は古い定義のまま動きます。演習ガイドには「プログラムを十分動かしてみて、慣れてから先に進むこと」とあります。この回は例題の Dog クラスと Ratio クラスを、まず自分で打ち込んで動かすところから始めます。</p>
+
+<h3 id="s-oo">2. オブジェクト指向とは <span class="sec">基本編 9.1</span></h3>
+<h4><span class="hn">2.1</span>手続き型の弱点</h4>
+<p>これまでのプログラムは、配列などのデータ構造を作り、それを操作するメソッドを組み合わせてアルゴリズムを実現する形でした。このようなモデルを<strong class="def">手続き型計算モデル</strong>、それに基づく言語を手続き型言語と呼ぶのでした（第1回）。</p>
+<p>このスタイルは長く主流でしたが、プログラムが大きく複雑になると弱点が目立ってきます。教科書は3つを挙げています。1つ目は、データ構造と手続きが別々に置かれているので、どの手続きがどのデータを扱うのか対応が取りにくいこと。2つ目は、手続きが複雑になると、どの部分が何をしているのかつかみにくくなること。3つ目は、どのデータもどの手続きからでも（原理的には）触れるので、本来触るべきでないデータを書き換えてしまうトラブルが起きやすいことです。</p>
+<div class="iv iv-fig">
+  <div class="iv-figcol"><div class="iv-figcap"><span>手続き型</span></div>
+    <div class="iv-figrow"><span class="iv-chip">手続き</span><span class="iv-chip">手続き</span><span class="iv-chip">手続き</span></div>
+    <div class="iv-figrow"><span class="iv-chip iv-data">データ</span><span class="iv-chip iv-data">データ</span><span class="iv-chip iv-data">データ</span></div>
+    <div class="iv-fignote"><span>どの手続きもどのデータにも手が届く</span></div></div>
+  <div class="iv-figcol"><div class="iv-figcap"><span>オブジェクト指向</span></div>
+    <div class="iv-figrow"><span class="iv-obj"><span class="iv-chip">手続き</span><span class="iv-chip iv-data">データ</span></span><span class="iv-obj"><span class="iv-chip">手続き</span><span class="iv-chip iv-data">データ</span></span><span class="iv-obj"><span class="iv-chip">手続き</span><span class="iv-chip iv-data">データ</span></span></div>
+    <div class="iv-fignote"><span>手続きとデータが組になり、1つのオブジェクトにまとまる</span></div></div>
+</div>
+<p class="figcap">図9.1 をもとにした図：手続き型モデルとオブジェクト指向</p>
+
+<h4><span class="hn">2.2</span>「もの」として扱う</h4>
+<p><strong class="def">オブジェクト指向</strong>（object-orientation）は、この弱点を克服するために手続き型モデルを拡張した考え方で、プログラムが扱う対象を「もの」、つまり<strong class="def">オブジェクト</strong>（object）として捉えます。</p>
+<p>身の回りの「もの」には、それぞれ決まった機能や特性があります。イスなら「座る」「高さを調節する」「移動させる」ことができ、ペンなら「キャップをつける・外す」「描く」ことができて、色という特性も持っています。けれども、イスやペンを使うのに内部の構造を知っている必要はありません。プログラムでも同じように、中身を知らなくても「もの」の機能を使えるようにすれば、人間にとってずっと扱いやすくなる。これがオブジェクト指向の基本的なアイデアです。</p>
+
+<h4><span class="hn">2.3</span>カプセル化（情報隠蔽）</h4>
+<p>今日の多くの言語はオブジェクト指向を取り入れています（オブジェクト指向言語）。そこでは手続きと、それが扱うデータが組になります。組になっているので対応がつけやすく、個々の手続きは自分の担当するデータだけを直接扱うので簡潔に保てます。データは対応する手続き以外からは操作されないので、不用意に壊される心配も減ります。</p>
+<p>このように、データを外部から直接アクセスされないようにすることを<strong class="def">カプセル化</strong>（encapsulation）、または<strong class="def">情報隠蔽</strong>（information hiding）と呼びます。Ruby で実際にどうなるかは 5.6 で確かめます。</p>
+
+<h3 id="s-class">3. クラスとインスタンス <span class="ex">ex</span> <span class="sec">基本編 9.2</span></h3>
+<p>「もの」をプログラムの上でどう表すかを考えます。教科書が取る方法は、ものには種類があると考え、種類ごとに「どんな性質を持つか」「どんな操作ができるか」を定義しておくやり方です。この種類を<strong class="def">クラス</strong>（class）と呼びます。</p>
+<div class="tdefs">
+<div class="tdef">
+<h4 class="tdef-h">クラス定義<span lang="en">class definition</span></h4>
+<div class="tdef-d">
+<p>ものの種類の定義です。「ひな型」や設計図にあたります。それぞれのものには固有のデータと固有の操作があるので、クラス定義にはその2つを、変数とメソッドで書きます。</p>
+</div>
+</div>
+<div class="tdef">
+<h4 class="tdef-h">インスタンス<span lang="en">instance</span></h4>
+<div class="tdef-d">
+<p>クラス定義をもとに作った、そのクラスに所属する1つ1つのものです。実体と呼ぶこともあります。クラスが「犬という種類」なら、インスタンスは「ポチ」「タマ」という1匹ずつの犬です。インスタンスを作ることを<strong class="def">インスタンス生成</strong>といいます。</p>
+</div>
+</div>
+<div class="tdef">
+<h4 class="tdef-h">インスタンス変数<span lang="en">instance variable</span></h4>
+<div class="tdef-d">
+<p>クラス定義に書く、そのものが持つデータ（変数）です。インスタンスごとに別々に用意されます。</p>
+</div>
+</div>
+<div class="tdef">
+<h4 class="tdef-h">インスタンスメソッド<span lang="en">instance method</span></h4>
+<div class="tdef-d">
+<p>クラス定義に書く、そのものに対してできる操作（メソッド）です。</p>
+</div>
+</div>
+</div>
+<p>ここでいう変数とメソッドは、これまでのものと少し違います。クラスの中で定義した変数やメソッドは、「そのクラスのインスタンスに付随した」ものになるからです。</p>
+
+<h4><span class="hn">3.1</span>1つのクラスから2つのインスタンスを作る</h4>
+<p>教科書の図9.3 では、クラス Xyz を「ひな型」にして2つのインスタンスを作り、変数 x1 と x2 に入れています。</p>
+<pre class="try-out">class Xyz
+  def m0(p, q)
+    @a = ...
+  end
+  def m1(n)
+    ...@b...
+  end
+end
+
+x1 = Xyz.new(...)      # 1つ目のインスタンス
+x2 = Xyz.new(...)      # 2つ目のインスタンス
+x2.m0(10, 20)          # x2 の m0 を呼ぶ（x2 の @a, @b が使われる）
+x1.m1(100)             # x1 の m1 を呼ぶ（x1 の @a, @b が使われる）</pre>
+<div class="iv iv-fig">
+  <div class="iv-figcol"><div class="iv-figcap"><span>x1 のインスタンス</span></div><div class="iv-figrow"><span class="iv-chip iv-data">@a</span><span class="iv-chip iv-data">@b</span><span class="iv-chip">m0</span><span class="iv-chip">m1</span></div></div>
+  <div class="iv-figcol"><div class="iv-figcap"><span>x2 のインスタンス</span></div><div class="iv-figrow"><span class="iv-chip iv-data">@a</span><span class="iv-chip iv-data">@b</span><span class="iv-chip">m0</span><span class="iv-chip">m1</span></div></div>
+</div>
+<p class="figcap">図9.3 をもとにした図：クラスとインスタンス（上のコードは形を示すためのもので、そのままでは動きません）</p>
+<p>2つのインスタンスが持つインスタンス変数の種類（@a と @b）と、使えるメソッド（m0 と m1）は同じです。それでもインスタンスとしては別物で、インスタンス変数の箱はそれぞれ別に用意されています。x1 の @a に値を入れても、x2 の @a は変わりません。</p>
+
+<h4><span class="hn">3.2</span>メッセージ送信記法</h4>
+<p>インスタンスメソッドを呼ぶとき、メソッド名だけでは「どのインスタンスに付随する」メソッドなのか決まりません。そこでインスタンス x に対して <code>x.メソッド名</code> の形で指定します。この書き方を<strong class="def">メッセージ送信記法</strong>（message sending）と呼びます。</p>
+<p>実はこの書き方はもう何度も使っています。配列の <code>a.length</code> や、数を文字列にする <code>x.to_s</code> がそうで、配列や数も Ruby が用意してくれているオブジェクトでした。</p>
+<p><code>x1.m1(…)</code> のように呼ぶと、m1 の中でインスタンス変数を使ったとき x1 のインスタンス変数が使われ、<code>x2.m0(…)</code> なら x2 のものが使われます。犬のクラスに「名前」と「走っている速さ」というインスタンス変数を持たせれば、どの犬もその2つを持つ点は同じですが、入っている値（それぞれの犬の名前や速さ）はインスタンスごとに違う、というわけです。</p>
+
+<h4><span class="hn">3.3</span>クラス方式とプロトタイプ方式</h4>
+<p>種類（クラス）を定義してからインスタンスを作る言語を、<strong class="def">クラス方式</strong>（class based）のオブジェクト指向言語と呼びます。Ruby、Java、C++ はこの方式です。別の方式として<strong class="def">プロトタイプ方式</strong>（prototype based）もあります。お手本となるオブジェクトを（概念的に）コピーして似たオブジェクトを用意するやり方で、JavaScript などが採用しています（教科書の脚注）。</p>
+
+<h3 id="s-def">4. Ruby による簡単なクラスの定義 <span class="ex">ex</span> <span class="sec">基本編 9.3</span></h3>
+<h4><span class="hn">4.1</span>class の書き方</h4>
+<p>Ruby では、クラスを次の形で定義します。</p>
+<pre class="try-out"><span class="k">class</span> クラス名
+  ...
+<span class="k">end</span></pre>
+<p>クラス名は必ず英大文字で始めます。小文字で <code>class dog</code> と書くと「class/module name must be CONSTANT」というエラーになります。<code>class</code> と <code>end</code> のあいだにメソッドの定義（<code>def</code> 〜 <code>end</code>）を書くと、それは自動的にインスタンスメソッドになり、メッセージ送信記法で呼び出せるようになります。</p>
+
+<h4><span class="hn">4.2</span>インスタンス変数は @ で始める</h4>
+<p>インスタンス変数は、これまでの変数と違って名前の最初に <code>@</code> を付けます。<code>@name</code> や <code>@speed</code> のように書きます。</p>
+<p>違いは寿命と見える範囲にあります。<code>@</code> の付かない変数（ローカル変数）は、そのメソッドが終わると消えてしまい、ほかのメソッドからは見えません。<code>@</code> の付いた変数はインスタンスが存在するあいだずっと残り、同じインスタンスのどのメソッドからも使えます。あるメソッドで設定した値を別のメソッドで使いたいときは、インスタンス変数にします。</p>
+
+<h4><span class="hn">4.3</span>new と initialize</h4>
+<p>クラスからインスタンスを作るには、<code>クラス名.new(…)</code> という特別なメソッド呼び出しを使います。このとき、インスタンスメソッドの中に <code>initialize</code> という名前のものがあればそれが呼び出され、<code>new</code> に渡したパラメタがそっくりそのまま <code>initialize</code> に渡されます。名前のとおり初期化のための仕組みで、インスタンス変数の最初の値はここで設定します。<code>initialize</code> を自分で直接呼ぶことはありません。</p>
+
+<h4><span class="hn">4.4</span>例題：犬のクラス</h4>
+<p>3.2 で使った「犬」をクラスとして定義した例です。</p>
+<pre><span class="k">class</span> Dog                         <span class="c"># クラス Dog の定義</span>
+  <span class="k">def</span> initialize(name)            <span class="c"># new のときに呼ばれる</span>
+    @name = name                  <span class="c"># 名前を覚える</span>
+    @speed = <span class="n">0.0</span>                  <span class="c"># 速さは 0.0 から</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> talk                        <span class="c"># 名前を言うメソッド</span>
+    puts(<span class="s">'my name is '</span> + @name)   <span class="c"># 文字列をつないで表示</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> addspeed(d)                 <span class="c"># 速さを d だけ増やす</span>
+    @speed = @speed + d           <span class="c"># 今の速さに d を足す</span>
+    puts(<span class="s">'speed = '</span> + @speed.to_s)  <span class="c"># 数を文字列にして表示</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+<span class="k">end</span>                               <span class="c"># クラスの終わり</span></pre>
+<p>2〜5行目の <code>initialize</code> は名前を受け取り、その値でインスタンス変数 @name を初期化します（3行目）。@speed は 0.0 にします（4行目）。教科書はこの2つの代入を <code>;</code> で区切って1行に書いていますが、このノートでは1行に1つの文を書きます。</p>
+<p>6〜8行目の <code>talk</code> は自分の名前をしゃべります（しゃべる犬です）。<code>'my name is ' + @name</code> は文字列どうしの連結です。</p>
+<p>9〜12行目の <code>addspeed</code> は、渡された値 d だけスピードを増やして表示します。<code>@speed.to_s</code> で数を文字列に直してから連結しています。<code>to_s</code> がないと、文字列と数は <code>+</code> でつなげません。d はローカル変数なので <code>addspeed</code> が終われば消えますが、@speed は残り、次に <code>addspeed</code> を呼んだときに前の値から足されます。</p>
+<p>動かしてみます。</p>
+<pre><span class="p">irb&gt; </span>load <span class="s">"sample9.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>a = Dog.new(<span class="s">'pochi'</span>)
+<span class="o">=&gt; #&lt;Dog:0x00007f7e5acbe7a8 @name="pochi", @speed=0.0&gt;</span>
+<span class="p">irb&gt; </span>b = Dog.new(<span class="s">'tama'</span>)
+<span class="o">=&gt; #&lt;Dog:0x00007f7e5acbde20 @name="tama", @speed=0.0&gt;</span>
+<span class="p">irb&gt; </span>a.talk
+my name is pochi
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>b.talk
+my name is tama
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>a.addspeed(<span class="n">5.0</span>)
+speed = 5.0
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>b.addspeed(<span class="n">8.0</span>)
+speed = 8.0
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>a.addspeed(<span class="n">10.0</span>)
+speed = 15.0            <span class="c"># a は 5.0 から 15.0 へ。b は 8.0 のまま</span>
+<span class="o">=&gt; nil</span></pre>
+<div class="try" data-run="0"></div>
+<p><code>a = Dog.new('pochi')</code> の結果は <code>#&lt;Dog:0x… @name="pochi", @speed=0.0&gt;</code> と出ます。Dog クラスのインスタンスで、中に @name と @speed を持っている、という意味です。<code>0x</code> の後ろの数字はそのインスタンスが置かれたメモリ上の場所で、実行するたびに変わります（教科書の数字と違っていても問題ありません）。</p>
+<p><code>a.talk</code> や <code>a.addspeed(5.0)</code> の後ろに <code>=&gt; nil</code> と出るのは、メソッドの最後に実行した <code>puts</code> の戻り値が nil だからです。</p>
+<p>ポチのインスタンスとタマのインスタンスは別で、名前も速さも別々に持っています。a の速さを2回増やしても b の速さは 8.0 のままです。このように「もの」単位で扱えるところが、オブジェクト指向の特徴です。</p>
+
+<h4 id="s-iv"><span class="hn">4.5</span>インスタンスの中身を見る</h4>
+<p>上の実行例を1行ずつ進め、変数 a と b が指すインスタンスの中身（インスタンス変数）がどう変わるかを表示します。直前の行で変わった値は紺の太字になります。</p>
+<div class="iv iv-tool" id="iv">
+  <div class="iv-code" id="iv-code"></div>
+  <div class="iv-stage">
+    <div class="iv-objs" id="iv-objs"></div>
+    <div class="iv-out" id="iv-out"></div>
+  </div>
+  <div class="iv-btns"><button type="button" class="iv-btn" id="iv-next">1行進める</button><button type="button" class="iv-btn" id="iv-reset">最初から</button></div>
+</div>
+<p>変数 a と b はそれぞれ別のインスタンスを指していて、<code>a.addspeed</code> で書き換わるのは a のほうの @speed だけです。</p>
+
+<h4><span class="hn">4.6</span>クラスメソッドとクラス変数（脚注）</h4>
+<p>教科書の脚注には次のことも書かれています。この回の演習では使いません。Ruby ではクラスもオブジェクトなので、クラスに直接付随するメソッド（<strong class="def">クラスメソッド</strong>）と、クラスに直接付随する変数（<strong class="def">クラス変数</strong>）もあります。クラスメソッドは <code>def クラス名.メソッド名 … end</code> のように定義し、呼び出すときはメッセージ送信記法のオブジェクトのところにクラスの名前を書きます。<code>Dog.new</code> の <code>new</code> がその例です。変数名を <code>@@</code> で始めるとクラス変数になります。</p>
+
+<h3 id="s-ratio">5. 例題：有理数クラス <span class="sec">基本編 9.4</span></h3>
+<h4><span class="hn">5.1</span>なぜ分数で持つのか</h4>
+<p>第1回で見たとおり、実数（浮動小数点）の計算には誤差がつきものです。割り切れない割り算の結果は循環小数になり、有限の桁に収めるときに必ず誤差が生じます。</p>
+<pre><span class="p">irb&gt; </span><span class="n">1.0</span> / <span class="n">3</span>
+<span class="o">=&gt; 0.3333333333333333</span>
+<span class="p">irb&gt; </span><span class="n">0.1</span> + <span class="n">0.2</span>
+<span class="o">=&gt; 0.30000000000000004</span>  <span class="c"># 0.3 にならない</span></pre>
+<div class="try" data-run="1"></div>
+<p>数を「分子 / 分母」の形で持てば、割り算の結果も誤差なく持てるはずです。足し算や引き算では通分して計算し、最後に約分します。ただし √2 や π のような無理数は分数で表せないので扱えません。このような<strong class="def">有理数</strong>（rational number）のクラスを作ります。インスタンス変数 @a に分子、@b に分母を入れます。</p>
+
+<h4><span class="hn">5.2</span>Ratio クラスのコード</h4>
+<pre><span class="k">class</span> Ratio                       <span class="c"># 有理数のクラス</span>
+  <span class="k">def</span> initialize(a, b = <span class="n">1</span>)        <span class="c"># b を省くと 1 になる</span>
+    @a = a                        <span class="c"># 分子</span>
+    @b = b                        <span class="c"># 分母</span>
+    <span class="k">if</span> b == <span class="n">0</span> <span class="k">then</span>                <span class="c"># 分母が 0 なら</span>
+      @a = <span class="n">1</span>                      <span class="c"># 分子を 1 にして</span>
+      <span class="k">return</span>                      <span class="c"># ここで終える</span>
+    <span class="k">end</span>                           <span class="c"># if の終わり</span>
+    <span class="k">if</span> a == <span class="n">0</span> <span class="k">then</span>                <span class="c"># 分子が 0 なら</span>
+      @b = <span class="n">1</span>                      <span class="c"># 分母を 1 にして</span>
+      <span class="k">return</span>                      <span class="c"># ここで終える</span>
+    <span class="k">end</span>                           <span class="c"># if の終わり</span>
+    <span class="k">if</span> b &lt; <span class="n">0</span> <span class="k">then</span>                 <span class="c"># 分母が負なら</span>
+      @a = -a                     <span class="c"># 分子の符号を変え</span>
+      @b = -b                     <span class="c"># 分母を正にする</span>
+    <span class="k">end</span>                           <span class="c"># if の終わり</span>
+    g = gcd(a.abs, b.abs)         <span class="c"># 絶対値の最大公約数</span>
+    @a = @a/g                     <span class="c"># 分子を約分</span>
+    @b = @b/g                     <span class="c"># 分母を約分</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> getDivisor                  <span class="c"># 分母を返す</span>
+    <span class="k">return</span> @b                     <span class="c"># 分母</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> getDividend                 <span class="c"># 分子を返す</span>
+    <span class="k">return</span> @a                     <span class="c"># 分子</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> to_s                        <span class="c"># 文字列にする</span>
+    <span class="k">return</span> <span class="s">"#{@a}/#{@b}"</span>          <span class="c"># 「分子/分母」の形</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> +(r)                        <span class="c"># 足し算</span>
+    c = r.getDividend             <span class="c"># 相手の分子</span>
+    d = r.getDivisor              <span class="c"># 相手の分母</span>
+    <span class="k">return</span> Ratio.new(@a*d + @b*c, @b*d)  <span class="c"># a/b+c/d = (ad+bc)/bd</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> gcd(x, y)                   <span class="c"># 最大公約数（互除法）</span>
+    <span class="k">while</span> <span class="k">true</span> <span class="k">do</span>                 <span class="c"># return するまで繰り返す</span>
+      <span class="k">if</span> x &gt; y <span class="k">then</span>               <span class="c"># x のほうが大きければ</span>
+        x = x % y                 <span class="c"># x を余りに置き換える</span>
+        <span class="k">if</span> x == <span class="n">0</span> <span class="k">then</span>            <span class="c"># 割り切れたら</span>
+          <span class="k">return</span> y                <span class="c"># y が答え</span>
+        <span class="k">end</span>                       <span class="c"># if の終わり</span>
+      <span class="k">else</span>                        <span class="c"># そうでなければ</span>
+        y = y % x                 <span class="c"># y を余りに置き換える</span>
+        <span class="k">if</span> y == <span class="n">0</span> <span class="k">then</span>            <span class="c"># 割り切れたら</span>
+          <span class="k">return</span> x                <span class="c"># x が答え</span>
+        <span class="k">end</span>                       <span class="c"># if の終わり</span>
+      <span class="k">end</span>                         <span class="c"># if の終わり</span>
+    <span class="k">end</span>                           <span class="c"># 繰り返しの終わり</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+<span class="k">end</span>                               <span class="c"># クラスの終わり</span></pre>
+<p>まず動かしてみます。</p>
+<pre><span class="p">irb&gt; </span>load <span class="s">"sample9.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>a = Ratio.new(<span class="n">3</span>,<span class="n">5</span>)
+<span class="o">=&gt; #&lt;Ratio:0x00007faa6978e180 @a=3, @b=5&gt;</span>
+<span class="p">irb&gt; </span>puts a
+3/5
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>b = Ratio.new(<span class="n">8</span>,<span class="n">7</span>)
+<span class="o">=&gt; #&lt;Ratio:0x00007faa6978d000 @a=8, @b=7&gt;</span>
+<span class="p">irb&gt; </span>puts b
+8/7
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>puts a+b
+61/35                   <span class="c"># 3/5 + 8/7 = (21+40)/35</span>
+<span class="o">=&gt; nil</span></pre>
+<div class="try" data-run="2"></div>
+<p>通分して計算してくれています。結果を <code>puts</code> で出しているのは、<code>puts</code> が引数を文字列に変換するときに <code>to_s</code> を呼んでくれるからです。irb の表示に任せると、<code>#&lt;Ratio:0x… @a=3, @b=5&gt;</code> のようにオブジェクトそのものの姿が出ます。教科書では <code>@b=5, @a=3</code> の順に出ていますが、Ruby 3.3 では値を入れた順（@a が先）に並びます。</p>
+<p>以下、コードの部分ごとに見ていきます。</p>
+
+<h4><span class="hn">5.3</span>initialize とデフォルト値</h4>
+<p>2行目の <code>def initialize(a, b = 1)</code> では、パラメタ b に代入が書いてあります。これは<strong class="def">デフォルト値</strong>（default value）で、そのパラメタを省略したときにはこの値を使う、という意味です。<code>Ratio.new(3)</code> と書けば b は 1 になり、3/1 という整数を表せます。</p>
+
+<h4><span class="hn">5.4</span>正規化</h4>
+<p><code>initialize</code> の中身が少しごちゃごちゃしているのは、なるべく形をそろえる<strong class="def">正規化</strong>（normalization）をしているからです。同じ数がいろいろな形で表されると、比べたり表示したりするときに困るので、作る時点で形を1つに決めておきます。教科書の決まりは4つです。</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>行</th><th>決まり</th><th>例</th></tr></thead>
+<tbody>
+<tr><td>5〜8行目</td><td>分母が0のとき（不定）は、分子を1にする</td><td><code>Ratio.new(5,0)</code> は 1/0</td></tr>
+<tr><td>9〜12行目</td><td>値ゼロは 0/1 で表す</td><td><code>Ratio.new(0,7)</code> は 0/1</td></tr>
+<tr><td>13〜16行目</td><td>分母は（0 でなければ）常に正にし、負の数は分子を負にする</td><td><code>Ratio.new(3,-4)</code> は -3/4</td></tr>
+<tr><td>17〜19行目</td><td>必ず既約分数（それ以上約分できない分数）にする</td><td><code>Ratio.new(6,8)</code> は 3/4</td></tr>
+</tbody></table></div>
+<p>7行目と11行目の <code>return</code> は、そこで <code>initialize</code> を終わらせるためのものです。分母が0のときや分子が0のときは、17〜19行目の約分まで進まずに抜けます。17行目では分子と分母の絶対値（<code>abs</code>）の最大公約数 g を求め、両方を g で割ります。</p>
+<pre><span class="p">irb&gt; </span>puts Ratio.new(<span class="n">6</span>,<span class="n">8</span>)
+3/4
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>puts Ratio.new(<span class="n">3</span>,-<span class="n">4</span>)
+-3/4
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>puts Ratio.new(-<span class="n">6</span>,-<span class="n">4</span>)
+3/2
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>puts Ratio.new(<span class="n">0</span>,<span class="n">7</span>)
+0/1
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>puts Ratio.new(<span class="n">5</span>,<span class="n">0</span>)
+1/0
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>puts Ratio.new(<span class="n">3</span>)
+3/1
+<span class="o">=&gt; nil</span></pre>
+<div class="try" data-run="3"></div>
+
+<h4><span class="hn">5.5</span>gcd メソッド</h4>
+<p>最後の <code>gcd</code> は最大公約数を求めるメソッドで、ユークリッドの互除法を使っています。大きいほうを小さいほうで割った余りに置き換えることを繰り返し、余りが0になったときの割る数が最大公約数です。<code>while true do</code> はいつまでも繰り返す書き方で、<code>return</code> したときに抜けます。</p>
+<p><code>gcd</code> もクラスの中に書いたのでインスタンスメソッドです。<code>initialize</code> の中からは、自分自身のメソッドとして <code>gcd(…)</code> と名前だけで呼べます。</p>
+
+<h4><span class="hn">5.6</span>アクセサとカプセル化</h4>
+<p>分母だけ、または分子だけを取り出したいときのために、<code>getDivisor</code>（分母）と <code>getDividend</code>（分子）を用意しています。このように、インスタンス変数の値を読み書きするだけのメソッドを<strong class="def">アクセサ</strong>（accessor）と呼びます。</p>
+<p>Ruby では、アクセサがなければインスタンス変数の中身を外から参照できません。@a を外から読もうとして <code>a.a</code> と書いても、そういうメソッドはないというエラーになります。</p>
+<pre><span class="p">irb&gt; </span>a = Ratio.new(<span class="n">3</span>,<span class="n">5</span>)
+<span class="o">=&gt; #&lt;Ratio:0x00007f2da176e1e0 @a=3, @b=5&gt;</span>
+<span class="p">irb&gt; </span>a.getDividend
+<span class="o">=&gt; 3</span>
+<span class="p">irb&gt; </span>a.getDivisor
+<span class="o">=&gt; 5</span>
+<span class="p">irb&gt; </span>a.a
+<span class="er">undefined method `a' for an instance of Ratio (NoMethodError)</span>  <span class="c"># @a を外から直接は読めない</span></pre>
+<div class="try" data-run="4"></div>
+<p>これによってカプセル化が実現されます。また、後で内部のデータの持ち方を変えても、アクセサの名前と働きさえ変えなければ、クラスを使う側のプログラムには影響が及びません。</p>
+
+<h4><span class="hn">5.7</span>to_s</h4>
+<p><code>to_s</code> は文字列への変換メソッドです。<code>puts</code> などで出力するとき自動的に呼ばれ、「a/b」という形の文字列ができるので、用意しておくと便利です。<code>"#{@a}/#{@b}"</code> は、文字列の中の <code>#{ }</code> に式の値を埋め込む書き方です（ダブルクォートの文字列でだけ使えます）。</p>
+
+<h4><span class="hn">5.8</span>演算子を定義する</h4>
+<p>演算はとりあえず加算だけを用意しています。加算は「+」で書きたいので、メソッド名を <code>+</code> にしてあります。このように演算子を定義できるのは Ruby の特徴の1つです（C++ などでも演算子の定義はできます）。</p>
+<p><code>a + b</code> と書くと、a のメソッド <code>+</code> が、b をパラメタ r として受け取って呼ばれます。メソッドの中の @a と @b は a の分子と分母です。相手（r）の分子と分母は、r のインスタンス変数を直接読めないので、アクセサ <code>r.getDividend</code> と <code>r.getDivisor</code> で受け取って c と d に入れています。そのうえで a/b + c/d = (ad + bc)/(bd) を計算し、その分子と分母で新しい Ratio を作って返します。約分は新しい Ratio の <code>initialize</code> がやってくれるので、<code>+</code> の中で考える必要はありません。</p>
+<p>a も b も変わらず、結果は別の新しいインスタンスになります。</p>
+<pre><span class="p">irb&gt; </span>a = Ratio.new(<span class="n">1</span>,<span class="n">6</span>)
+<span class="o">=&gt; #&lt;Ratio:0x00007ff39b32e6c8 @a=1, @b=6&gt;</span>
+<span class="p">irb&gt; </span>b = Ratio.new(<span class="n">1</span>,<span class="n">3</span>)
+<span class="o">=&gt; #&lt;Ratio:0x00007ff39b32dea8 @a=1, @b=3&gt;</span>
+<span class="p">irb&gt; </span>puts a + b
+1/2                     <span class="c"># 3/6 を約分して 1/2</span>
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>puts a
+1/6
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>puts b
+1/3
+<span class="o">=&gt; nil</span></pre>
+<div class="try" data-run="5"></div>
+
+<!-- ======================= 第2部 ======================= -->
+<section class="part-head" id="cmds">
+  <h2>第2部　新しく出てきたコマンド</h2>
+  <p>第9回で初めて出てきたコマンドの一覧です。右の列の節で詳しく説明しています。第3部の演習のコード例は、ここにあるものと、第1〜8回で出てきたものだけで書いています。</p>
+</section>
+
+<div class="tbl"><table class="stack">
+  <thead><tr><th>書き方</th><th>意味</th><th>説明している節</th></tr></thead>
+  <tbody>
+    <tr><td><code>class Dog ... end</code></td><td>クラスを定義する。クラス名は英大文字で始める。中に書いた def はそのクラスのインスタンスメソッドになる</td><td><a href="#s-def">4. Ruby による簡単なクラスの定義</a></td></tr>
+    <tr><td><code>@name</code></td><td>インスタンス変数。インスタンスごとに別の値をもち、同じインスタンスのどのメソッドからも使える</td><td><a href="#s-def">4. Ruby による簡単なクラスの定義</a></td></tr>
+    <tr><td><code>Dog.new('pochi')</code></td><td>クラスからインスタンスを作る。渡した値は initialize に渡る</td><td><a href="#s-def">4. Ruby による簡単なクラスの定義</a></td></tr>
+    <tr><td><code>def initialize(name)</code></td><td>new のときに自動で呼ばれ、インスタンス変数の最初の値を決める</td><td><a href="#s-def">4. Ruby による簡単なクラスの定義</a></td></tr>
+    <tr><td><code>a.talk</code></td><td>インスタンス a のメソッド talk を呼ぶ（メッセージ送信記法）</td><td><a href="#s-class">3. クラスとインスタンス</a></td></tr>
+    <tr><td><code>def クラス名.メソッド名</code>、<code>@@x</code></td><td>クラスメソッドとクラス変数（教科書の脚注。この回の演習では使わない）</td><td><a href="#s-def">4. Ruby による簡単なクラスの定義</a></td></tr>
+    <tr><td><code>def to_s</code></td><td>インスタンスを文字列にするメソッドを自分で決める。<code>puts</code> はこれを使って表示する</td><td><a href="#s-ratio">5. 例題：有理数クラス</a></td></tr>
+    <tr><td><code>def +(r)</code></td><td>演算子 + を自分のクラス用に定義する。<code>a + b</code> と書ける。<code>-</code>、<code>*</code>、<code>/</code> も同じように定義できる</td><td><a href="#s-ratio">5. 例題：有理数クラス</a></td></tr>
+    <tr><td><code>x.abs</code></td><td>x の絶対値</td><td><a href="#s-ratio">5. 例題：有理数クラス</a></td></tr>
+    <tr><td><code>a = b = 値</code></td><td>右の代入を先に行い、その値を左の変数にも入れる（2つとも同じ値になる）</td><td><a href="#ex-2c">演習2c</a></td></tr>
+  </tbody>
+</table></div>
+<p>前の回から引き続き使うものは、メソッドの定義（<code>def</code>、<code>return</code>）、パラメタの既定値（<code>b = 1</code>、第5回）、<code>if</code>・<code>while</code>、<code>n.times do ... end</code>、<code>1.step(n) do |i| ... end</code>、配列の <code>[]</code>・<code>a[i]</code>・<code>a.length</code>・<code>a.push(x)</code>・<code>a.pop</code>、文字列の連結 <code>+</code> と <code>"#{式}"</code>、<code>x.to_s</code>、<code>x.to_f</code>、<code>**</code>、<code>%</code>、<code>puts</code> です。</p>
+
+<!-- ======================= 第3部 ======================= -->
+<section class="part-head" id="tasks">
+  <h2>第3部　課題のやり方</h2>
+  <p>提出物の条件を確かめてから、演習1〜5に進みます。演習は見出しを開くと、小問ごとの問題文と解き方が読めます。</p>
+</section>
+
+<h3 id="s-submit">1. 提出物の条件</h3>
+<div class="tdefs">
+<div class="tdef"><h4 class="tdef-h">9A<span>締め切り：授業中</span></h4><div class="tdef-d">
+<p>「演習1」〜「演習2」で動かしたプログラム（どれか1つでよい）を含むレポート。</p>
+<p class="sub-h">書くこと</p>
+<ul><li>プログラム</li><li>簡単な説明</li></ul>
+<p class="sub-h">アンケート</p>
+<ol>
+  <li>クラスの概念やその機能について納得しましたか。</li>
+  <li>オブジェクト指向というものにどのような感想を持ちましたか。</li>
+  <li>リフレクション（今回の課題で分かったこと）・感想・要望をどうぞ。</li>
+</ol>
+</div></div>
+<div class="tdef"><h4 class="tdef-h">9B<span>締め切り：次回の授業まで</span></h4><div class="tdef-d">
+<p>「演習2」〜「演習5」の（小）課題から選択して1つ以上プログラムを作る。演習2なら 2a、2b、2c のどれか1つでも1問と数えます。</p>
+<p class="sub-h">書くこと</p>
+<ul><li>プログラム</li><li>実行例</li><li>説明</li><li>課題に対する結果の報告と考察（やってみた結果新たに分かったこと）</li><li>解説を読んでやった場合はそのこと（このページを見た場合も）</li></ul>
+<p class="sub-h">アンケート</p>
+<ol>
+  <li>クラス定義が書けるようになりましたか。</li>
+  <li>オブジェクト指向について納得しましたか。</li>
+  <li>リフレクション（今回の課題で分かったこと）・感想・要望をどうぞ。</li>
+</ol>
+</div></div>
+</div>
+<p>9A は<a href="#ex-1">演習1</a>（例題の Dog に bark と setcount を足す）が書く量も少なく、インスタンス変数を1つ増やす意味が説明しやすいです。9B では<a href="#ex-2c">演習2c</a>が少し頭を使いますが、put と get のたびに2つの箱の中身がどう動くかを表にすると考察が書けます。<a href="#ex-3">演習3</a>は、浮動小数点では誤差が出る計算を Ratio で正確に計算し、2つの結果を並べられます。</p>
+
+<h3 id="s-ex">2. 演習1〜5の解き方</h3>
+<p>小問ごとに問題文、コード例と解説、実行例、考察（閉じてあります）を載せています。コード例は解説編と同じものを基本にしました。1つのファイル（例：<code>ensyu9.rb</code>）に複数のクラスをまとめて書いて構いません。ただし同じ名前のクラスを2回書くと、2つ目の定義が1つ目に書き足される形になるので、例題の Dog と演習1の Dog は同じファイルに並べず、1つにまとめて書きます。</p>
+<p class="aside">コードは解き方の一例です。まず自分で書き、自分で打ち込んで動かしたプログラムと結果、それをもとに自分の言葉で書いた考察を提出します。実行例は Ruby 3.3 の結果で、演習室ではエラー文の言い回しが少し違うことがあります。<code>#&lt;Dog:0x…&gt;</code> の 0x の後ろの数字は、実行するたびに変わります。</p>
+<div class="zipdl" id="zipdl" data-zip="fp09.zip" data-src="fp09-code.json" style="border:1px solid var(--line);background:var(--surface);padding:12px 14px;margin:8px 0 18px;font-size:14px">
+<p style="margin:0 0 6px"><b>この回の演習のコードをまとめた zip（fp09.zip、7ファイル）</b></p>
+<p style="margin:0 0 8px;color:var(--muted)">下の演習のコード例を、演習ごとに1ファイルにしたものです。irb で load "ファイル名" してから呼んで確かめられます。中身: 9-1.rb、9-2a.rb、9-2b.rb、9-2c.rb、9-3.rb、9-4.rb、9-5.rb</p>
+<button type="button" id="zipdl-btn" hidden style="font:inherit;font-size:14px;padding:6px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:3px;cursor:pointer">fp09.zip をダウンロード</button> <span id="zipdl-msg" style="color:var(--muted);font-size:13px"></span>
+</div>
+<script src="zipdl.js"></script>
+<div class="prog" id="prog"><span>「済」にした演習<small class="screen-only">（見出しの右で付けられます。この端末だけに残ります）</small></span><span class="bar"><i></i></span><b>0 / 7</b></div>
+
+<!-- 演習1 -->
+<h4 class="exg" id="ex-g1">演習1　Dog に bark と setcount を足す<span>基本編 p.72</span></h4>
+<details class="exr" id="ex-1">
+  <summary><span class="no">演習1</span><span class="tt">Dog に bark と setcount を足す<small>ほえる回数をインスタンス変数で覚える</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 基本編 p.72</span></div><p>演習1 この例題を打ち込み動かせ。次に「ほえる」メソッド bark（引数無）と、「ほえる回数」を設定するメソッド setcount（回数を渡す）を追加せよ。最初は3 回ほえるものとする。<sup>4</sup></p><p class="fn">4 もちろん、ほえる回数を憶えるインスタンス変数を追加する必要があるはずです。</p></div>
+    <p class="cond">演習ガイドの注意：setcount は回数を設定するだけで、ここでほえてはいけません。</p>
+    <p class="rel">関連: <a href="#s-def">第1部 4. Ruby による簡単なクラスの定義</a></p>
+    <div class="lbl">コード例</div>
+<pre><span class="k">class</span> Dog                         <span class="c"># クラス Dog の定義</span>
+  <span class="k">def</span> initialize(name)            <span class="c"># new のときに呼ばれる</span>
+    @name = name                  <span class="c"># 名前を覚える</span>
+    @speed = <span class="n">0.0</span>                  <span class="c"># 速さは 0.0 から</span>
+    @count = <span class="n">3</span>                    <span class="c"># ほえる回数は最初 3 回</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> talk                        <span class="c"># 名前を言うメソッド</span>
+    puts(<span class="s">'my name is '</span> + @name)   <span class="c"># 文字列をつないで表示</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> addspeed(d)                 <span class="c"># 速さを d だけ増やす</span>
+    @speed = @speed + d           <span class="c"># 今の速さに d を足す</span>
+    puts(<span class="s">'speed = '</span> + @speed.to_s)  <span class="c"># 数を文字列にして表示</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> setcount(c)                 <span class="c"># ほえる回数を決める</span>
+    @count = c                    <span class="c"># 回数を覚えるだけ</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> bark                        <span class="c"># ほえるメソッド</span>
+    @count.times <span class="k">do</span>               <span class="c"># @count 回繰り返す</span>
+      puts(<span class="s">'Wan! '</span>)               <span class="c"># 1回ほえる</span>
+    <span class="k">end</span>                           <span class="c"># 繰り返しの終わり</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+<span class="k">end</span>                               <span class="c"># クラスの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>例題との違いは3か所です。ほえる回数は setcount で設定して bark で使うので、2つのメソッドをまたいで覚えておく必要があります。そのためローカル変数ではなくインスタンス変数 @count にします。「最初は3回ほえる」ので、5行目（<code>initialize</code> の中）で <code>@count = 3</code> と初期値を入れます（演習ガイドのヒントも同じ考え方です）。</p>
+<p>14〜16行目の <code>setcount(c)</code> は、渡された回数 c を @count に入れるだけです。17〜21行目の <code>bark</code> は、18〜20行目の <code>@count.times do … end</code> で @count 回だけ <code>puts('Wan! ')</code> を繰り返します。<code>times</code> は整数に対するメソッドで、その数だけブロック（<code>do</code> 〜 <code>end</code>）を繰り返すのでした。</p>
+<p>コードは解説編 9.1 と同じです。解説編の文字列は <code>'Wan! '</code> で、最後に空白が1つ入っています。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"ensyu9.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>a = Dog.new(<span class="s">'pochi'</span>)
+<span class="o">=&gt; #&lt;Dog:0x00007f319a6cfb60 @name="pochi", @speed=0.0, @count=3&gt;</span>
+<span class="p">irb&gt; </span>a.talk
+my name is pochi
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>a.bark
+Wan! 
+Wan! 
+Wan! 
+<span class="o">=&gt; 3</span>                    <span class="c"># times の戻り値は回数</span>
+<span class="p">irb&gt; </span>a.setcount(<span class="n">2</span>)
+<span class="o">=&gt; 2</span>                    <span class="c"># 回数を変えるだけで、ほえない</span>
+<span class="p">irb&gt; </span>a.bark
+Wan! 
+Wan! 
+<span class="o">=&gt; 2</span>
+<span class="p">irb&gt; </span>b = Dog.new(<span class="s">'tama'</span>)
+<span class="o">=&gt; #&lt;Dog:0x00007f319a6cca00 @name="tama", @speed=0.0, @count=3&gt;</span>
+<span class="p">irb&gt; </span>b.bark
+Wan! 
+Wan! 
+Wan!                    <span class="c"># b は最初の 3 回のまま</span>
+<span class="o">=&gt; 3</span>
+<span class="p">irb&gt; </span>a.setcount(<span class="n">0</span>)
+<span class="o">=&gt; 0</span>
+<span class="p">irb&gt; </span>a.bark
+<span class="o">=&gt; 0</span>                    <span class="c"># 0 回なので何も出ない</span></pre>
+<div class="try" data-run="6"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>最初の <code>a.bark</code> で3回、<code>a.setcount(2)</code> の後は2回ほえました。setcount で入れた値が @count に残っていて、次の bark がそれを使っています。</p>
+<p>あとから作った b は3回ほえます。a の @count を2にしても b の @count は別の箱なので、b の <code>initialize</code> で入れた3のままです。</p>
+<p>irb の表示を見ると、<code>a.setcount(2)</code> の戻り値は 2、<code>a.bark</code> の戻り値も 2 でした。Ruby ではメソッドの最後に計算した値が戻り値になります。setcount の最後は代入 <code>@count = c</code> で、代入の値は入れた値です。bark の最後は <code>@count.times</code> で、<code>times</code> は繰り返した回数を返します。</p>
+<p>回数を 0 にすると、何も表示されずに終わりました。</p></div></details>
+  </div>
+</details>
+
+<!-- 演習2 -->
+<h4 class="exg" id="ex-g2">演習2　簡単なクラスを書いてみる<span>基本編 p.72–73</span></h4>
+<details class="exr" id="ex-2a">
+  <summary><span class="no">演習2a</span><span class="tt">「覚える」クラス Memory</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 基本編 p.72</span></div><p class="stem">演習2 次のような機能と使い方を持つクラスを作成せよ。使用例のとおりに使えることを確認すること。</p><p class="item">a. 「覚える」機能を持つクラス Memory。put(x) で与えた内容を記憶し、get で取り出す。</p><pre class="mpre">irb&gt; m1 = Memory.new     # 作る
+=&gt; #&lt;Memory:0x81d59e0 @mem=nil&gt;
+irb&gt; m1.put(5)           # 5 を覚えさせる
+=&gt; 5                     # put の返値は任意
+irb&gt; m1.get              # 取り出す
+=&gt; 5                     # 5
+irb&gt; m1.get              # 再度取り出す
+=&gt; 5                     # やはり5
+irb&gt; m1.put(10)          # 10 を覚えさせる
+=&gt; 10
+irb&gt; m1.get              # 取り出す
+=&gt; 10                    # 10</pre></div>
+    <p class="rel">関連: <a href="#s-def">第1部 4. Ruby による簡単なクラスの定義</a></p>
+    <div class="lbl">コード例</div>
+<pre><span class="k">class</span> Memory        <span class="c"># 1つ覚えるクラス</span>
+  <span class="k">def</span> initialize()  <span class="c"># new のときに呼ばれる</span>
+    @mem = <span class="k">nil</span>      <span class="c"># 最初は何も覚えていない</span>
+  <span class="k">end</span>               <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> put(x)        <span class="c"># x を覚える</span>
+    @mem = x        <span class="c"># 前の値は上書きされる</span>
+  <span class="k">end</span>               <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> get()         <span class="c"># 覚えた値を返す</span>
+    <span class="k">return</span> @mem     <span class="c"># 覚えている値</span>
+  <span class="k">end</span>               <span class="c"># メソッドの終わり</span>
+<span class="k">end</span>                 <span class="c"># クラスの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>覚える場所としてインスタンス変数 @mem を1つ用意します。put と get の2つのメソッドから使うので、@ を付けます。</p>
+<p><code>initialize</code> では @mem を <code>nil</code> にしています。nil は「値がない」ことを表す Ruby の特別な値で、まだ何も覚えていない状態を表します。使用例の <code>Memory.new</code> の結果が <code>@mem=nil</code> になっているのはこのためです。</p>
+<p><code>put(x)</code> は x を @mem に代入します。前に覚えていた値は上書きされて消えます。<code>get</code> は @mem を返すだけで中身を消さないので、何度 get しても同じ値が出ます。演習ガイドのヒントにある形（initialize、put、get の3つ）そのままで、コードは解説編 9.2 と同じです。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"ensyu9.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>m1 = Memory.new
+<span class="o">=&gt; #&lt;Memory:0x00007f5a2c58f330 @mem=nil&gt;</span>
+<span class="p">irb&gt; </span>m1.put(<span class="n">5</span>)
+<span class="o">=&gt; 5</span>
+<span class="p">irb&gt; </span>m1.get
+<span class="o">=&gt; 5</span>
+<span class="p">irb&gt; </span>m1.get
+<span class="o">=&gt; 5</span>                    <span class="c"># 取り出しても忘れない</span>
+<span class="p">irb&gt; </span>m1.put(<span class="n">10</span>)
+<span class="o">=&gt; 10</span>
+<span class="p">irb&gt; </span>m1.get
+<span class="o">=&gt; 10</span>
+<span class="p">irb&gt; </span>m2 = Memory.new
+<span class="o">=&gt; #&lt;Memory:0x00007f5a2c58c888 @mem=nil&gt;</span>
+<span class="p">irb&gt; </span>m2.get
+<span class="o">=&gt; nil</span>                  <span class="c"># 何も覚えていないと nil</span>
+<span class="p">irb&gt; </span>m1.get
+<span class="o">=&gt; 10</span></pre>
+<div class="try" data-run="7"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>使用例のとおり、5 を put した後は何度 get しても 5、10 を put すると 10 に変わりました。put の戻り値が覚えさせた値と同じになるのは、put の最後が代入 <code>@mem = x</code> だからです（問題文では「返値は任意」）。</p>
+<p>2つ目のインスタンス m2 を作って get すると nil でした。m1 が 10 を覚えていても、m2 の @mem は別の箱で、initialize で入れた nil のままです。</p></div></details>
+  </div>
+</details>
+
+<details class="exr" id="ex-2b">
+  <summary><span class="no">演習2b</span><span class="tt">「文字列を連結していく」クラス Concat</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 基本編 p.72–73</span></div><p class="stem">演習2 次のような機能と使い方を持つクラスを作成せよ。使用例のとおりに使えることを確認すること。</p><p class="item">b. 「文字列を連結していく」クラス Concat。add(s) で文字列 s を今まで覚えているものに連結する（最初は空文字列）。get で現在覚えている文字列を返す。reset で覚えている文字列を空文字列にリセット。（文字列どうしを連結するのは「+」でできます。）</p><pre class="mpre">irb&gt; c = Concat.new      # 作る
+=&gt; #&lt;Concat:0x81c7e94 @str=""&gt;
+irb&gt; c.add("This")       # 追加
+=&gt; "This"
+irb&gt; c.add("is")         # 追加
+=&gt; "Thisis"
+irb&gt; c.get               # 取り出す
+=&gt; "Thisis"
+irb&gt; c.add("a")          # 追加
+=&gt; "Thisisa"
+irb&gt; c.reset             # リセット
+=&gt; ""
+irb&gt; c.add("pen")        # 追加
+=&gt; "pen"
+irb&gt; c.get               # 取り出し
+=&gt; "pen"</pre></div>
+    <p class="rel">関連: <a href="#s-def">第1部 4. Ruby による簡単なクラスの定義</a></p>
+    <div class="lbl">コード例</div>
+<pre><span class="k">class</span> Concat         <span class="c"># 文字列をつなぐクラス</span>
+  <span class="k">def</span> initialize     <span class="c"># new のときに呼ばれる</span>
+    @str = <span class="s">""</span>        <span class="c"># 空の文字列から始める</span>
+  <span class="k">end</span>                <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> add(s)         <span class="c"># s を後ろにつなぐ</span>
+    @str = @str + s  <span class="c"># 文字列の連結</span>
+  <span class="k">end</span>                <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> get()          <span class="c"># つないだ文字列を返す</span>
+    <span class="k">return</span> @str      <span class="c"># 今の文字列</span>
+  <span class="k">end</span>                <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> reset()        <span class="c"># 空に戻す</span>
+    @str = <span class="s">""</span>        <span class="c"># 空の文字列</span>
+  <span class="k">end</span>                <span class="c"># メソッドの終わり</span>
+<span class="k">end</span>                  <span class="c"># クラスの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>今までにつないだ文字列を @str に覚えておきます。最初は空文字列なので、<code>initialize</code> で <code>@str = ""</code> とします。<code>""</code> は中身が0文字の文字列で、nil とは違います。nil のままにしておくと、最初の add で <code>nil + "This"</code> を計算することになりエラーになります。</p>
+<p><code>add(s)</code> は、今の @str の後ろに s をつないだ文字列を作り、それを @str に入れ直します。使用例で <code>c.add("This")</code> が <code>"This"</code> を返しているのは、add の最後の代入の値（つないだ後の文字列）が戻り値になるからです。</p>
+<p><code>get</code> は @str を返すだけ、<code>reset</code> は @str を空文字列に戻します。コードは解説編 9.2 と同じです。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"ensyu9.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>c = Concat.new
+<span class="o">=&gt; #&lt;Concat:0x00007f16c138e878 @str=""&gt;</span>
+<span class="p">irb&gt; </span>c.add(<span class="s">"This"</span>)
+<span class="o">=&gt; "This"</span>
+<span class="p">irb&gt; </span>c.add(<span class="s">"is"</span>)
+<span class="o">=&gt; "Thisis"</span>             <span class="c"># 空白は入らない</span>
+<span class="p">irb&gt; </span>c.get
+<span class="o">=&gt; "Thisis"</span>
+<span class="p">irb&gt; </span>c.add(<span class="s">"a"</span>)
+<span class="o">=&gt; "Thisisa"</span>
+<span class="p">irb&gt; </span>c.reset
+<span class="o">=&gt; ""</span>
+<span class="p">irb&gt; </span>c.add(<span class="s">"pen"</span>)
+<span class="o">=&gt; "pen"</span>
+<span class="p">irb&gt; </span>c.get
+<span class="o">=&gt; "pen"</span>
+<span class="p">irb&gt; </span>c.add(<span class="n">5</span>)
+<span class="er">no implicit conversion of Integer into String (TypeError)</span>  <span class="c"># 数はつなげない</span></pre>
+<div class="try" data-run="8"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>使用例と同じ結果になりました。"This" と "is" は空白なしで "Thisis" になります。<code>+</code> は文字列をそのままつなぐだけなので、空白が欲しければ <code>c.add(" is")</code> のように自分で入れます。</p>
+<p>reset の後は前の内容が消え、"pen" だけが残りました。</p>
+<p><code>c.add(5)</code> は TypeError（no implicit conversion of Integer into String）になりました。<code>@str + 5</code> は文字列と整数の足し算で、Ruby は数を勝手に文字列に変えません。数もつなぎたいなら、add の中を <code>@str = @str + s.to_s</code> にすれば通ります。</p></div></details>
+  </div>
+</details>
+
+<details class="exr" id="ex-2c">
+  <summary><span class="no">演習2c</span><span class="tt">「最大2つ覚える」クラス Memory2<small>新しいほうから取り出し、取り出した値は忘れる</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 基本編 p.73</span></div><p class="stem">演習2 次のような機能と使い方を持つクラスを作成せよ。使用例のとおりに使えることを確認すること。</p><p class="item">c. 「最大2 つ覚える」機能を持つクラス Memory2。put(x) で新しい内容を記憶させ、get で取り出す。2 回取り出すと2 回目はより古い内容が出てくる。取り出した値は忘れる。覚えている以上に取り出すと nil が返る（興味があれば「最大N 個覚える」をやってもよい）。</p><pre class="mpre">irb&gt; m2 = Memory2.new    # 作る
+=&gt; #&lt;Memory2:0x80fdab8 @mem2=nil, @mem1=nil&gt;
+irb&gt; m2.put(1)           # 1 を入れる
+=&gt; 1
+irb&gt; m2.put(3)           # 3 を入れる
+=&gt; 3
+irb&gt; m2.put(5)           # 5 を入れる
+=&gt; 5
+irb&gt; m2.get              # 取り出す→5
+=&gt; 5
+irb&gt; m2.get              # 取り出す→3
+=&gt; 3
+irb&gt; m2.get              # 取り出す→nil (2 個が限界)
+=&gt; nil
+irb&gt; m2.put(7)           # 7 を入れる
+=&gt; 7
+irb&gt; m2.put(9)           # 9 を入れる
+=&gt; 9
+irb&gt; m2.get              # 取り出す→9
+=&gt; 9
+irb&gt; m2.put(11)          # 11 を入れる
+=&gt; 11
+irb&gt; m2.get              # 取り出す→11
+=&gt; 11
+irb&gt; m2.get              # 取り出す→7
+=&gt; 7</pre></div>
+    <p class="rel">関連: <a href="#s-def">第1部 4. Ruby による簡単なクラスの定義</a>、<a href="#ex-2a">演習2a</a></p>
+    <div class="lbl">コード例</div>
+<pre><span class="k">class</span> Memory2            <span class="c"># 最大2つ覚えるクラス</span>
+  <span class="k">def</span> initialize()       <span class="c"># new のときに呼ばれる</span>
+    @mem2 = @mem1 = <span class="k">nil</span>  <span class="c"># 両方 nil にする</span>
+  <span class="k">end</span>                    <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> put(x)             <span class="c"># x を覚える</span>
+    @mem2 = @mem1        <span class="c"># 今の値を1つ奥へ移す</span>
+    @mem1 = x            <span class="c"># 新しい値を手前に入れる</span>
+  <span class="k">end</span>                    <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> get()              <span class="c"># 新しいほうを取り出す</span>
+    x = @mem1            <span class="c"># 返す値を取っておく</span>
+    @mem1 = @mem2        <span class="c"># 奥の値を手前に繰り上げる</span>
+    @mem2 = <span class="k">nil</span>          <span class="c"># 奥は空にする</span>
+    <span class="k">return</span> x             <span class="c"># 取っておいた値を返す</span>
+  <span class="k">end</span>                    <span class="c"># メソッドの終わり</span>
+<span class="k">end</span>                      <span class="c"># クラスの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>解説編に「ちょっと頭を使う必要があります」とある問題です。箱を2つ用意し、@mem1 にいちばん新しい値、@mem2 にその1つ前の値を入れておくことにします。3行目の <code>@mem2 = @mem1 = nil</code> は、右側の <code>@mem1 = nil</code> を先に実行し、その値（nil）を @mem2 にも入れる書き方で、両方を nil にしています。</p>
+<p><code>put(x)</code> では、まず今の @mem1 を @mem2 に移し、空いた @mem1 に新しい x を入れます。それまで @mem2 にあった値は上書きされて消えるので、3つ目を入れるといちばん古いものが押し出されます。6行目と7行目の順番を逆にして、先に <code>@mem1 = x</code>、次に <code>@mem2 = @mem1</code> と書くと、@mem2 にも x が入ってしまい、1つ前の値がなくなります。</p>
+<p><code>get</code> では、返す値（@mem1）をいったんローカル変数 x に取っておきます。次に @mem2 の値を @mem1 に繰り上げ、@mem2 を nil にして、最後に x を返します。先に x に取っておかないと、繰り上げのときに @mem1 が上書きされて返す値が分からなくなります。何も覚えていないときは @mem1 が nil なので、そのまま nil が返ります。コードは解説編 9.2 と同じです。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"ensyu9.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>m2 = Memory2.new
+<span class="o">=&gt; #&lt;Memory2:0x00007fb95078e608 @mem1=nil, @mem2=nil&gt;</span>
+<span class="p">irb&gt; </span>m2.put(<span class="n">1</span>)
+<span class="o">=&gt; 1</span>
+<span class="p">irb&gt; </span>m2.put(<span class="n">3</span>)
+<span class="o">=&gt; 3</span>
+<span class="p">irb&gt; </span>m2.put(<span class="n">5</span>)
+<span class="o">=&gt; 5</span>
+<span class="p">irb&gt; </span>m2.get
+<span class="o">=&gt; 5</span>
+<span class="p">irb&gt; </span>m2.get
+<span class="o">=&gt; 3</span>
+<span class="p">irb&gt; </span>m2.get
+<span class="o">=&gt; nil</span>                  <span class="c"># 2 個が限界（1 は押し出された）</span>
+<span class="p">irb&gt; </span>m2.put(<span class="n">7</span>)
+<span class="o">=&gt; 7</span>
+<span class="p">irb&gt; </span>m2.put(<span class="n">9</span>)
+<span class="o">=&gt; 9</span>
+<span class="p">irb&gt; </span>m2.get
+<span class="o">=&gt; 9</span>
+<span class="p">irb&gt; </span>m2.put(<span class="n">11</span>)
+<span class="o">=&gt; 11</span>
+<span class="p">irb&gt; </span>m2.get
+<span class="o">=&gt; 11</span>
+<span class="p">irb&gt; </span>m2.get
+<span class="o">=&gt; 7</span></pre>
+<div class="try" data-run="9"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>使用例と同じ値が出ました。put と get のたびに2つの箱がどう変わるかを表にすると、次のようになります。</p>
+<div class="tbl"><table>
+<thead><tr><th>操作</th><th>返った値</th><th>@mem1</th><th>@mem2</th></tr></thead>
+<tbody>
+<tr><td class="mono">new</td><td></td><td class="mono">nil</td><td class="mono">nil</td></tr>
+<tr><td class="mono">put(1)</td><td class="mono">1</td><td class="mono">1</td><td class="mono">nil</td></tr>
+<tr><td class="mono">put(3)</td><td class="mono">3</td><td class="mono">3</td><td class="mono">1</td></tr>
+<tr><td class="mono">put(5)</td><td class="mono">5</td><td class="mono">5</td><td class="mono">3</td></tr>
+<tr><td class="mono">get</td><td class="mono">5</td><td class="mono">3</td><td class="mono">nil</td></tr>
+<tr><td class="mono">get</td><td class="mono">3</td><td class="mono">nil</td><td class="mono">nil</td></tr>
+<tr><td class="mono">get</td><td class="mono">nil</td><td class="mono">nil</td><td class="mono">nil</td></tr>
+<tr><td class="mono">put(7)</td><td class="mono">7</td><td class="mono">7</td><td class="mono">nil</td></tr>
+<tr><td class="mono">put(9)</td><td class="mono">9</td><td class="mono">9</td><td class="mono">7</td></tr>
+<tr><td class="mono">get</td><td class="mono">9</td><td class="mono">7</td><td class="mono">nil</td></tr>
+<tr><td class="mono">put(11)</td><td class="mono">11</td><td class="mono">11</td><td class="mono">7</td></tr>
+<tr><td class="mono">get</td><td class="mono">11</td><td class="mono">7</td><td class="mono">nil</td></tr>
+<tr><td class="mono">get</td><td class="mono">7</td><td class="mono">nil</td><td class="mono">nil</td></tr>
+</tbody></table></div>
+<p>put(5) の時点で 1 は押し出されていて、3回目の get は nil になります。最後の3行では、9 を取り出した後に 11 を入れても、7 は @mem2 に残っていて最後に出てきました。</p>
+<p>put の2つの代入を逆の順番にした版も試すと、put(1)、put(3)、put(5) の後の get が 5、5 になり、3 が出てきませんでした。@mem2 に移す前に @mem1 を上書きしてしまうためです。</p>
+<p>irb で <code>Memory2.new</code> の結果を見ると、教科書は <code>@mem2=nil, @mem1=nil</code> の順ですが、Ruby 3.3 では <code>@mem1=nil, @mem2=nil</code> の順でした。<code>@mem2 = @mem1 = nil</code> では @mem1 に先に値が入るからです。</p></div></details>
+
+    <div class="lbl">発展：最大 N 個覚える</div>
+<div class="kaisetsu"><p>問題文の「興味があれば」の部分です。箱の数を N に増やすなら、@mem1、@mem2 と変数を並べるより、配列 @arr を1つ持つほうが楽です。新しい値は配列の末尾に足し、N 個を超えたら先頭（いちばん古いもの）を捨て、取り出すときは末尾（いちばん新しいもの）を取ります。</p>
+<p><code>push</code>（末尾に足す、第3回）と <code>pop</code>（末尾を取り除いて返す、第4回）は前の回で出てきた配列のメソッドです。N 個を超えたときに先頭を捨てるには、8〜14行目のように 1 番目から最後までを新しい配列 b に写し、@arr を b に置き換えます。0 番目（いちばん古い値）だけが写されないので、それが消えます。<code>pop</code> は配列が空のとき nil を返すので、「覚えている以上に取り出すと nil」がそのまま実現できます。</p></div>
+<pre><span class="k">class</span> MemoryN                     <span class="c"># 最大 N 個覚えるクラス</span>
+  <span class="k">def</span> initialize(n)               <span class="c"># n 個まで覚える</span>
+    @n = n                        <span class="c"># 覚える個数</span>
+    @arr = []                     <span class="c"># 値を入れる配列</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> put(x)                      <span class="c"># x を覚える</span>
+    @arr.push(x)                  <span class="c"># 末尾に足す</span>
+    <span class="k">if</span> @arr.length &gt; @n <span class="k">then</span>      <span class="c"># n 個を超えたら</span>
+      b = []                      <span class="c"># 先頭を除いた配列を作る</span>
+      <span class="n">1</span>.step(@arr.length - <span class="n">1</span>) <span class="k">do</span> |i|  <span class="c"># 1 番目から最後まで</span>
+        b.push(@arr[i])           <span class="c"># b に写す</span>
+      <span class="k">end</span>                         <span class="c"># 繰り返しの終わり</span>
+      @arr = b                    <span class="c"># いちばん古い値が消える</span>
+    <span class="k">end</span>                           <span class="c"># if の終わり</span>
+    <span class="k">return</span> x                      <span class="c"># 入れた値を返す</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> get()                       <span class="c"># 新しい値を取り出す</span>
+    <span class="k">return</span> @arr.pop               <span class="c"># 末尾を取り除いて返す</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+<span class="k">end</span>                               <span class="c"># クラスの終わり</span></pre>
+<pre><span class="p">irb&gt; </span>load <span class="s">"ensyu9.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>m = MemoryN.new(<span class="n">3</span>)
+<span class="o">=&gt; #&lt;MemoryN:0x00007f5db2cfd4a8 @n=3, @arr=[]&gt;</span>
+<span class="p">irb&gt; </span>m.put(<span class="n">1</span>)
+<span class="o">=&gt; 1</span>
+<span class="p">irb&gt; </span>m.put(<span class="n">2</span>)
+<span class="o">=&gt; 2</span>
+<span class="p">irb&gt; </span>m.put(<span class="n">3</span>)
+<span class="o">=&gt; 3</span>
+<span class="p">irb&gt; </span>m.put(<span class="n">4</span>)
+<span class="o">=&gt; 4</span>                    <span class="c"># 1 が押し出される</span>
+<span class="p">irb&gt; </span>m.get
+<span class="o">=&gt; 4</span>
+<span class="p">irb&gt; </span>m.get
+<span class="o">=&gt; 3</span>
+<span class="p">irb&gt; </span>m.get
+<span class="o">=&gt; 2</span>
+<span class="p">irb&gt; </span>m.get
+<span class="o">=&gt; nil</span></pre>
+<div class="try" data-run="10"></div>
+<p>N = 3 にすると、4つ入れた後は 4、3、2 の順に出て、4回目は nil になりました。<code>MemoryN.new(2)</code> にすれば Memory2 と同じ動きになります。</p>
+  </div>
+</details>
+
+<!-- 演習3 -->
+<h4 class="exg" id="ex-g3">演習3　有理数クラスに演算を足す<span>基本編 p.75</span></h4>
+<details class="exr" id="ex-3">
+  <summary><span class="no">演習3</span><span class="tt">有理数クラスに演算を足す<small>浮動小数点では正確にできない計算を試す</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 基本編 p.75</span></div><p>演習3 有理数クラスをそのまま打ち込んで動かせ。動いたら、四則の他の演算も追加し、動作を確認せよ。できれば、これを用いて浮動小数点では正確に行えない「実用的な」計算が正確にできることを確認してみよ。</p></div>
+    <p class="rel">関連: <a href="#s-ratio">第1部 5. 例題：有理数クラス</a></p>
+    <div class="lbl">コード例（足すメソッド）</div>
+    <p>例題の Ratio（<a href="#s-ratio">第1部 5.2</a>）はそのまま打ち込み、<code>def +(r) … end</code> の後ろ、<code>gcd</code> の前に次の3つを書き足します。</p>
+<pre>  <span class="k">def</span> -(r)                        <span class="c"># 引き算</span>
+    c = r.getDividend             <span class="c"># 相手の分子</span>
+    d = r.getDivisor              <span class="c"># 相手の分母</span>
+    <span class="k">return</span> Ratio.new(@a*d - @b*c, @b*d)  <span class="c"># a/b-c/d = (ad-bc)/bd</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> *(r)                        <span class="c"># 掛け算</span>
+    <span class="k">return</span> Ratio.new(@a*r.getDividend, @b*r.getDivisor)  <span class="c"># ac/bd</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> /(r)                        <span class="c"># 割り算</span>
+    <span class="k">return</span> Ratio.new(@a*r.getDivisor, @b*r.getDividend)  <span class="c"># ad/bc</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>解説編の言葉では「引き算は足し算と同様、乗算は分母どうし掛け、除算はひっくり返して掛ける」です。分数の計算の規則をそのまま式にします。</p>
+<div class="tbl"><table>
+<thead><tr><th>演算</th><th>数学の式</th><th>新しい Ratio の分子と分母</th></tr></thead>
+<tbody>
+<tr><td class="mono">-</td><td>a/b − c/d = (ad − bc)/(bd)</td><td><code>@a*d - @b*c</code>、<code>@b*d</code></td></tr>
+<tr><td class="mono">*</td><td>a/b × c/d = (ac)/(bd)</td><td><code>@a*r.getDividend</code>、<code>@b*r.getDivisor</code></td></tr>
+<tr><td class="mono">/</td><td>a/b ÷ c/d = (ad)/(bc)</td><td><code>@a*r.getDivisor</code>、<code>@b*r.getDividend</code></td></tr>
+</tbody></table></div>
+<p><code>-</code> は <code>+</code> とまったく同じ形で、真ん中の <code>+</code> が <code>-</code> に変わっただけです。<code>*</code> と <code>/</code> は c と d に取り出さずに、アクセサを式の中で直接呼んでいます。どれも約分や符号の処理は書いていません。結果を <code>Ratio.new</code> で作るので、正規化は <code>initialize</code> がやってくれます。</p>
+<p>コードは解説編 9.3 と同じですが、解説編の <code>-</code> では <code>r.get Divisor</code> と空白が入っていて、このままでは動きません（誤植）。<code>r.getDivisor</code> と続けて書きます。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"ensyu9.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>a = Ratio.new(<span class="n">3</span>,<span class="n">5</span>)
+<span class="o">=&gt; #&lt;Ratio:0x00007fba1e2cfa58 @a=3, @b=5&gt;</span>
+<span class="p">irb&gt; </span>b = Ratio.new(<span class="n">8</span>,<span class="n">7</span>)
+<span class="o">=&gt; #&lt;Ratio:0x00007fba1e2cf210 @a=8, @b=7&gt;</span>
+<span class="p">irb&gt; </span>puts a + b
+61/35
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>puts a - b
+-19/35                  <span class="c"># 3/5 - 8/7 = (21-40)/35</span>
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>puts a * b
+24/35
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>puts a / b
+21/40                   <span class="c"># 3/5 × 7/8</span>
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>puts Ratio.new(<span class="n">1</span>,<span class="n">2</span>) - Ratio.new(<span class="n">1</span>,<span class="n">2</span>)
+0/1                     <span class="c"># 0 は 0/1</span>
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>puts Ratio.new(<span class="n">1</span>,<span class="n">3</span>) / Ratio.new(<span class="n">0</span>)
+1/0                     <span class="c"># 0 で割ると分母が 0</span>
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>puts a + <span class="n">1</span>
+<span class="er">undefined method `getDividend' for an instance of Integer (NoMethodError)</span></pre>
+<div class="try" data-run="11"></div>
+<p>「実用的な」計算として、浮動小数点では誤差が出る計算を Ratio でもやってみます。0.1 を10回足す計算と、1 + 1/2 + 1/3 + … + 1/10 の計算です。</p>
+<pre><span class="p">irb&gt; </span>x = <span class="n">0.0</span>
+<span class="o">=&gt; 0.0</span>
+<span class="p">irb&gt; </span><span class="n">10</span>.times <span class="k">do</span> x = x + <span class="n">0.1</span> <span class="k">end</span>
+<span class="o">=&gt; 10</span>
+<span class="p">irb&gt; </span>x
+<span class="o">=&gt; 0.9999999999999999</span>   <span class="c"># 1.0 にならない</span>
+<span class="p">irb&gt; </span>s = Ratio.new(<span class="n">0</span>)
+<span class="o">=&gt; #&lt;Ratio:0x00007f775fb6cde8 @a=0, @b=1&gt;</span>
+<span class="p">irb&gt; </span><span class="n">10</span>.times <span class="k">do</span> s = s + Ratio.new(<span class="n">1</span>,<span class="n">10</span>) <span class="k">end</span>
+<span class="o">=&gt; 10</span>
+<span class="p">irb&gt; </span>puts s
+1/1                     <span class="c"># ちょうど 1</span>
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>h = <span class="n">0.0</span>
+<span class="o">=&gt; 0.0</span>
+<span class="p">irb&gt; </span><span class="n">1</span>.step(<span class="n">10</span>) <span class="k">do</span> |k| h = h + <span class="n">1.0</span> / k <span class="k">end</span>
+<span class="o">=&gt; 1</span>
+<span class="p">irb&gt; </span>h
+<span class="o">=&gt; 2.9289682539682538</span>
+<span class="p">irb&gt; </span>r = Ratio.new(<span class="n">0</span>)
+<span class="o">=&gt; #&lt;Ratio:0x00007f775fb695d0 @a=0, @b=1&gt;</span>
+<span class="p">irb&gt; </span><span class="n">1</span>.step(<span class="n">10</span>) <span class="k">do</span> |k| r = r + Ratio.new(<span class="n">1</span>,k) <span class="k">end</span>
+<span class="o">=&gt; 1</span>
+<span class="p">irb&gt; </span>puts r
+7381/2520
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span><span class="n">7381.0</span> / <span class="n">2520</span>
+<span class="o">=&gt; 2.9289682539682538</span></pre>
+<div class="try" data-run="12"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>3/5 と 8/7 の四則は、手で通分した結果と一致しました。</p>
+<div class="tbl"><table>
+<thead><tr><th>計算</th><th>手計算</th><th>Ratio の結果</th></tr></thead>
+<tbody>
+<tr><td class="mono">3/5 + 8/7</td><td>(21 + 40)/35</td><td class="mono">61/35</td></tr>
+<tr><td class="mono">3/5 − 8/7</td><td>(21 − 40)/35</td><td class="mono">-19/35</td></tr>
+<tr><td class="mono">3/5 × 8/7</td><td>24/35</td><td class="mono">24/35</td></tr>
+<tr><td class="mono">3/5 ÷ 8/7</td><td>21/40</td><td class="mono">21/40</td></tr>
+</tbody></table></div>
+<p>1/2 − 1/2 は 0/1 になり、ゼロの正規化が効いています。1/3 を 0（0/1）で割ると、<code>/</code> が分母 3 × 0 = 0 の Ratio を作るので、initialize の決まりで 1/0（不定）になりました。</p>
+<p><code>a + 1</code> はエラーになりました。<code>+</code> の中で <code>r.getDividend</code> を呼びますが、r が整数の 1 で、整数には getDividend というメソッドがないからです。整数と混ぜて計算するときは <code>a + Ratio.new(1)</code> と書きます。</p>
+<p>0.1 を浮動小数点で10回足すと 0.9999999999999999 になりましたが、1/10 を Ratio で10回足すとちょうど 1/1 でした。0.1 は2進数で正確に表せないので、足すたびに誤差が残ります（第1回）。Ratio は分子と分母を整数で持っているので、通分と約分のどこにも丸めが入りません。</p>
+<p>1 + 1/2 + … + 1/10 は、浮動小数点では 2.9289682539682538、Ratio では 7381/2520 でした。7381/2520 を実数に直すと 2.9289682539682538 で、表示上は同じ値です。この計算では浮動小数点の誤差は表示に出るほど大きくなりませんでしたが、Ratio のほうは分数として正確な値が分かります。</p></div></details>
+  </div>
+</details>
+
+<!-- 演習4 -->
+<h4 class="exg" id="ex-g4">演習4　複素数クラス Comp<span>基本編 p.75</span></h4>
+<details class="exr" id="ex-4">
+  <summary><span class="no">演習4</span><span class="tt">複素数クラス Comp</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 基本編 p.75</span></div><p>演習4 複素数（complex number）を表すクラス Comp を定義し、動作を確認せよ。これを用いて何らかの役に立つ計算をしてみられるとなおよい。<sup>5</sup></p><p class="fn">5 名前を Complex にしたくなるかも知れませんが、標準ライブラリの名前と衝突するのでやめておきましょう。</p></div>
+    <p class="rel">関連: <a href="#s-ratio">第1部 5. 例題：有理数クラス</a>、<a href="#ex-3">演習3</a></p>
+    <div class="lbl">コード例</div>
+<pre><span class="k">class</span> Comp                        <span class="c"># 複素数のクラス</span>
+  <span class="k">def</span> initialize(r = <span class="n">1.0</span>, i = <span class="n">0.0</span>)  <span class="c"># 省くと 1.0 + 0.0i</span>
+    @re = r                       <span class="c"># 実部</span>
+    @im = i                       <span class="c"># 虚部</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> getRe                       <span class="c"># 実部を返す</span>
+    <span class="k">return</span> @re                    <span class="c"># 実部</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> getIm                       <span class="c"># 虚部を返す</span>
+    <span class="k">return</span> @im                    <span class="c"># 虚部</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> to_s                        <span class="c"># 文字列にする</span>
+    <span class="k">if</span> @im &lt; <span class="n">0</span> <span class="k">then</span>               <span class="c"># 虚部が負なら</span>
+      <span class="k">return</span> <span class="s">"#{@re}#{@im}i"</span>      <span class="c"># 3.0-1.0i の形</span>
+    <span class="k">else</span>                          <span class="c"># そうでなければ</span>
+      <span class="k">return</span> <span class="s">"#{@re}+#{@im}i"</span>     <span class="c"># 3.0+1.0i の形</span>
+    <span class="k">end</span>                           <span class="c"># if の終わり</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> +(r)                        <span class="c"># 足し算</span>
+    <span class="k">return</span> Comp.new(@re + r.getRe, @im + r.getIm)  <span class="c"># 実部どうし、虚部どうし</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> -(r)                        <span class="c"># 引き算</span>
+    <span class="k">return</span> Comp.new(@re - r.getRe, @im - r.getIm)  <span class="c"># 実部どうし、虚部どうし</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> *(r)                        <span class="c"># 掛け算</span>
+    <span class="k">return</span> Comp.new(@re*r.getRe - @im*r.getIm,  <span class="c"># 実部 ac - bd</span>
+                    @im*r.getRe + @re*r.getIm)  <span class="c"># 虚部 bc + ad</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> /(r)                        <span class="c"># 割り算</span>
+    norm = (r.getRe**<span class="n">2</span> + r.getIm**<span class="n">2</span>).to_f  <span class="c"># c² + d²</span>
+    <span class="k">return</span> Comp.new((@re*r.getRe + @im*r.getIm) / norm,  <span class="c"># 実部 (ac + bd)/norm</span>
+                    (@im*r.getRe - @re*r.getIm) / norm)  <span class="c"># 虚部 (bc - ad)/norm</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+<span class="k">end</span>                               <span class="c"># クラスの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>複素数 a + bi も、実部 a と虚部 b の2つの値の組なので、有理数とよく似た形で作れます。解説編によると違いは2つで、個々の値に整数でなく実数を使うこと、そして約分や分母が0の場合を考えなくてよいので作る部分が簡単になることです。演算は少し面倒で、とくに除算に手間がかかります。</p>
+<p>2〜5行目の <code>initialize</code> は実部を @re、虚部を @im に入れます。デフォルト値があるので、<code>Comp.new(3.0)</code> は 3.0 + 0.0i（実数の 3）、<code>Comp.new</code> は 1.0 + 0.0i になります。6〜11行目は Ratio と同じ役目のアクセサです。</p>
+<p>四則は、p = a + bi と q = c + di として次の式で計算しています。</p>
+<div class="tbl"><table>
+<thead><tr><th>演算</th><th>実部</th><th>虚部</th></tr></thead>
+<tbody>
+<tr><td class="mono">p + q</td><td>a + c</td><td>b + d</td></tr>
+<tr><td class="mono">p − q</td><td>a − c</td><td>b − d</td></tr>
+<tr><td class="mono">p × q</td><td>ac − bd</td><td>bc + ad</td></tr>
+<tr><td class="mono">p ÷ q</td><td>(ac + bd)/(c² + d²)</td><td>(bc − ad)/(c² + d²)</td></tr>
+</tbody></table></div>
+<p>掛け算で bd の前がマイナスになるのは、bi × di = bd·i² で、i² = −1 だからです。割り算は分子と分母に c − di を掛けて分母を実数 c² + d² にした式で、30行目の norm がその c² + d² です。<code>**2</code> は2乗、<code>.to_f</code> は実数への変換です。26〜27行目と 31〜32行目のように、かっこの途中で改行して式を2行に分けることもできます。</p>
+<p>12〜18行目の <code>to_s</code> で if を使っているのは、「a + bi」の形で表示するとき、虚部が負なら「a − bi」にしたいからです。<code>"#{@re}#{@im}i"</code> では、@im が負なら数の側にマイナスが付いているので、間に何も書かなくても <code>3.0-1.0i</code> になります。if がないと <code>3.0+-1.0i</code> と出ます。</p>
+<p>クラス名を Complex にしないのは、問題文の脚注のとおり Ruby に最初から Complex というクラスがあり、名前がぶつかるからです。コードは解説編 9.4 と同じです。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"ensyu9.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>x = Comp.new(<span class="n">1.0</span>, <span class="n">2.0</span>)
+<span class="o">=&gt; #&lt;Comp:0x00007f76a7d8e288 @re=1.0, @im=2.0&gt;</span>
+<span class="p">irb&gt; </span>y = Comp.new(<span class="n">3.0</span>, -<span class="n">1.0</span>)
+<span class="o">=&gt; #&lt;Comp:0x00007f76a7d8dc98 @re=3.0, @im=-1.0&gt;</span>
+<span class="p">irb&gt; </span>puts x + y
+4.0+1.0i
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>puts x - y
+-2.0+3.0i
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>puts x * y
+5.0+5.0i
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>puts x / y
+0.1+0.7i
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>puts (x / y) * y
+1.0+1.9999999999999996i  <span class="c"># x にぴったりは戻らない</span>
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>i = Comp.new(<span class="n">0.0</span>, <span class="n">1.0</span>)
+<span class="o">=&gt; #&lt;Comp:0x00007f76a7d8a160 @re=0.0, @im=1.0&gt;</span>
+<span class="p">irb&gt; </span>puts i * i
+-1.0+0.0i               <span class="c"># i の2乗は -1</span>
+<span class="o">=&gt; nil</span></pre>
+<div class="try" data-run="13"></div>
+<p>役に立つ計算の例として、2次方程式 z² + 2z + 5 = 0 の解を確かめます。解の公式では判別式が 4 − 20 = −16 なので、解は z = −1 ± 2i です。z = −1 + 2i を左辺に代入して 0 になるかを見ます。また (1 + i) を8回掛けた値も計算します。</p>
+<pre><span class="p">irb&gt; </span>z = Comp.new(-<span class="n">1.0</span>, <span class="n">2.0</span>)
+<span class="o">=&gt; #&lt;Comp:0x00007f2e29b6df10 @re=-1.0, @im=2.0&gt;</span>
+<span class="p">irb&gt; </span>puts z * z
+-3.0-4.0i
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>puts z * z + Comp.new(<span class="n">2.0</span>) * z + Comp.new(<span class="n">5.0</span>)
+0.0+0.0i                <span class="c"># 0 になれば解</span>
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>w = Comp.new(<span class="n">1.0</span>, <span class="n">1.0</span>)
+<span class="o">=&gt; #&lt;Comp:0x00007f2e29b6c070 @re=1.0, @im=1.0&gt;</span>
+<span class="p">irb&gt; </span>q = Comp.new(<span class="n">1.0</span>)
+<span class="o">=&gt; #&lt;Comp:0x00007f2e29b6b8a0 @re=1.0, @im=0.0&gt;</span>
+<span class="p">irb&gt; </span><span class="n">8</span>.times <span class="k">do</span> q = q * w <span class="k">end</span>
+<span class="o">=&gt; 8</span>
+<span class="p">irb&gt; </span>puts q
+16.0+0.0i
+<span class="o">=&gt; nil</span></pre>
+<div class="try" data-run="14"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>(1 + 2i) と (3 − i) の四則は、手で計算した値と一致しました。</p>
+<div class="tbl"><table>
+<thead><tr><th>計算</th><th>手計算</th><th>Comp の結果</th></tr></thead>
+<tbody>
+<tr><td class="mono">x + y</td><td>4 + i</td><td class="mono">4.0+1.0i</td></tr>
+<tr><td class="mono">x − y</td><td>−2 + 3i</td><td class="mono">-2.0+3.0i</td></tr>
+<tr><td class="mono">x × y</td><td>(3 + 2) + (6 − 1)i = 5 + 5i</td><td class="mono">5.0+5.0i</td></tr>
+<tr><td class="mono">x ÷ y</td><td>(1 + 2i)(3 + i)/10 = (1 + 7i)/10</td><td class="mono">0.1+0.7i</td></tr>
+</tbody></table></div>
+<p>割った結果に y を掛け直すと 1.0+1.9999999999999996i になり、x の 1.0+2.0i にぴったりは戻りませんでした。商の 0.1 と 0.7 が2進数で正確に表せず、誤差を含んでいるためです（第1回）。<code>i * i</code> は -1.0+0.0i で、i² = −1 になっています。</p>
+<p>z = −1 + 2i を z² + 2z + 5 に代入すると 0.0+0.0i になり、解の公式で求めた解が正しいことを確かめられました。z² は -3.0-4.0i で、虚部が負なので to_s の if の前半（<code>"#{@re}#{@im}i"</code>）で表示されています。(1 + i) の8乗は 16.0+0.0i でした。(1 + i)² = 2i なので、8乗は (2i)⁴ = 16 になるはずで、合っています。</p>
+<p>Comp の中身は実数（浮動小数点）なので、Ratio と違って誤差が出ます。(x / y) * y がその例です。2次方程式の確かめと (1 + i)⁸ は、途中の値がすべて2進数で正確に表せる数だったので、誤差は出ませんでした。</p></div></details>
+  </div>
+</details>
+
+<!-- 演習5 -->
+<h4 class="exg" id="ex-g5">演習5　クラスを使った「面白い」プログラム<span>基本編 p.75</span></h4>
+<details class="exr" id="ex-5">
+  <summary><span class="no">演習5</span><span class="tt">クラスを使った「面白い」プログラム</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 基本編 p.75</span></div><p>演習5 クラス定義を活用した「面白い」Ruby プログラムを作って動かせ。面白さの定義は各自に任されるものとする。</p></div>
+    <p class="rel">関連: <a href="#s-oo">第1部 2. オブジェクト指向とは</a>、<a href="#s-def">4. Ruby による簡単なクラスの定義</a></p>
+    <p>自由課題で、解説編にも解答はありません。演習ガイドも「演習4以降はノーヒント」です。クラスにしやすいのは、覚えておくデータ（インスタンス変数）と、それに対する操作（メソッド）がはっきりしている「もの」です。例として、残高より多くは引き出せない銀行口座のクラスを作りました。</p>
+    <div class="lbl">コード例</div>
+<pre><span class="k">class</span> Account                     <span class="c"># 銀行口座のクラス</span>
+  <span class="k">def</span> initialize(owner)           <span class="c"># 持ち主の名前を受け取る</span>
+    @owner = owner                <span class="c"># 持ち主</span>
+    @balance = <span class="n">0</span>                  <span class="c"># 残高は 0 円から</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> deposit(x)                  <span class="c"># x 円預ける</span>
+    @balance = @balance + x       <span class="c"># 残高を増やす</span>
+    puts(@owner + <span class="s">': 残高 '</span> + @balance.to_s + <span class="s">' 円'</span>)  <span class="c"># 残高を表示</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+  <span class="k">def</span> withdraw(x)                 <span class="c"># x 円引き出す</span>
+    <span class="k">if</span> x &gt; @balance <span class="k">then</span>          <span class="c"># 残高より多ければ</span>
+      puts(@owner + <span class="s">': 残高不足です'</span>)   <span class="c"># 引き出さない</span>
+    <span class="k">else</span>                          <span class="c"># そうでなければ</span>
+      @balance = @balance - x     <span class="c"># 残高を減らす</span>
+      puts(@owner + <span class="s">': 残高 '</span> + @balance.to_s + <span class="s">' 円'</span>)  <span class="c"># 残高を表示</span>
+    <span class="k">end</span>                           <span class="c"># if の終わり</span>
+  <span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+<span class="k">end</span>                               <span class="c"># クラスの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>口座の持ち主 @owner と残高 @balance をインスタンス変数にしました。<code>initialize</code> で持ち主の名前を受け取り、残高は 0 から始めます。</p>
+<p><code>deposit(x)</code>（預ける）は残高に x を足して表示します。<code>withdraw(x)</code>（引き出す）は、x が残高より大きければ「残高不足です」と表示するだけで残高を変えず、そうでなければ x を引きます。</p>
+<p>残高を変える方法は deposit と withdraw しかなく、@balance を外から直接書き換えることはできません。withdraw では if で確かめてから引くので、残高より多くは引き出せません。これがカプセル化の例になっています。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"ensyu9.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>s = Account.new(<span class="s">'sato'</span>)
+<span class="o">=&gt; #&lt;Account:0x00007f1d50d8e2c0 @owner="sato", @balance=0&gt;</span>
+<span class="p">irb&gt; </span>t = Account.new(<span class="s">'suzuki'</span>)
+<span class="o">=&gt; #&lt;Account:0x00007f1d50d8dc30 @owner="suzuki", @balance=0&gt;</span>
+<span class="p">irb&gt; </span>s.deposit(<span class="n">1000</span>)
+sato: 残高 1000 円
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>s.withdraw(<span class="n">300</span>)
+sato: 残高 700 円
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>s.withdraw(<span class="n">5000</span>)
+sato: 残高不足です            <span class="c"># 残高より多くは引き出せない</span>
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>t.deposit(<span class="n">200</span>)
+suzuki: 残高 200 円        <span class="c"># t の残高は s と別</span>
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>s.balance
+<span class="er">undefined method `balance' for an instance of Account (NoMethodError)</span></pre>
+<div class="try" data-run="15"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>1000 円預けて 300 円引き出すと 700 円になり、5000 円引き出そうとすると残高不足で断られ、残高は 700 円のままでした。t は s と別のインスタンスなので、t に 200 円預けても s の残高は変わりません。</p>
+<p><code>s.balance</code> で残高を直接見ようとすると NoMethodError になります。残高を見るメソッドが欲しければ、<code>def getBalance</code> のようなアクセサを足します。書き換えるメソッドを作らなければ、外からは見るだけで変えられない、という作り方もできます。</p>
+<p>このほか、サイコロ（<code>rand(6) + 1</code> を返す roll メソッドと、出た目の回数を数える配列を持つ）、HP と攻撃メソッドを持つゲームのキャラクター、点数を記録して平均を返す成績表なども、同じ形で作れます。</p></div></details>
+  </div>
+</details>
+<footer>出典：『基礎プログラミングおよび演習』（久野靖・電気通信大学 情報部会、2026.02.21改訂）＃9、FP演習ガイド#09、Rubyの書き方の簡単なまとめ。実行結果は Ruby 3.3 で確認。</footer>
+</main>
+</div>
+
+<script type="application/json" id="run-data">[{"p": "class Dog                         # クラス Dog の定義\n  def initialize(name)            # new のときに呼ばれる\n    @name = name                  # 名前を覚える\n    @speed = 0.0                  # 速さは 0.0 から\n  end                             # メソッドの終わり\n  def talk                        # 名前を言うメソッド\n    puts('my name is ' + @name)   # 文字列をつないで表示\n  end                             # メソッドの終わり\n  def addspeed(d)                 # 速さを d だけ増やす\n    @speed = @speed + d           # 今の速さに d を足す\n    puts('speed = ' + @speed.to_s)  # 数を文字列にして表示\n  end                             # メソッドの終わり\nend                               # クラスの終わり", "l": "a = Dog.new('pochi')\nb = Dog.new('tama')\na.talk\nb.talk\na.addspeed(5.0)\nb.addspeed(8.0)\na.addspeed(10.0)"}, {"p": "", "l": "1.0 / 3\n0.1 + 0.2"}, {"p": "class Ratio                       # 有理数のクラス\n  def initialize(a, b = 1)        # b を省くと 1 になる\n    @a = a                        # 分子\n    @b = b                        # 分母\n    if b == 0 then                # 分母が 0 なら\n      @a = 1                      # 分子を 1 にして\n      return                      # ここで終える\n    end                           # if の終わり\n    if a == 0 then                # 分子が 0 なら\n      @b = 1                      # 分母を 1 にして\n      return                      # ここで終える\n    end                           # if の終わり\n    if b < 0 then                 # 分母が負なら\n      @a = -a                     # 分子の符号を変え\n      @b = -b                     # 分母を正にする\n    end                           # if の終わり\n    g = gcd(a.abs, b.abs)         # 絶対値の最大公約数\n    @a = @a/g                     # 分子を約分\n    @b = @b/g                     # 分母を約分\n  end                             # メソッドの終わり\n  def getDivisor                  # 分母を返す\n    return @b                     # 分母\n  end                             # メソッドの終わり\n  def getDividend                 # 分子を返す\n    return @a                     # 分子\n  end                             # メソッドの終わり\n  def to_s                        # 文字列にする\n    return \"#{@a}/#{@b}\"          # 「分子/分母」の形\n  end                             # メソッドの終わり\n  def +(r)                        # 足し算\n    c = r.getDividend             # 相手の分子\n    d = r.getDivisor              # 相手の分母\n    return Ratio.new(@a*d + @b*c, @b*d)  # a/b+c/d = (ad+bc)/bd\n  end                             # メソッドの終わり\n  def gcd(x, y)                   # 最大公約数（互除法）\n    while true do                 # return するまで繰り返す\n      if x > y then               # x のほうが大きければ\n        x = x % y                 # x を余りに置き換える\n        if x == 0 then            # 割り切れたら\n          return y                # y が答え\n        end                       # if の終わり\n      else                        # そうでなければ\n        y = y % x                 # y を余りに置き換える\n        if y == 0 then            # 割り切れたら\n          return x                # x が答え\n        end                       # if の終わり\n      end                         # if の終わり\n    end                           # 繰り返しの終わり\n  end                             # メソッドの終わり\nend                               # クラスの終わり", "l": "a = Ratio.new(3,5)\nputs a\nb = Ratio.new(8,7)\nputs b\nputs a+b"}, {"p": "class Ratio                       # 有理数のクラス\n  def initialize(a, b = 1)        # b を省くと 1 になる\n    @a = a                        # 分子\n    @b = b                        # 分母\n    if b == 0 then                # 分母が 0 なら\n      @a = 1                      # 分子を 1 にして\n      return                      # ここで終える\n    end                           # if の終わり\n    if a == 0 then                # 分子が 0 なら\n      @b = 1                      # 分母を 1 にして\n      return                      # ここで終える\n    end                           # if の終わり\n    if b < 0 then                 # 分母が負なら\n      @a = -a                     # 分子の符号を変え\n      @b = -b                     # 分母を正にする\n    end                           # if の終わり\n    g = gcd(a.abs, b.abs)         # 絶対値の最大公約数\n    @a = @a/g                     # 分子を約分\n    @b = @b/g                     # 分母を約分\n  end                             # メソッドの終わり\n  def getDivisor                  # 分母を返す\n    return @b                     # 分母\n  end                             # メソッドの終わり\n  def getDividend                 # 分子を返す\n    return @a                     # 分子\n  end                             # メソッドの終わり\n  def to_s                        # 文字列にする\n    return \"#{@a}/#{@b}\"          # 「分子/分母」の形\n  end                             # メソッドの終わり\n  def +(r)                        # 足し算\n    c = r.getDividend             # 相手の分子\n    d = r.getDivisor              # 相手の分母\n    return Ratio.new(@a*d + @b*c, @b*d)  # a/b+c/d = (ad+bc)/bd\n  end                             # メソッドの終わり\n  def gcd(x, y)                   # 最大公約数（互除法）\n    while true do                 # return するまで繰り返す\n      if x > y then               # x のほうが大きければ\n        x = x % y                 # x を余りに置き換える\n        if x == 0 then            # 割り切れたら\n          return y                # y が答え\n        end                       # if の終わり\n      else                        # そうでなければ\n        y = y % x                 # y を余りに置き換える\n        if y == 0 then            # 割り切れたら\n          return x                # x が答え\n        end                       # if の終わり\n      end                         # if の終わり\n    end                           # 繰り返しの終わり\n  end                             # メソッドの終わり\nend                               # クラスの終わり", "l": "puts Ratio.new(6,8)\nputs Ratio.new(3,-4)\nputs Ratio.new(-6,-4)\nputs Ratio.new(0,7)\nputs Ratio.new(5,0)\nputs Ratio.new(3)"}, {"p": "class Ratio                       # 有理数のクラス\n  def initialize(a, b = 1)        # b を省くと 1 になる\n    @a = a                        # 分子\n    @b = b                        # 分母\n    if b == 0 then                # 分母が 0 なら\n      @a = 1                      # 分子を 1 にして\n      return                      # ここで終える\n    end                           # if の終わり\n    if a == 0 then                # 分子が 0 なら\n      @b = 1                      # 分母を 1 にして\n      return                      # ここで終える\n    end                           # if の終わり\n    if b < 0 then                 # 分母が負なら\n      @a = -a                     # 分子の符号を変え\n      @b = -b                     # 分母を正にする\n    end                           # if の終わり\n    g = gcd(a.abs, b.abs)         # 絶対値の最大公約数\n    @a = @a/g                     # 分子を約分\n    @b = @b/g                     # 分母を約分\n  end                             # メソッドの終わり\n  def getDivisor                  # 分母を返す\n    return @b                     # 分母\n  end                             # メソッドの終わり\n  def getDividend                 # 分子を返す\n    return @a                     # 分子\n  end                             # メソッドの終わり\n  def to_s                        # 文字列にする\n    return \"#{@a}/#{@b}\"          # 「分子/分母」の形\n  end                             # メソッドの終わり\n  def +(r)                        # 足し算\n    c = r.getDividend             # 相手の分子\n    d = r.getDivisor              # 相手の分母\n    return Ratio.new(@a*d + @b*c, @b*d)  # a/b+c/d = (ad+bc)/bd\n  end                             # メソッドの終わり\n  def gcd(x, y)                   # 最大公約数（互除法）\n    while true do                 # return するまで繰り返す\n      if x > y then               # x のほうが大きければ\n        x = x % y                 # x を余りに置き換える\n        if x == 0 then            # 割り切れたら\n          return y                # y が答え\n        end                       # if の終わり\n      else                        # そうでなければ\n        y = y % x                 # y を余りに置き換える\n        if y == 0 then            # 割り切れたら\n          return x                # x が答え\n        end                       # if の終わり\n      end                         # if の終わり\n    end                           # 繰り返しの終わり\n  end                             # メソッドの終わり\nend                               # クラスの終わり", "l": "a = Ratio.new(3,5)\na.getDividend\na.getDivisor\na.a"}, {"p": "class Ratio                       # 有理数のクラス\n  def initialize(a, b = 1)        # b を省くと 1 になる\n    @a = a                        # 分子\n    @b = b                        # 分母\n    if b == 0 then                # 分母が 0 なら\n      @a = 1                      # 分子を 1 にして\n      return                      # ここで終える\n    end                           # if の終わり\n    if a == 0 then                # 分子が 0 なら\n      @b = 1                      # 分母を 1 にして\n      return                      # ここで終える\n    end                           # if の終わり\n    if b < 0 then                 # 分母が負なら\n      @a = -a                     # 分子の符号を変え\n      @b = -b                     # 分母を正にする\n    end                           # if の終わり\n    g = gcd(a.abs, b.abs)         # 絶対値の最大公約数\n    @a = @a/g                     # 分子を約分\n    @b = @b/g                     # 分母を約分\n  end                             # メソッドの終わり\n  def getDivisor                  # 分母を返す\n    return @b                     # 分母\n  end                             # メソッドの終わり\n  def getDividend                 # 分子を返す\n    return @a                     # 分子\n  end                             # メソッドの終わり\n  def to_s                        # 文字列にする\n    return \"#{@a}/#{@b}\"          # 「分子/分母」の形\n  end                             # メソッドの終わり\n  def +(r)                        # 足し算\n    c = r.getDividend             # 相手の分子\n    d = r.getDivisor              # 相手の分母\n    return Ratio.new(@a*d + @b*c, @b*d)  # a/b+c/d = (ad+bc)/bd\n  end                             # メソッドの終わり\n  def gcd(x, y)                   # 最大公約数（互除法）\n    while true do                 # return するまで繰り返す\n      if x > y then               # x のほうが大きければ\n        x = x % y                 # x を余りに置き換える\n        if x == 0 then            # 割り切れたら\n          return y                # y が答え\n        end                       # if の終わり\n      else                        # そうでなければ\n        y = y % x                 # y を余りに置き換える\n        if y == 0 then            # 割り切れたら\n          return x                # x が答え\n        end                       # if の終わり\n      end                         # if の終わり\n    end                           # 繰り返しの終わり\n  end                             # メソッドの終わり\nend                               # クラスの終わり", "l": "a = Ratio.new(1,6)\nb = Ratio.new(1,3)\nputs a + b\nputs a\nputs b"}, {"p": "class Dog                         # クラス Dog の定義\n  def initialize(name)            # new のときに呼ばれる\n    @name = name                  # 名前を覚える\n    @speed = 0.0                  # 速さは 0.0 から\n    @count = 3                    # ほえる回数は最初 3 回\n  end                             # メソッドの終わり\n  def talk                        # 名前を言うメソッド\n    puts('my name is ' + @name)   # 文字列をつないで表示\n  end                             # メソッドの終わり\n  def addspeed(d)                 # 速さを d だけ増やす\n    @speed = @speed + d           # 今の速さに d を足す\n    puts('speed = ' + @speed.to_s)  # 数を文字列にして表示\n  end                             # メソッドの終わり\n  def setcount(c)                 # ほえる回数を決める\n    @count = c                    # 回数を覚えるだけ\n  end                             # メソッドの終わり\n  def bark                        # ほえるメソッド\n    @count.times do               # @count 回繰り返す\n      puts('Wan! ')               # 1回ほえる\n    end                           # 繰り返しの終わり\n  end                             # メソッドの終わり\nend                               # クラスの終わり", "l": "a = Dog.new('pochi')\na.talk\na.bark\na.setcount(2)\na.bark\nb = Dog.new('tama')\nb.bark\na.setcount(0)\na.bark"}, {"p": "class Memory        # 1つ覚えるクラス\n  def initialize()  # new のときに呼ばれる\n    @mem = nil      # 最初は何も覚えていない\n  end               # メソッドの終わり\n  def put(x)        # x を覚える\n    @mem = x        # 前の値は上書きされる\n  end               # メソッドの終わり\n  def get()         # 覚えた値を返す\n    return @mem     # 覚えている値\n  end               # メソッドの終わり\nend                 # クラスの終わり", "l": "m1 = Memory.new\nm1.put(5)\nm1.get\nm1.get\nm1.put(10)\nm1.get\nm2 = Memory.new\nm2.get\nm1.get"}, {"p": "class Concat         # 文字列をつなぐクラス\n  def initialize     # new のときに呼ばれる\n    @str = \"\"        # 空の文字列から始める\n  end                # メソッドの終わり\n  def add(s)         # s を後ろにつなぐ\n    @str = @str + s  # 文字列の連結\n  end                # メソッドの終わり\n  def get()          # つないだ文字列を返す\n    return @str      # 今の文字列\n  end                # メソッドの終わり\n  def reset()        # 空に戻す\n    @str = \"\"        # 空の文字列\n  end                # メソッドの終わり\nend                  # クラスの終わり", "l": "c = Concat.new\nc.add(\"This\")\nc.add(\"is\")\nc.get\nc.add(\"a\")\nc.reset\nc.add(\"pen\")\nc.get\nc.add(5)"}, {"p": "class Memory2            # 最大2つ覚えるクラス\n  def initialize()       # new のときに呼ばれる\n    @mem2 = @mem1 = nil  # 両方 nil にする\n  end                    # メソッドの終わり\n  def put(x)             # x を覚える\n    @mem2 = @mem1        # 今の値を1つ奥へ移す\n    @mem1 = x            # 新しい値を手前に入れる\n  end                    # メソッドの終わり\n  def get()              # 新しいほうを取り出す\n    x = @mem1            # 返す値を取っておく\n    @mem1 = @mem2        # 奥の値を手前に繰り上げる\n    @mem2 = nil          # 奥は空にする\n    return x             # 取っておいた値を返す\n  end                    # メソッドの終わり\nend                      # クラスの終わり", "l": "m2 = Memory2.new\nm2.put(1)\nm2.put(3)\nm2.put(5)\nm2.get\nm2.get\nm2.get\nm2.put(7)\nm2.put(9)\nm2.get\nm2.put(11)\nm2.get\nm2.get"}, {"p": "class MemoryN                     # 最大 N 個覚えるクラス\n  def initialize(n)               # n 個まで覚える\n    @n = n                        # 覚える個数\n    @arr = []                     # 値を入れる配列\n  end                             # メソッドの終わり\n  def put(x)                      # x を覚える\n    @arr.push(x)                  # 末尾に足す\n    if @arr.length > @n then      # n 個を超えたら\n      b = []                      # 先頭を除いた配列を作る\n      1.step(@arr.length - 1) do |i|  # 1 番目から最後まで\n        b.push(@arr[i])           # b に写す\n      end                         # 繰り返しの終わり\n      @arr = b                    # いちばん古い値が消える\n    end                           # if の終わり\n    return x                      # 入れた値を返す\n  end                             # メソッドの終わり\n  def get()                       # 新しい値を取り出す\n    return @arr.pop               # 末尾を取り除いて返す\n  end                             # メソッドの終わり\nend                               # クラスの終わり", "l": "m = MemoryN.new(3)\nm.put(1)\nm.put(2)\nm.put(3)\nm.put(4)\nm.get\nm.get\nm.get\nm.get"}, {"p": "class Ratio                       # 有理数のクラス\n  def initialize(a, b = 1)        # b を省くと 1 になる\n    @a = a                        # 分子\n    @b = b                        # 分母\n    if b == 0 then                # 分母が 0 なら\n      @a = 1                      # 分子を 1 にして\n      return                      # ここで終える\n    end                           # if の終わり\n    if a == 0 then                # 分子が 0 なら\n      @b = 1                      # 分母を 1 にして\n      return                      # ここで終える\n    end                           # if の終わり\n    if b < 0 then                 # 分母が負なら\n      @a = -a                     # 分子の符号を変え\n      @b = -b                     # 分母を正にする\n    end                           # if の終わり\n    g = gcd(a.abs, b.abs)         # 絶対値の最大公約数\n    @a = @a/g                     # 分子を約分\n    @b = @b/g                     # 分母を約分\n  end                             # メソッドの終わり\n  def getDivisor                  # 分母を返す\n    return @b                     # 分母\n  end                             # メソッドの終わり\n  def getDividend                 # 分子を返す\n    return @a                     # 分子\n  end                             # メソッドの終わり\n  def to_s                        # 文字列にする\n    return \"#{@a}/#{@b}\"          # 「分子/分母」の形\n  end                             # メソッドの終わり\n  def +(r)                        # 足し算\n    c = r.getDividend             # 相手の分子\n    d = r.getDivisor              # 相手の分母\n    return Ratio.new(@a*d + @b*c, @b*d)  # a/b+c/d = (ad+bc)/bd\n  end                             # メソッドの終わり\n  def gcd(x, y)                   # 最大公約数（互除法）\n    while true do                 # return するまで繰り返す\n      if x > y then               # x のほうが大きければ\n        x = x % y                 # x を余りに置き換える\n        if x == 0 then            # 割り切れたら\n          return y                # y が答え\n        end                       # if の終わり\n      else                        # そうでなければ\n        y = y % x                 # y を余りに置き換える\n        if y == 0 then            # 割り切れたら\n          return x                # x が答え\n        end                       # if の終わり\n      end                         # if の終わり\n    end                           # 繰り返しの終わり\n  end                             # メソッドの終わり\n  def -(r)                        # 引き算\n    c = r.getDividend             # 相手の分子\n    d = r.getDivisor              # 相手の分母\n    return Ratio.new(@a*d - @b*c, @b*d)  # a/b-c/d = (ad-bc)/bd\n  end                             # メソッドの終わり\n  def *(r)                        # 掛け算\n    return Ratio.new(@a*r.getDividend, @b*r.getDivisor)  # ac/bd\n  end                             # メソッドの終わり\n  def /(r)                        # 割り算\n    return Ratio.new(@a*r.getDivisor, @b*r.getDividend)  # ad/bc\n  end                             # メソッドの終わり\nend                               # クラスの終わり", "l": "a = Ratio.new(3,5)\nb = Ratio.new(8,7)\nputs a + b\nputs a - b\nputs a * b\nputs a / b\nputs Ratio.new(1,2) - Ratio.new(1,2)\nputs Ratio.new(1,3) / Ratio.new(0)\nputs a + 1"}, {"p": "class Ratio                       # 有理数のクラス\n  def initialize(a, b = 1)        # b を省くと 1 になる\n    @a = a                        # 分子\n    @b = b                        # 分母\n    if b == 0 then                # 分母が 0 なら\n      @a = 1                      # 分子を 1 にして\n      return                      # ここで終える\n    end                           # if の終わり\n    if a == 0 then                # 分子が 0 なら\n      @b = 1                      # 分母を 1 にして\n      return                      # ここで終える\n    end                           # if の終わり\n    if b < 0 then                 # 分母が負なら\n      @a = -a                     # 分子の符号を変え\n      @b = -b                     # 分母を正にする\n    end                           # if の終わり\n    g = gcd(a.abs, b.abs)         # 絶対値の最大公約数\n    @a = @a/g                     # 分子を約分\n    @b = @b/g                     # 分母を約分\n  end                             # メソッドの終わり\n  def getDivisor                  # 分母を返す\n    return @b                     # 分母\n  end                             # メソッドの終わり\n  def getDividend                 # 分子を返す\n    return @a                     # 分子\n  end                             # メソッドの終わり\n  def to_s                        # 文字列にする\n    return \"#{@a}/#{@b}\"          # 「分子/分母」の形\n  end                             # メソッドの終わり\n  def +(r)                        # 足し算\n    c = r.getDividend             # 相手の分子\n    d = r.getDivisor              # 相手の分母\n    return Ratio.new(@a*d + @b*c, @b*d)  # a/b+c/d = (ad+bc)/bd\n  end                             # メソッドの終わり\n  def gcd(x, y)                   # 最大公約数（互除法）\n    while true do                 # return するまで繰り返す\n      if x > y then               # x のほうが大きければ\n        x = x % y                 # x を余りに置き換える\n        if x == 0 then            # 割り切れたら\n          return y                # y が答え\n        end                       # if の終わり\n      else                        # そうでなければ\n        y = y % x                 # y を余りに置き換える\n        if y == 0 then            # 割り切れたら\n          return x                # x が答え\n        end                       # if の終わり\n      end                         # if の終わり\n    end                           # 繰り返しの終わり\n  end                             # メソッドの終わり\n  def -(r)                        # 引き算\n    c = r.getDividend             # 相手の分子\n    d = r.getDivisor              # 相手の分母\n    return Ratio.new(@a*d - @b*c, @b*d)  # a/b-c/d = (ad-bc)/bd\n  end                             # メソッドの終わり\n  def *(r)                        # 掛け算\n    return Ratio.new(@a*r.getDividend, @b*r.getDivisor)  # ac/bd\n  end                             # メソッドの終わり\n  def /(r)                        # 割り算\n    return Ratio.new(@a*r.getDivisor, @b*r.getDividend)  # ad/bc\n  end                             # メソッドの終わり\nend                               # クラスの終わり", "l": "x = 0.0\n10.times do x = x + 0.1 end\nx\ns = Ratio.new(0)\n10.times do s = s + Ratio.new(1,10) end\nputs s\nh = 0.0\n1.step(10) do |k| h = h + 1.0 / k end\nh\nr = Ratio.new(0)\n1.step(10) do |k| r = r + Ratio.new(1,k) end\nputs r\n7381.0 / 2520"}, {"p": "class Comp                        # 複素数のクラス\n  def initialize(r = 1.0, i = 0.0)  # 省くと 1.0 + 0.0i\n    @re = r                       # 実部\n    @im = i                       # 虚部\n  end                             # メソッドの終わり\n  def getRe                       # 実部を返す\n    return @re                    # 実部\n  end                             # メソッドの終わり\n  def getIm                       # 虚部を返す\n    return @im                    # 虚部\n  end                             # メソッドの終わり\n  def to_s                        # 文字列にする\n    if @im < 0 then               # 虚部が負なら\n      return \"#{@re}#{@im}i\"      # 3.0-1.0i の形\n    else                          # そうでなければ\n      return \"#{@re}+#{@im}i\"     # 3.0+1.0i の形\n    end                           # if の終わり\n  end                             # メソッドの終わり\n  def +(r)                        # 足し算\n    return Comp.new(@re + r.getRe, @im + r.getIm)  # 実部どうし、虚部どうし\n  end                             # メソッドの終わり\n  def -(r)                        # 引き算\n    return Comp.new(@re - r.getRe, @im - r.getIm)  # 実部どうし、虚部どうし\n  end                             # メソッドの終わり\n  def *(r)                        # 掛け算\n    return Comp.new(@re*r.getRe - @im*r.getIm,  # 実部 ac - bd\n                    @im*r.getRe + @re*r.getIm)  # 虚部 bc + ad\n  end                             # メソッドの終わり\n  def /(r)                        # 割り算\n    norm = (r.getRe**2 + r.getIm**2).to_f  # c² + d²\n    return Comp.new((@re*r.getRe + @im*r.getIm) / norm,  # 実部 (ac + bd)/norm\n                    (@im*r.getRe - @re*r.getIm) / norm)  # 虚部 (bc - ad)/norm\n  end                             # メソッドの終わり\nend                               # クラスの終わり", "l": "x = Comp.new(1.0, 2.0)\ny = Comp.new(3.0, -1.0)\nputs x + y\nputs x - y\nputs x * y\nputs x / y\nputs (x / y) * y\ni = Comp.new(0.0, 1.0)\nputs i * i"}, {"p": "class Comp                        # 複素数のクラス\n  def initialize(r = 1.0, i = 0.0)  # 省くと 1.0 + 0.0i\n    @re = r                       # 実部\n    @im = i                       # 虚部\n  end                             # メソッドの終わり\n  def getRe                       # 実部を返す\n    return @re                    # 実部\n  end                             # メソッドの終わり\n  def getIm                       # 虚部を返す\n    return @im                    # 虚部\n  end                             # メソッドの終わり\n  def to_s                        # 文字列にする\n    if @im < 0 then               # 虚部が負なら\n      return \"#{@re}#{@im}i\"      # 3.0-1.0i の形\n    else                          # そうでなければ\n      return \"#{@re}+#{@im}i\"     # 3.0+1.0i の形\n    end                           # if の終わり\n  end                             # メソッドの終わり\n  def +(r)                        # 足し算\n    return Comp.new(@re + r.getRe, @im + r.getIm)  # 実部どうし、虚部どうし\n  end                             # メソッドの終わり\n  def -(r)                        # 引き算\n    return Comp.new(@re - r.getRe, @im - r.getIm)  # 実部どうし、虚部どうし\n  end                             # メソッドの終わり\n  def *(r)                        # 掛け算\n    return Comp.new(@re*r.getRe - @im*r.getIm,  # 実部 ac - bd\n                    @im*r.getRe + @re*r.getIm)  # 虚部 bc + ad\n  end                             # メソッドの終わり\n  def /(r)                        # 割り算\n    norm = (r.getRe**2 + r.getIm**2).to_f  # c² + d²\n    return Comp.new((@re*r.getRe + @im*r.getIm) / norm,  # 実部 (ac + bd)/norm\n                    (@im*r.getRe - @re*r.getIm) / norm)  # 虚部 (bc - ad)/norm\n  end                             # メソッドの終わり\nend                               # クラスの終わり", "l": "z = Comp.new(-1.0, 2.0)\nputs z * z\nputs z * z + Comp.new(2.0) * z + Comp.new(5.0)\nw = Comp.new(1.0, 1.0)\nq = Comp.new(1.0)\n8.times do q = q * w end\nputs q"}, {"p": "class Account                     # 銀行口座のクラス\n  def initialize(owner)           # 持ち主の名前を受け取る\n    @owner = owner                # 持ち主\n    @balance = 0                  # 残高は 0 円から\n  end                             # メソッドの終わり\n  def deposit(x)                  # x 円預ける\n    @balance = @balance + x       # 残高を増やす\n    puts(@owner + ': 残高 ' + @balance.to_s + ' 円')  # 残高を表示\n  end                             # メソッドの終わり\n  def withdraw(x)                 # x 円引き出す\n    if x > @balance then          # 残高より多ければ\n      puts(@owner + ': 残高不足です')   # 引き出さない\n    else                          # そうでなければ\n      @balance = @balance - x     # 残高を減らす\n      puts(@owner + ': 残高 ' + @balance.to_s + ' 円')  # 残高を表示\n    end                           # if の終わり\n  end                             # メソッドの終わり\nend                               # クラスの終わり", "l": "s = Account.new('sato')\nt = Account.new('suzuki')\ns.deposit(1000)\ns.withdraw(300)\ns.withdraw(5000)\nt.deposit(200)\ns.balance"}]</script>
+<script type="text/plain" id="runner-rb">require "js"
+class FpOut
+  def initialize; @s = +""; end
+  def write(*a); a.each { |x| @s << x.to_s }; a.sum { |x| x.to_s.bytesize }; end
+  def <<(x); write(x); self; end
+  def print(*a); a.each { |x| write(x) }; nil; end
+  def puts(*a)
+    if a.empty?
+      write("\n")
+    else
+      a.flatten.each { |x| s = x.nil? ? "" : x.to_s; write(s); write("\n") unless s.end_with?("\n") }
+    end
+    nil
+  end
+  def printf(*a); write(format(*a)) unless a.empty?; nil; end
+  def flush; self; end
+  def sync; true; end
+  def sync=(v); end
+  def fileno; 1; end
+  def tty?; false; end
+  def take; s = @s; @s = +""; s; end
+end
+$fp_out = FpOut.new
+$stdout = $fp_out
+$stderr = $fp_out
+def __fp_err(e)
+  "#{e.message} (#{e.class})"
+end
+FP_QUIT = "（ここで irb を終了しました）\n"
+def __fp_run(prog, lines, file = "ensyu9.rb")
+  out = +""
+  unless prog.strip.empty?
+    out << "irb> load \"#{file}\"\n"
+    begin
+      eval(prog, TOPLEVEL_BINDING, file, 1)
+      out << $fp_out.take << "=> true\n"
+    rescue SystemExit
+      return out << $fp_out.take << FP_QUIT
+    rescue StandardError, ScriptError, SystemStackError => e
+      out << $fp_out.take << __fp_err(e) << "\n"
+      return out
+    end
+  end
+  buf = +""
+  lines.each_line do |l|
+    l = l.chomp
+    next if buf.empty? && l.strip.empty?
+    if buf.empty?
+      t = l.strip
+      if t.match?(/\Aload[\s(]/)
+        out << "irb> " << l << "\n" << "=> true\n"
+        next
+      end
+      if t.match?(/\A(quit|exit)(!|\b)/)
+        out << "irb> " << l << "\n" << FP_QUIT
+        return out
+      end
+    end
+    out << (buf.empty? ? "irb> " : "irb* ") << l << "\n"
+    buf << l << "\n"
+    begin
+      RubyVM::InstructionSequence.compile(buf)
+    rescue SyntaxError => e
+      next if e.message.include?("end-of-input")
+    end
+    code = buf
+    buf = +""
+    begin
+      r = eval(code, TOPLEVEL_BINDING, "(irb)", 1)
+      out << $fp_out.take << "=> " << r.inspect << "\n"
+    rescue SystemExit
+      return out << $fp_out.take << FP_QUIT
+    rescue StandardError, ScriptError, SystemStackError => e
+      out << $fp_out.take << __fp_err(e) << "\n"
+    end
+  end
+  out << "（入力が途中で終わっています。end が足りないかもしれません）\n" unless buf.empty?
+  out
+end
+def __fp_run_js
+  f = JS.global[:__fpFile]
+  f = f.typeof == "string" ? f.to_s : "ensyu9.rb"
+  __fp_run(JS.global[:__fpProg].to_s, JS.global[:__fpLines].to_s, f)
+end
+</script>
+<script>
+(function(){
+"use strict";
+var main=document.querySelector('main');
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+
+/* ---------- 1. コピーボタン ---------- */
+/* # から行末までのメモ（コメント）はコピーしない。文字列の中の # と #{ } は残す。コメントだけの行は行ごと外す */
+function stripComment(l){
+  var q=null,st=[];
+  for(var i=0;i<l.length;i++){
+    var ch=l[i];
+    if(q){
+      if(ch==='\\'){i++;continue;}
+      if(q==='"'&&ch==='#'&&l[i+1]==='{'){st.push('"');q=null;i++;continue;}
+      if(ch===q)q=null;
+      continue;
+    }
+    if(ch==='"'||ch==="'"){q=ch;continue;}
+    if(ch==='{'){st.push('{');continue;}
+    if(ch==='}'){if(st.pop()==='"')q='"';continue;}
+    if(ch==='#')return {s:l.slice(0,i).replace(/\s+$/,''),c:true};
+  }
+  return {s:l.replace(/\s+$/,''),c:false};
+}
+function stripLines(lines){
+  var out=[];
+  lines.forEach(function(l){var r=stripComment(l);if(r.c&&!r.s.trim())return;out.push(r.s);});
+  return out;
+}
+function copyText(pre){
+  var hasPrompt=!!pre.querySelector('.p');
+  var c=pre.cloneNode(true);
+  c.querySelectorAll('.badge').forEach(function(b){b.remove();});
+  var lines=c.textContent.split('\n');
+  if(!hasPrompt)return stripLines(lines).join('\n').replace(/\s+$/,'')+'\n';
+  var out=[],inDef=false;
+  lines.forEach(function(l){
+    if(/^def /.test(l))inDef=true;
+    if(inDef){out.push(l);if(/^end/.test(l)){inDef=false;out.push('');}return;}
+    var m=l.match(/^irb[>*] (.*)$/);
+    if(m)out.push(m[1]);
+  });
+  return stripLines(out).join('\n').replace(/\n+$/,'')+'\n';
+}
+function fallbackSelect(pre){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);}
+main.querySelectorAll('pre').forEach(function(pre){
+  if(pre.classList.contains('mpre')||pre.classList.contains('try-out'))return;
+  var w=el('div','codewrap');pre.parentNode.insertBefore(w,pre);w.appendChild(pre);
+  var hasPrompt=!!pre.querySelector('.p');
+  var label=hasPrompt?'入力をコピー':'コピー';
+  var b=el('button','copybtn',label);b.type='button';
+  b.setAttribute('aria-label',hasPrompt?'irb に打ち込む行とプログラムをコピー':'このコードをコピー');
+  b.addEventListener('click',function(){
+    var t=copyText(pre);
+    var done=function(){b.textContent='コピーしました';setTimeout(function(){b.textContent=label;},1600);};
+    try{navigator.clipboard.writeText(t).then(done,function(){fallbackSelect(pre);b.textContent='選択しました';setTimeout(function(){b.textContent=label;},1600);});}
+    catch(e){fallbackSelect(pre);}
+  });
+  w.appendChild(b);
+});
+
+/* ---------- 2. ページ上で実行（ruby.wasm） ---------- */
+var RUNS=JSON.parse(document.getElementById('run-data').textContent);
+var RUNNER=document.getElementById('runner-rb').textContent;
+var LIB='https://cdn.jsdelivr.net/npm/@ruby/wasm-wasi@2.10.1/dist/browser.umd.js';
+var TIMEOUT=8000;
+var wasmModule=null,engine=null,bootP=null;
+
+function loadModule(onStatus){
+  if(wasmModule)return Promise.resolve(wasmModule);
+  onStatus('Ruby を読み込んでいます（初回のみ、約5MB）…');
+  return fetch('ruby33-gz.wasm').then(function(r){
+    if(!r.ok)throw new Error('ruby33-gz.wasm '+r.status);
+    return r.arrayBuffer();
+  }).then(function(ab){
+    var u=new Uint8Array(ab);
+    if(u[0]===0x1f&&u[1]===0x8b){
+      var s=new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'));
+      return new Response(s).arrayBuffer();
+    }
+    return ab;
+  }).then(function(ab){return WebAssembly.compile(ab);}).then(function(m){wasmModule=m;return m;});
+}
+/* 実行のたびに新しい VM を使う（前の実行の定義を持ち越さない）。コンパイル済みの wasm モジュールを使い回し、次の VM は実行のあとで先に用意しておく */
+var WORKER_SRC='importScripts('+JSON.stringify(LIB)+');var mod,runner,vmP;'+
+ 'function fresh(){var p=self["ruby-wasm-wasi"].DefaultRubyVM(mod,{consolePrint:false}).then(function(r){r.vm.eval(runner);return r.vm;});p.catch(function(){});return p;}'+
+ 'function msg(err){return String(err&&err.message||err);}'+
+ 'self.onmessage=function(e){var d=e.data;'+
+ 'if(d.type==="init"){mod=d.module;runner=d.runner;vmP=fresh();vmP.then(function(){postMessage({type:"ready"});},function(err){postMessage({type:"fail",message:msg(err)});});}'+
+ 'else if(d.type==="run"){var p=vmP;vmP=null;p.then(function(vm){self.__fpProg=d.prog;self.__fpLines=d.lines;self.__fpFile=d.file;var t;try{t=vm.eval("__fp_run_js").toString();}catch(err){t=msg(err);}return t;},msg).then(function(t){postMessage({type:"result",id:d.id,text:t});vmP=fresh();});}};';
+function workerEngine(mod){
+  return new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(new Blob([WORKER_SRC],{type:'text/javascript'}));
+    var w;try{w=new Worker(url);}catch(e){reject(e);return;}
+    var ok=false;
+    w.onerror=function(ev){if(!ok){ev.preventDefault&&ev.preventDefault();w.terminate();reject(new Error('worker'));}};
+    w.onmessage=function(e){
+      if(e.data.type==='ready'){ok=true;resolve(makeWorkerApi(w));}
+      else if(e.data.type==='fail'){w.terminate();reject(new Error(e.data.message));}
+    };
+    w.postMessage({type:'init',module:mod,runner:RUNNER});
+  });
+}
+function makeWorkerApi(w){
+  var seq=0,chain=Promise.resolve(),dead=false;
+  function one(prog,lines,file){
+    return new Promise(function(resolve){
+      if(dead){resolve(null);return;}
+      var id=++seq,timer;
+      w.onmessage=function(e){if(e.data.type==='result'&&e.data.id===id){clearTimeout(timer);resolve(e.data.text);}};
+      timer=setTimeout(function(){
+        dead=true;w.terminate();if(engine===api){engine=null;bootP=null;}
+        resolve('（'+(TIMEOUT/1000)+'秒たっても終わらなかったので止めました。終わらない繰り返しになっていないか確認してください）\n');
+      },TIMEOUT);
+      w.postMessage({type:'run',id:id,prog:prog,lines:lines,file:file});
+    });
+  }
+  var api={kind:'worker',run:function(prog,lines,file){
+    /* 1つずつ順に実行する（同時に押されたときに取り違えないように） */
+    var r=chain.then(function(){return one(prog,lines,file);});
+    chain=r.then(function(){},function(){});
+    return r.then(function(t){
+      if(t!==null)return t;
+      /* 前の実行が止められて VM ごと作り直したときは、新しい VM でやり直す */
+      return boot(function(){}).then(function(e){return e.run(prog,lines,file);});
+    });
+  }};
+  return api;
+}
+function mainEngine(mod){
+  return new Promise(function(resolve,reject){
+    var lib;
+    function fresh(){var p=lib.DefaultRubyVM(mod,{consolePrint:false}).then(function(r){r.vm.eval(RUNNER);return r.vm;});p.catch(function(){});return p;}
+    var go=function(){
+      lib=self["ruby-wasm-wasi"];
+      var vmP=fresh();
+      vmP.then(function(){
+        var chain=Promise.resolve();
+        resolve({kind:'main',run:function(prog,lines,file){
+          var r=chain.then(function(){return vmP;}).then(function(vm){
+            window.__fpProg=prog;window.__fpLines=lines;window.__fpFile=file;
+            try{return vm.eval('__fp_run_js').toString();}catch(err){return String(err&&err.message||err);}
+          },function(err){return String(err&&err.message||err);}).then(function(t){vmP=fresh();return t;});
+          chain=r.then(function(){},function(){});
+          return r;
+        }});
+      },reject);
+    };
+    if(self["ruby-wasm-wasi"])return go();
+    var s=document.createElement('script');s.src=LIB;s.onload=go;s.onerror=function(){reject(new Error('script'));};document.head.appendChild(s);
+  });
+}
+function boot(onStatus){
+  if(engine)return Promise.resolve(engine);
+  if(bootP)return bootP;
+  bootP=loadModule(onStatus).then(function(mod){
+    onStatus('Ruby を起動しています…');
+    return workerEngine(mod).catch(function(){return mainEngine(mod);});
+  }).then(function(e){engine=e;return e;});
+  bootP.catch(function(){bootP=null;});
+  return bootP;
+}
+function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+function renderOut(pre,text){
+  pre.innerHTML=text.replace(/\n$/,'').split('\n').map(function(l){
+    var m=l.match(/^(irb[>*] )(.*)$/);
+    if(m)return '<span class="p">'+m[1]+'</span>'+esc(m[2]);
+    if(/^=&gt; |^=> /.test(l))return '<span class="o">'+esc(l)+'</span>';
+    if(/\((\w+Error|\w+Exception|SyntaxError)\)$/.test(l))return '<span class="e">'+esc(l)+'</span>';
+    return esc(l);
+  }).join('\n');
+}
+var PLAY='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
+/* hidden 属性だけだと CSS の display 指定に負けることがあるので、style でも確実に隠す */
+function setShown(e,on){e.hidden=!on;e.style.display=on?'':'none';}
+var HOVER=!!(window.matchMedia&&matchMedia('(hover: hover)').matches);
+document.querySelectorAll('.try').forEach(function(box){
+  var i=+box.getAttribute('data-run'),R=RUNS[i];
+  /* 約束9: 演習（details.exr）の中なら ensyu9.rb、それ以外（第1部）は sample9.rb */
+  var file=box.closest('details.exr')?'ensyu9.rb':'sample9.rb';
+  var open=el('button','try-open');open.type='button';open.setAttribute('aria-expanded','false');
+  open.innerHTML=PLAY+'<span>このページ上で実行してみる</span>';open.title='初回だけ Ruby（約5MB）を読み込みます';
+  box.appendChild(open);
+  var panel=null;
+  open.addEventListener('click',function(){
+    if(!panel){panel=buildPanel(box,R,i,file);open.setAttribute('aria-controls',panel.id);setShown(panel,true);}
+    else setShown(panel,panel.hidden);
+    var shown=!panel.hidden;
+    open.setAttribute('aria-expanded',String(shown));
+    open.querySelector('span').textContent=shown?'実行パネルを閉じる':'このページ上で実行してみる';
+  });
+});
+function rows(s){return Math.min(14,Math.max(2,s.split('\n').length+1));}
+function buildPanel(box,R,i,file){
+  var p=el('div','try-panel');p.id='try-panel-'+i;
+  var l1=el('label',null,'プログラム（'+file+' の中身）');l1.htmlFor='try-prog-'+i;
+  var t1=el('textarea');t1.id='try-prog-'+i;t1.value=R.p;t1.rows=rows(R.p);t1.spellcheck=false;
+  var l2=el('label',null,'irb に打ち込む行（1行に1つ。値を変えて試せます）');l2.htmlFor='try-lines-'+i;
+  var t2=el('textarea');t2.id='try-lines-'+i;t2.value=R.l;t2.rows=rows(R.l);t2.spellcheck=false;
+  /* Tab は字下げに使わず、ふつうどおり次の欄へ移る（キーボードで抜けられるように） */
+  [t1,t2].forEach(function(t){t.setAttribute('autocapitalize','off');t.setAttribute('autocomplete','off');
+    t.addEventListener('keydown',function(e){
+      if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();go();}
+    });});
+  var row=el('div','try-row');
+  var run=el('button','try-btn run','実行');run.type='button';
+  var reset=el('button','try-btn','元に戻す');reset.type='button';
+  var st=el('span','try-status');st.setAttribute('aria-live','polite');
+  row.append(run,reset,st);
+  var out=el('pre','try-out');setShown(out,false);
+  var note=el('p','try-note','Ruby 3.3 をこのブラウザの中で動かしています。'+file+' を load したあと、下の行を1行ずつ irb に打ち込んだのと同じ結果が出ます。実行するたびに新しく起動するので、前に実行した定義は残りません。'+(HOVER?'Ctrl+Enter でも実行できます。':''));
+  p.append(l1,t1,l2,t2,row,out,note);
+  box.appendChild(p);
+  function go(){
+    if(run.disabled)return;
+    run.disabled=true;st.textContent='';
+    boot(function(m){st.textContent=m;}).then(function(e){
+      st.textContent='実行しています…';
+      return e.run(t1.value,t2.value,file);
+    }).then(function(text){
+      renderOut(out,text);setShown(out,true);st.textContent='';
+    },function(){
+      st.textContent='この閲覧環境では Ruby を読み込めませんでした。別のブラウザで開くか、自分の irb で試してください。';
+    }).then(function(){run.disabled=false;});
+  }
+  run.addEventListener('click',go);
+  reset.addEventListener('click',function(){t1.value=R.p;t2.value=R.l;setShown(out,false);st.textContent='';});
+  return p;
+}
+
+/* ---------- 3. 実数の中身を見る ---------- */
+(function(){
+  var root=document.getElementById('fx');if(!root)return;
+  var inp=document.getElementById('fx-input'),bitsEl=document.getElementById('fx-bits'),dl=document.getElementById('fx-dl'),vd=document.getElementById('fx-verdict');
+  var NUM=/^[+-]?(\d+(\.\d+)?)([eE][+-]?\d+)?$/;
+  function pow(b,e){var r=1n;b=BigInt(b);while(e>0){if(e&1)r*=b;b*=b;e>>=1;}return r;}
+  function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){var t=a%b;a=b;b=t;}return a;}
+  function rat(n,d){if(d<0n){n=-n;d=-d;}var g=gcd(n,d)||1n;return {n:n/g,d:d/g};}
+  function decRat(s){ // 10進の文字列 → 有理数
+    var m=s.match(NUM);var sign=s[0]==='-'?-1n:1n;var ip=m[1].split('.');var frac=ip[1]||'';
+    var n=BigInt(ip[0]+frac)*sign,e=(m[3]?parseInt(m[3].slice(1),10):0)-frac.length;
+    return e>=0?rat(n*pow(10,e),1n):rat(n,pow(10,-e));
+  }
+  function dblParts(x){
+    var dv=new DataView(new ArrayBuffer(8));dv.setFloat64(0,x);
+    var hi=dv.getUint32(0),lo=dv.getUint32(4);
+    var bits=hi.toString(2).padStart(32,'0')+lo.toString(2).padStart(32,'0');
+    var s=+bits[0],E=parseInt(bits.slice(1,12),2),F=BigInt('0b'+bits.slice(12));
+    return {bits:bits,s:s,E:E,F:F};
+  }
+  function dblRat(x){
+    var p=dblParts(x),m,e;
+    if(p.E===0){m=p.F;e=-1074;}else{m=p.F+(1n<<52n);e=p.E-1075;}
+    if(p.s)m=-m;
+    return e>=0?rat(m*pow(2,e),1n):rat(m,pow(2,-e));
+  }
+  function ratStr(r,maxFrac){ // 有理数 → 10進表記（割り切れなければ maxFrac 桁で打ち切り）
+    var neg=r.n<0n,n=neg?-r.n:r.n,d=r.d;var ip=n/d,rem=n%d,fr='';
+    while(rem&&fr.length<maxFrac){rem*=10n;fr+=(rem/d).toString();rem%=d;}
+    return (neg?'-':'')+ip.toString()+(fr?'.'+fr:'')+(rem?'…':'');
+  }
+  function rubyInspect(x){
+    if(isNaN(x))return 'NaN';if(x===Infinity)return 'Infinity';if(x===-Infinity)return '-Infinity';
+    if(x===0)return Object.is(x,-0)?'-0.0':'0.0';
+    var t=Math.abs(x).toExponential(),m=t.split('e'),dg=m[0].replace('.',''),ex=parseInt(m[1],10),decpt=ex+1,sg=x<0?'-':'',s;
+    if(decpt<-3||decpt>16||(decpt>=dg.length&&decpt>15)){s=dg[0]+'.'+(dg.slice(1)||'0')+'e'+(ex<0?'-':'+')+String(Math.abs(ex)).padStart(2,'0');}
+    else if(decpt<=0){s='0.'+'0'.repeat(-decpt)+dg;}
+    else if(decpt>=dg.length){s=dg+'0'.repeat(decpt-dg.length)+'.0';}
+    else{s=dg.slice(0,decpt)+'.'+dg.slice(decpt);}
+    return sg+s;
+  }
+  function g20(x){ // printf("%.20g")
+    if(!isFinite(x))return isNaN(x)?'NaN':(x>0?'Inf':'-Inf');
+    if(x===0)return Object.is(x,-0)?'-0':'0';
+    var r=dblRat(x),neg=r.n<0n,n=neg?-r.n:r.n,d=r.d,P=20;
+    // 10進の指数 k: 10^k <= |x| < 10^(k+1)
+    var k=Math.floor(Math.log10(Math.abs(x)));
+    var cmp=function(k){return k>=0?n>=d*pow(10,k):n*pow(10,-k)>=d;};
+    while(!cmp(k))k--;while(cmp(k+1))k++;
+    var sh=P-1-k,num=sh>=0?n*pow(10,sh):n,den=sh>=0?d:d*pow(10,-sh);
+    var q=num/den,rm=num%den;
+    if(rm*2n>den||(rm*2n===den&&(q&1n)))q+=1n;
+    var ds=q.toString();if(ds.length>P){k++;ds=ds.slice(0,P);}
+    var s;
+    if(k<-4||k>=P){var mt=strip(ds[0]+'.'+ds.slice(1));s=mt+'e'+(k<0?'-':'+')+String(Math.abs(k)).padStart(2,'0');}
+    else if(k>=0){s=strip(ds.slice(0,k+1)+'.'+ds.slice(k+1));}
+    else{s=strip('0.'+'0'.repeat(-k-1)+ds);}
+    return (neg?'-':'')+s;
+  }
+  function strip(x){return x.indexOf('.')<0?x:x.replace(/0+$/,'').replace(/\.$/,'');}
+  function ratEq(a,b){return a.n*b.d===b.n*a.d;}
+  function dd(t,html){var a=el('dt',null,t),b=el('dd');b.innerHTML=html;dl.append(a,b);}
+  function digits(x){return (x<0n?-x:x).toString().length;}
+  function ratSci(r){ // 有理数 → 「1.23e-17」（Number に直すと 0 や Infinity になる大きさでも指数で出す）
+    var n=r.n<0n?-r.n:r.n,d=r.d;if(n===0n)return '0';
+    var k=digits(n)-digits(d); // 10^k <= n/d < 10^(k+1) になるよう調整
+    var ge=function(k){return k>=0?n>=d*pow(10,k):n*pow(10,-k)>=d;};
+    while(!ge(k))k--;while(ge(k+1))k++;
+    var sh=2-k,num=sh>=0?n*pow(10,sh):n,den=sh>=0?d:d*pow(10,-sh);
+    var q=num/den,rm=num%den;if(rm*2n>=den)q+=1n;
+    if(q>=1000n){q=q/10n;k++;}
+    var ds=q.toString();
+    return (r.n<0n?'-':'')+ds[0]+'.'+ds.slice(1)+'e'+(k<0?'-':'+')+String(Math.abs(k)).padStart(2,'0');
+  }
+  var INT=/^[+-]?\d+$/;
+  function norm(v){ // 全角の数字・記号を半角に（NFKC）。マイナス記号・×・÷ も演算子にそろえる
+    v=String(v);try{v=v.normalize('NFKC');}catch(e){}
+    return v.replace(/[−‒–—﹣]/g,'-').replace(/×/g,'*').replace(/÷/g,'/').trim().replace(/\s+/g,' ');
+  }
+  function showInt(src,m){ // 整数どうしの式: Ruby と同じく Integer として計算
+    bitsEl.textContent='';
+    var A=BigInt(m?m[1]:src),B=m?BigInt(m[3]):null,op=m?m[2]:null,r=null,err=null;
+    if(!m)r=A;
+    else if(op==='+')r=A+B;else if(op==='-')r=A-B;else if(op==='*')r=A*B;
+    else if(B===0n)err='divided by 0 (ZeroDivisionError)';
+    else{r=A/B;if(A%B!==0n&&((A<0n)!==(B<0n)))r-=1n;} // Ruby は小さいほうへ切り捨てる
+    dd('Ruby での表示',err?'<span class="d">'+esc(err)+'</span>':esc(r.toString()));
+    vd.hidden=false;
+    if(err){vd.classList.add('n');vd.textContent='整数を 0 で割ったので、Ruby ではエラー（ZeroDivisionError）になります。実数の 1.0 / 0 なら Infinity です。';return;}
+    if(op==='/'&&A%B!==0n){
+      dd('数学での答え',esc(ratStr(rat(A,B),60)));
+      vd.classList.add('n');
+      vd.textContent='整数どうしの割り算なので、小数点以下を切り捨てた '+r.toString()+' になります（負の数では小さいほうへ切り捨て）。実数で計算するには '+m[1]+'.0 '+op+' '+m[3]+' のように書きます。';
+      return;
+    }
+    vd.classList.add('y');
+    vd.textContent=(m?'整数どうしの計算なので、Ruby では整数（Integer）として計算します。':'小数点のない数は、Ruby では整数（Integer）です。')+'整数は桁数に関係なく正確に記録されるので、誤差はありません。'+(m?'':'実数として記録した中身を見るには '+src+'.0 と入力してください。');
+  }
+  function show(){
+    var src=norm(inp.value);
+    dl.innerHTML='';vd.className='fx-verdict';vd.hidden=false;
+    var m=src.match(/^([+-]?[\d.eE+-]+?) ?([+\-*\/]) ?([+-]?[\d.eE+-]+)$/),x,exact=null,label;
+    if(INT.test(src)){showInt(src,null);return;}
+    if(m&&INT.test(m[1])&&INT.test(m[3])){showInt(src,m);return;}
+    if(NUM.test(src)){x=parseFloat(src);exact=decRat(src);label='入力した数';}
+    else if(m&&NUM.test(m[1])&&NUM.test(m[3])){
+      var a=parseFloat(m[1]),b=parseFloat(m[3]),A=decRat(m[1]),B=decRat(m[3]);
+      x=m[2]==='+'?a+b:m[2]==='-'?a-b:m[2]==='*'?a*b:a/b;
+      if(m[2]==='+')exact=rat(A.n*B.d+B.n*A.d,A.d*B.d);
+      else if(m[2]==='-')exact=rat(A.n*B.d-B.n*A.d,A.d*B.d);
+      else if(m[2]==='*')exact=rat(A.n*B.n,A.d*B.d);
+      else if(B.n!==0n)exact=rat(A.n*B.d,A.d*B.n);
+      label='数学での答え';
+    } else {
+      bitsEl.textContent='';vd.classList.add('n');
+      vd.textContent='「0.1」のような数か、「1.12345 - 1.0」のような「数 演算子 数」の形で入力してください（小数点の前後には数字が必要です）。';return;
+    }
+    var p=dblParts(x);
+    bitsEl.innerHTML='<span class="bs">'+p.bits[0]+'</span> <span class="be">'+p.bits.slice(1,12)+'</span> <span class="bm">'+p.bits.slice(12)+'</span>';
+    dd('Ruby での表示',esc(rubyInspect(x)));
+    if(!isFinite(x)){dd('説明','<span class="note2">指数部がすべて1のときは特別な値（Infinity や NaN）を表します。</span>');vd.hidden=true;return;}
+    var e=p.E===0?-1022:p.E-1023;
+    var mant=(p.E===0?'0.':'1.')+(p.bits.slice(12).replace(/0+$/,'')||'0');
+    var expNote=p.E===0
+      ?'指数部がすべて0のときは特別に、指数を −1022、仮数の先頭を「0.」として扱います（0 やとても小さい数）。'
+      :'指数部 '+p.bits.slice(1,12)+' は '+p.E+'。そこから 1023 を引いた '+e+' が指数です（1023 を引くのは、負の指数も表せるようにするための決まり）。仮数の先頭の「1.」は記録せず、いつも 1 とみなします。';
+    dd('内訳',(p.s?'−':'+')+' '+mant+'<sub>(2)</sub> <span class="nw">× 2<sup>'+e+'</sup></span><br><span class="note2">'+expNote+'</span>');
+    var R=dblRat(x);
+    dd('記録されている正確な値',esc(ratStr(R,1100)));
+    dd('printf("%.20g")',esc(g20(x)));
+    if(exact){
+      var rs=ratStr(exact,60);dd(label,esc(/^-?0\.0+…?$/.test(rs)&&exact.n!==0n?ratSci(exact)+'（0 の後に 60 桁以上 0 が続く）':rs));
+      if(ratEq(R,exact)){vd.classList.add('y');vd.textContent=label==='入力した数'?'この数は2進数でぴったり表せるので、誤差はありません。':'この計算結果は、数学での答えと完全に一致しています。';}
+      else{
+        var diff=rat(R.n*exact.d-exact.n*R.d,R.d*exact.d);
+        vd.classList.add('n');
+        vd.textContent=(label==='入力した数'?'この数は2進数でぴったり表せません。「記録されている正確な値」との差が丸め誤差です':'数学での答えとずれています。これが実数計算の誤差です')+'（差はおよそ '+ratSci(diff)+'）。';
+      }
+    } else vd.hidden=true;
+  }
+  inp.addEventListener('input',show);
+  root.querySelectorAll('.fx-chips button').forEach(function(b){b.addEventListener('click',function(){inp.value=b.getAttribute('data-v');show();});});
+  show();
+  window.__fxTest={rubyInspect:rubyInspect,g20:g20,ratStr:ratStr,dblRat:dblRat};
+})();
+
+/* ---------- 第9回: インスタンスの中身を見る ---------- */
+(function(){
+  var root=document.getElementById('iv');if(!root)return;
+  var codeEl=document.getElementById('iv-code'),objs=document.getElementById('iv-objs'),out=document.getElementById('iv-out');
+  var next=document.getElementById('iv-next'),reset=document.getElementById('iv-reset');
+  var L=["a = Dog.new('pochi')","b = Dog.new('tama')","a.talk","b.talk","a.addspeed(5.0)","b.addspeed(8.0)","a.addspeed(10.0)"];
+  var step,vars,chg;
+  function fmt(v){return typeof v==='string'?'"'+v+'"':(v%1===0?v.toFixed(1):String(v));}
+  function draw(o,ret){
+    codeEl.innerHTML='';
+    L.forEach(function(t,i){var d=document.createElement('div');d.textContent='irb> '+t;if(i<step-1)d.className='iv-past';else if(i===step-1)d.className='iv-cur';codeEl.appendChild(d);});
+    objs.innerHTML='';
+    var names=Object.keys(vars);
+    if(!names.length){var e=document.createElement('div');e.className='iv-empty';e.textContent='まだインスタンスはありません。「1行進める」を押してください。';objs.appendChild(e);}
+    names.forEach(function(n){
+      var v=vars[n],box=document.createElement('div');box.className='iv-box';
+      var h=document.createElement('div');h.className='iv-box-h';h.innerHTML='<b>'+n+'</b> → Dog のインスタンス';box.appendChild(h);
+      ['@name','@speed'].forEach(function(k){var r=document.createElement('div');r.className='iv-row'+(chg===n+k?' iv-chg':'');
+        var s1=document.createElement('span');s1.textContent=k;var s2=document.createElement('span');s2.textContent=fmt(v[k]);r.appendChild(s1);r.appendChild(s2);box.appendChild(r);});
+      objs.appendChild(box);});
+    out.innerHTML='';
+    if(o!==undefined){if(o){out.appendChild(document.createTextNode(o+'\n'));}var s=document.createElement('span');s.className='iv-ret';s.textContent='=> '+ret;out.appendChild(s);}
+    else{var s0=document.createElement('span');s0.className='iv-ret';s0.textContent='（ここに出力が出ます）';out.appendChild(s0);}
+    next.disabled=step>=L.length;
+  }
+  function init(){step=0;vars={};chg=null;draw();}
+  function insp(n){return '#<Dog:0x… @name="'+vars[n]['@name']+'", @speed='+fmt(vars[n]['@speed'])+'>';}
+  next.addEventListener('click',function(){
+    if(step>=L.length)return;
+    var t=L[step];step++;chg=null;var m,o='',ret='nil';
+    if((m=t.match(/^(\w) = Dog\.new\('(\w+)'\)$/))){vars[m[1]]={'@name':m[2],'@speed':0.0};chg=m[1]+'@name';ret=insp(m[1]);}
+    else if((m=t.match(/^(\w)\.talk$/))){o='my name is '+vars[m[1]]['@name'];}
+    else if((m=t.match(/^(\w)\.addspeed\(([\d.]+)\)$/))){vars[m[1]]['@speed']+=parseFloat(m[2]);chg=m[1]+'@speed';o='speed = '+fmt(vars[m[1]]['@speed']);}
+    draw(o,ret);
+  });
+  reset.addEventListener('click',init);
+  init();
+})();
+
+/* ---------- 4. 用語の説明 ---------- */
+var GLOSS={
+ 'オブジェクト指向':'プログラムが扱う対象を「もの」（オブジェクト）として捉える考え方。手続きとそれが扱うデータを組にする。',
+ 'オブジェクト':'プログラムが扱う「もの」。固有のデータと、それに対してできる操作を持つ。',
+ 'カプセル化':'データを外部から直接アクセスされないようにすること。情報隠蔽とも言う。',
+ '情報隠蔽':'カプセル化と同じ。データを外部から直接アクセスされないようにすること。',
+ 'クラス定義':'ものの種類（クラス）の定義。そのクラスのインスタンスが持つ変数とメソッドを書く。Ruby では class クラス名 ～ end。',
+ 'クラス':'ものの種類。「どんな性質を持つか」「どんな操作ができるか」を定義したひな型。',
+ 'インスタンス生成':'クラスをもとにインスタンスを作ること。Ruby では クラス名.new(…) と書く。',
+ 'インスタンス変数':'インスタンスごとに別々に用意される変数。Ruby では名前が @ で始まる。同じインスタンスのどのメソッドからも使える。',
+ 'インスタンスメソッド':'クラスの中に定義したメソッド。インスタンスに対して x.メソッド名 の形で呼び出す。',
+ 'インスタンス':'クラスをもとに作った、そのクラスに所属する1つ1つのもの。実体とも言う。',
+ 'メッセージ送信記法':'インスタンス x に対して x.メソッド名(…) の形でメソッドを呼び出す書き方。',
+ 'クラス方式':'クラス（種類）を定義し、そこからインスタンスを作るオブジェクト指向言語の方式。Ruby、Java、C++ など。',
+ 'プロトタイプ方式':'お手本となるオブジェクトを（概念的に）コピーして似たオブジェクトを用意する方式。JavaScript など。',
+ 'クラスメソッド':'インスタンスではなくクラスに直接付随するメソッド。クラス名.メソッド名 で呼ぶ（new など）。',
+ 'クラス変数':'クラスに直接付随する変数。Ruby では名前が @@ で始まる。',
+ '有理数':'分子と分母が整数の分数で表せる数。√2 や π のような無理数は含まない。',
+ 'デフォルト値':'パラメタを省略したときに使われる値。def initialize(a, b = 1) なら b を省略すると 1。',
+ '正規化':'同じ値がいろいろな形にならないよう、なるべく形をそろえること。',
+ '既約分数':'分子と分母に1以外の公約数がなく、それ以上約分できない分数。',
+ 'アクセサ':'インスタンス変数を読み書きするだけのメソッド。Ruby では、アクセサがないとインスタンス変数は外から参照できない。',
+ 'ローカル変数':'@ の付かない普通の変数。メソッドの中で使い、メソッドが終わると消える。',
+ 'アルゴリズム':'計算の手順。有限の長さで書かれ、どの段階にも曖昧さがなく、必ず停止して答えを出すもの。',
+ '抽象化':'具体的な数字などを取り除いて、手順だけを取り出すこと。取り出したものをモデルと呼ぶ。',
+ '擬似コード':'アルゴリズムを、プログラミング言語ではなく日本語などの箇条書きで書いたもの。',
+ '変数':'値をしまっておく、名前の付いた箱（メモリ上の場所）。',
+ '代入':'右辺を計算した結果を、左辺の変数に入れる動作。Ruby では「=」と書く。数学の「等しい」とは意味が違う。',
+ '手続き型計算モデル':'式の計算と代入を順番に実行して計算を進める考え方。Ruby も C 言語もこの型。',
+ 'メソッド':'一連の処理に名前を付けたもの。def ～ end で定義する。他の言語の「関数」にあたる。',
+ 'パラメタ':'メソッドが受け取る値を入れる変数。引数とも言う。呼び出すたびに違う値を渡せる。',
+ '戻り値':'メソッドが return で呼び出し元に返す値。irb では「=>」の後ろに表示される。',
+ 'コメント':'# から行末までの部分。プログラムの説明のために書き、実行はされない。',
+ 'プロンプト':'irb が入力を待っていることを示す印。irb(main):001:0> のように表示される。',
+ '整数除算':'整数どうしの割り算。小数点以下が切り捨てられ、商だけが得られる。Ruby では小さいほうへ切り捨てる（-7 / 2 は -4）。',
+ '剰余':'割り算の余り。演算子 % で求める。Ruby では余りの符号は割る数と同じになる。',
+ '浮動小数点':'実数を「仮数 × 2の指数乗」の形で記録する方式。指数によって小数点の位置が動く。',
+ '仮数部':'浮動小数点の、有効数字を表す部分。64ビットのうち52ビットで、先頭の1を含めて53ビット分あり、10進数でおよそ16桁の精度。',
+ '指数部':'浮動小数点の、桁（2の何乗か）を表す部分。64ビットのうち11ビット。',
+ '丸め誤差':'入りきらない桁を丸めるときに生じる誤差。0.1 のように2進数でぴったり表せない数で必ず生じる。',
+ '情報落ち':'大きさが極端に違う数を足し引きするとき、小さいほうの数の下の桁が捨てられること。',
+ '桁落ち':'ほぼ等しい数どうしを引き算したとき、上の桁が打ち消し合い、有効数字が大きく減ること。',
+ '有効数字':'数のうち、意味のある（信頼できる）桁。',
+ '解と係数の関係':'2次方程式 ax² + bx + c = 0 の2つの解 α、β について、α + β = −b/a、αβ = c/a が成り立つこと。',
+ '配列':'複数の値を [ ] の中にカンマで並べて1つにまとめたもの。0番目、1番目と番号で取り出せる。'
+};
+(function(){
+  var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
+  var re=new RegExp(keys.join('|'),'g');
+  var SKIP={PRE:1,CODE:1,H1:1,H2:1,H3:1,H4:1,SUMMARY:1,BUTTON:1,LABEL:1,TEXTAREA:1,A:1,NAV:1,FOOTER:1,TH:1,SCRIPT:1,STYLE:1,DT:1,DD:1};
+  var SKIPCLS=['rounds-wrap','iv','mondai','term','fx','jump','tag','lbl','badge','nm','en','try','hero','codewrap','sec','k','h'];
+  var scope='top',used={},items=[];
+  function exrScope(d){var no=d.querySelector('.no');return 'det:'+(d.id||(no?no.textContent:'')||Math.random());}
+  var w=document.createTreeWalker(main,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    if(n.nodeType===1){
+      if(n.tagName==='H3'){scope='h3:'+(n.id||Math.random());return NodeFilter.FILTER_REJECT;}
+      /* 約束10: scope を切り替えるのは演習（details.exr）だけ。考察の details.ks などには .no がない */
+      if(n.tagName==='DETAILS'&&n.classList.contains('exr'))scope=exrScope(n);
+      if(SKIP[n.tagName])return NodeFilter.FILTER_REJECT;
+      for(var i=0;i<SKIPCLS.length;i++)if(n.classList.contains(SKIPCLS[i]))return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_SKIP;
+    }
+    var d=n.parentElement&&n.parentElement.closest('details.exr');
+    items.push({node:n,scope:d?exrScope(d):scope});
+    return NodeFilter.FILTER_ACCEPT;
+  }});
+  while(w.nextNode()){}
+  items.forEach(function(it){
+    var t=it.node.nodeValue;if(!re.test(t)){re.lastIndex=0;return;}re.lastIndex=0;
+    var u=used[it.scope]||(used[it.scope]={}),frag=document.createDocumentFragment(),last=0,m,any=false;
+    while((m=re.exec(t))){
+      if(u[m[0]])continue;u[m[0]]=1;any=true;
+      frag.appendChild(document.createTextNode(t.slice(last,m.index)));
+      var s=el('span','term',m[0]);s.tabIndex=0;s.setAttribute('data-term',m[0]);s.setAttribute('role','button');s.setAttribute('aria-label',m[0]+'（用語の説明を表示）');
+      frag.appendChild(s);last=m.index+m[0].length;
+    }
+    if(!any)return;
+    frag.appendChild(document.createTextNode(t.slice(last)));
+    it.node.parentNode.replaceChild(frag,it.node);
+  });
+  var pop=el('div','gpop');pop.hidden=true;pop.setAttribute('role','tooltip');pop.id='gpop';document.body.appendChild(pop);
+  var cur=null;
+  var hideTimer=0;
+  function showT(t){
+    clearTimeout(hideTimer);
+    if(cur&&cur!==t)hideT();
+    cur=t;t.setAttribute('aria-expanded','true');var k=t.getAttribute('data-term');
+    pop.innerHTML='';pop.append(el('b',null,k),document.createTextNode(GLOSS[k]));pop.hidden=false;
+    t.setAttribute('aria-describedby','gpop');
+    var r=t.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+    var left=Math.min(Math.max(16,r.left+window.scrollX),window.scrollX+document.documentElement.clientWidth-pw-16);
+    var top=r.bottom+window.scrollY+6;
+    if(r.bottom+ph+12>window.innerHeight&&r.top>ph+12)top=r.top+window.scrollY-ph-6;
+    pop.style.left=left+'px';pop.style.top=top+'px';
+  }
+  function hideT(){clearTimeout(hideTimer);if(cur){cur.removeAttribute('aria-describedby');cur.setAttribute('aria-expanded','false');}cur=null;pop.hidden=true;}
+  function isOpen(t){return cur===t&&!pop.hidden;}
+  function termOf(e){return e.target&&e.target.closest?e.target.closest('.term'):null;}
+  main.querySelectorAll('.term').forEach(function(t){t.setAttribute('aria-expanded','false');});
+  /* マウスは乗せると出て、外すと消える。タッチやペンでは hover 系に反応せず、タップ（click）で開閉する */
+  var down=null; // 直前の pointerdown: {t: 押した用語, type: pointerType, was: 押す前に開いていたか}
+  document.addEventListener('pointerdown',function(e){var t=termOf(e);down=t?{t:t,type:e.pointerType,was:isOpen(t),at:Date.now()}:null;},true);
+  main.addEventListener('pointerover',function(e){if(e.pointerType!=='mouse')return;var t=termOf(e);if(t){if(isOpen(t))clearTimeout(hideTimer);else showT(t);}});
+  pop.addEventListener('pointerover',function(e){if(e.pointerType==='mouse')clearTimeout(hideTimer);});
+  function leave(e){
+    if(e.pointerType!=='mouse'||!cur)return;
+    var to=e.relatedTarget;
+    if(to&&(pop.contains(to)||cur.contains(to)))return; // 用語から説明の上へ、またはその逆へ動かしたときは消さない
+    if(cur===document.activeElement)return; // キーボードで開いているときは残す
+    clearTimeout(hideTimer);hideTimer=setTimeout(hideT,250); // 用語と説明のあいだのすき間を通るあいだは待つ
+  }
+  main.addEventListener('pointerout',function(e){if(termOf(e))leave(e);});
+  pop.addEventListener('pointerout',function(e){if(!pop.contains(e.relatedTarget))leave(e);});
+  main.addEventListener('focusin',function(e){
+    var t=e.target;if(!t.classList||!t.classList.contains('term'))return;
+    if(down&&down.t===t&&Date.now()-down.at<1500)return; // 押したことによる focus は click 側で扱う（二重に開閉しないように）
+    showT(t);
+  });
+  main.addEventListener('focusout',function(e){if(e.target.classList&&e.target.classList.contains('term')&&!pop.contains(e.relatedTarget))hideT();});
+  main.addEventListener('click',function(e){
+    var t=termOf(e);if(!t)return;
+    var d=down;down=null;
+    if(d&&d.t===t&&d.type!=='mouse'){if(d.was)hideT();else showT(t);} // タッチ・ペン: 押す前の状態で開閉を切り替える
+    else showT(t); // マウス: 乗せた時点で開いているので、押しても閉じない
+  });
+  main.addEventListener('keydown',function(e){
+    var t=termOf(e);if(!t||e.target!==t)return;
+    if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();if(isOpen(t))hideT();else showT(t);}
+  });
+  document.addEventListener('click',function(e){if(!termOf(e)&&!pop.contains(e.target))hideT();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hideT();});
+  window.addEventListener('resize',hideT);
+})();
+
+/* ---------- 5. 取り組み済みの印 ---------- */
+(function(){
+  var KEY='fp09-done',done={};
+  try{done=JSON.parse(store(KEY)||'{}')||{};}catch(e){done={};}
+  var all=[].slice.call(document.querySelectorAll('details.exr'));
+  var prog=document.getElementById('prog');
+  function update(){
+    var n=all.filter(function(d){return d.classList.contains('is-done');}).length;
+    if(prog){prog.querySelector('b').textContent=n+' / '+all.length;prog.querySelector('.bar i').style.width=(100*n/all.length)+'%';}
+  }
+  all.forEach(function(d){
+    var id=d.querySelector('.no').textContent.trim();
+    var lab=el('label','done'),cb=el('input');cb.type='checkbox';cb.id='done-'+id;
+    cb.setAttribute('aria-label',id+' に取り組んだ');
+    lab.append(cb,el('span',null,'済'));
+    var chev=d.querySelector('summary .chev');chev.parentNode.insertBefore(lab,chev);
+    if(done[id]){cb.checked=true;d.classList.add('is-done');}
+    lab.addEventListener('click',function(e){e.stopPropagation();});
+    cb.addEventListener('change',function(){
+      d.classList.toggle('is-done',cb.checked);
+      if(cb.checked)done[id]=1;else delete done[id];
+      store(KEY,JSON.stringify(done));update();
+    });
+  });
+  update();
+})();
+
+/* ---------- 6. 印刷のときは演習と考察を全部開く（印刷後は元に戻す。元から開いていたものは開いたまま） ---------- */
+(function(){
+  var opened=[];
+  window.addEventListener('beforeprint',function(){
+    opened=[];
+    document.querySelectorAll('details.exr, details.ks').forEach(function(d){if(!d.open){d.open=true;opened.push(d);}});
+  });
+  window.addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false;});opened=[];});
+})();
+
+/* ---------- 7. スマホで縦に積む表: 各 td に列名（data-th）を入れる（約束4） ---------- */
+document.querySelectorAll('table.stack').forEach(function(tb){
+  var hr=tb.querySelector('thead tr')||tb.querySelector('tr');if(!hr)return;
+  var names=[];
+  [].forEach.call(hr.children,function(c){var n=+(c.getAttribute('colspan')||1);for(var k=0;k<n;k++)names.push(c.textContent.replace(/\s+/g,' ').trim());});
+  tb.querySelectorAll('tr').forEach(function(tr){
+    if(tr===hr)return;
+    var col=0;
+    [].forEach.call(tr.children,function(c){
+      if(c.tagName==='TD'&&!c.hasAttribute('data-th')&&names[col])c.setAttribute('data-th',names[col]);
+      col+=+(c.getAttribute('colspan')||1);
+    });
+  });
+});
+
+/* ---------- 8. 各演習の末尾に「この演習を閉じる」（約束8） ---------- */
+var REDUCE=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+document.querySelectorAll('details.exr').forEach(function(d){
+  var sum=d.querySelector('summary');
+  var b=el('button','exr-close','この演習を閉じる');b.type='button';
+  var no=d.querySelector('.no');if(no)b.setAttribute('aria-label',no.textContent.trim()+' を閉じる');
+  b.addEventListener('click',function(){
+    d.open=false;
+    if(!sum)return;
+    var r=sum.getBoundingClientRect();
+    if(r.top<0||r.top>window.innerHeight)sum.scrollIntoView({block:'start',behavior:REDUCE?'auto':'smooth'});
+    try{sum.focus({preventScroll:true});}catch(e){sum.focus();}
+  });
+  (d.querySelector(':scope > .body')||d).appendChild(b);
+});
+
+/* ---------- 9. URL の #ex-… で演習を開く（約束2）。大問の見出し（#ex-g3 など）は何もしない ---------- */
+(function(){
+  function openFromHash(scroll){
+    var h=location.hash;if(!/^#ex-/.test(h))return;
+    var id;try{id=decodeURIComponent(h.slice(1));}catch(e){id=h.slice(1);}
+    var d=document.getElementById(id);
+    if(!d||!d.matches('details.exr'))return;
+    d.open=true;
+    if(scroll)requestAnimationFrame(function(){d.scrollIntoView({block:'start'});});
+  }
+  openFromHash(true);
+  window.addEventListener('hashchange',function(){openFromHash(true);});
+  /* 同じ # のリンクをもう一度押したときは hashchange が来ないので、ここでも開く */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#ex-"]');
+    if(!a||a.getAttribute('href')!==location.hash)return;
+    var d=document.getElementById(a.getAttribute('href').slice(1));
+    if(d&&d.matches('details.exr'))d.open=true;
+  });
+})();
+})();
+</script>
+<script>
+/* 目次で、いま読んでいる節に印を付ける */
+(function(){
+  var toc=document.querySelector('nav.toc');if(!toc||!('IntersectionObserver' in window))return;
+  var links={};toc.querySelectorAll('a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var heads=[].slice.call(document.querySelectorAll('h3[id],h4.exg[id],.part-head[id],details.exr[id]')).filter(function(h){return links[h.id];});
+  var cur=null;
+  function pick(){
+    var y=window.innerHeight*0.25,best=null;
+    heads.forEach(function(h){if(h.getBoundingClientRect().top<=y)best=h;});
+    var a=best?links[best.id]:null;if(a===cur)return;
+    if(cur)cur.classList.remove('is-cur'),cur.removeAttribute('aria-current');
+    cur=a;if(cur){cur.classList.add('is-cur');cur.setAttribute('aria-current','location');}
+  }
+  var io=new IntersectionObserver(pick,{rootMargin:'0px 0px -60% 0px'});heads.forEach(function(h){io.observe(h);});
+  window.addEventListener('scroll',function(){window.requestAnimationFrame(pick);},{passive:true});pick();
+})();
+</script>
+<script>
+/* コード例には行番号、irb の実行例には「打つ行」と「返ってきた行」の区別を付ける（表示だけ。コピーされる文字は変わらない） */
+(function(){
+  function bal(l){return (l.match(/<span\b/g)||[]).length===(l.match(/<\/span>/g)||[]).length;}
+  document.querySelectorAll('main pre').forEach(function(pre){
+    if(pre.classList.contains('mpre')||pre.classList.contains('try-out')||pre.closest('.try'))return;
+    var html=pre.innerHTML.replace(/\n$/,''),lines=html.split('\n');
+    if(!lines.every(bal))return;
+    var txt=pre.textContent;
+    if(pre.querySelector('.p')||/^\$ /.test(txt)){
+      var inDef=false;
+      pre.innerHTML=lines.map(function(l){
+        var plain=l.replace(/<[^>]+>/g,'').replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&amp;/g,'&');
+        if(/^def /.test(plain))inDef=true;
+        var cls=inDef?'io-code':(/^(irb[>*] |\$ )/.test(plain)?'io-in':(plain.trim()?'io-out':''));
+        if(inDef&&/^end\b/.test(plain))inDef=false;
+        return cls?'<span class="'+cls+'">'+l+'</span>':l;
+      }).join('\n');
+      pre.classList.add('io');
+    }else if(lines.length>=3&&/^(def |[a-z_]+\(|\s)/.test(txt)&&!/^<span class="c">•/.test(html)){
+      pre.innerHTML=lines.map(function(l){return '<span class="ln">'+l+'</span>';}).join('\n');
+      pre.classList.add('lnum');
+    }
+  });
+})();
+</script>
+
+</body></html>

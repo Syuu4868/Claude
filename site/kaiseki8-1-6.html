@@ -1,0 +1,141 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解析学 1.6 線積分</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#f7f8f6; --paper:#ffffff; --fg:#1d2321; --muted:#5c6764; --rule:#d9dfdc;
+  --accent:#1f6f62; --def:#2f5f9e; --fix:#b23a48; --fixbg:#fbeef0; --notebg:#eef4f2;
+  --display:"Zen Old Mincho","Hiragino Mincho ProN",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.85;padding:0 16px}
+main{max-width:46rem;margin:0 auto;padding-block:2rem 4rem}
+header{border-bottom:2px solid var(--fg);padding-bottom:.8rem;margin-bottom:1.5rem}
+header .meta{color:var(--muted);font-size:.85rem;letter-spacing:.08em}
+h1{font-family:var(--display);font-size:1.9rem;margin:.2rem 0;text-wrap:balance}
+h2{font-family:var(--display);font-size:1.4rem;margin:3rem 0 1rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule);text-wrap:balance}
+h2 .lec{display:block;font-family:var(--body);font-size:.78rem;color:var(--muted);letter-spacing:.08em;font-weight:400}
+h3{font-size:1.02rem;margin:1.8rem 0 .4rem;color:var(--accent);letter-spacing:.04em}
+p{margin:.5rem 0}
+.box{background:var(--paper);border-left:4px solid var(--def);padding:.6rem 1rem;margin:.8rem 0;border-radius:2px}
+.box.proc{border-left-color:var(--accent)}
+.box.note{border-left-color:var(--muted);background:var(--notebg)}
+.box .lbl{font-weight:700;font-size:.85rem;color:var(--def);letter-spacing:.05em}
+.box.proc .lbl{color:var(--accent)} .box.note .lbl{color:var(--muted)}
+.fix{background:var(--fixbg);border-left:4px solid var(--fix);padding:.5rem 1rem;margin:.6rem 0;border-radius:2px;font-size:.95rem}
+.fix b{color:var(--fix)}
+.eq{overflow-x:auto;overflow-y:hidden;padding:.2rem 0;min-width:0}
+ol,ul{padding-left:1.4rem} li{margin:.35rem 0}
+.ans{border:1.5px solid var(--accent);border-radius:4px;padding:.3rem .8rem;margin:.6rem 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.82rem;color:var(--muted);margin-top:.4rem}
+.legend span::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.3rem;vertical-align:-1px;background:var(--c)}
+.stp{margin:1.1rem 0;padding:.2rem 0 .4rem 1rem;border-left:2px solid var(--rule)}
+.sh{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.hw{margin-top:1.2rem;padding:.5rem 1rem;border:1px dashed var(--rule);color:var(--muted);font-size:.92rem}
+nav.toc{background:var(--paper);padding:.8rem 1rem;border-radius:4px;margin-bottom:1rem;font-size:.92rem}
+nav.toc ol{margin:.2rem 0;padding-left:1.2rem}
+nav.toc a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--rule)}
+.fixlist li{margin:.2rem 0}
+a{color:var(--accent)}
+mjx-container{color:var(--fg)}
+svg.fig text{fill:var(--fg);font-size:13px}
+</style></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>:root{--f-body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;--body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif}</style>
+<style>:root{--r-d:#2f5f9e;--r-db:#eef3fa;--r-t:#2e7d4f;--r-tb:#edf6f0;--r-p:#6b4fa0;--r-pb:#f3effa;--r-n:#b8650f;--r-nb:#fbf3e8;--r-e:#6b7280;--r-eb:#f2f3f4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}}
+:root[data-theme="dark"]{--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}
+.box{border-left-color:var(--r-d)!important;background:var(--r-db)!important}.box .lbl{color:var(--r-d)!important}.box.thm{border-left-color:var(--r-t)!important;background:var(--r-tb)!important}.box.thm .lbl{color:var(--r-t)!important}.box.proc{border-left-color:var(--r-p)!important;background:var(--r-pb)!important}.box.proc .lbl{color:var(--r-p)!important}.box.note{border-left-color:var(--r-n)!important;background:var(--r-nb)!important}.box.note .lbl{color:var(--r-n)!important}.legend span[style*="--r-"]::before{background:var(--c)}</style>
+<main>
+<p class="homebar-x" style="font-size:1.25em;font-weight:700;margin:0 0 16px;line-height:1.5"><a href="index.html">ホームページへ</a></p>
+<header>
+  <div class="meta">解析学 第1章　1.6　（#3　10/16（金）、#4　10/23（金））</div>
+  <h1>1.6　線積分</h1>
+  <div class="legend"><span style="--c:var(--r-d)">定義</span><span style="--c:var(--r-t)">定理・命題</span><span style="--c:var(--r-p)">手順</span><span style="--c:var(--r-n)">注意・解説</span></div>
+</header>
+<div class="box note"><div class="lbl">表記について</div>
+偏微分は \(\dfrac{\partial P}{\partial y}\) のように書きます。ノートの \(P_y\) と同じ意味です（\(P_y = \dfrac{\partial P}{\partial y}\)、\(Q_x = \dfrac{\partial Q}{\partial x}\)、\(F_{xy} = \dfrac{\partial}{\partial y}\!\left(\dfrac{\partial F}{\partial x}\right)\)）。</div>
+
+<p>この節では \(P(x,y),\ Q(x,y)\) を2変数関数とする。\(\gamma\) を曲線とし、\((a,b)\) をその始点、\((x_0,y_0)\) をその終点とする。</p>
+
+<div class="box"><div class="lbl">定義 1.6.1</div>式 \(P\,dx + Q\,dy\) を<b>1次微分形式</b>または<b>1-形式</b>（ハイフン）と呼ぶ。</div>
+
+<div class="box"><div class="lbl">定義 1.6.2</div>式 \(\displaystyle\int_\gamma (P\,dx + Q\,dy)\) を<b>線積分</b>と呼ぶ。</div>
+
+<div class="box thm"><div class="lbl">命題 1.6.3</div>\(-\dfrac{\partial P}{\partial y} + \dfrac{\partial Q}{\partial x} = 0\) とする。平面上に穴が空いていないものとする。このとき
+<div class="eq">\[ \int_\gamma (P\,dx + Q\,dy) = \int_a^{x_0} P(x,b)\,dx + \int_b^{y_0} Q(x_0,y)\,dy \]</div>
+である。</div>
+
+<div class="box note"><div class="lbl">解説 1.6.4</div>
+「穴の空いていない平面上の関数の線積分は始点と終点だけで決まり、積分する経路に依存しない」という性質である。これにより、線積分の経路は計算がかんたんなものを選ぶとよい。いちばんかんたんな経路は次の図（この図を覚える）。
+<svg class="fig" viewBox="0 0 320 150" width="100%" style="max-width:320px;display:block;margin:.6rem auto" role="img" aria-label="(a,b)から(x0,b)へ横に、そこから(x0,y0)へ縦に進む経路">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<g style="color:var(--accent)" stroke="currentColor" stroke-width="2" fill="none">
+<line x1="40" y1="115" x2="236" y2="115" marker-end="url(#ar)"/>
+<line x1="240" y1="115" x2="240" y2="34" marker-end="url(#ar)"/>
+</g>
+<circle cx="40" cy="115" r="3.5" style="fill:var(--fg)"/><circle cx="240" cy="115" r="3.5" style="fill:var(--fg)"/><circle cx="240" cy="30" r="3.5" style="fill:var(--fg)"/>
+<text x="22" y="138">(a, b)</text><text x="222" y="138">(x₀, b)</text><text x="250" y="34">(x₀, y₀)</text>
+<text x="110" y="106">y = b で固定</text><text x="248" y="80">x = x₀ で固定</text>
+</svg>
+\((a,b) \to (x_0,b) \to (x_0,y_0)\) というように、\(x\) 軸、\(y\) 軸に平行な直線に沿って動かすことである。これにより、線積分は次のように書きかわる。
+<div class="eq">\[ \int_\gamma (P\,dx + Q\,dy) = \int_a^{x_0} \bigl(P(x,b)\,dx + Q(x,b)\,dy\bigr) + \int_b^{y_0} \bigl(P(x_0,y)\,dx + Q(x_0,y)\,dy\bigr) \]</div>
+<ul>
+<li>前半 \((a,b) \to (x_0,b)\)：\(x\) は \(a \to x_0\) と動き、\(y = b\) で固定されているので \(dy = 0\)。</li>
+<li>後半 \((x_0,b) \to (x_0,y_0)\)：\(y\) は \(b \to y_0\) と動き、\(x = x_0\) で固定されているので \(dx = 0\)。</li>
+</ul>
+<div class="eq">\[ = \int_a^{x_0} \bigl(P(x,b)\,dx + 0\bigr) + \int_b^{y_0} \bigl(0 + Q(x_0,y)\,dy\bigr) \]</div>
+より、命題1.6.3が得られる。</div>
+
+<div class="box"><div class="lbl">定義 1.6.5</div>1-形式 \(P\,dx + Q\,dy\) が<b>閉形式</b>であるとは、\(-\dfrac{\partial P}{\partial y} + \dfrac{\partial Q}{\partial x} = 0\) であることである。</div>
+
+<div class="box note"><div class="lbl">解説 1.6.6</div>閉形式の場合は、始点 \((a,b)\) を消して、終点 \((x_0,y_0)\) を変数 \((x,y)\) に置きかえると、線積分の不定積分になる。ここでは、これを計算する。</div>
+
+<h3>例題 1.6.7</h3>
+<p>\(\gamma\) を曲線とし、\((x,y)\) をその終点とする。次を計算せよ。</p>
+<div class="eq">\[ \int_\gamma \bigl((6x + 3y + 5)\,dx + (3x - 4y + 3)\,dy\bigr) \]</div>
+<p>\(P = 6x + 3y + 5,\ Q = 3x - 4y + 3\) です。\(-\dfrac{\partial P}{\partial y} + \dfrac{\partial Q}{\partial x} = -3 + 3 = 0\) なので閉形式で、命題1.6.3が使えます。</p>
+
+<div class="stp"><div class="sh">解答（始点と終点を文字でおいて計算）</div>
+<p>始点を \((a,b)\)、終点を \((x_0,y_0)\) とします。命題1.6.3より、前半は \(y = b\)、後半は \(x = x_0\) を代入します。</p>
+<div class="eq">\[ \int_a^{x_0} (6x + 3b + 5)\,dx + \int_b^{y_0} (3x_0 - 4y + 3)\,dy = \Bigl[3x^2 + 3bx + 5x\Bigr]_{x=a}^{x_0} + \Bigl[3x_0y - 2y^2 + 3y\Bigr]_{y=b}^{y_0} \]</div>
+<p>2つ目の積分では \(x_0\) は定数なので、\(3x_0\) を \(y\) で積分すると \(3x_0y\) になります。上端と下端を代入します。</p>
+<div class="eq">\[ = 3x_0^2 + 3bx_0 + 5x_0 - (3a^2 + 3ab + 5a) + 3x_0y_0 - 2y_0^2 + 3y_0 - (3x_0b - 2b^2 + 3b) \]</div>
+<p>\(+3bx_0\) と \(-3x_0b\) が打ち消し合います。終点だけの項と始点だけの項に分けます。</p>
+<div class="eq">\[ = \underbrace{3x_0^2 + 3x_0y_0 - 2y_0^2 + 5x_0 + 3y_0}_{F(x_0,\,y_0)} - \underbrace{(3a^2 + 3ab - 2b^2 + 5a + 3b)}_{F(a,\,b)} \]</div>
+<p>\(F(x,y) = 3x^2 + 3xy - 2y^2 + 5x + 3y\) とおくと、\(F(x_0,y_0) - F(a,b)\) の形になっています。\(F(a,b)\) は定数なので \(C\) と書き、終点を \((x,y)\) に戻します。</p>
+<div class="ans eq">\[ \int_\gamma \bigl((6x + 3y + 5)\,dx + (3x - 4y + 3)\,dy\bigr) = 3x^2 + 3xy - 2y^2 + 5x + 3y - C \]</div>
+</div>
+
+<div class="stp"><div class="sh">簡略化された解答（こちらを書いてよい）</div>
+<p>\(x_0,\ y_0\) を最初から \(x,\ y\) にしてしまいます。</p>
+<div class="eq">\[ \int_a^{x} (6x + 3b + 5)\,dx + \int_b^{y} (3x - 4y + 3)\,dy \]</div>
+<div class="eq">\[ = 3x^2 + 3bx + 5x - (3a^2 + 3ab + 5a) + 3xy - 2y^2 + 3y - (3xb - 2b^2 + 3b) \]</div>
+<p>\(+3bx\) と \(-3xb\) が打ち消し合います。残りの定数の項をまとめて \(C = 3a^2 + 3ab - 2b^2 + 5a + 3b\) とおくと、</p>
+<div class="eq">\[ = 3x^2 + 3xy - 2y^2 + 5x + 3y - C \]</div>
+<p>積分変数と上端が同じ文字 \(x\) になって紛らわしいときは、1.7節のように積分変数を \(\xi\)（クシー）、\(\eta\)（イータ）にすると正確です。</p>
+</div>
+<div class="box note"><div class="lbl">検算</div>\(\dfrac{\partial F}{\partial x} = 6x + 3y + 5 = P\)、\(\dfrac{\partial F}{\partial y} = 3x - 4y + 3 = Q\) となり、\(F\) を偏微分すると \(P,\ Q\) に戻ります。これが次の1.7節の「完全形」の意味です。</div>
+<div class="hw">課題：演習問題3をやる。</div>
+
+</main>
+
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+</body></html>
+
+<style>mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.3rem 0}</style>
+<script>(function(){function fit(){document.querySelectorAll('mjx-container:not([display="true"])').forEach(function(m){m.classList.remove("wide");var s=m.firstElementChild,p=m.parentElement;if(s&&p&&p.clientWidth>0&&s.getBoundingClientRect().width>p.clientWidth)m.classList.add("wide");});}function go(){fit();addEventListener("resize",fit);document.addEventListener("toggle",fit,true);}if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(go);else if(document.readyState!=="loading")go();else addEventListener("DOMContentLoaded",go);})();</script>
+</body></html>

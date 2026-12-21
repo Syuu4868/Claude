@@ -1,0 +1,217 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解析学1 第1回ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#f7f8f6; --paper:#ffffff; --fg:#1d2321; --muted:#5c6764; --rule:#d9dfdc;
+  --accent:#1f6f62; --def:#2f5f9e; --fix:#b23a48; --fixbg:#fbeef0; --notebg:#eef4f2;
+  --display:"Zen Old Mincho","Hiragino Mincho ProN",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.85;padding:0 16px}
+main{max-width:46rem;margin:0 auto;padding-block:2rem 4rem}
+header{border-bottom:2px solid var(--fg);padding-bottom:.8rem;margin-bottom:2rem}
+header .meta{color:var(--muted);font-size:.85rem;letter-spacing:.08em}
+h1{font-family:var(--display);font-size:1.9rem;margin:.2rem 0;text-wrap:balance}
+h2{font-family:var(--display);font-size:1.35rem;margin:2.6rem 0 1rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule);text-wrap:balance}
+h3{font-size:1rem;margin:1.6rem 0 .4rem;color:var(--accent);letter-spacing:.04em}
+p{margin:.5rem 0}
+a{color:var(--accent)}
+.toc{font-size:.92rem;margin:0 0 1.5rem}
+.toc ol{margin:.2rem 0}
+.box{background:var(--paper);border-left:4px solid var(--def);padding:.6rem 1rem;margin:.8rem 0;border-radius:2px}
+.box.proc{border-left-color:var(--accent)}
+.box.note{border-left-color:var(--muted);background:var(--notebg)}
+.box .lbl{font-weight:700;font-size:.85rem;color:var(--def);letter-spacing:.05em}
+.box.proc .lbl{color:var(--accent)} .box.note .lbl{color:var(--muted)}
+.eq{overflow-x:auto;overflow-y:hidden;padding:.2rem 0;min-width:0}
+ol,ul{padding-left:1.4rem} li{margin:.35rem 0}
+.ans{border:1.5px solid var(--accent);border-radius:4px;padding:.3rem .8rem;margin:.6rem 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.82rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.3rem;vertical-align:-1px;background:var(--c)}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.9rem}
+.stp{margin:1.2rem 0;padding:.2rem 0 .4rem 1rem;border-left:2px solid var(--rule)}
+.sh{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.fix{background:var(--fixbg);border-left:4px solid var(--fix);padding:.5rem 1rem;margin:.6rem 0;border-radius:2px;font-size:.95rem}
+.fix b{color:var(--fix)}
+mjx-container{color:var(--fg)}
+</style></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>:root{--f-body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;--body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif}</style>
+<style>:root{--r-d:#2f5f9e;--r-db:#eef3fa;--r-t:#2e7d4f;--r-tb:#edf6f0;--r-p:#6b4fa0;--r-pb:#f3effa;--r-n:#b8650f;--r-nb:#fbf3e8;--r-e:#6b7280;--r-eb:#f2f3f4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}}
+:root[data-theme="dark"]{--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}
+.box{border-left-color:var(--r-d)!important;background:var(--r-db)!important}.box .lbl{color:var(--r-d)!important}.box.thm{border-left-color:var(--r-t)!important;background:var(--r-tb)!important}.box.thm .lbl{color:var(--r-t)!important}.box.proc{border-left-color:var(--r-p)!important;background:var(--r-pb)!important}.box.proc .lbl{color:var(--r-p)!important}.box.note{border-left-color:var(--r-n)!important;background:var(--r-nb)!important}.box.note .lbl{color:var(--r-n)!important}.legend span[style*="--r-"]::before{background:var(--c)}</style>
+<main>
+<nav style="font-size:1.25em;font-weight:700;margin:0 0 16px"><a href="index.html" style="text-decoration:none">ホームページへ</a></nav>
+<header>
+  <div class="meta">解析学1 #1　ノート No.2〜5</div>
+  <h1>上限・数列・ε論法</h1>
+  <div class="legend"><span style="--c:var(--r-d)">定義</span><span style="--c:var(--r-t)">定理・命題</span><span style="--c:var(--r-p)">手順</span><span style="--c:var(--r-n)">注意・解説</span></div>
+</header>
+
+<nav class="toc"><b>目次</b>
+<ol>
+<li><a href="#guide">授業について</a></li>
+<li><a href="#s11">1.1　上限（と下限）</a></li>
+<li><a href="#s12">1.2　数列</a></li>
+<li><a href="#s13">1.3　ε論法における収束の定義</a></li>
+<li><a href="#report">レポート　問2（同値の証明）</a></li>
+</ol></nav>
+
+<h2 id="guide">授業について</h2>
+<ul>
+<li>休み：11/3（祝日）、12/1（秋ターム試験）、12/29（冬休み）</li>
+<li>成績：中間と期末のテストによる。レポートは出席確認で、WebClass を用いる。</li>
+<li>内容：前半は級数 \(\displaystyle\sum_{n=1}^{\infty} a_n\)、整級数 \(\displaystyle f(x) = \sum_{n=0}^{\infty} a_n x^n\)。後半は微分方程式（\(\dfrac{d^2}{dx^2}u(x) = f(x)\) のとき \(u(x)\) を求めよ、のような問題）。</li>
+</ul>
+
+<h2 id="s11">1.1　上限（と下限）</h2>
+<p>\(\emptyset\) は空集合とします。以下 \(A \subset \mathbb{R}\) かつ \(A \neq \emptyset\) とします。ここで \(A \subset \mathbb{R}\) と書けば \(A = \mathbb{R}\) の場合もありうるとします（\(A \subseteq \mathbb{R}\) と書くところを \(A \subset \mathbb{R}\) と書きます）。</p>
+
+<div class="box"><div class="lbl">定義（上に有界）</div>
+\(A\) が<b>上に有界</b> \(\overset{\text{def}}{\iff}\) ある \(u \in \mathbb{R}\) が存在して、任意の \(x \in A\) に対して \(x \le u\) が成り立つ。\(\cdots\) (ア)</div>
+
+<div class="stp"><div class="sh">例　\(A = (-\infty, 2)\)</div>
+<p>\(u = 3\) とすると、任意の \(x \in A\) に対して \(x \le u\) が成り立ちます。よって (ア) が成り立つので、\(A\) は上に有界です（\(u\) は \(e,\ \pi,\ 100\) などでもよいです）。</p>
+</div>
+
+<div class="box"><div class="lbl">定義（上界）</div>
+(ア) が成り立つような \(u\) を \(A\) の<b>上界</b>という。<br>
+\(A = (-\infty, 2)\) のとき、\(u\) が \(A\) の上界 \(\iff u \ge 2\) となる。</div>
+
+<div class="box note"><div class="lbl">注（記号 ∃ と ∀）</div>
+「存在する」を \(\exists\)（Exist）、「任意の」を \(\forall\)（Any）と書くと、(ア) は次のように書ける。
+<div class="eq">\[ \exists u \in \mathbb{R},\ \forall x \in A\ \bigl[\, x \le u \,\bigr] \]</div>
+ここで \(\exists\) と \(\forall\) の順番をかえて
+<div class="eq">\[ \forall x \in A,\ \exists u \in \mathbb{R}\ \bigl[\, x \le u \,\bigr] \]</div>
+とすると意味が変わってしまうので、変えてはいけない。（後者は「\(x\) ごとに \(u\) を取りかえてよい」という意味になり、\(u = x\) とすればいつでも成り立ってしまいます。）</div>
+
+<div class="box"><div class="lbl">定義（上限）</div>
+\(\alpha \in \mathbb{R}\) は \(A\) の<b>上限</b>である \(\overset{\text{def}}{\iff}\) \(\alpha\) は \(A\) の上界のうち最小の実数。<br>
+さらに \(A\) の上限を \(\sup A\) と書く（supremum）。</div>
+
+<div class="stp"><div class="sh">例　\(A = (-\infty, 2)\) の上限</div>
+<p>\(u\) は \(A\) の上界 \(\iff u \ge 2\) でした。上界のうち最小のものは 2 なので、\(\sup A = 2\) となります。</p>
+<p>ここで \(\max A\) は存在しないことに注意します（開区間なので 2 を含まないからです）。</p>
+</div>
+
+<div class="box thm"><div class="lbl">定理（p.6）</div>
+\(A\) が上に有界ならば、\(A\) は上限をもつ。（\(\max A\) は存在しない場合もある。）</div>
+
+<div class="box"><div class="lbl">定義</div>
+\(\sup A = \infty\) \(\overset{\text{def}}{\iff}\) \(A\) は上に有界でない。</div>
+
+<h2 id="s12">1.2　数列</h2>
+<p>実数 \(a_1,\ a_2,\ \ldots,\ a_n,\ \ldots\) を \(\{a_n\}_{n=1}^{\infty}\) や \(\{a_n\}\) と表します。</p>
+
+<div class="box"><div class="lbl">定義（上に有界な数列）</div>
+\(\{a_n\}\) が<b>上に有界</b> \(\overset{\text{def}}{\iff}\) 集合 \(\{\, a_n \mid n \in \mathbb{N} \,\} \subset \mathbb{R}\) が上に有界。（\(\mathbb{N} = \{1, 2, 3, \ldots\}\)）</div>
+
+<div class="box note"><div class="lbl">注</div>
+\(\{a_n\}\) が上に有界 \(\iff \exists u \in \mathbb{R},\ \forall n \in \mathbb{N}\ \bigl[\, a_n \le u \,\bigr]\)</div>
+
+<h3>問1　上に有界な数列 \(\{a_n\}\) の例をあげよ。</h3>
+<div class="stp">
+<ul>
+<li>\(a_n = \sin(n)\) とすると、\(u = 1\) として \(\forall n \in \mathbb{N}\ [\, a_n \le u \,]\) です。</li>
+<li>\(a_n = 1 - n\) とすると、\(u = 1\) として \(\forall n \in \mathbb{N}\ [\, a_n \le u \,]\) です（\(a_n \le 0\) です）。</li>
+</ul>
+<p>これらは上に有界な数列です。</p>
+</div>
+
+<div class="box"><div class="lbl">定義（単調増加）</div>
+\(\{a_n\}\) は<b>単調増加</b>（な数列）\(\overset{\text{def}}{\iff}\) \(a_1 \le a_2 \le a_3 \le \cdots \le a_n \le \cdots\)<br>
+（\(\forall n \in \mathbb{N}\ \bigl[\, a_n \le a_{n+1} \,\bigr]\)）</div>
+
+<div class="box thm"><div class="lbl">定理（p.3）</div>
+\(\{a_n\}\) は上に有界かつ単調増加とする。このとき \(\{a_n\}\) は収束する。<br>
+（その収束先は \(\sup a_n \overset{\text{def}}{=} \sup\{\, a_n \mid n \in \mathbb{N} \,\}\) となる。）</div>
+
+<h2 id="s13">1.3　ε論法における収束の定義</h2>
+<p>高校では \(\displaystyle\lim_{n\to\infty} \frac{1}{n} = 0\) を「\(n\) が十分大きいときに \(\dfrac{1}{n}\) は限りなく 0 に近づく」と説明しました。「十分大きい」「限りなく近づく」をはっきりさせたのが次の定義です。</p>
+
+<div class="box"><div class="lbl">定義（ε論法）</div>
+\(\displaystyle\lim_{n\to\infty} a_n = \alpha\)（\(\alpha \in \mathbb{R}\)）
+<div class="eq">\[ \overset{\text{def}}{\iff}\ \forall \varepsilon > 0,\ \exists n_0 \in \mathbb{N},\ \forall n \ge n_0\ \bigl[\, |a_n - \alpha| < \varepsilon \,\bigr] \]</div>
+（\(|a_n - \alpha| < \varepsilon \iff \alpha - \varepsilon < a_n < \alpha + \varepsilon\)）</div>
+
+<div class="box note"><div class="lbl">図の意味</div>
+\(\varepsilon = 1\) とすると、ある \(n_0\) から先の \(a_n\) はすべて帯 \(\alpha - 1 < a_n < \alpha + 1\) に入る。\(\varepsilon = 10^{-10}\) のようにもっと細い帯にしても、ある \(n_0'\) から先はすべて帯 \(\alpha - 10^{-10} < a_n < \alpha + 10^{-10}\) に入る。\(n_0\) と \(n_0'\) は一般に異なる（帯が細いほど後ろから入る）。
+<svg viewBox="0 0 320 150" width="100%" style="max-width:340px;display:block;margin:.6rem auto" role="img" aria-label="αのまわりの帯に、n0から先のanがすべて入る図">
+<g stroke="var(--fix,#b23a48)" stroke-width="1.5"><line x1="30" y1="50" x2="310" y2="50"/><line x1="30" y1="100" x2="310" y2="100"/></g>
+<line x1="30" y1="75" x2="310" y2="75" stroke="var(--muted)" stroke-dasharray="5 4"/>
+<line x1="30" y1="135" x2="312" y2="135" stroke="var(--fg)"/><line x1="30" y1="135" x2="30" y2="10" stroke="var(--fg)"/>
+<g fill="var(--fg)">
+<circle cx="55" cy="118" r="3"/><circle cx="85" cy="40" r="3"/><circle cx="115" cy="22" r="3"/><circle cx="145" cy="92" r="3"/>
+<circle cx="215" cy="85" r="3"/><circle cx="245" cy="63" r="3"/><circle cx="275" cy="80" r="3"/><circle cx="300" cy="72" r="3"/>
+</g>
+<line x1="205" y1="10" x2="205" y2="135" stroke="var(--accent)" stroke-dasharray="3 3"/>
+<g fill="var(--fg)" font-size="12"><text x="2" y="54">α+ε</text><text x="10" y="79">α</text><text x="2" y="104">α−ε</text><text x="198" y="148">n₀</text><text x="210" y="22" font-size="10.5" fill="var(--accent)">ここから先は帯の中</text></g>
+</svg></div>
+
+<h3>例　\(\displaystyle\lim_{n\to\infty} a_n = \alpha\)（\(\alpha \in \mathbb{R}\)）とする。このとき \(\{a_n\}\) は上に有界である。</h3>
+<div class="stp">
+<p><b>示すべきこと</b>　\(\exists u \in \mathbb{R},\ \forall n \in \mathbb{N}\ \bigl[\, a_n \le u \,\bigr]\)　\(\cdots\) (ア)</p>
+<p>仮定 \(\displaystyle\lim_{n\to\infty} a_n = \alpha\) より</p>
+<div class="eq">\[ \forall \varepsilon > 0,\ \exists n_0 \in \mathbb{N},\ \forall n \ge n_0\ \bigl[\, |a_n - \alpha| < \varepsilon \,\bigr] \]</div>
+<p>です。\(\varepsilon = 1\) とすると、ある \(n_0 \in \mathbb{N}\) が存在して、\(n \ge n_0\) のとき \(|a_n - \alpha| < 1\)、つまり \(\alpha - 1 < a_n < \alpha + 1\) が成り立ちます。</p>
+<p>いま</p>
+<div class="eq">\[ u = |a_1| + |a_2| + \cdots + |a_{n_0}| + |\alpha| + 1 \]</div>
+<p>とおきます。このとき</p>
+<ul>
+<li>\(1 \le n \le n_0\) なら \(a_n \le |a_n| \le u\)</li>
+<li>\(n \ge n_0\) なら \(a_n < \alpha + 1 \le |\alpha| + 1 \le u\)</li>
+</ul>
+<p>なので \(\forall n \in \mathbb{N}\ [\, a_n \le u \,]\) が示せました。つまり (ア) が示せたので、\(\{a_n\}\) は上に有界です。</p>
+<p style="color:var(--muted);font-size:.9rem">ポイントは、最初の有限個（\(a_1\) から \(a_{n_0}\)）は全部足してしまい、残り（\(n \ge n_0\)）は帯 \(\alpha + 1\) で押さえることです。</p>
+</div>
+
+<h2 id="report">レポート　問2</h2>
+<p>次の (1) と (2) は同値であることを示せ。</p>
+<div class="eq">\[ (1)\ \lim_{n\to\infty} a_n = \alpha \qquad (2)\ \lim_{n\to\infty} a_{2n} = \alpha \ \text{かつ}\ \lim_{n\to\infty} a_{2n-1} = \alpha \]</div>
+<p>ここで \(\{a_{2n}\}_{n=1}^{\infty}\) は \(a_2,\ a_4,\ a_6,\ \ldots\)（偶数番目）、\(\{a_{2n-1}\}_{n=1}^{\infty}\) は \(a_1,\ a_3,\ a_5,\ \ldots\)（奇数番目）です。</p>
+
+<div class="stp"><div class="sh">(1) ⇒ (2)</div>
+<p>(1) を仮定します。\(\varepsilon > 0\) を任意にとります。(1) より、ある \(n_0 \in \mathbb{N}\) が存在して</p>
+<div class="eq">\[ \forall m \ge n_0\ \bigl[\, |a_m - \alpha| < \varepsilon \,\bigr] \qquad \cdots ① \]</div>
+<p>が成り立ちます。\(n \ge n_0\) をみたす \(n \in \mathbb{N}\) をとります。\(n \ge 1\) より \(n - 1 \ge 0\) なので</p>
+<div class="eq">\[ 2n > 2n - 1 = n + (n - 1) \ge n \ge n_0 \]</div>
+<p>です。よって ① を \(m = 2n\) と \(m = 2n - 1\) に使うと</p>
+<div class="eq">\[ |a_{2n} - \alpha| < \varepsilon, \qquad |a_{2n-1} - \alpha| < \varepsilon \]</div>
+<p>となります。\(\varepsilon > 0\) は任意だったので、\(\displaystyle\lim_{n\to\infty} a_{2n} = \alpha\) かつ \(\displaystyle\lim_{n\to\infty} a_{2n-1} = \alpha\)、つまり (2) が成り立ちます。</p>
+</div>
+
+<div class="stp"><div class="sh">(2) ⇒ (1)</div>
+<p>(2) を仮定します。\(\varepsilon > 0\) を任意にとります。</p>
+<p>\(\displaystyle\lim_{n\to\infty} a_{2n} = \alpha\) より、ある \(N_A \in \mathbb{N}\) が存在して、\(n \ge N_A\) をみたすすべての \(n\) について \(|a_{2n} - \alpha| < \varepsilon\) が成り立ちます。\(\cdots\) ②</p>
+<p>\(\displaystyle\lim_{n\to\infty} a_{2n-1} = \alpha\) より、ある \(N_B \in \mathbb{N}\) が存在して、\(n \ge N_B\) をみたすすべての \(n\) について \(|a_{2n-1} - \alpha| < \varepsilon\) が成り立ちます。\(\cdots\) ③</p>
+<p>ここで \(N = \max\{\, 2N_A,\ 2N_B - 1 \,\}\) とおくと \(N \in \mathbb{N}\) です。\(m \ge N\) をみたす \(m \in \mathbb{N}\) をとり、偶数と奇数で場合分けします。</p>
+<p><b>(i) \(m\) が偶数のとき</b>　\(m = 2k\)（\(k \in \mathbb{N}\)）と書けます。\(2k = m \ge N \ge 2N_A\) より \(k \ge N_A\) です。よって ② を \(n = k\) に使うと \(|a_m - \alpha| = |a_{2k} - \alpha| < \varepsilon\) です。</p>
+<p><b>(ii) \(m\) が奇数のとき</b>　\(m = 2k - 1\)（\(k \in \mathbb{N}\)）と書けます。\(2k - 1 = m \ge N \ge 2N_B - 1\) より \(k \ge N_B\) です。よって ③ を \(n = k\) に使うと \(|a_m - \alpha| = |a_{2k-1} - \alpha| < \varepsilon\) です。</p>
+<p>(i)(ii) より、\(m \ge N\) をみたすすべての \(m\) について \(|a_m - \alpha| < \varepsilon\) が成り立ちます。\(\varepsilon > 0\) は任意だったので \(\displaystyle\lim_{n\to\infty} a_n = \alpha\)、すなわち (1) が成り立ちます。</p>
+<p>以上より (1) と (2) は同値です。</p>
+</div>
+
+<div class="fix"><b>書くときの注意</b>　「\(\varepsilon > 0\) を<b>任意に</b>とる」（\(\forall\)）であって「ある \(\varepsilon\) をとる」（\(\exists\)）ではありません。また、示したい不等式は \(|a_m - \alpha| < \varepsilon\) で、向きが逆の \(|a_m - \alpha| > \varepsilon\) にならないように気をつけます。\(N\) をとるときに \(\max\) を使うのは、偶数番目と奇数番目の両方の条件を同時にみたすためです。</div>
+
+<footer>個人用のまとめです。答えや説明に間違いがあるかもしれません。</footer>
+</main>
+
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+
+<style>mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.3rem 0}</style>
+<script>(function(){function fit(){document.querySelectorAll('mjx-container:not([display="true"])').forEach(function(m){m.classList.remove("wide");var s=m.firstElementChild,p=m.parentElement;if(s&&p&&p.clientWidth>0&&s.getBoundingClientRect().width>p.clientWidth)m.classList.add("wide");});}function go(){fit();addEventListener("resize",fit);document.addEventListener("toggle",fit,true);}if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(go);else if(document.readyState!=="loading")go();else addEventListener("DOMContentLoaded",go);})();</script>
+</body></html>

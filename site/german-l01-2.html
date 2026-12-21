@@ -1,0 +1,739 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Lektion 1 Teil 2 人称変化の補足と不定詞の名詞的用法</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+/* 講義ノート型（基礎プロのノートと同じ）。白地に紺。例文は1語ずつ「語・読み・品詞と格」を縦に並べ、格を下線の色で示す。 */
+:root{
+  --bg:#FFFFFF; --sunken:#F2F4F7; --ink:#1B1F27; --ink2:#2E343E; --muted:#535B67; --line:#D7DBE2;
+  --accent:#23406B; --exbg:#F5F7FA; --exline:#C9D2DE; --vf:#B42318; --c1:#1D4ED8; --c2:#047857; --c3:#B45309; --c4:#7E22CE; --zi:#23406B;
+  --f-head:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16181C; --sunken:#22252B; --ink:#E4E6EA; --ink2:#CDD1D7; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --exbg:#1E2228; --exline:#3A414B; --vf:#F5A097; --c1:#93B4FB; --c2:#6EE7B7; --c3:#FBBF6B; --c4:#D8B4FE; --zi:#9FB8DC; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16181C; --sunken:#22252B; --ink:#E4E6EA; --ink2:#CDD1D7; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --exbg:#1E2228; --exline:#3A414B; --vf:#F5A097; --c1:#93B4FB; --c2:#6EE7B7; --c3:#FBBF6B; --c4:#D8B4FE; --zi:#9FB8DC; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;letter-spacing:.02em;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding-block:32px 80px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:190px minmax(0,1fr);gap:52px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+main{min-width:0;max-width:760px}
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.45;margin:0;font-weight:700;text-wrap:balance}
+p{margin:0 0 16px;text-wrap:pretty}
+a{color:var(--accent)}
+ul,ol{margin:0 0 16px;padding-left:1.4em} li{margin-bottom:4px}
+.small{font-size:13.5px;color:var(--muted)}
+.de{font-family:var(--f-body);letter-spacing:.01em}
+.kana{display:block;font-size:12px;color:var(--muted);line-height:1.5;letter-spacing:.04em}
+.nw{white-space:nowrap}
+
+/* 目次 */
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 28px);align-self:start;font-family:var(--f-head);font-size:13px;line-height:1.6;max-height:calc(100vh - 56px);overflow:auto}
+nav.toc .label{font-weight:700;color:var(--muted);margin-bottom:8px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{color:var(--muted);text-decoration:none;display:block;padding:3px 0 3px 10px;margin-left:-12px;border-left:2px solid transparent}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);text-decoration:underline}
+nav.toc a.part{color:var(--ink);font-weight:700;margin-top:12px}
+nav.toc a.is-cur{color:var(--ink);border-left-color:var(--accent);font-weight:700}
+nav.toc li.sub a{padding-left:22px}
+@media (max-width:860px){nav.toc{display:none}}
+nav.toc-m{display:none}
+@media (max-width:860px){nav.toc-m{display:block;margin:-8px 0 20px;border-bottom:1px solid var(--line);font-family:var(--f-head)}}
+nav.toc-m summary{list-style:none;cursor:pointer;font-size:14.5px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:10px}
+nav.toc-m summary::-webkit-details-marker{display:none}
+nav.toc-m summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+nav.toc-m details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+nav.toc-m ol{list-style:none;margin:0 0 12px;padding:0;font-size:14.5px;line-height:1.5}
+nav.toc-m a{display:block;padding:8px 0;color:var(--muted);text-decoration:none}
+nav.toc-m a.part{font-weight:700;color:var(--ink)}
+nav.toc-m li.sub a{padding-left:1em}
+
+/* 表題 */
+header.hero{padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.hero .course{font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.hero h1{font-size:clamp(25px,4vw,31px);margin-top:4px}
+.hero .src{margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+.hero .quick{margin:8px 0 0;font-family:var(--f-head);font-size:14px}
+.hero .quick a{display:inline-block;padding:8px 0;margin-right:.8em;text-underline-offset:3px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.tbtn{font:inherit;font-family:var(--f-head);font-size:13px;min-height:40px;padding:6px 12px;border-radius:2px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tbtn[aria-pressed="false"]{color:var(--muted);border-style:dashed}
+.tbtn:hover{border-color:var(--accent)}
+.tbtn:focus-visible,.say:focus-visible,summary:focus-visible,.term:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.prog{display:flex;align-items:center;gap:12px;margin:14px 0 0;font-family:var(--f-head);font-size:13px;color:var(--muted);flex-wrap:wrap}
+.prog .bar{flex:1 1 120px;height:6px;background:var(--line);overflow:hidden;max-width:240px}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.prog b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lead{font-size:15px;line-height:1.9}
+
+/* 凡例 */
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin:0 0 18px;padding:10px 14px;background:var(--sunken)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:18px;height:0;border-bottom:2px solid var(--kc)}
+.legend .lz i{border-bottom-style:dashed}
+
+/* 部と節 */
+.part-head{margin-top:88px;padding-top:18px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.part-head:first-of-type{margin-top:40px}
+.part-head h2{font-size:27px}
+.part-head p{margin-top:8px;color:var(--muted);font-size:15px}
+h3{font-size:21px;margin:68px 0 18px;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:16px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h3 .sec{font-size:12px;color:var(--muted);font-weight:400;margin-left:auto}
+h4{font-size:17.5px;margin:38px 0 10px;scroll-margin-top:16px}
+h4 .hn{color:var(--accent);margin-right:.6em}
+.aside{font-size:14.5px;line-height:1.85;color:var(--ink2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 2px 10px 2.6em;text-indent:-2.4em;margin:0 0 20px}
+.aside::before{content:"注";display:inline-block;width:2.4em;text-indent:0;font-family:var(--f-head);font-weight:700;color:var(--accent)}
+.aside p:last-child{margin:0}
+strong.def{font-weight:700}
+
+/* 表 */
+.tbl{overflow-x:auto;margin-bottom:22px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--f-head);font-weight:700;font-size:12.5px;color:var(--muted);white-space:nowrap;border-bottom:1px solid var(--ink);background:var(--sunken)}
+td .small{display:block}
+td .kana{white-space:nowrap}
+table.zut td.arr{color:var(--muted);padding-inline:2px;width:1.5em}
+table.zut td:nth-child(3) .de{font-weight:700}
+
+/* 例文（1語ずつ縦に並べる） */
+/* 例文は枠で囲み、解説の文と区別する */
+.ex{margin:22px 0 24px;padding:16px 18px 14px;background:var(--exbg);border:1px solid var(--exline);border-left:4px solid var(--accent)}
+.ex .ja{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--exline)}
+.exr .body>.sline{padding:16px 18px 14px;background:var(--exbg);border:1px solid var(--exline);border-left:4px solid var(--accent)}
+@media (max-width:640px){.ex,.exr .body>.sline{padding:12px 12px 10px}}
+.sline{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 10px}
+.sent{display:flex;flex-wrap:wrap;gap:10px 13px;align-items:flex-start;min-width:0}
+.w{display:inline-flex;flex-direction:column;align-items:flex-start;min-width:0}
+.w .wd{font-size:17px;line-height:1.45;padding-bottom:2px;border-bottom:2px solid transparent;color:var(--ink)}
+.w .wk{font-size:12px;color:var(--muted);line-height:1.5;margin-top:3px}
+.w .wg{font-size:12px;line-height:1.4;font-family:var(--f-head);font-weight:700;color:var(--muted);white-space:nowrap}
+.w.k1,.r-k1,.legend .l1{--kc:var(--c1)} .w.k2,.r-k2,.legend .l2{--kc:var(--c2)} .w.k3,.r-k3,.legend .l3{--kc:var(--c3)} .w.k4,.r-k4,.legend .l4{--kc:var(--c4)} .w.vf,.r-vf,.legend .lv{--kc:var(--vf)} .w.zi,.r-zi,.legend .lz{--kc:var(--zi)}
+.w[class*=" "] .wd{border-bottom-color:var(--kc)}
+.w[class*=" "] .wg{color:var(--kc)}
+.w.zi .wd{border-bottom-style:dashed}
+.w.vf .wd{color:var(--vf);font-weight:700}
+.w:not([class*=" "]) .wg{font-weight:400}
+.hide-kana .w .wk,.hide-kana .pw .kana,.hide-kana .ex-kana{visibility:hidden}
+.hide-gl .w .wg{visibility:hidden}
+.ja{margin:6px 0 0;color:var(--ink2);font-size:15px}
+.srcn{font-size:12.5px;color:var(--muted);font-style:italic}
+.say{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--exline);background:var(--bg);color:var(--accent);cursor:pointer;padding:0;margin-top:2px}
+.say:hover{border-color:var(--accent)}
+.say svg{width:11px;height:11px}
+/* 指で押す所は 44px 以上（ui-ux-pro-max: touch-target-size） */
+@media (pointer:coarse){.say{width:44px;height:44px}.tbtn{min-height:44px}.hero .quick a{min-height:44px;display:inline-flex;align-items:center}nav.toc-m a{min-height:44px;display:flex;align-items:center}}
+button,summary,.done,.term{touch-action:manipulation}
+
+/* 品詞分解の表 */
+table.pos{font-size:14.5px}
+table.pos .pw{white-space:nowrap}
+table.pos .pw .de{font-weight:700;font-size:16px;color:var(--kc,var(--ink))}
+table.pos tr:not(.r-0) .pw .de{text-decoration:underline 2px var(--kc);text-underline-offset:5px}
+table.pos tr.r-zi .pw .de{text-decoration-style:dashed}
+table.pos .pw .kana{margin-top:6px}
+table.pos .pc span{display:block;line-height:1.55}
+table.pos .pos-c{font-size:12.5px;font-weight:700;color:var(--kc,var(--muted))}
+table.pos tr.r-0 .pos-c{font-weight:400}
+table.pos .pj{font-weight:700;min-width:7em}
+table.pos .pl{min-width:8em}
+table.pos .pn{min-width:12em;color:var(--ink2)}
+@media (max-width:640px){
+  table.stack thead{display:none}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:auto;min-width:0!important}
+  table.stack tr{padding:12px 4px;border-bottom:1px solid var(--line)}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{border:0;padding:1px 0}
+  table.stack td::before{content:attr(data-th);display:block;font-family:var(--f-head);font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+  table.stack td:first-child::before{content:none}
+  table.stack td:empty{display:none}
+  table.pos .pw{white-space:normal}
+  /* 品詞分解はスマホで「見出し｜内容」の2列にして縦の長さを詰める */
+  table.pos tr{padding:12px 2px}
+  table.pos td:not(.pw){display:flex;gap:10px;align-items:baseline;padding:3px 0}
+  table.pos td:not(.pw)::before{flex:0 0 6.5em;margin:0}
+  table.pos td .cv{min-width:0;flex:1 1 auto}
+  table.pos td:empty{display:none!important}
+  table.pos .pw{display:flex;gap:10px;align-items:baseline;margin-bottom:4px}
+  table.pos .pw .kana{margin:0}
+}
+
+/* 演習 */
+details.exr{border-top:1px solid var(--line)}
+details.exr:last-of-type{border-bottom:1px solid var(--line)}
+details.exr>summary{list-style:none;cursor:pointer;padding:14px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:baseline}
+details.exr>summary::-webkit-details-marker{display:none}
+details.exr>summary:hover{background:var(--sunken)}
+details.exr[open]>summary{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.exr .no{font-family:var(--f-head);font-weight:700;font-size:15px;color:var(--accent);white-space:nowrap}
+.exr .tt{font-size:15.5px;line-height:1.6;min-width:0}
+.exr .tt small{display:block;font-size:12.5px;color:var(--muted);font-style:italic}
+.exr.is-done .tt{color:var(--muted)}
+.exr .chev{width:16px;height:16px;color:var(--muted);align-self:center;transition:transform .2s}
+details.exr[open] .chev{transform:rotate(180deg)}
+.done{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-head);font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none;align-self:center}
+.done input{width:15px;height:15px;margin:0;accent-color:var(--accent);cursor:pointer}
+@media (max-width:640px){
+  details.exr>summary{grid-template-columns:minmax(0,1fr) auto auto;gap:2px 10px;padding:10px 4px}
+  .exr .no{grid-column:1;grid-row:1;font-size:13.5px}
+  .exr .tt{grid-column:1;grid-row:2}
+  .exr .done{grid-column:2;grid-row:1/3;padding:10px;margin:-10px}
+  .exr .chev{grid-column:3;grid-row:1/3}
+}
+.exr .body{padding:6px 8px 36px}
+/* 開いた問題の見出しは画面上部に残るので、長い文は1行に縮めて本文を隠さないようにする */
+details.exr[open]>summary .tt .de{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+details.exr[open]>summary .tt small{display:none}
+.lbl{font-family:var(--f-head);font-weight:700;font-size:14.5px;margin:30px 0 12px;padding-left:8px;border-left:3px solid var(--ink);line-height:1.3}
+.wayaku{font-size:16px;font-weight:700}
+.mondai{border:1px solid var(--line);border-left:3px solid var(--ink);padding:14px 18px;margin:10px 0 6px;font-size:15px;line-height:1.95}
+.mondai .mh{font-family:var(--f-head);font-weight:700;font-size:13px;margin-bottom:4px}
+.mondai .mh span{font-weight:400;color:var(--muted);margin-left:8px}
+.mondai p{margin:0 0 8px}.mondai p:last-child{margin:0}
+.mondai p.item{padding-left:1.6em;text-indent:-1.6em}
+.mondai u{color:var(--vf);text-decoration:underline 1.5px var(--vf);text-underline-offset:4px;font-weight:700}
+details.ks{margin:28px 0 0}
+details.ks>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:2px 10px;min-height:44px;padding:4px 0 4px 11px;font-family:var(--f-head);font-weight:700;font-size:14.5px;background:linear-gradient(var(--ink),var(--ink)) left center/3px 1.3em no-repeat}
+details.ks>summary::-webkit-details-marker{display:none}
+details.ks>summary span{font-weight:400;font-size:12.5px;color:var(--muted)}
+details.ks>summary::after{content:"";width:6px;height:6px;margin-left:2px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+details.ks[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+.kousatsu{background:var(--sunken);padding:14px 18px;margin-top:6px}
+details.pz>.tbl{margin-top:8px}
+.kousatsu p:last-child{margin:0}
+.exr-close{display:inline-flex;align-items:center;min-height:44px;margin:16px 0 -12px;padding:0 4px;font-family:var(--f-head);font-size:13.5px;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* 用語 */
+.term{border-bottom:1px dotted var(--muted);cursor:help}
+.gpop{position:absolute;z-index:20;max-width:min(320px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--ink);font-size:13.5px;line-height:1.7;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.gpop b{display:block;font-family:var(--f-head);margin-bottom:2px}
+
+
+/* サイト内リンクと前後のTeil */
+.homebar{font-family:var(--f-head);font-size:15px;font-weight:700;padding:0 0 12px;margin:0 0 20px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.homebar a{text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.homebar a:hover{text-decoration:underline}
+.homebar .sep{color:var(--line)}
+.homebar .soon{color:var(--muted);font-weight:400;font-size:13px}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px}
+.pg{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-family:var(--f-head);font-weight:700;font-size:15px;min-height:44px}
+.pg small{font-weight:400;font-size:13px;color:var(--muted)}
+.pg .dir{font-size:12px;font-weight:400;color:var(--muted)}
+.pg.next{text-align:right;align-items:flex-end}
+a.pg:hover{border-color:var(--accent);background:var(--sunken)}
+.pg.off{color:var(--muted);border-style:dashed}
+.pg.none{border:0}
+@media (max-width:520px){.pager{grid-template-columns:1fr}.pg.next{text-align:left;align-items:flex-start}.pg.none{display:none}}
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="目次">
+  <div class="label">目次</div>
+  <ol>
+    <li><a class="part" href="#lesson">第1部　文法の内容</a></li>
+    <li><a href="#s-hs">1. 現在人称変化の補足説明</a></li>
+    <li><a href="#s-inf">2. 不定詞（句）の名詞的用法</a></li>
+    <li class="sub"><a href="#s-inf-1">① 主語・補語・目的語になる</a></li>
+    <li class="sub"><a href="#s-inf-2">② 大文字で始まる不定詞</a></li>
+    <li><a class="part" href="#cmds">第2部　新しく出てきた文法事項</a></li>
+    <li><a class="part" href="#tasks">第3部　Übung</a></li>
+    <li><a href="#s-u1">Übung 1（1〜10）</a></li>
+    <li><a href="#s-u2">Übung 2</a></li>
+    <li><a href="#s-u3">Übung 3</a></li>
+    <li><a href="#s-u4">Übung 4（1〜10）</a></li>
+  </ol>
+</nav>
+
+<main>
+<nav class="homebar" aria-label="サイト内"><a href="index.html">ホームページへ</a><span class="sep">｜</span><a href="german-matome.html">まとめ</a><span class="sep">｜</span><a href="german-henka.html">変化表</a><span class="sep">｜</span><a href="german-anki.html">暗記</a></nav>
+<header class="hero">
+  <div class="course">ドイツ語　Lektion 1 · Teil 2</div>
+  <h1>人称変化の補足と不定詞の名詞的用法</h1>
+  <p class="src">教科書 p.4–5。個人用のまとめです。答えや説明に間違いがあるかもしれません。</p>
+  <p class="quick"><a href="#tbl-hosoku">人称変化の補足の表</a><a href="#s-inf">不定詞の名詞的用法</a><a href="#s-u1">Übung 1</a><a href="#s-u4">Übung 4</a></p>
+  <div class="tools">
+    <button type="button" class="tbtn" id="kanaBtn" aria-pressed="true">読みを表示中</button>
+    <button type="button" class="tbtn" id="glBtn" aria-pressed="true">品詞・格を表示中</button>
+  </div>
+  <div class="prog"><span>Übung の進み具合</span><span class="bar"><i id="progBar"></i></span><b id="progTxt">0 / 22</b></div>
+</header>
+
+<nav class="toc-m" aria-label="目次"><details><summary>目次</summary><ol>
+    <li><a class="part" href="#lesson">第1部　文法の内容</a></li>
+    <li><a href="#s-hs">1. 現在人称変化の補足説明</a></li>
+    <li><a href="#s-inf">2. 不定詞（句）の名詞的用法</a></li>
+    <li class="sub"><a href="#s-inf-1">① 主語・補語・目的語になる</a></li>
+    <li class="sub"><a href="#s-inf-2">② 大文字で始まる不定詞</a></li>
+    <li><a class="part" href="#cmds">第2部　新しく出てきた文法事項</a></li>
+    <li><a class="part" href="#tasks">第3部　Übung</a></li>
+    <li><a href="#s-u1">Übung 1（1〜10）</a></li>
+    <li><a href="#s-u2">Übung 2</a></li>
+    <li><a href="#s-u3">Übung 3</a></li>
+    <li><a href="#s-u4">Übung 4（1〜10）</a></li>
+</ol></details></nav>
+
+<p class="lead">第1部が教科書の文法の説明、第2部がこのTeilで新しく出てきた文法事項の一覧、第3部が Übung の答えと品詞分解です。例文は1語ずつ（冠詞と名詞はまとめて）、上から「ドイツ語・読み・品詞と格」の順に並べ、格を下線の色で示しています。名詞には性（男性・女性・中性）も書いています。上のボタンで読みや品詞・格の行を隠すと、自分で当てる練習になります。点線の下線の用語は、触れると説明が出ます。</p>
+
+<div class="legend" aria-label="色の意味">
+  <span class="l1"><i></i>1格</span><span class="l2"><i></i>2格</span><span class="l3"><i></i>3格</span><span class="l4"><i></i>4格</span><span class="lv"><i></i>定動詞・命令形</span><span class="lz"><i></i>不定詞・zu不定詞</span>
+</div>
+
+<!-- ===== 第1部 ===== -->
+<section class="part-head" id="lesson">
+  <h2>第1部　文法の内容</h2>
+  <p>Lektion 1 Teil 1 の人称変化の続きです。教科書の 1 現在人称変化の補足説明、2 不定詞（句）の名詞的用法 の順に進めます。</p>
+</section>
+
+<h3 id="s-hs">1. 現在人称変化の補足説明 <span class="sec">p.4</span></h3>
+<p>L1 Teil 1 の<span class="term">人称語尾</span>（-e, -st, -t, -en, -t, -en）は、<span class="term">語幹</span>の終わりの音によって少し変わります。</p>
+<div class="tbl" id="tbl-hosoku"><table><thead><tr><th>主語</th><th>tun する</th><th>wandern 歩き回る</th><th>lächeln ほほえむ</th><th>reisen 旅行する</th><th>öffnen 開ける</th><th>antworten 答える</th></tr></thead><tbody><tr><td><span class="de">ich</span><span class="kana">イッヒ</span></td><td><span class="de">tue</span><span class="kana">トゥーエ</span></td><td><span class="de">wand[e]re</span><span class="kana">ヴァンデレ</span></td><td><span class="de">lächle</span><span class="kana">レッヒレ</span></td><td><span class="de">reise</span><span class="kana">ライゼ</span></td><td><span class="de">öffne</span><span class="kana">エフネ</span></td><td><span class="de">antworte</span><span class="kana">アントヴォルテ</span></td></tr><tr><td><span class="de">du</span><span class="kana">ドゥー</span></td><td><span class="de">tust</span><span class="kana">トゥースト</span></td><td><span class="de">wanderst</span><span class="kana">ヴァンダースト</span></td><td><span class="de">lächelst</span><span class="kana">レッヒェルスト</span></td><td><span class="de">rei<b>st</b></span><span class="kana">ライスト</span></td><td><span class="de">öffn<b>est</b></span><span class="kana">エフネスト</span></td><td><span class="de">antwort<b>est</b></span><span class="kana">アントヴォルテスト</span></td></tr><tr><td><span class="de">er</span><span class="kana">エア</span></td><td><span class="de">tut</span><span class="kana">トゥート</span></td><td><span class="de">wandert</span><span class="kana">ヴァンダート</span></td><td><span class="de">lächelt</span><span class="kana">レッヒェルト</span></td><td><span class="de">reist</span><span class="kana">ライスト</span></td><td><span class="de">öffn<b>et</b></span><span class="kana">エフネット</span></td><td><span class="de">antwort<b>et</b></span><span class="kana">アントヴォルテット</span></td></tr><tr><td><span class="de">wir</span><span class="kana">ヴィーア</span></td><td><span class="de">tu<b>n</b></span><span class="kana">トゥーン</span></td><td><span class="de">wander<b>n</b></span><span class="kana">ヴァンダーン</span></td><td><span class="de">lächel<b>n</b></span><span class="kana">レッヒェルン</span></td><td><span class="de">reisen</span><span class="kana">ライゼン</span></td><td><span class="de">öffnen</span><span class="kana">エフネン</span></td><td><span class="de">antworten</span><span class="kana">アントヴォルテン</span></td></tr><tr><td><span class="de">ihr</span><span class="kana">イーア</span></td><td><span class="de">tut</span><span class="kana">トゥート</span></td><td><span class="de">wandert</span><span class="kana">ヴァンダート</span></td><td><span class="de">lächelt</span><span class="kana">レッヒェルト</span></td><td><span class="de">reist</span><span class="kana">ライスト</span></td><td><span class="de">öffn<b>et</b></span><span class="kana">エフネット</span></td><td><span class="de">antwort<b>et</b></span><span class="kana">アントヴォルテット</span></td></tr><tr><td><span class="de">sie</span><span class="kana">ズィー</span></td><td><span class="de">tu<b>n</b></span><span class="kana">トゥーン</span></td><td><span class="de">wander<b>n</b></span><span class="kana">ヴァンダーン</span></td><td><span class="de">lächel<b>n</b></span><span class="kana">レッヒェルン</span></td><td><span class="de">reisen</span><span class="kana">ライゼン</span></td><td><span class="de">öffnen</span><span class="kana">エフネン</span></td><td><span class="de">antworten</span><span class="kana">アントヴォルテン</span></td></tr></tbody></table></div><p class="aside">不定詞が -n で終わる動詞は wir, sie も -n。-s, -ss, -ß, -tsch, -tz, -z, -x で終わる語幹では -st が -t になる。-d, -t, -chn, -ffn, -tm で終わる語幹では -st が -est、-t が -et になる。</p>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>注</th><th>きまり</th><th>例</th></tr></thead>
+  <tbody>
+    <tr><td>※1</td><td><span class="term">不定詞</span>が -n で終わる動詞では、wir, sie の人称語尾も -n になる</td><td><span class="de">tun → wir tun, wandern → wir wandern</span><span class="kana">トゥーン、ヴァンダーン</span></td></tr>
+    <tr><td>※2</td><td>アクセントのない母音の連続（-ere-, -ele- など）は避けられる</td><td><span class="de">× wanderen</span><span class="kana">ヴァンデレン（とは言わない）</span></td></tr>
+    <tr><td>※3</td><td>-er で終わる語幹に語尾 -e が付くと、語幹の -e- が落ちることがある（落ちない方が多い）</td><td><span class="de">ich wand[e]re</span><span class="kana">ヴァンデレ／ヴァンドレ</span></td></tr>
+    <tr><td>※4</td><td>-el で終わる語幹に語尾 -e が付くと、語幹の -e- が落ちる</td><td><span class="de">ich lächle（× lächele）</span><span class="kana">レッヒレ</span></td></tr>
+    <tr><td>※5</td><td>-s, -ss, -ß, -tsch, -tz, -z, -x で終わる語幹では、語尾 -st が -t になる</td><td><span class="de">du reist</span><span class="kana">ドゥー ライスト</span></td></tr>
+    <tr><td>※6</td><td>-d, -t, -chn, -ffn, -tm で終わる語幹では、-st が -est、-t が -et になる</td><td><span class="de">du öffnest, er antwortet</span><span class="kana">エフネスト、アントヴォルテット</span></td></tr>
+  </tbody>
+</table></div>
+<p>※5・※6 は、そのままでは発音しにくい（-s ＋ -st、-t ＋ -t など）ために起きる変化です。定動詞から不定詞を考えるときは、-e- が足されたり、-e-, -s- が落ちたりしている可能性も考えます（Übung 2 b）。</p>
+
+<h3 id="s-inf">2. 不定詞（句）の名詞的用法 <span class="sec">p.4</span></h3>
+
+<h4 id="s-inf-1"><span class="hn">①</span>不定詞（句）は主語・補語・目的語として働く</h4>
+<p>不定詞や<span class="term">不定詞句</span>は、文の中で名詞（句）として、つまり主語や<span class="term">補語</span>、目的語として働きます（<span class="term">名詞的用法</span>）。文中では、不定詞と定動詞を混同しないようにします。</p>
+<div class="ex"><div class="sline"><span class="de sent"><span class="w zi"><span class="wd">Leben</span><span class="wk">レーベン</span><span class="wg">不定詞・主語</span></span><span class="w vf"><span class="wd">heißt</span><span class="wk">ハイスト</span><span class="wg">定動詞</span></span><span class="w zi"><span class="wd">kämpfen.</span><span class="wk">ケンプフェン</span><span class="wg">不定詞・補語</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Leben heißt kämpfen."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div><p class="ja">生きるとは闘うことである。 <span class="srcn">(Seneca)</span></p></div>
+<p>不定詞は leben と kämpfen、定動詞は heißt です。A heißt B で「A とは B のことだ」。主語の Leben は文頭なので大文字です。</p>
+<div class="ex"><div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Mensch</span><span class="wk">メンシュ</span><span class="wg">男性・1格・補語</span></span><span class="w zi"><span class="wd">sein</span><span class="wk">ザイン</span><span class="wg">不定詞</span></span><span class="w vf"><span class="wd">heißt</span><span class="wk">ハイスト</span><span class="wg">定動詞</span></span><span class="w"><span class="wd">verantwortlich</span><span class="wk">フェアアントヴォルトリヒ</span><span class="wg">形容詞・補語</span></span><span class="w zi"><span class="wd">sein.</span><span class="wk">ザイン</span><span class="wg">不定詞</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Mensch sein heißt verantwortlich sein."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div><p class="ja">人間であるとは、責任を持つことである。 <span class="srcn">(Saint-Exupéry)</span></p></div>
+<p>不定詞句は Mensch sein と verantwortlich sein です。不定詞句では、不定詞（sein）が最後に来て、補語や目的語がその前に並びます。</p>
+
+<h4 id="s-inf-2"><span class="hn">②</span>完全に名詞と考えられた不定詞は大文字で始まる</h4>
+<div class="ex"><div class="sline"><span class="de sent"><span class="w zi"><span class="wd">Reden</span><span class="wk">レーデン</span><span class="wg">不定詞（名詞）・主語</span></span><span class="w vf"><span class="wd">ist</span><span class="wk">イスト</span><span class="wg">定動詞</span></span><span class="w k1"><span class="wd">Silber,</span><span class="wk">ズィルバー</span><span class="wg">中性・1格・補語</span></span><span class="w zi"><span class="wd">Schweigen</span><span class="wk">シュヴァイゲン</span><span class="wg">不定詞（名詞）・主語</span></span><span class="w vf"><span class="wd">ist</span><span class="wk">イスト</span><span class="wg">定動詞</span></span><span class="w k1"><span class="wd">Gold.</span><span class="wk">ゴルト</span><span class="wg">中性・1格・補語</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Reden ist Silber, Schweigen ist Gold."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div><p class="ja">雄弁は銀、沈黙は金。 <span class="srcn">(諺)</span></p></div>
+<p>Reden（話すこと）、Schweigen（黙ること）は、大文字で書かれて完全に名詞として扱われています（中性名詞。L2 Teil 2）。</p>
+
+<!-- ===== 第2部 ===== -->
+<section class="part-head" id="cmds">
+  <h2>第2部　新しく出てきた文法事項</h2>
+  <p>このTeilで初めて出てきた文法事項です。「見る」で説明している節に移ります。</p>
+</section>
+<div class="tbl"><table class="stack"><thead><tr><th>文法事項</th><th>形・例</th><th>説明</th></tr></thead><tbody><tr><td>不定詞が -n で終わる動詞</td><td><span class="de">tun → wir tun / wandern → wir wandern</span></td><td><a href="#s-hs">見る</a></td></tr><tr><td>-er, -el の語幹の ich の形</td><td><span class="de">wand[e]re / lächle（× lächele）</span></td><td><a href="#s-hs">見る</a></td></tr><tr><td>-s, -ß, -z などの語幹の du の形</td><td><span class="de">reisen → du reist</span></td><td><a href="#s-hs">見る</a></td></tr><tr><td>-d, -t, -chn, -ffn, -tm の語幹</td><td><span class="de">öffnen → du öffnest / antworten → er antwortet</span></td><td><a href="#s-hs">見る</a></td></tr><tr><td>不定詞（句）の名詞的用法</td><td><span class="de">Leben heißt kämpfen. / Mensch sein heißt …</span></td><td><a href="#s-inf-1">見る</a></td></tr><tr><td>大文字の不定詞は名詞</td><td><span class="de">Reden ist Silber, Schweigen ist Gold.</span></td><td><a href="#s-inf-2">見る</a></td></tr></tbody></table></div>
+<p>前のTeilから引き続き使うもの：人称代名詞と人称語尾、sein・haben・werden・wissen の現在形、定動詞第2位と主語の位置、疑問詞で始まる疑問文と決定疑問文（Lektion 1 Teil 1）。</p>
+
+<!-- ===== 第3部 ===== -->
+<section class="part-head" id="tasks">
+  <h2>第3部　Übung</h2>
+  <p>各問を押すと開きます。どの問題も、例文（1語ずつの読みと品詞・格）、和訳、考察の順に載せ、全単語の品詞分解の表は折りたたんであります。終わった問題には「済」の印を付けられます。Übung 1 は作文の問題なので、見出しに完成した文、和訳の欄に教科書の日本語を載せています。</p>
+</section>
+
+<h3 id="s-u1">Übung 1　ドイツ語の文を完成させよう <span class="sec">p.4</span></h3>
+<details class="exr" id="u1-1">
+<summary><span class="no">Übung 1-1</span><span class="tt"><span class="de">Ich wandere oft allein.</span></span><label class="done"><input type="checkbox" id="done-u1-1" data-key="de-l01t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Ich</span><span class="wk">イッヒ</span><span class="wg">1格・主語</span></span><span class="w vf"><span class="wd">wandere</span><span class="wk">ヴァンデレ</span><span class="wg">定動詞</span></span><span class="w"><span class="wd">oft</span><span class="wk">オフト</span><span class="wg">副詞</span></span><span class="w"><span class="wd">allein.</span><span class="wk">アライン</span><span class="wg">副詞</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Ich wandere oft allein."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">私はよく1人で歩き回る。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>空所は「Ich wandere」。wandern は不定詞が -n で終わる動詞で、ich の語尾 -e が付くと wanderen ではなく wandere（wandre）になります。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全4語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-k1"><td class="pw"><span class="de">Ich</span><span class="kana">イッヒ</span></td><td class="pc"><div class="cv"><span class="pos-p">人称代名詞</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">ich</span></div></td><td class="pj"><div class="cv">私は</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">wandere</span><span class="kana">ヴァンデレ</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（1人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">wandern（自動詞）</span></div></td><td class="pj"><div class="cv">歩き回る</div></td><td class="pn"><div class="cv">wand[e]re。-e- を落とした wandre も可（第1部 1 ※3）。</div></td></tr><tr class="r-0"><td class="pw"><span class="de">oft</span><span class="kana">オフト</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">oft</span></div></td><td class="pj"><div class="cv">よく</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">allein.</span><span class="kana">アライン</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">allein</span></div></td><td class="pj"><div class="cv">1人で</div></td><td class="pn"></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u1-2">
+<summary><span class="no">Übung 1-2</span><span class="tt"><span class="de">Sie lächelt sehr freundlich.</span></span><label class="done"><input type="checkbox" id="done-u1-2" data-key="de-l01t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Sie</span><span class="wk">ズィー</span><span class="wg">1格・主語</span></span><span class="w vf"><span class="wd">lächelt</span><span class="wk">レッヒェルト</span><span class="wg">定動詞</span></span><span class="w"><span class="wd">sehr</span><span class="wk">ゼーア</span><span class="wg">副詞</span></span><span class="w"><span class="wd">freundlich.</span><span class="wk">フロイントリヒ</span><span class="wg">副詞</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Sie lächelt sehr freundlich."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">彼女はとても愛想よく（freundlich）笑う。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>空所は「Sie lächelt」。主語は文頭なので大文字の Sie ですが、定動詞が lächelt（3人称単数）なので「彼女は」です。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全4語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-k1"><td class="pw"><span class="de">Sie</span><span class="kana">ズィー</span></td><td class="pc"><div class="cv"><span class="pos-p">人称代名詞</span><span class="pos-c">3人称単数1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">sie</span></div></td><td class="pj"><div class="cv">彼女は</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">lächelt</span><span class="kana">レッヒェルト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">lächeln（自動詞）</span></div></td><td class="pj"><div class="cv">ほほえむ、笑う</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">sehr</span><span class="kana">ゼーア</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">sehr</span></div></td><td class="pj"><div class="cv">とても</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">freundlich.</span><span class="kana">フロイントリヒ</span></td><td class="pc"><div class="cv"><span class="pos-p">形容詞（副詞として）</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">freundlich</span></div></td><td class="pj"><div class="cv">愛想よく</div></td><td class="pn"></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u1-3">
+<summary><span class="no">Übung 1-3</span><span class="tt"><span class="de">Ich handle nicht schnell.</span></span><label class="done"><input type="checkbox" id="done-u1-3" data-key="de-l01t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Ich</span><span class="wk">イッヒ</span><span class="wg">1格・主語</span></span><span class="w vf"><span class="wd">handle</span><span class="wk">ハンドレ</span><span class="wg">定動詞</span></span><span class="w"><span class="wd">nicht</span><span class="wk">ニヒト</span><span class="wg">副詞</span></span><span class="w"><span class="wd">schnell.</span><span class="wk">シュネル</span><span class="wg">副詞</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Ich handle nicht schnell."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">私は慌て（schnell handeln）ない。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>空所は「Ich handle」。handeln は lächeln と同じ -eln の動詞で、ich の形は handle です（第1部 1 ※4）。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全4語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-k1"><td class="pw"><span class="de">Ich</span><span class="kana">イッヒ</span></td><td class="pc"><div class="cv"><span class="pos-p">人称代名詞</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">ich</span></div></td><td class="pj"><div class="cv">私は</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">handle</span><span class="kana">ハンドレ</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（1人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">handeln（自動詞）</span></div></td><td class="pj"><div class="cv">行動する</div></td><td class="pn"><div class="cv">-eln の動詞は ich で語幹の -e- が落ちる（× handele）。</div></td></tr><tr class="r-0"><td class="pw"><span class="de">nicht</span><span class="kana">ニヒト</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">nicht</span></div></td><td class="pj"><div class="cv">〜ない</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">schnell.</span><span class="kana">シュネル</span></td><td class="pc"><div class="cv"><span class="pos-p">形容詞（副詞として）</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">schnell</span></div></td><td class="pj"><div class="cv">急いで</div></td><td class="pn"></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u1-4">
+<summary><span class="no">Übung 1-4</span><span class="tt"><span class="de">Du tanzt gern.</span></span><label class="done"><input type="checkbox" id="done-u1-4" data-key="de-l01t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Du</span><span class="wk">ドゥー</span><span class="wg">1格・主語</span></span><span class="w vf"><span class="wd">tanzt</span><span class="wk">タンツト</span><span class="wg">定動詞</span></span><span class="w"><span class="wd">gern.</span><span class="wk">ゲルン</span><span class="wg">副詞</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Du tanzt gern."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">君は踊りが好きですね（好んで（gern）踊りますね（tanzen））。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>空所は「Du tanzt」。-s, -ss, -ß, -tsch, -tz, -z, -x で終わる語幹では、du の語尾 -st が -t になります（第1部 1 ※5）。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全3語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-k1"><td class="pw"><span class="de">Du</span><span class="kana">ドゥー</span></td><td class="pc"><div class="cv"><span class="pos-p">人称代名詞</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">du</span></div></td><td class="pj"><div class="cv">君は</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">tanzt</span><span class="kana">タンツト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（2人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">tanzen（自動詞）</span></div></td><td class="pj"><div class="cv">踊る</div></td><td class="pn"><div class="cv">-z で終わる語幹なので -st が -t（× tanzst）。</div></td></tr><tr class="r-0"><td class="pw"><span class="de">gern.</span><span class="kana">ゲルン</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">gern</span></div></td><td class="pj"><div class="cv">好んで</div></td><td class="pn"><div class="cv">動詞＋gern で「〜するのが好き」。</div></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u1-5">
+<summary><span class="no">Übung 1-5</span><span class="tt"><span class="de">Sie rechnet langsam.</span></span><label class="done"><input type="checkbox" id="done-u1-5" data-key="de-l01t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Sie</span><span class="wk">ズィー</span><span class="wg">1格・主語</span></span><span class="w vf"><span class="wd">rechnet</span><span class="wk">レヒネット</span><span class="wg">定動詞</span></span><span class="w"><span class="wd">langsam.</span><span class="wk">ラングザーム</span><span class="wg">副詞</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Sie rechnet langsam."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">彼女は計算が遅い（langsam rechnen）。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>空所は「Sie rechnet」。-d, -t, -chn, -ffn, -tm で終わる語幹では、-st が -est、-t が -et になります（第1部 1 ※6）。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全3語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-k1"><td class="pw"><span class="de">Sie</span><span class="kana">ズィー</span></td><td class="pc"><div class="cv"><span class="pos-p">人称代名詞</span><span class="pos-c">3人称単数1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">sie</span></div></td><td class="pj"><div class="cv">彼女は</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">rechnet</span><span class="kana">レヒネット</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">rechnen（自動詞）</span></div></td><td class="pj"><div class="cv">計算する</div></td><td class="pn"><div class="cv">-chn で終わる語幹なので -t が -et。</div></td></tr><tr class="r-0"><td class="pw"><span class="de">langsam.</span><span class="kana">ラングザーム</span></td><td class="pc"><div class="cv"><span class="pos-p">形容詞（副詞として）</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">langsam</span></div></td><td class="pj"><div class="cv">ゆっくり</div></td><td class="pn"></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u1-6">
+<summary><span class="no">Übung 1-6</span><span class="tt"><span class="de">Er zeichnet gern.</span></span><label class="done"><input type="checkbox" id="done-u1-6" data-key="de-l01t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Er</span><span class="wk">エーア</span><span class="wg">1格・主語</span></span><span class="w vf"><span class="wd">zeichnet</span><span class="wk">ツァイヒネット</span><span class="wg">定動詞</span></span><span class="w"><span class="wd">gern.</span><span class="wk">ゲルン</span><span class="wg">副詞</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Er zeichnet gern."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">彼は図画が好きだ（描く（zeichnen））。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>空所は「Er zeichnet」。5 の rechnen と同じく -chn で終わる語幹です。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全3語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-k1"><td class="pw"><span class="de">Er</span><span class="kana">エーア</span></td><td class="pc"><div class="cv"><span class="pos-p">人称代名詞</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">er</span></div></td><td class="pj"><div class="cv">彼は</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">zeichnet</span><span class="kana">ツァイヒネット</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">zeichnen（他動詞）</span></div></td><td class="pj"><div class="cv">描く</div></td><td class="pn"><div class="cv">-chn で終わる語幹なので -et。</div></td></tr><tr class="r-0"><td class="pw"><span class="de">gern.</span><span class="kana">ゲルン</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">gern</span></div></td><td class="pj"><div class="cv">好んで</div></td><td class="pn"></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u1-7">
+<summary><span class="no">Übung 1-7</span><span class="tt"><span class="de">Was tust du hier?</span></span><label class="done"><input type="checkbox" id="done-u1-7" data-key="de-l01t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w k4"><span class="wd">Was</span><span class="wk">ヴァス</span><span class="wg">4格・疑問詞</span></span><span class="w vf"><span class="wd">tust</span><span class="wk">トゥースト</span><span class="wg">定動詞</span></span><span class="w k1"><span class="wd">du</span><span class="wk">ドゥー</span><span class="wg">1格・主語</span></span><span class="w"><span class="wd">hier?</span><span class="wk">ヒーア</span><span class="wg">副詞</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Was tust du hier?"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">君はここで何をしている（tun）のか。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>空所は「Was tust」。疑問詞 Was が第1位、定動詞 tust が第2位、主語 du が後ろです（L1 Teil 1）。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全4語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-k4"><td class="pw"><span class="de">Was</span><span class="kana">ヴァス</span></td><td class="pc"><div class="cv"><span class="pos-p">疑問代名詞</span><span class="pos-c">4格・目的語</span></div></td><td class="pl"><div class="cv"><span class="de">was</span></div></td><td class="pj"><div class="cv">何を</div></td><td class="pn"><div class="cv">第1位。</div></td></tr><tr class="r-vf"><td class="pw"><span class="de">tust</span><span class="kana">トゥースト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（2人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">tun（他動詞）</span></div></td><td class="pj"><div class="cv">する</div></td><td class="pn"><div class="cv">不定詞が -n で終わる動詞（第1部 1 ※1）。</div></td></tr><tr class="r-k1"><td class="pw"><span class="de">du</span><span class="kana">ドゥー</span></td><td class="pc"><div class="cv"><span class="pos-p">人称代名詞</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">du</span></div></td><td class="pj"><div class="cv">君は</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">hier?</span><span class="kana">ヒーア</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">hier</span></div></td><td class="pj"><div class="cv">ここで</div></td><td class="pn"></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u1-8">
+<summary><span class="no">Übung 1-8</span><span class="tt"><span class="de">Wie heißt du?</span></span><label class="done"><input type="checkbox" id="done-u1-8" data-key="de-l01t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w"><span class="wd">Wie</span><span class="wk">ヴィー</span><span class="wg">疑問副詞</span></span><span class="w vf"><span class="wd">heißt</span><span class="wk">ハイスト</span><span class="wg">定動詞</span></span><span class="w k1"><span class="wd">du?</span><span class="wk">ドゥー</span><span class="wg">1格・主語</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Wie heißt du?"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">君の名前はなんと（wie）言います（heißen）か。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>空所は「Wie heißt du」。heißen は語幹が -ß で終わるので、du でも er と同じ heißt になります（Übung 2 b）。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全3語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-0"><td class="pw"><span class="de">Wie</span><span class="kana">ヴィー</span></td><td class="pc"><div class="cv"><span class="pos-p">疑問副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">wie</span></div></td><td class="pj"><div class="cv">どのように、なんと</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">heißt</span><span class="kana">ハイスト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（2人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">heißen（自動詞）</span></div></td><td class="pj"><div class="cv">〜という名前である</div></td><td class="pn"><div class="cv">-ß で終わる語幹なので -st が -t。</div></td></tr><tr class="r-k1"><td class="pw"><span class="de">du?</span><span class="kana">ドゥー</span></td><td class="pc"><div class="cv"><span class="pos-p">人称代名詞</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">du</span></div></td><td class="pj"><div class="cv">君は</div></td><td class="pn"></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u1-9">
+<summary><span class="no">Übung 1-9</span><span class="tt"><span class="de">Wann arbeitet er fleißig?</span></span><label class="done"><input type="checkbox" id="done-u1-9" data-key="de-l01t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w"><span class="wd">Wann</span><span class="wk">ヴァン</span><span class="wg">疑問副詞</span></span><span class="w vf"><span class="wd">arbeitet</span><span class="wk">アルバイテット</span><span class="wg">定動詞</span></span><span class="w k1"><span class="wd">er</span><span class="wk">エーア</span><span class="wg">1格・主語</span></span><span class="w"><span class="wd">fleißig?</span><span class="wk">フライスィヒ</span><span class="wg">副詞</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Wann arbeitet er fleißig?"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">いつ彼は勤勉に働く（arbeiten）のか。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>空所は「Wann arbeitet er」。arbeiten は antworten と同じく -t で終わる語幹で、er は arbeitet です。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全4語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-0"><td class="pw"><span class="de">Wann</span><span class="kana">ヴァン</span></td><td class="pc"><div class="cv"><span class="pos-p">疑問副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">wann</span></div></td><td class="pj"><div class="cv">いつ</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">arbeitet</span><span class="kana">アルバイテット</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">arbeiten（自動詞）</span></div></td><td class="pj"><div class="cv">働く</div></td><td class="pn"><div class="cv">-t で終わる語幹なので -et。</div></td></tr><tr class="r-k1"><td class="pw"><span class="de">er</span><span class="kana">エーア</span></td><td class="pc"><div class="cv"><span class="pos-p">人称代名詞</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">er</span></div></td><td class="pj"><div class="cv">彼は</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">fleißig?</span><span class="kana">フライスィヒ</span></td><td class="pc"><div class="cv"><span class="pos-p">形容詞（副詞として）</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">fleißig</span></div></td><td class="pj"><div class="cv">勤勉に</div></td><td class="pn"></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u1-10">
+<summary><span class="no">Übung 1-10</span><span class="tt"><span class="de">Warum badest du so oft?</span></span><label class="done"><input type="checkbox" id="done-u1-10" data-key="de-l01t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w"><span class="wd">Warum</span><span class="wk">ヴァルム</span><span class="wg">疑問副詞</span></span><span class="w vf"><span class="wd">badest</span><span class="wk">バーデスト</span><span class="wg">定動詞</span></span><span class="w k1"><span class="wd">du</span><span class="wk">ドゥー</span><span class="wg">1格・主語</span></span><span class="w"><span class="wd">so</span><span class="wk">ゾー</span><span class="wg">副詞</span></span><span class="w"><span class="wd">oft?</span><span class="wk">オフト</span><span class="wg">副詞</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Warum badest du so oft?"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">君はなぜそれほど入浴するのですか（baden）。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>空所は「Warum badest du」。-d で終わる語幹なので du は badest です。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全5語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-0"><td class="pw"><span class="de">Warum</span><span class="kana">ヴァルム</span></td><td class="pc"><div class="cv"><span class="pos-p">疑問副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">warum</span></div></td><td class="pj"><div class="cv">なぜ</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">badest</span><span class="kana">バーデスト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（2人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">baden（自動詞）</span></div></td><td class="pj"><div class="cv">入浴する</div></td><td class="pn"><div class="cv">-d で終わる語幹なので -st が -est。</div></td></tr><tr class="r-k1"><td class="pw"><span class="de">du</span><span class="kana">ドゥー</span></td><td class="pc"><div class="cv"><span class="pos-p">人称代名詞</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">du</span></div></td><td class="pj"><div class="cv">君は</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">so</span><span class="kana">ゾー</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">so</span></div></td><td class="pj"><div class="cv">それほど</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">oft?</span><span class="kana">オフト</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">oft</span></div></td><td class="pj"><div class="cv">しばしば</div></td><td class="pn"></td></tr></tbody></table></div>
+</details>
+</div></details>
+
+<h3 id="s-u2">Übung 2 <span class="sec">p.5</span></h3>
+<details class="exr" id="u2">
+<summary><span class="no">Übung 2</span><span class="tt"><span class="de">„Heißt du Heidi oder Adelheid?“, fragt Klara. „Ich heiße Heidi.“, antwortet Heidi.</span></span><label class="done"><input type="checkbox" id="done-u2" data-key="de-l01t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題<span>次の文を見て、（　）に日本語を、＿＿にドイツ語を補い、和訳しよう。</span></div><p class="small">赤い下線の部分が答えです。</p><p class="item"><b>a.</b> 定動詞 fragt の不定詞は <u>fragen</u> である。定動詞 antwortet の人称語尾は、発音への配慮から、-t ではなく -et であり、その不定詞は antworteen ではなく、<u>antworten</u> である。</p><p class="item"><b>b.</b> 不定詞 <u>heißen</u> の定動詞である heißt は、語幹 heiß- と語尾 -t からなる。この語尾を伴うときの主語は、通常、（<u>3</u>）人称単数の名詞か（<u>2</u>）人称複数の <u>ihr</u> である。しかし、この heißt の主語は du である。ここの人称語尾が -st ではなく、-t であるのは、発音への配慮のためである。このように、定動詞から不定詞を考えるさいには、-e- の挿入や、-e-, -s- の脱落の可能性も考えよう。</p></div>
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w vf"><span class="wd">Heißt</span><span class="wk">ハイスト</span><span class="wg">定動詞</span></span><span class="w k1"><span class="wd">du</span><span class="wk">ドゥー</span><span class="wg">1格・主語</span></span><span class="w k1"><span class="wd">Heidi</span><span class="wk">ハイディ</span><span class="wg">1格・補語</span></span><span class="w"><span class="wd">oder</span><span class="wk">オーダー</span><span class="wg">接続詞</span></span><span class="w k1"><span class="wd">Adelheid?</span><span class="wk">アーデルハイト</span><span class="wg">1格・補語</span></span><span class="w vf"><span class="wd">fragt</span><span class="wk">フラークト</span><span class="wg">定動詞</span></span><span class="w k1"><span class="wd">Klara.</span><span class="wk">クラーラ</span><span class="wg">1格・主語</span></span><span class="w k1"><span class="wd">Ich</span><span class="wk">イッヒ</span><span class="wg">1格・主語</span></span><span class="w vf"><span class="wd">heiße</span><span class="wk">ハイセ</span><span class="wg">定動詞</span></span><span class="w k1"><span class="wd">Heidi.</span><span class="wk">ハイディ</span><span class="wg">1格・補語</span></span><span class="w vf"><span class="wd">antwortet</span><span class="wk">アントヴォルテット</span><span class="wg">定動詞</span></span><span class="w k1"><span class="wd">Heidi.</span><span class="wk">ハイディ</span><span class="wg">1格・主語</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="„Heißt du Heidi oder Adelheid?“, fragt Klara. „Ich heiße Heidi.“, antwortet Heidi."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">「君はハイジっていうの、それともアーデルハイト？」とクララが尋ねる。「私はハイジっていうの」とハイジが答える。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>引用文（„…“）全体が第1位になるので、fragt・antwortet が第2位、話し手 Klara・Heidi がその後ろに来ます。heißt は du でも er でも同じ形なので、主語を確かめて人称を判断します。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全12語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-vf"><td class="pw"><span class="de">Heißt</span><span class="kana">ハイスト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（2人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">heißen（自動詞）</span></div></td><td class="pj"><div class="cv">〜という名前である</div></td><td class="pn"><div class="cv">決定疑問文なので定動詞が文頭。</div></td></tr><tr class="r-k1"><td class="pw"><span class="de">du</span><span class="kana">ドゥー</span></td><td class="pc"><div class="cv"><span class="pos-p">人称代名詞</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">du</span></div></td><td class="pj"><div class="cv">君は</div></td><td class="pn"></td></tr><tr class="r-k1"><td class="pw"><span class="de">Heidi</span><span class="kana">ハイディ</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（固有名詞）</span><span class="pos-c">1格・補語</span></div></td><td class="pl"><div class="cv"><span class="de">Heidi</span></div></td><td class="pj"><div class="cv">ハイジ</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">oder</span><span class="kana">オーダー</span></td><td class="pc"><div class="cv"><span class="pos-p">接続詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">oder</span></div></td><td class="pj"><div class="cv">それとも</div></td><td class="pn"></td></tr><tr class="r-k1"><td class="pw"><span class="de">Adelheid?</span><span class="kana">アーデルハイト</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（固有名詞）</span><span class="pos-c">1格・補語</span></div></td><td class="pl"><div class="cv"><span class="de">Adelheid</span></div></td><td class="pj"><div class="cv">アーデルハイト</div></td><td class="pn"><div class="cv">Heidi の元の名前。</div></td></tr><tr class="r-vf"><td class="pw"><span class="de">fragt</span><span class="kana">フラークト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">fragen（他動詞）</span></div></td><td class="pj"><div class="cv">尋ねる</div></td><td class="pn"><div class="cv">引用文が第1位なので第2位。</div></td></tr><tr class="r-k1"><td class="pw"><span class="de">Klara.</span><span class="kana">クラーラ</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（固有名詞）</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">Klara</span></div></td><td class="pj"><div class="cv">クララ</div></td><td class="pn"></td></tr><tr class="r-k1"><td class="pw"><span class="de">Ich</span><span class="kana">イッヒ</span></td><td class="pc"><div class="cv"><span class="pos-p">人称代名詞</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">ich</span></div></td><td class="pj"><div class="cv">私は</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">heiße</span><span class="kana">ハイセ</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（1人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">heißen（自動詞）</span></div></td><td class="pj"><div class="cv">〜という名前である</div></td><td class="pn"></td></tr><tr class="r-k1"><td class="pw"><span class="de">Heidi.</span><span class="kana">ハイディ</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（固有名詞）</span><span class="pos-c">1格・補語</span></div></td><td class="pl"><div class="cv"><span class="de">Heidi</span></div></td><td class="pj"><div class="cv">ハイジ</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">antwortet</span><span class="kana">アントヴォルテット</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">antworten（自動詞）</span></div></td><td class="pj"><div class="cv">答える</div></td><td class="pn"><div class="cv">-t で終わる語幹なので -et。</div></td></tr><tr class="r-k1"><td class="pw"><span class="de">Heidi.</span><span class="kana">ハイディ</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（固有名詞）</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">Heidi</span></div></td><td class="pj"><div class="cv">ハイジ</div></td><td class="pn"></td></tr></tbody></table></div>
+</details>
+</div></details>
+
+<h3 id="s-u3">Übung 3 <span class="sec">p.5</span></h3>
+<details class="exr" id="u3">
+<summary><span class="no">Übung 3</span><span class="tt"><span class="de">Flöte spielen macht Spaß.</span></span><label class="done"><input type="checkbox" id="done-u3" data-key="de-l01t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題<span>次の文を見て、（　）に日本語を、＿＿にドイツ語を補い、和訳しよう。</span></div><p class="small">赤い下線の部分が答えです。</p><p class="item"><b>a.</b> この文では、一見、spielen が定動詞であると思われるかもしれない。しかし、そのときの主語である2人称敬称 Sie や、（<u>1</u>）人称（<u>複</u>）数、（<u>3</u>）人称（<u>複</u>）数の名詞が文中に見られない。それゆえ、spielen は定動詞ではなく、不定詞であると考えられる。この文の定動詞は、人称変化が確実な <u>macht</u> である。</p><p class="item"><b>b.</b> Spaß を辞書でひくと、〔…… macht Spaß〕で「……は楽しい（……は楽しみを作りだす）」という用法が見られる。それゆえ、Spaß は macht の（<u>目的</u>）語である。</p><p class="item"><b>c.</b> 〔Flöte spielen〕は、（<u>定動</u>）詞の前にあることから、1つの不定詞句として扱う。不定詞（句）は文中で主語・目的語・補語のいずれか、ここでは、（<u>主</u>）語にあたる働きをしている。また、不定詞は、動詞としての性質も持つ。ここの spielen が、Flöte という（<u>目的</u>）語を持つのは、spielen が（<u>他</u>）動詞だからである。</p></div>
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w k4"><span class="wd">Flöte</span><span class="wk">フレーテ</span><span class="wg">女性・4格・目的語</span></span><span class="w zi"><span class="wd">spielen</span><span class="wk">シュピーレン</span><span class="wg">不定詞・主語</span></span><span class="w vf"><span class="wd">macht</span><span class="wk">マハト</span><span class="wg">定動詞</span></span><span class="w k4"><span class="wd">Spaß.</span><span class="wk">シュパース</span><span class="wg">男性・4格・目的語</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Flöte spielen macht Spaß."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">フルートを吹くのは楽しい。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>-en で終わる spielen は、wir・sie・Sie の定動詞にも見えますが、その主語が文中にありません。定動詞は第2位なので、その前の「Flöte spielen」全体が1つの要素（不定詞句）で、主語になっています。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全4語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-k4"><td class="pw"><span class="de">Flöte</span><span class="kana">フレーテ</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（女性）</span><span class="pos-c">4格・spielen の目的語</span></div></td><td class="pl"><div class="cv"><span class="de">die Flöte</span></div></td><td class="pj"><div class="cv">フルート</div></td><td class="pn"><div class="cv">楽器を演奏するときは冠詞なしが多い。</div></td></tr><tr class="r-zi"><td class="pw"><span class="de">spielen</span><span class="kana">シュピーレン</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">不定詞（不定詞句で主語）</span></div></td><td class="pl"><div class="cv"><span class="de">spielen（他動詞）</span></div></td><td class="pj"><div class="cv">演奏する</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">macht</span><span class="kana">マハト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">machen（他動詞）</span></div></td><td class="pj"><div class="cv">つくる</div></td><td class="pn"><div class="cv">「Flöte spielen」全体が第1位。</div></td></tr><tr class="r-k4"><td class="pw"><span class="de">Spaß.</span><span class="kana">シュパース</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（男性）</span><span class="pos-c">4格・目的語</span></div></td><td class="pl"><div class="cv"><span class="de">der Spaß</span></div></td><td class="pj"><div class="cv">楽しみ</div></td><td class="pn"><div class="cv">… macht Spaß「…は楽しい」。</div></td></tr></tbody></table></div>
+</details>
+</div></details>
+
+<h3 id="s-u4">Übung 4　和訳しよう <span class="sec">p.5</span></h3>
+<details class="exr" id="u4-1">
+<summary><span class="no">Übung 4-1</span><span class="tt"><span class="de">Dank altert schnell.</span><small>諺</small></span><label class="done"><input type="checkbox" id="done-u4-1" data-key="de-l01t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Dank</span><span class="wk">ダンク</span><span class="wg">男性・1格・主語</span></span><span class="w vf"><span class="wd">altert</span><span class="wk">アルタート</span><span class="wg">定動詞</span></span><span class="w"><span class="wd">schnell.</span><span class="wk">シュネル</span><span class="wg">副詞</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Dank altert schnell."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">感謝の気持ちはすぐに古びる。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>altern は wandern と同じく不定詞が -n で終わる動詞で、er は altert です。「恩はすぐ忘れられる」という意味です。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全3語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-k1"><td class="pw"><span class="de">Dank</span><span class="kana">ダンク</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（男性）</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">der Dank</span></div></td><td class="pj"><div class="cv">感謝</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">altert</span><span class="kana">アルタート</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">altern（自動詞）</span></div></td><td class="pj"><div class="cv">年をとる、古びる</div></td><td class="pn"><div class="cv">-ern の動詞。</div></td></tr><tr class="r-0"><td class="pw"><span class="de">schnell.</span><span class="kana">シュネル</span></td><td class="pc"><div class="cv"><span class="pos-p">形容詞（副詞として）</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">schnell</span></div></td><td class="pj"><div class="cv">すぐに</div></td><td class="pn"></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u4-2">
+<summary><span class="no">Übung 4-2</span><span class="tt"><span class="de">Ich zweifle, also denke ich.</span><small>Werner Mitsch</small></span><label class="done"><input type="checkbox" id="done-u4-2" data-key="de-l01t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Ich</span><span class="wk">イッヒ</span><span class="wg">1格・主語</span></span><span class="w vf"><span class="wd">zweifle,</span><span class="wk">ツヴァイフレ</span><span class="wg">定動詞</span></span><span class="w"><span class="wd">also</span><span class="wk">アルゾー</span><span class="wg">副詞</span></span><span class="w vf"><span class="wd">denke</span><span class="wk">デンケ</span><span class="wg">定動詞</span></span><span class="w k1"><span class="wd">ich.</span><span class="wk">イッヒ</span><span class="wg">1格・主語</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Ich zweifle, also denke ich."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">我疑う、ゆえに我考える。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>デカルトの「我思う、ゆえに我あり」のもじりです。zweifeln → zweifle（-e- の脱落）。後半は副詞 also が第1位なので、主語 ich は定動詞 denke の後ろです。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全5語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-k1"><td class="pw"><span class="de">Ich</span><span class="kana">イッヒ</span></td><td class="pc"><div class="cv"><span class="pos-p">人称代名詞</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">ich</span></div></td><td class="pj"><div class="cv">私は</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">zweifle,</span><span class="kana">ツヴァイフレ</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（1人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">zweifeln（自動詞）</span></div></td><td class="pj"><div class="cv">疑う</div></td><td class="pn"><div class="cv">-eln の動詞は ich で -e- が落ちる。</div></td></tr><tr class="r-0"><td class="pw"><span class="de">also</span><span class="kana">アルゾー</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">also</span></div></td><td class="pj"><div class="cv">それゆえ</div></td><td class="pn"><div class="cv">第1位。</div></td></tr><tr class="r-vf"><td class="pw"><span class="de">denke</span><span class="kana">デンケ</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（1人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">denken（自動詞）</span></div></td><td class="pj"><div class="cv">考える</div></td><td class="pn"><div class="cv">also が第1位なので第2位。</div></td></tr><tr class="r-k1"><td class="pw"><span class="de">ich.</span><span class="kana">イッヒ</span></td><td class="pc"><div class="cv"><span class="pos-p">人称代名詞</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">ich</span></div></td><td class="pj"><div class="cv">私は</div></td><td class="pn"></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u4-3">
+<summary><span class="no">Übung 4-3</span><span class="tt"><span class="de">Du grüßt Wolfgang freundlich.</span></span><label class="done"><input type="checkbox" id="done-u4-3" data-key="de-l01t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Du</span><span class="wk">ドゥー</span><span class="wg">1格・主語</span></span><span class="w vf"><span class="wd">grüßt</span><span class="wk">グリュースト</span><span class="wg">定動詞</span></span><span class="w k4"><span class="wd">Wolfgang</span><span class="wk">ヴォルフガング</span><span class="wg">4格・目的語</span></span><span class="w"><span class="wd">freundlich.</span><span class="wk">フロイントリヒ</span><span class="wg">副詞</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Du grüßt Wolfgang freundlich."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">君はヴォルフガングに親しげにあいさつする。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>grüßen は語幹が -ß で終わるので、du の形は grüßt（er と同じ）です。主語が du なので2人称と分かります。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全4語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-k1"><td class="pw"><span class="de">Du</span><span class="kana">ドゥー</span></td><td class="pc"><div class="cv"><span class="pos-p">人称代名詞</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">du</span></div></td><td class="pj"><div class="cv">君は</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">grüßt</span><span class="kana">グリュースト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（2人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">grüßen（他動詞）</span></div></td><td class="pj"><div class="cv">あいさつする</div></td><td class="pn"><div class="cv">-ß で終わる語幹なので -st が -t。</div></td></tr><tr class="r-k4"><td class="pw"><span class="de">Wolfgang</span><span class="kana">ヴォルフガング</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（固有名詞）</span><span class="pos-c">4格・目的語</span></div></td><td class="pl"><div class="cv"><span class="de">Wolfgang</span></div></td><td class="pj"><div class="cv">ヴォルフガング</div></td><td class="pn"><div class="cv">grüßen は4格をとる。</div></td></tr><tr class="r-0"><td class="pw"><span class="de">freundlich.</span><span class="kana">フロイントリヒ</span></td><td class="pc"><div class="cv"><span class="pos-p">形容詞（副詞として）</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">freundlich</span></div></td><td class="pj"><div class="cv">親しげに</div></td><td class="pn"></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u4-4">
+<summary><span class="no">Übung 4-4</span><span class="tt"><span class="de">Wissen ist Macht. Aber Unwissenheit bedeutet noch lange nicht Machtlosigkeit.</span><small>Enrico Fermi</small></span><label class="done"><input type="checkbox" id="done-u4-4" data-key="de-l01t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w zi"><span class="wd">Wissen</span><span class="wk">ヴィッセン</span><span class="wg">中性・不定詞（名詞）・主語</span></span><span class="w vf"><span class="wd">ist</span><span class="wk">イスト</span><span class="wg">定動詞</span></span><span class="w k1"><span class="wd">Macht.</span><span class="wk">マハト</span><span class="wg">女性・1格・補語</span></span><span class="w"><span class="wd">Aber</span><span class="wk">アーバー</span><span class="wg">接続詞</span></span><span class="w k1"><span class="wd">Unwissenheit</span><span class="wk">ウンヴィッセンハイト</span><span class="wg">女性・1格・主語</span></span><span class="w vf"><span class="wd">bedeutet</span><span class="wk">ベドイテット</span><span class="wg">定動詞</span></span><span class="w"><span class="wd">noch</span><span class="wk">ノッホ</span><span class="wg">副詞</span></span><span class="w"><span class="wd">lange</span><span class="wk">ランゲ</span><span class="wg">副詞</span></span><span class="w"><span class="wd">nicht</span><span class="wk">ニヒト</span><span class="wg">副詞</span></span><span class="w k4"><span class="wd">Machtlosigkeit.</span><span class="wk">マハトローズィヒカイト</span><span class="wg">女性・4格・目的語</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Wissen ist Macht. Aber Unwissenheit bedeutet noch lange nicht Machtlosigkeit."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">知は力である。しかし、無知はまだまだ無力を意味するわけではない。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>Wissen は不定詞 wissen から来た名詞です（第1部 2 ②）。bedeutet は -t で終わる語幹なので -et が付きます。noch lange nicht で「まだまだ〜ではない、決して〜ではない」。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全10語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-zi"><td class="pw"><span class="de">Wissen</span><span class="kana">ヴィッセン</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（中性・不定詞）</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">wissen → das Wissen</span></div></td><td class="pj"><div class="cv">知ること、知識</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">ist</span><span class="kana">イスト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">sein（自動詞）</span></div></td><td class="pj"><div class="cv">〜である</div></td><td class="pn"></td></tr><tr class="r-k1"><td class="pw"><span class="de">Macht.</span><span class="kana">マハト</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（女性）</span><span class="pos-c">1格・補語</span></div></td><td class="pl"><div class="cv"><span class="de">die Macht</span></div></td><td class="pj"><div class="cv">力</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">Aber</span><span class="kana">アーバー</span></td><td class="pc"><div class="cv"><span class="pos-p">接続詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">aber</span></div></td><td class="pj"><div class="cv">しかし</div></td><td class="pn"><div class="cv">語順に影響しない。</div></td></tr><tr class="r-k1"><td class="pw"><span class="de">Unwissenheit</span><span class="kana">ウンヴィッセンハイト</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（女性）</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">die Unwissenheit</span></div></td><td class="pj"><div class="cv">無知</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">bedeutet</span><span class="kana">ベドイテット</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">bedeuten（他動詞）</span></div></td><td class="pj"><div class="cv">意味する</div></td><td class="pn"><div class="cv">-t で終わる語幹なので -et。</div></td></tr><tr class="r-0"><td class="pw"><span class="de">noch</span><span class="kana">ノッホ</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">noch</span></div></td><td class="pj"><div class="cv">まだ</div></td><td class="pn"><div class="cv">教科書の注：noch lange「まだ」。</div></td></tr><tr class="r-0"><td class="pw"><span class="de">lange</span><span class="kana">ランゲ</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">lange</span></div></td><td class="pj"><div class="cv">—</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">nicht</span><span class="kana">ニヒト</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">nicht</span></div></td><td class="pj"><div class="cv">〜ない</div></td><td class="pn"></td></tr><tr class="r-k4"><td class="pw"><span class="de">Machtlosigkeit.</span><span class="kana">マハトローズィヒカイト</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（女性）</span><span class="pos-c">4格・目的語</span></div></td><td class="pl"><div class="cv"><span class="de">die Machtlosigkeit</span></div></td><td class="pj"><div class="cv">無力</div></td><td class="pn"><div class="cv">教科書の注：「無力」。</div></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u4-5">
+<summary><span class="no">Übung 4-5</span><span class="tt"><span class="de">Not lehrt beten.</span><small>諺</small></span><label class="done"><input type="checkbox" id="done-u4-5" data-key="de-l01t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Not</span><span class="wk">ノート</span><span class="wg">女性・1格・主語</span></span><span class="w vf"><span class="wd">lehrt</span><span class="wk">レーアト</span><span class="wg">定動詞</span></span><span class="w zi"><span class="wd">beten.</span><span class="wk">ベーテン</span><span class="wg">不定詞・目的語</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Not lehrt beten."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">困窮は祈ることを教える。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>不定詞 beten が lehrt の目的語（何を教えるか）になっています（第1部 2 ①）。「苦しいときの神頼み」にあたります。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全3語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-k1"><td class="pw"><span class="de">Not</span><span class="kana">ノート</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（女性）</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">die Not</span></div></td><td class="pj"><div class="cv">困窮、苦境</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">lehrt</span><span class="kana">レーアト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">lehren（他動詞）</span></div></td><td class="pj"><div class="cv">教える</div></td><td class="pn"></td></tr><tr class="r-zi"><td class="pw"><span class="de">beten.</span><span class="kana">ベーテン</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">不定詞（名詞的用法・目的語）</span></div></td><td class="pl"><div class="cv"><span class="de">beten（自動詞）</span></div></td><td class="pj"><div class="cv">祈る</div></td><td class="pn"><div class="cv">不定詞が目的語として働いている。</div></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u4-6">
+<summary><span class="no">Übung 4-6</span><span class="tt"><span class="de">Kunst ist Weglassen.</span><small>Leonard Frank</small></span><label class="done"><input type="checkbox" id="done-u4-6" data-key="de-l01t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Kunst</span><span class="wk">クンスト</span><span class="wg">女性・1格・主語</span></span><span class="w vf"><span class="wd">ist</span><span class="wk">イスト</span><span class="wg">定動詞</span></span><span class="w zi"><span class="wd">Weglassen.</span><span class="wk">ヴェックラッセン</span><span class="wg">中性・不定詞（名詞）・補語</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Kunst ist Weglassen."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">芸術とは、省くことである。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>Weglassen は不定詞 weglassen（省く）を大文字にして名詞としたもので、補語になっています。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全3語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-k1"><td class="pw"><span class="de">Kunst</span><span class="kana">クンスト</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（女性）</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">die Kunst</span></div></td><td class="pj"><div class="cv">芸術</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">ist</span><span class="kana">イスト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">sein（自動詞）</span></div></td><td class="pj"><div class="cv">〜である</div></td><td class="pn"></td></tr><tr class="r-zi"><td class="pw"><span class="de">Weglassen.</span><span class="kana">ヴェックラッセン</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（中性・不定詞）</span><span class="pos-c">1格・補語</span></div></td><td class="pl"><div class="cv"><span class="de">weglassen → das Weglassen</span></div></td><td class="pj"><div class="cv">省くこと</div></td><td class="pn"><div class="cv">大文字で書かれた不定詞（第1部 2 ②）。</div></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u4-7">
+<summary><span class="no">Übung 4-7</span><span class="tt"><span class="de">Denken heißt selber denken.</span><small>Lichtenberg</small></span><label class="done"><input type="checkbox" id="done-u4-7" data-key="de-l01t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w zi"><span class="wd">Denken</span><span class="wk">デンケン</span><span class="wg">不定詞・主語</span></span><span class="w vf"><span class="wd">heißt</span><span class="wk">ハイスト</span><span class="wg">定動詞</span></span><span class="w"><span class="wd">selber</span><span class="wk">ゼルバー</span><span class="wg">副詞</span></span><span class="w zi"><span class="wd">denken.</span><span class="wk">デンケン</span><span class="wg">不定詞・補語</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Denken heißt selber denken."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">考えるとは、自分で考えることである。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>教科書の Leben heißt kämpfen. と同じ形です。主語の Denken は文頭なので大文字、補語の denken は小文字です。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全4語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-zi"><td class="pw"><span class="de">Denken</span><span class="kana">デンケン</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">不定詞（名詞的用法・主語）</span></div></td><td class="pl"><div class="cv"><span class="de">denken（自動詞）</span></div></td><td class="pj"><div class="cv">考える</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">heißt</span><span class="kana">ハイスト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">heißen（自動詞）</span></div></td><td class="pj"><div class="cv">〜を意味する</div></td><td class="pn"><div class="cv">A heißt B「A とは B のことだ」。</div></td></tr><tr class="r-0"><td class="pw"><span class="de">selber</span><span class="kana">ゼルバー</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">selber</span></div></td><td class="pj"><div class="cv">自分で</div></td><td class="pn"><div class="cv">教科書の注：「自分で」。</div></td></tr><tr class="r-zi"><td class="pw"><span class="de">denken.</span><span class="kana">デンケン</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">不定詞（名詞的用法・補語）</span></div></td><td class="pl"><div class="cv"><span class="de">denken（自動詞）</span></div></td><td class="pj"><div class="cv">考える</div></td><td class="pn"></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u4-8">
+<summary><span class="no">Übung 4-8</span><span class="tt"><span class="de">Liebe analysieren heißt Liebe zerstören.</span><small>Inayat Khan</small></span><label class="done"><input type="checkbox" id="done-u4-8" data-key="de-l01t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w k4"><span class="wd">Liebe</span><span class="wk">リーベ</span><span class="wg">女性・4格・analysieren の目的語</span></span><span class="w zi"><span class="wd">analysieren</span><span class="wk">アナリュズィーレン</span><span class="wg">不定詞・主語</span></span><span class="w vf"><span class="wd">heißt</span><span class="wk">ハイスト</span><span class="wg">定動詞</span></span><span class="w k4"><span class="wd">Liebe</span><span class="wk">リーベ</span><span class="wg">女性・4格・zerstören の目的語</span></span><span class="w zi"><span class="wd">zerstören.</span><span class="wk">ツェアシュテーレン</span><span class="wg">不定詞・補語</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Liebe analysieren heißt Liebe zerstören."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">愛を分析することは、愛を壊すことである。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>不定詞句「Liebe analysieren」が主語、「Liebe zerstören」が補語です（Übung 3 と同じ見分け方）。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全5語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-k4"><td class="pw"><span class="de">Liebe</span><span class="kana">リーベ</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（女性）</span><span class="pos-c">4格・analysieren の目的語</span></div></td><td class="pl"><div class="cv"><span class="de">die Liebe</span></div></td><td class="pj"><div class="cv">愛</div></td><td class="pn"></td></tr><tr class="r-zi"><td class="pw"><span class="de">analysieren</span><span class="kana">アナリュズィーレン</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">不定詞（不定詞句で主語）</span></div></td><td class="pl"><div class="cv"><span class="de">analysieren（他動詞）</span></div></td><td class="pj"><div class="cv">分析する</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">heißt</span><span class="kana">ハイスト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">heißen（自動詞）</span></div></td><td class="pj"><div class="cv">〜を意味する</div></td><td class="pn"></td></tr><tr class="r-k4"><td class="pw"><span class="de">Liebe</span><span class="kana">リーベ</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（女性）</span><span class="pos-c">4格・zerstören の目的語</span></div></td><td class="pl"><div class="cv"><span class="de">die Liebe</span></div></td><td class="pj"><div class="cv">愛</div></td><td class="pn"></td></tr><tr class="r-zi"><td class="pw"><span class="de">zerstören.</span><span class="kana">ツェアシュテーレン</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">不定詞（不定詞句で補語）</span></div></td><td class="pl"><div class="cv"><span class="de">zerstören（他動詞）</span></div></td><td class="pj"><div class="cv">壊す</div></td><td class="pn"></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u4-9">
+<summary><span class="no">Übung 4-9</span><span class="tt"><span class="de">Vater werden ist nicht schwer, Vater sein dagegen sehr.</span><small>Wilhelm Busch</small></span><label class="done"><input type="checkbox" id="done-u4-9" data-key="de-l01t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Vater</span><span class="wk">ファーター</span><span class="wg">男性・1格・補語</span></span><span class="w zi"><span class="wd">werden</span><span class="wk">ヴェーアデン</span><span class="wg">不定詞・主語</span></span><span class="w vf"><span class="wd">ist</span><span class="wk">イスト</span><span class="wg">定動詞</span></span><span class="w"><span class="wd">nicht</span><span class="wk">ニヒト</span><span class="wg">副詞</span></span><span class="w"><span class="wd">schwer,</span><span class="wk">シュヴェーア</span><span class="wg">形容詞・補語</span></span><span class="w k1"><span class="wd">Vater</span><span class="wk">ファーター</span><span class="wg">男性・1格・補語</span></span><span class="w zi"><span class="wd">sein</span><span class="wk">ザイン</span><span class="wg">不定詞・主語</span></span><span class="w"><span class="wd">dagegen</span><span class="wk">ダゲーゲン</span><span class="wg">副詞</span></span><span class="w"><span class="wd">sehr.</span><span class="wk">ゼーア</span><span class="wg">副詞</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Vater werden ist nicht schwer, Vater sein dagegen sehr."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">父親になるのは難しくないが、父親であることは、それに比べてとても難しい。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>不定詞句「Vater werden」「Vater sein」が主語です（教科書の Mensch sein heißt … と同じ形）。後半は ist … schwer が省かれています。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全9語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-k1"><td class="pw"><span class="de">Vater</span><span class="kana">ファーター</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（男性）</span><span class="pos-c">1格・werden の補語</span></div></td><td class="pl"><div class="cv"><span class="de">der Vater</span></div></td><td class="pj"><div class="cv">父親</div></td><td class="pn"><div class="cv">冠詞なしで職業・身分を表す。</div></td></tr><tr class="r-zi"><td class="pw"><span class="de">werden</span><span class="kana">ヴェーアデン</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">不定詞（不定詞句で主語）</span></div></td><td class="pl"><div class="cv"><span class="de">werden（自動詞）</span></div></td><td class="pj"><div class="cv">〜になる</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">ist</span><span class="kana">イスト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">sein（自動詞）</span></div></td><td class="pj"><div class="cv">〜である</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">nicht</span><span class="kana">ニヒト</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">nicht</span></div></td><td class="pj"><div class="cv">〜ない</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">schwer,</span><span class="kana">シュヴェーア</span></td><td class="pc"><div class="cv"><span class="pos-p">形容詞</span><span class="pos-c">補語</span></div></td><td class="pl"><div class="cv"><span class="de">schwer</span></div></td><td class="pj"><div class="cv">難しい</div></td><td class="pn"></td></tr><tr class="r-k1"><td class="pw"><span class="de">Vater</span><span class="kana">ファーター</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（男性）</span><span class="pos-c">1格・sein の補語</span></div></td><td class="pl"><div class="cv"><span class="de">der Vater</span></div></td><td class="pj"><div class="cv">父親</div></td><td class="pn"></td></tr><tr class="r-zi"><td class="pw"><span class="de">sein</span><span class="kana">ザイン</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">不定詞（不定詞句で主語）</span></div></td><td class="pl"><div class="cv"><span class="de">sein（自動詞）</span></div></td><td class="pj"><div class="cv">〜である</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">dagegen</span><span class="kana">ダゲーゲン</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">dagegen</span></div></td><td class="pj"><div class="cv">それに対して</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">sehr.</span><span class="kana">ゼーア</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">sehr</span></div></td><td class="pj"><div class="cv">とても</div></td><td class="pn"><div class="cv">後ろの ist schwer が省かれている。</div></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u4-10">
+<summary><span class="no">Übung 4-10</span><span class="tt"><span class="de">Aufrichtig sein und ehrlich bringt Gefahr.</span><small>Shakespeare: Othello</small></span><label class="done"><input type="checkbox" id="done-u4-10" data-key="de-l01t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w"><span class="wd">Aufrichtig</span><span class="wk">アオフリヒティヒ</span><span class="wg">形容詞・補語</span></span><span class="w zi"><span class="wd">sein</span><span class="wk">ザイン</span><span class="wg">不定詞・主語</span></span><span class="w"><span class="wd">und</span><span class="wk">ウント</span><span class="wg">接続詞</span></span><span class="w"><span class="wd">ehrlich</span><span class="wk">エーアリヒ</span><span class="wg">形容詞・補語</span></span><span class="w vf"><span class="wd">bringt</span><span class="wk">ブリングト</span><span class="wg">定動詞</span></span><span class="w k4"><span class="wd">Gefahr.</span><span class="wk">ゲファール</span><span class="wg">女性・4格・目的語</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Aufrichtig sein und ehrlich bringt Gefahr."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">率直で正直であることは、危険を招く。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>「Aufrichtig sein und ehrlich」全体が主語の不定詞句で、ehrlich の後ろの sein が省かれています。定動詞 bringt は主語を1つのことと見て単数です。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全6語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-0"><td class="pw"><span class="de">Aufrichtig</span><span class="kana">アオフリヒティヒ</span></td><td class="pc"><div class="cv"><span class="pos-p">形容詞</span><span class="pos-c">sein の補語</span></div></td><td class="pl"><div class="cv"><span class="de">aufrichtig</span></div></td><td class="pj"><div class="cv">率直な</div></td><td class="pn"></td></tr><tr class="r-zi"><td class="pw"><span class="de">sein</span><span class="kana">ザイン</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">不定詞（不定詞句で主語）</span></div></td><td class="pl"><div class="cv"><span class="de">sein（自動詞）</span></div></td><td class="pj"><div class="cv">〜である</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">und</span><span class="kana">ウント</span></td><td class="pc"><div class="cv"><span class="pos-p">接続詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">und</span></div></td><td class="pj"><div class="cv">そして</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">ehrlich</span><span class="kana">エーアリヒ</span></td><td class="pc"><div class="cv"><span class="pos-p">形容詞</span><span class="pos-c">（sein の）補語</span></div></td><td class="pl"><div class="cv"><span class="de">ehrlich</span></div></td><td class="pj"><div class="cv">正直な</div></td><td class="pn"><div class="cv">ehrlich [sein] の sein が省かれている。</div></td></tr><tr class="r-vf"><td class="pw"><span class="de">bringt</span><span class="kana">ブリングト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">bringen（他動詞）</span></div></td><td class="pj"><div class="cv">もたらす</div></td><td class="pn"></td></tr><tr class="r-k4"><td class="pw"><span class="de">Gefahr.</span><span class="kana">ゲファール</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（女性）</span><span class="pos-c">4格・目的語</span></div></td><td class="pl"><div class="cv"><span class="de">die Gefahr</span></div></td><td class="pj"><div class="cv">危険</div></td><td class="pn"></td></tr></tbody></table></div>
+</details>
+</div></details>
+
+<nav class="pager" aria-label="前後のTeil"><a class="pg prev" href="german-l01-1.html"><span class="dir">前のTeil</span>Lektion 1 Teil 1<small>動詞の人称変化と定動詞第2位</small></a><a class="pg next" href="german-l02-1.html"><span class="dir">次のTeil</span>Lektion 2 Teil 1<small>名詞の性と定冠詞、格変化</small></a></nav>
+<footer>ドイツ語 Lektion 1 Teil 2（教科書 p.4–5）のまとめ。個人用のため、答えや説明に間違いがあるかもしれません。</footer>
+</main>
+</div>
+
+
+<script>
+(function(){
+  var root=document.documentElement, KEY='de-l01t2-done';
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+  // 読み・品詞の表示切り替え
+  function toggle(btnId,cls,on,off,store){
+    var b=document.getElementById(btnId); if(!b)return;
+    function apply(hide){document.body.classList.toggle(cls,hide);b.setAttribute('aria-pressed',hide?'false':'true');b.textContent=hide?off:on}
+    apply(get(store)==='1');
+    b.addEventListener('click',function(){var h=!document.body.classList.contains(cls);apply(h);set(store,h?'1':'0')});
+  }
+  toggle('kanaBtn','hide-kana','読みを表示中','読みを隠し中','de-hide-kana');
+  toggle('glBtn','hide-gl','品詞・格を表示中','品詞・格を隠し中','de-hide-gl');
+
+  // 読み上げ（ブラウザのドイツ語音声）
+  var canSay='speechSynthesis' in window;
+  document.querySelectorAll('.say').forEach(function(b){
+    if(!canSay){b.hidden=true;return}
+    b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
+      try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(b.dataset.say);u.lang='de-DE';u.rate=.88;speechSynthesis.speak(u)}catch(err){}});
+  });
+
+  // 済と進み具合
+  var boxes=[].slice.call(document.querySelectorAll('.done input'));
+  var st={};try{st=JSON.parse(get(KEY)||'{}')}catch(e){st={}}
+  function prog(){var n=boxes.filter(function(x){return x.checked}).length;
+    var bar=document.getElementById('progBar'),t=document.getElementById('progTxt');
+    if(bar)bar.style.width=(boxes.length?n/boxes.length*100:0)+'%'; if(t)t.textContent=n+' / '+boxes.length}
+  boxes.forEach(function(x){
+    var ex=x.closest('details.exr');
+    x.checked=!!st[x.id]; if(ex)ex.classList.toggle('is-done',x.checked);
+    x.closest('label').addEventListener('click',function(e){e.stopPropagation()});
+    x.addEventListener('change',function(){st[x.id]=x.checked;set(KEY,JSON.stringify(st));if(ex)ex.classList.toggle('is-done',x.checked);prog()});
+  });
+  prog();
+
+  // 演習の最後に「閉じる」
+  document.querySelectorAll('details.exr>.body').forEach(function(b){
+    var c=document.createElement('button');c.type='button';c.className='exr-close';c.textContent='この問題を閉じる';
+    c.addEventListener('click',function(){var d=b.parentNode;d.open=false;d.scrollIntoView({block:'nearest'})});b.appendChild(c)});
+
+  // スマホで縦に積む表の見出し
+  document.querySelectorAll('table.stack').forEach(function(tb){
+    var hs=[].map.call(tb.querySelectorAll('thead th'),function(h){return h.textContent});
+    tb.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.children,function(td,i){td.setAttribute('data-th',hs[i]||'')})})});
+
+  // リンク先の演習を開く
+  function openHash(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(el&&el.tagName==='DETAILS'){el.open=true}}
+  window.addEventListener('hashchange',openHash);openHash();
+
+  // 用語の説明
+  var G={"定動詞": "主語に合わせて人称変化した動詞。平叙文では文の要素の第2位に置かれる。", "人称語尾": "動詞の語幹に付いて主語の人称・数を示す語尾（-e, -st, -t, -en など）。", "語幹": "不定詞から語尾 -en（-n）を除いた部分（lernen → lern-）。", "不定詞": "動詞の原形。辞書の見出しの形（lernen など）。", "不定詞句": "不定詞を最後に置き、目的語などを前に並べたまとまり（Flöte spielen）。", "名詞的用法": "不定詞（句）が文中で名詞のように、主語・補語・目的語として働くこと。", "補語": "sein, heißen などの後ろに来て、主語が何であるかを表す語。", "他動詞": "4格の目的語をとる動詞。"}, pop=null;
+  function close(){if(pop){pop.remove();pop=null}}
+  function open(t){close();var k=t.dataset.g||t.textContent;if(!G[k])return;
+    pop=document.createElement('div');pop.className='gpop';pop.setAttribute('role','tooltip');
+    var b=document.createElement('b');b.textContent=k;var s=document.createElement('span');s.textContent=G[k];pop.appendChild(b);pop.appendChild(s);
+    document.body.appendChild(pop);var r=t.getBoundingClientRect();
+    var left=Math.max(8,Math.min(r.left+window.scrollX,window.scrollX+document.documentElement.clientWidth-pop.offsetWidth-8));
+    pop.style.left=left+'px';pop.style.top=(r.bottom+window.scrollY+6)+'px'}
+  document.querySelectorAll('.term').forEach(function(t){
+    t.setAttribute('tabindex','0');
+    t.addEventListener('mouseenter',function(){open(t)});t.addEventListener('mouseleave',close);
+    t.addEventListener('focus',function(){open(t)});t.addEventListener('blur',close);
+    t.addEventListener('click',function(e){e.stopPropagation();open(t)})});
+  document.addEventListener('click',close);
+
+  // 目次: いま読んでいる節
+  var links=[].slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+  var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+  function cur(){var y=window.scrollY+120,idx=0;targets.forEach(function(t,i){if(t&&t.getBoundingClientRect().top+window.scrollY<=y)idx=i});
+    links.forEach(function(a,i){a.classList.toggle('is-cur',i===idx)})}
+  window.addEventListener('scroll',cur,{passive:true});cur();
+})();
+</script>
+
+</body></html>

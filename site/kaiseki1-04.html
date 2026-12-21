@@ -1,0 +1,257 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解析学1 第4回ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#f7f8f6; --paper:#ffffff; --fg:#1d2321; --muted:#5c6764; --rule:#d9dfdc;
+  --accent:#1f6f62; --def:#2f5f9e; --fix:#b23a48; --fixbg:#fbeef0; --notebg:#eef4f2;
+  --display:"Zen Old Mincho","Hiragino Mincho ProN",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.85;padding:0 16px}
+main{max-width:46rem;margin:0 auto;padding-block:2rem 4rem}
+header{border-bottom:2px solid var(--fg);padding-bottom:.8rem;margin-bottom:2rem}
+header .meta{color:var(--muted);font-size:.85rem;letter-spacing:.08em}
+h1{font-family:var(--display);font-size:1.9rem;margin:.2rem 0;text-wrap:balance}
+h2{font-family:var(--display);font-size:1.35rem;margin:2.6rem 0 1rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule);text-wrap:balance}
+h3{font-size:1rem;margin:1.6rem 0 .4rem;color:var(--accent);letter-spacing:.04em}
+p{margin:.5rem 0}
+a{color:var(--accent)}
+.toc{font-size:.92rem;margin:0 0 1.5rem}
+.toc ol{margin:.2rem 0}
+.box{background:var(--paper);border-left:4px solid var(--def);padding:.6rem 1rem;margin:.8rem 0;border-radius:2px}
+.box.proc{border-left-color:var(--accent)}
+.box.note{border-left-color:var(--muted);background:var(--notebg)}
+.box .lbl{font-weight:700;font-size:.85rem;color:var(--def);letter-spacing:.05em}
+.box.proc .lbl{color:var(--accent)} .box.note .lbl{color:var(--muted)}
+.eq{overflow-x:auto;overflow-y:hidden;padding:.2rem 0;min-width:0}
+ol,ul{padding-left:1.4rem} li{margin:.35rem 0}
+.ans{border:1.5px solid var(--accent);border-radius:4px;padding:.3rem .8rem;margin:.6rem 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.82rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.3rem;vertical-align:-1px;background:var(--c)}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.9rem}
+.stp{margin:1.2rem 0;padding:.2rem 0 .4rem 1rem;border-left:2px solid var(--rule)}
+.sh{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.fix{background:var(--fixbg);border-left:4px solid var(--fix);padding:.5rem 1rem;margin:.6rem 0;border-radius:2px;font-size:.95rem}
+.fix b{color:var(--fix)}
+mjx-container{color:var(--fg)}
+</style></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>:root{--f-body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;--body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif}</style>
+<style>:root{--r-d:#2f5f9e;--r-db:#eef3fa;--r-t:#2e7d4f;--r-tb:#edf6f0;--r-p:#6b4fa0;--r-pb:#f3effa;--r-n:#b8650f;--r-nb:#fbf3e8;--r-e:#6b7280;--r-eb:#f2f3f4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}}
+:root[data-theme="dark"]{--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}
+.box{border-left-color:var(--r-d)!important;background:var(--r-db)!important}.box .lbl{color:var(--r-d)!important}.box.thm{border-left-color:var(--r-t)!important;background:var(--r-tb)!important}.box.thm .lbl{color:var(--r-t)!important}.box.proc{border-left-color:var(--r-p)!important;background:var(--r-pb)!important}.box.proc .lbl{color:var(--r-p)!important}.box.note{border-left-color:var(--r-n)!important;background:var(--r-nb)!important}.box.note .lbl{color:var(--r-n)!important}.legend span[style*="--r-"]::before{background:var(--c)}</style>
+<main>
+<nav style="font-size:1.25em;font-weight:700;margin:0 0 16px"><a href="index.html" style="text-decoration:none">ホームページへ</a></nav>
+<header>
+  <div class="meta">解析学1 #4　10/27（火）　ノート No.14〜17</div>
+  <h1>コーシーとダランベールの判定法</h1>
+  <div class="legend"><span style="--c:var(--r-d)">定義</span><span style="--c:var(--r-t)">定理・命題</span><span style="--c:var(--r-p)">手順</span><span style="--c:var(--r-n)">注意・解説</span></div>
+</header>
+
+<nav class="toc"><b>目次</b>
+<ol>
+<li><a href="#review">復習（比較原理・コーシーの判定法）</a></li>
+<li><a href="#cauchy">コーシーの判定法の続き</a></li>
+<li><a href="#s42">4.2　正項級数の収束判定法（ダランベールの判定法・問）</a></li>
+<li><a href="#s43">4.3　絶対収束（定理・証明・逆の反例・例）</a></li>
+<li><a href="#s44">4.4　整級数と収束半径（導入。続きは第5回）</a></li>
+<li><a href="#report">レポート　p.146 問題6.1 3(1)(2)、4(3)(4)</a></li>
+</ol></nav>
+
+<h2 id="review">復習</h2>
+<p>\(\sum a_n,\ \sum b_n\) は正項級数とします。</p>
+<div class="box thm"><div class="lbl">比較原理</div>
+\(a_n \le b_n\) かつ \(\sum b_n < \infty\) \(\Longrightarrow\) \(\sum a_n < \infty\)</div>
+
+<div class="box thm"><div class="lbl">コーシーの判定法</div>
+\(\displaystyle\lim_{n\to\infty} \sqrt[n]{a_n} = r\) とする。
+<ul>
+<li>\(0 \le r < 1\) \(\Longrightarrow\) \(\sum a_n\) は収束する。</li>
+<li>\(r > 1\) \(\Longrightarrow\) \(\sum a_n = \infty\)（発散する）。</li>
+</ul></div>
+
+<div class="stp"><div class="sh">例　\(\displaystyle\sum \frac{1}{\bigl(\log(n+1)\bigr)^n}\)</div>
+<p>\(a_n = \dfrac{1}{\bigl(\log(n+1)\bigr)^n}\) とすると</p>
+<div class="eq">\[ \sqrt[n]{a_n} = \frac{1}{\log(n+1)} \ \xrightarrow[n\to\infty]{}\ 0 \]</div>
+<p>なので \(r = 0 < 1\) となり、収束します。</p>
+</div>
+
+<div class="box note"><div class="lbl">注</div>
+\(\displaystyle\lim_{n\to\infty} \sqrt[n]{a_n} = 1\) のときには、\(\sum a_n\) は収束することも発散することもありうる。（次の2つの例）</div>
+
+<h2 id="cauchy">コーシーの判定法の続き</h2>
+
+<div class="stp"><div class="sh">例1　\(\displaystyle\sum_{n=1}^{\infty} \frac{1}{n}\)（発散する）</div>
+<p>\(a_n = \dfrac{1}{n}\) とおきます。\(\sqrt[n]{a_n} = n^{-\frac{1}{n}}\) なので、対数をとると</p>
+<div class="eq">\[ \log \sqrt[n]{a_n} = -\frac{\log n}{n} \ \xrightarrow[n\to\infty]{}\ 0 \]</div>
+<p>です（ロピタルの定理より \(\displaystyle\lim_{x\to\infty} \frac{\log x}{x} = \lim_{x\to\infty} \frac{1/x}{1} = 0\)）。よって \(\displaystyle\lim_{n\to\infty} \sqrt[n]{a_n} = e^0 = 1\) となります。</p>
+<p>よってコーシーの判定法では収束・発散を判定できません（実際は発散します。第2回 問2）。</p>
+</div>
+
+<div class="stp"><div class="sh">例2　\(\displaystyle\sum_{n=1}^{\infty} \frac{1}{n^2}\)（収束する）</div>
+<p>\(b_n = \dfrac{1}{n^2}\) とおきます。\(\sqrt[n]{b_n} = n^{-\frac{2}{n}}\) なので</p>
+<div class="eq">\[ \log \sqrt[n]{b_n} = -2\,\frac{\log n}{n} \ \xrightarrow[n\to\infty]{}\ 0 \]</div>
+<p>よって \(\displaystyle\lim_{n\to\infty} \sqrt[n]{b_n} = 1\) です。これよりコーシーの判定法では収束・発散を証明できません（実際は収束します。第2回 問3）。</p>
+</div>
+
+<h2 id="s42">4.2　正項級数の収束判定法</h2>
+<h3>Ⅲ：ダランベールの判定法</h3>
+<p style="color:var(--muted);font-size:.92rem">（判定法Ⅰ（比較原理）とⅡ（コーシーの判定法）は <a href="kaiseki1-03.html">第3回</a> にあります。）</p>
+<div class="box thm"><div class="lbl">定理</div>
+\(\forall n \in \mathbb{N}\) に対して \(a_n > 0\) とする。<br>
+<b>仮定</b>　\(\displaystyle\lim_{n\to\infty} \frac{a_{n+1}}{a_n} = r\) となる実数 \(r \ge 0\) が存在する。<br>
+<b>結論</b>　次の (1)(2) が成り立つ。
+<ul>
+<li>(1)　\(0 \le r < 1\) \(\Longrightarrow\) \(\displaystyle\sum_{n=1}^{\infty} a_n\) は収束する。</li>
+<li>(2)　\(r > 1\) \(\Longrightarrow\) \(\displaystyle\sum_{n=1}^{\infty} a_n\) は発散する。</li>
+</ul></div>
+
+<div class="box note"><div class="lbl">証明のアイディア（詳しくはテキスト）</div>
+仮定 \(\displaystyle\lim_{n\to\infty} \frac{a_{n+1}}{a_n} = r\) より、\(n\) が十分大きいとき \(a_{n+1} \approx r\,a_n\) です。よって \(n\) が大きいとき、\(\{a_n\}\) は公比 \(r\) の等比数列とみなすことができます。これより \(\sum a_n\) の収束・発散は \(\sum r^n\) と大体同じです。\(\sum r^n\) は \(r < 1\) で収束、\(r > 1\) で発散するので、結論が成り立ちます。</div>
+
+<div class="box note"><div class="lbl">注</div>
+(1)　\(\displaystyle\lim_{n\to\infty} \frac{a_{n+1}}{a_n} = \infty\) のとき、\(\sum a_n\) は発散する。<br>
+(2)　\(\displaystyle\lim_{n\to\infty} \frac{a_{n+1}}{a_n} = 1\) のときには、ダランベールの判定法では収束・発散を判定できない（収束する場合も発散する場合もありうる）。</div>
+
+<h3>問　次の級数の収束・発散を調べよ。</h3>
+<div class="eq">\[ (1)\ \sum_{n=1}^{\infty} n^2 \left(\frac{2}{3}\right)^n \qquad (2)\ \sum_{n=1}^{\infty} \frac{n!}{2^n} \qquad (3)\ \sum_{n=1}^{\infty} \frac{1}{n} \qquad (4)\ \sum_{n=1}^{\infty} \frac{1}{n^2} \]</div>
+<p>どれも四角で囲んだ部分を \(a_n\) として、\(\dfrac{a_{n+1}}{a_n}\) の極限を求めます。</p>
+
+<div class="stp"><div class="sh">(1)　\(a_n = n^2 \left(\frac{2}{3}\right)^n\)</div>
+<div class="eq">\[ \frac{a_{n+1}}{a_n} = \frac{(n+1)^2 \left(\frac{2}{3}\right)^{n+1}}{n^2 \left(\frac{2}{3}\right)^n} = \left(1 + \frac{1}{n}\right)^2 \cdot \frac{2}{3} \ \xrightarrow[n\to\infty]{}\ \frac{2}{3} \]</div>
+<p>\(\dfrac{2}{3} < 1\) なので、\(\sum a_n\) は<b>収束</b>します。</p>
+</div>
+
+<div class="stp"><div class="sh">(2)　\(a_n = \dfrac{n!}{2^n}\)</div>
+<div class="eq">\[ \frac{a_{n+1}}{a_n} = \frac{(n+1)!}{2^{n+1}} \cdot \frac{2^n}{n!} = \frac{n+1}{2} \ \xrightarrow[n\to\infty]{}\ \infty \]</div>
+<p>注(1)より、\(\sum a_n\) は<b>発散</b>します。</p>
+</div>
+
+<div class="stp"><div class="sh">(3)　\(a_n = \dfrac{1}{n}\)</div>
+<div class="eq">\[ \frac{a_{n+1}}{a_n} = \frac{\frac{1}{n+1}}{\frac{1}{n}} = \frac{n}{n+1} \ \xrightarrow[n\to\infty]{}\ 1 \]</div>
+<p>よってダランベールの判定法では収束・発散を<b>判定できません</b>（実際は発散します。第2回 問2）。</p>
+</div>
+
+<div class="stp"><div class="sh">(4)　\(a_n = \dfrac{1}{n^2}\)</div>
+<div class="eq">\[ \frac{a_{n+1}}{a_n} = \frac{n^2}{(n+1)^2} = \frac{1}{\left(1 + \frac{1}{n}\right)^2} \ \xrightarrow[n\to\infty]{}\ 1 \]</div>
+<p>よってダランベールの判定法では<b>判定できません</b>（実際は収束します。第2回 問3）。(3) と (4) は、比の極限がどちらも1なのに、片方は発散、片方は収束します。これが注(2)の「どちらもありうる」の具体例です。</p>
+</div>
+
+<h2 id="s43">4.3　絶対収束</h2>
+<p>ここからは正項とは限らない、一般の級数 \(\sum a_n\) を考えます。</p>
+<div class="box"><div class="lbl">定義（絶対収束）</div>
+\(\displaystyle\sum_{n=1}^{\infty} a_n\) が<b>絶対収束</b>する \(\overset{\text{def}}{\iff}\) \(\displaystyle\sum_{n=1}^{\infty} |a_n|\) が収束する。<br>
+（\(\sum |a_n|\) は正項級数なので、比較原理などの判定法が使えます。）</div>
+
+<div class="box thm"><div class="lbl">定理</div>
+(1)　\(\displaystyle\sum_{n=1}^{\infty} a_n\) は絶対収束する \(\Longrightarrow\) \(\displaystyle\sum_{n=1}^{\infty} a_n\) は収束する。<br>
+(2)　\(\displaystyle\sum_{n=1}^{\infty} a_n\) は絶対収束する \(\Longrightarrow\) \(\displaystyle\sum_{n=1}^{\infty} a_n\) の項の順序を入れかえても収束し、かつその和は \(\displaystyle\sum_{n=1}^{\infty} a_n\) に等しい。</div>
+<div class="box note"><div class="lbl">注</div>絶対収束する級数は、ほぼ正項級数と同じように扱えます（(2) は第2回の「正項級数は並べかえても和が変わらない」と同じ性質です）。</div>
+
+<h3>定理(1)の証明（(2)はテキスト）</h3>
+<div class="stp">
+<p>\(\{a_n^+\},\ \{a_n^-\}\) を次で定めます（正の部分と負の部分に分けます）。</p>
+<div class="eq">\[ a_n^+ = \begin{cases} a_n & (a_n \ge 0) \\ 0 & (a_n < 0) \end{cases} \qquad a_n^- = \begin{cases} 0 & (a_n \ge 0) \\ |a_n| & (a_n < 0) \end{cases} \]</div>
+<p>例えば \(a_1 = 1,\ a_2 = -100,\ a_3 = -400,\ a_4 = 0,\ a_5 = 10,\ \ldots\) のとき</p>
+<div class="eq">\[ \begin{array}{c|ccccc|l} n & 1 & 2 & 3 & 4 & 5 & \\ \hline a_n^+ & 1 & 0 & 0 & 0 & 10 & (a_n^+ \ge 0) \\ a_n^- & 0 & 100 & 400 & 0 & 0 & (a_n^- \ge 0) \\ a_n^+ - a_n^- & 1 & -100 & -400 & 0 & 10 & (= a_n) \end{array} \]</div>
+<p>となります。特に \(\sum a_n^+,\ \sum a_n^-\) は正項級数で、</p>
+<div class="eq">\[ a_n^+ \le |a_n|, \qquad a_n^- \le |a_n| \]</div>
+<p>です。仮定より \(\sum |a_n|\) は収束しているので、比較原理より \(\sum a_n^+,\ \sum a_n^-\) は収束します。</p>
+<p>\(a_n = a_n^+ - a_n^-\) であるため、\(\sum a_n\) も収束して</p>
+<div class="eq">\[ \sum a_n = \sum \bigl(a_n^+ - a_n^-\bigr) = \sum a_n^+ - \sum a_n^- \]</div>
+<p>が成り立ちます（p.142 定理6.1.1：収束する級数の差も収束する）。よって (1) が示せました。</p>
+</div>
+
+<div class="box note"><div class="lbl">注　定理(1)の逆は成り立たない</div>
+「\(\sum a_n\) は収束する \(\Longrightarrow\) \(\sum a_n\) は絶対収束する」は成り立たない。<br>
+反例：\(\displaystyle\sum_{n=1}^{\infty} (-1)^{n+1}\frac{1}{n}\) は収束する（第3回、交代級数の定理）が、
+<div class="eq">\[ \sum_{n=1}^{\infty} \left|(-1)^{n+1}\frac{1}{n}\right| = \sum_{n=1}^{\infty} \frac{1}{n} = \infty \]</div>
+となる。</div>
+
+<h3>例　定理(1)を用いて、\(\displaystyle\sum_{n=1}^{\infty} \frac{\sin n}{n^2}\) が収束することを示せ</h3>
+<div class="stp">
+<p>\(\sin n\) は正にも負にもなるので正項級数ではありません。そこで \(\displaystyle\sum \left|\frac{\sin n}{n^2}\right|\) が収束すること（絶対収束）を示します。</p>
+<p>\(0 \le |\sin n| \le 1\) なので</p>
+<div class="eq">\[ \left|\frac{\sin n}{n^2}\right| \le \frac{1}{n^2}, \qquad \sum_{n=1}^{\infty} \frac{1}{n^2} < \infty \]</div>
+<p>比較原理より \(\displaystyle\sum \left|\frac{\sin n}{n^2}\right|\) は収束します。よって定理(1)より \(\displaystyle\sum_{n=1}^{\infty} \frac{\sin n}{n^2}\) は収束します。</p>
+</div>
+
+<h2 id="s44">4.4　整級数と収束半径（導入。続きは第5回）</h2>
+<div class="box"><div class="lbl">定義（整級数）</div>
+<div class="eq">\[ \sum_{n=0}^{\infty} a_n x^n = a_0 + a_1 x + a_2 x^2 + a_3 x^3 + \cdots \qquad (\ast) \]</div>
+を<b>整級数</b>という。特に \(\forall n\) に対して \(a_n = 1\) のときには \(\displaystyle\sum_{n=0}^{\infty} x^n\) となる（\(|x| < 1\) で収束）。</div>
+
+<div class="box note"><div class="lbl">注</div>一般の \((\ast)\) では、収束する \(x\) の範囲は \(\{a_n\}\) によって変わる。</div>
+
+<div class="box"><div class="lbl">定義（収束半径）</div>
+\(\displaystyle\sum_{n=0}^{\infty} a_n x^n\) に対して
+<div class="eq">\[ A = \Bigl\{\, |u| \ \Bigm|\ \sum_{n=0}^{\infty} a_n u^n \ \text{が収束する} \Bigr\} \subset [0, \infty) \]</div>
+とおく。このとき \(\sup A\) を \(\displaystyle\sum_{n=0}^{\infty} a_n x^n\) の<b>収束半径</b>という。</div>
+
+<div class="box note"><div class="lbl">注</div>
+(1)　\(0 \in A\) なので \(A \neq \emptyset\) である（\(u = 0\) を代入すると \(a_0 + 0 + 0 + \cdots\) で収束するため）。<br>
+(2)　任意の整級数に対して、\(0 \le \sup A < \infty\) または \(\sup A = \infty\)（必ずどちらかになる）。<br>
+（続きは <a href="kaiseki1-05.html">第5回</a>）</div>
+
+<h2 id="report">レポート　p.146 問題6.1 3(1)(2)、4(3)(4)</h2>
+<p>どれも正項級数なので、3 はコーシーの判定法、4 はダランベールの判定法を使います。</p>
+
+<div class="stp"><div class="sh">3 (1)　\(\displaystyle\sum_{n=2}^{\infty} \left(\frac{n-1}{n}\right)^{n^2}\)</div>
+<p>\(a_n = \left(\dfrac{n-1}{n}\right)^{n^2}\) とおくと、\(n \ge 2\) で \(a_n > 0\) なので正項級数です。</p>
+<div class="eq">\[ \sqrt[n]{a_n} = \left(\frac{n-1}{n}\right)^{n} = \frac{1}{\left(\frac{n}{n-1}\right)^n} = \frac{1}{\left(1 + \frac{1}{n-1}\right)^n} \]</div>
+<p>ここで \(m = n - 1\) とおくと、\(n \to \infty\) のとき \(m \to \infty\) であり</p>
+<div class="eq">\[ \left(1 + \frac{1}{n-1}\right)^n = \left(1 + \frac{1}{m}\right)^m \cdot \left(1 + \frac{1}{m}\right) \ \longrightarrow\ e \cdot 1 = e \]</div>
+<p>よって</p>
+<div class="eq">\[ \lim_{n\to\infty} \sqrt[n]{a_n} = \frac{1}{e} < 1 \]</div>
+<p>したがってコーシーの判定法より、この級数は<b>収束</b>します。</p>
+</div>
+
+<div class="stp"><div class="sh">3 (2)　\(\displaystyle\sum_{n=1}^{\infty} \left(\frac{n+1}{n}\right)^{n^2} 2^{-n}\)</div>
+<p>\(a_n = \left(\dfrac{n+1}{n}\right)^{n^2} 2^{-n}\) とおくと、\(a_n > 0\) なので正項級数です。</p>
+<div class="eq">\[ \sqrt[n]{a_n} = \left(\frac{n+1}{n}\right)^{n} 2^{-1} = \left(1 + \frac{1}{n}\right)^n \cdot \frac{1}{2} \]</div>
+<p>よって</p>
+<div class="eq">\[ \lim_{n\to\infty} \sqrt[n]{a_n} = \frac{e}{2} > 1 \]</div>
+<p>（\(e \approx 2.718\) なので \(\frac{e}{2} \approx 1.36\)。）したがってコーシーの判定法より、この級数は<b>発散</b>します。</p>
+</div>
+
+<div class="stp"><div class="sh">4 (3)　\(\displaystyle\sum_{n=1}^{\infty} n \sin\frac{\pi}{2^n}\)</div>
+<p>\(a_n = n \sin\dfrac{\pi}{2^n}\) とおきます。\(0 < \dfrac{\pi}{2^n} \le \dfrac{\pi}{2}\) より \(\sin\dfrac{\pi}{2^n} > 0\) なので \(a_n > 0\) であり、正項級数です。</p>
+<p>倍角公式 \(\sin 2x = 2\sin x\cos x\) で \(x = \dfrac{\pi}{2^{n+1}}\) とすると</p>
+<div class="eq">\[ \sin\frac{\pi}{2^n} = 2\sin\frac{\pi}{2^{n+1}}\cos\frac{\pi}{2^{n+1}} \]</div>
+<p>です。これを用いて</p>
+<div class="eq">\[ \frac{a_{n+1}}{a_n} = \frac{(n+1)\sin\frac{\pi}{2^{n+1}}}{n\sin\frac{\pi}{2^n}} = \frac{(n+1)\sin\frac{\pi}{2^{n+1}}}{2n\sin\frac{\pi}{2^{n+1}}\cos\frac{\pi}{2^{n+1}}} = \frac{1 + \frac{1}{n}}{2\cos\frac{\pi}{2^{n+1}}} \]</div>
+<p>\(n \to \infty\) のとき \(\dfrac{1}{n} \to 0\)、\(\cos\dfrac{\pi}{2^{n+1}} \to \cos 0 = 1\) なので</p>
+<div class="eq">\[ \lim_{n\to\infty} \frac{a_{n+1}}{a_n} = \frac{1 + 0}{2 \cdot 1} = \frac{1}{2} < 1 \]</div>
+<p>したがってダランベールの判定法により、この級数は<b>収束</b>します。</p>
+</div>
+
+<div class="stp"><div class="sh">4 (4)　\(\displaystyle\sum_{n=1}^{\infty} \frac{(n!)^2}{(2n)!}\)</div>
+<p>\(a_n = \dfrac{(n!)^2}{(2n)!}\) とおくと、\(a_n > 0\) なので正項級数です。\((n+1)! = (n+1)\cdot n!\)、\((2n+2)! = (2n+2)(2n+1)\cdot(2n)!\) より</p>
+<div class="eq">\[ \frac{a_{n+1}}{a_n} = \frac{\bigl((n+1)!\bigr)^2}{(2n+2)!} \cdot \frac{(2n)!}{(n!)^2} = \frac{(n+1)^2 (n!)^2}{(2n+2)(2n+1)(2n)!} \cdot \frac{(2n)!}{(n!)^2} = \frac{(n+1)^2}{2(n+1)(2n+1)} = \frac{n+1}{2(2n+1)} \]</div>
+<p>分子分母を \(n\) で割って</p>
+<div class="eq">\[ \lim_{n\to\infty} \frac{a_{n+1}}{a_n} = \lim_{n\to\infty} \frac{1 + \frac{1}{n}}{2\left(2 + \frac{1}{n}\right)} = \frac{1}{4} < 1 \]</div>
+<p>したがってダランベールの判定法より、この級数は<b>収束</b>します。</p>
+</div>
+
+<footer>個人用のまとめです。答えや説明に間違いがあるかもしれません。</footer>
+</main>
+
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+
+<style>mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.3rem 0}</style>
+<script>(function(){function fit(){document.querySelectorAll('mjx-container:not([display="true"])').forEach(function(m){m.classList.remove("wide");var s=m.firstElementChild,p=m.parentElement;if(s&&p&&p.clientWidth>0&&s.getBoundingClientRect().width>p.clientWidth)m.classList.add("wide");});}function go(){fit();addEventListener("resize",fit);document.addEventListener("toggle",fit,true);}if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(go);else if(document.readyState!=="loading")go();else addEventListener("DOMContentLoaded",go);})();</script>
+</body></html>

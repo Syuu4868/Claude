@@ -1,0 +1,320 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>授業ノートのホーム</title>
+<meta name="claude:search" content="大学の授業ノートへの入口になる一覧ページ。科目ごとの折りたたみを開くと、各回や各章のノートへのリンクと一行の内容説明が並ぶ。白地に科目ごとの色帯を付けた講義ノート風の目次。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+/* 各回ノートと同じ講義ノート型。科目ごとに左の色帯で区別し、回の番号を左、主題と内容を右に置く。 */
+:root{
+  --bg:#FFFFFF; --sunken:#F2F4F7; --ink:#1B1F27; --muted:#535B67; --line:#D7DBE2;
+  --accent:#23406B; --de:#8A5A12; --pg:#23406B; --pe:#2F6B4F; --ka:#7A3E6E; --su:#A8432A; --bi:#1F5E7A; --ri:#5B4A8A; --err:#9B2D2D;
+  --f-head:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --de:#E2B76E; --pg:#9FB8DC; --pe:#8FCBA9; --ka:#D9A3CC; --su:#EE9D84; --bi:#86C3DA; --ri:#B7A6E0; --err:#E39A9A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --de:#E2B76E; --pg:#9FB8DC; --pe:#8FCBA9; --ka:#D9A3CC; --su:#EE9D84; --bi:#86C3DA; --ri:#B7A6E0; --err:#E39A9A; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;letter-spacing:.02em;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding-block:28px 80px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+@media (max-width:640px){body{font-size:16px}.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+h1,h2,h3{font-family:var(--f-head);font-weight:700;line-height:1.45;margin:0;text-wrap:balance}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.keep{border:2px solid var(--err);background:color-mix(in srgb,var(--err) 7%,var(--bg));padding:14px 18px;margin-bottom:28px}
+.keep strong{display:block;font-family:var(--f-head);font-size:22px;line-height:1.4;color:var(--err);letter-spacing:.08em}
+.keep p{margin:6px 0 0;font-size:15px;line-height:1.8}
+
+header.hero{padding-bottom:22px;border-bottom:1px solid var(--line)}
+.hero .course{font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.hero h1{font-size:clamp(24px,4vw,30px);margin-top:4px}
+.hero p{margin:10px 0 0;font-size:14.5px;color:var(--muted);line-height:1.75}
+
+.c-de{--c:var(--de)} .c-pg{--c:var(--pg)} .c-pe{--c:var(--pe)} .c-ka{--c:var(--ka)} .c-su{--c:var(--su)} .c-bi{--c:var(--bi)} .c-ri{--c:var(--ri)} .c-li{--c:var(--muted)}
+
+/* 科目の部（折りたたみ。閉じた状態の3行がそのまま目次になる） */
+.toc-l{font-family:var(--f-head);font-size:13px;font-weight:700;color:var(--muted);margin:28px 0 6px}
+details.part{border-top:1px solid var(--line);border-left:4px solid var(--c)}
+details.part:last-of-type{border-bottom:1px solid var(--line)}
+/* まだノートがない科目（開かない行） */
+div.part.soon{border-top:1px solid var(--line);border-left:4px solid var(--line)}
+div.part.soon .soon-h{display:flex;align-items:center;flex-wrap:wrap;gap:2px 14px;min-height:56px;padding:12px 16px}
+div.part.soon h2{font-size:20px;color:var(--muted)}
+div.part.soon .meta{font-family:var(--f-head);font-size:12px;font-weight:500;color:var(--muted);border:1px solid var(--line);padding:0 8px}
+@media (max-width:640px){div.part.soon .soon-h{padding-left:12px}}
+details.part>summary{list-style:none;cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:2px 14px;min-height:56px;padding:12px 44px 12px 16px;position:relative}
+details.part>summary::-webkit-details-marker{display:none}
+details.part>summary:hover{background:var(--sunken)}
+details.part>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+details.part>summary::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+details.part[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
+details.part>summary h2{font-size:20px;color:var(--c)}
+details.part>summary .meta{font-size:13px;color:var(--muted);line-height:1.6;min-width:0}
+details.part[open]>summary{border-bottom:1px solid var(--line)}
+details.part .inner{padding:4px 16px 36px}
+details.part .sub{margin:14px 0 0;font-size:14px;color:var(--muted);line-height:1.7}
+@media (max-width:640px){details.part .inner{padding:4px 12px 32px}details.part>summary{padding-left:12px}}
+@media (prefers-reduced-motion:reduce){details.part>summary::after{transition:none}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.tool{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--line);text-decoration:none;font-family:var(--f-head);font-weight:700;font-size:14px;color:var(--ink)}
+.tool small{font-weight:500;color:var(--muted);margin-left:8px;font-size:12.5px}
+.tool:hover{border-color:var(--c);background:var(--sunken)}
+.tool.main{border-color:var(--c);color:var(--c)}
+
+h3.grp{font-size:17px;margin-top:36px;padding-bottom:6px;border-bottom:1px solid var(--ink);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h3.grp small{font-family:var(--f-head);font-size:12.5px;font-weight:500;color:var(--muted)}
+ol.rounds{list-style:none;margin:0;padding:0}
+ol.rounds li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+ol.rounds .no{font-family:var(--f-head);font-weight:700;font-size:14.5px;color:var(--c);font-variant-numeric:tabular-nums;white-space:nowrap}
+ol.rounds .body{min-width:0}
+ol.rounds .tt{font-family:var(--f-head);font-weight:700;font-size:16.5px;line-height:1.55}
+ol.rounds p{margin:2px 0 0;font-size:14px;line-height:1.7;color:var(--muted)}
+ol.rounds .pp{font-size:12.5px;color:var(--muted);font-weight:500;margin-left:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+ol.rounds li.is-yet .no,ol.rounds li.is-yet .tt{color:var(--muted)}
+.yet{font-family:var(--f-head);font-size:12px;font-weight:500;color:var(--muted);border:1px solid var(--line);padding:0 6px;margin-left:10px;white-space:nowrap;vertical-align:2px}
+@media (max-width:640px){ol.rounds li{grid-template-columns:minmax(0,1fr);gap:0;padding:12px 0}ol.rounds .no{font-size:13px}}
+footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.7}
+</style>
+
+<div class="wrap">
+<div class="keep" role="note">
+  <strong>第三者への流出禁止</strong>
+  <p>このページと各ノートは、私が自分の勉強のために個人的に作ったものです。内容が正しいとは限らず、間違いがあっても責任は取れません。そのため、私が直接送っている人以外に見せたり送ったりしないでください。</p>
+</div>
+
+<header class="hero">
+  <div class="course">微分積分学第二・線形代数・解析学・離散数学・数学演習第二・基礎プログラミングおよび演習・情報領域演習第一・ドイツ語</div>
+  <h1>授業ノートのホーム</h1>
+  <p>授業のノートをまとめた入口です。科目名を押すと、その科目のノートの一覧が開きます。「乞うご期待」の科目は、ノートができしだい載せます。</p>
+</header>
+
+<div class="toc-l">目次</div>
+<!-- 微分積分学第二 -->
+<details class="part c-bi" id="biseki2">
+<summary><h2>微分積分学第二</h2><span class="meta">4章 偏微分（4.1〜4.4）・中間テスト対策・予想問題・過去問解説</span></summary>
+<div class="inner">
+<p class="sub">授業ノートの4章「偏微分」を、節ごとに授業内容・新しく出てきた定義と定理の表・例題と演習の3部でまとめたノートです。</p>
+<h3 class="grp">4章　偏微分<small>節ごとのページ</small></h3>
+<ol class="rounds">
+<li><div class="no">4.1</div><div class="body"><a class="tt" href="biseki-4-1.html">多変数関数の極限と連続性</a><p>2変数関数の極限、近づき方による違い、極座標での判定、連続性。章末問題（p.84）の全解答つき</p></div></li>
+<li><div class="no">4.2</div><div class="body"><a class="tt" href="biseki-4-2.html">全微分可能性と合成関数の微分</a><p>偏微分係数、全微分可能性と接平面、合成関数の微分（連鎖律）。章末問題（p.90–91）の全解答つき</p></div></li>
+<li><div class="no">4.3</div><div class="body"><a class="tt" href="biseki-4-3.html">高次の偏導関数とテイラーの定理</a><p>高次の偏導関数と偏微分の順序、2変数のテイラーの定理とマクローリン展開、極値の判定。章末問題（p.99）の全解答つき</p></div></li>
+<li><div class="no">4.4</div><div class="body"><a class="tt" href="biseki-4-4.html">陰関数の定理</a><p>陰関数の存在と微分、陰関数の極値、条件付き極値（ラグランジュの未定乗数法）。章末問題（p.106）の全解答つき</p></div></li>
+</ol>
+<h3 class="grp">中間テスト対策<small>4.1〜4.4</small></h3>
+<ol class="rounds">
+<li><div class="no">対策</div><div class="body"><a class="tt" href="biseki-taisaku.html">偏微分 中間テスト対策</a><p>先生の範囲メモに合わせたまとめと章末問題リスト、節別演習31問、大問5題の模擬テスト</p></div></li>
+<li><div class="no">予想問題</div><div class="body"><a class="tt" href="biseki-yosou.html">偏微分 中間テスト予想問題 解説</a></div></li>
+<li><div class="no">2025年度</div><div class="body"><a class="tt" href="biseki-2025.html">2025年度 中間試験 解説</a><p>大問6題（偏導関数の計算、極座標、定義域とテイラーの公式、極値、レムニスケート）</p></div></li>
+<li><div class="no">2024年度</div><div class="body"><a class="tt" href="biseki-2024.html">2024年度 中間試験 解説</a><p>大問4題（合成関数の変数変換、テイラーの公式、極値、陰関数）</p></div></li>
+</ol>
+</div>
+</details>
+
+<!-- 線形代数 -->
+<div class="part soon c-li"><div class="soon-h"><h2>線形代数</h2><span class="meta">乞うご期待</span></div></div>
+
+<!-- 解析学1クラス -->
+<details class="part c-ka" id="kaiseki1">
+<summary><h2>解析学1クラス</h2><span class="meta">第1〜6回・レポート解説・中間テスト対策</span></summary>
+<div class="inner">
+<p class="sub">上限・数列・級数・整級数（教科書6章）の授業ノートの内容と、レポート問題の解答をまとめたノートです。</p>
+<h3 class="grp">ノート</h3>
+<ol class="rounds">
+<li><div class="no">第1回</div><div class="body"><a class="tt" href="kaiseki1-01.html">上限・数列・ε論法</a><p>上限（sup）、上に有界な単調増加数列、ε論法、レポート 問2 の解答</p></div></li>
+<li><div class="no">第2回</div><div class="body"><a class="tt" href="kaiseki1-02.html">級数と正項級数</a><span class="pp">p.146 問題6.1 5</span><p>部分和、正項級数、項の並べかえ、レポートの解答</p></div></li>
+<li><div class="no">第3回</div><div class="body"><a class="tt" href="kaiseki1-03.html">交代級数と級数の比較</a><span class="pp">p.146 問題6.1 2</span><p>交代級数の収束定理、レポート 2(1)〜(3) の解答</p></div></li>
+<li><div class="no">第4回</div><div class="body"><a class="tt" href="kaiseki1-04.html">コーシーとダランベールの判定法</a><span class="pp">p.146 問題6.1 3・4</span><p>収束判定法、整級数と収束半径の定義、レポート 3(1)(2)・4(3)(4) の解答</p></div></li>
+<li><div class="no">第5回</div><div class="body"><a class="tt" href="kaiseki1-05.html">整級数と収束半径</a><span class="pp">p.157 問題6.2</span><p>収束半径の定義、定理Ⅰ・Ⅱ、収束半径の求め方、項別積分・項別微分、レポート 1(1)〜(4) の解答</p></div></li>
+<li><div class="no">第6回</div><div class="body"><a class="tt" href="kaiseki1-06.html">整級数展開と2項展開</a><span class="pp">11/17</span><p>log(1+x)・Tan⁻¹x の展開、マクローリン展開、2項展開の一般化、レポート 問2・問5 の解答</p></div></li>
+</ol>
+<h3 class="grp">中間テスト対策<small>教科書 p.141〜158</small></h3>
+<ol class="rounds">
+<li><div class="no">対策</div><div class="body"><a class="tt" href="kaiseki1-taisaku.html">解析学1 中間テスト対策</a><p>定義・判定法・収束半径・展開表の要点まとめと、過去問（問題1〜7）の模範解答と解説</p></div></li>
+</ol>
+</div>
+</details>
+
+<!-- 解析学 -->
+<details class="part c-ka" id="kaiseki">
+<summary><h2>解析学8クラス</h2><span class="meta">第1章 微分方程式（#1〜#7）・第2章 級数（#8〜#9）</span></summary>
+<div class="inner">
+<p class="sub">教科書の第1章「微分方程式」と第2章「級数」を、節ごとに定義・手順・例題の順でまとめたノートです。#は授業の回、日付は授業日です。</p>
+<h3 class="grp">第1章　微分方程式<small>節ごとのページ</small></h3>
+<ol class="rounds">
+<li><div class="no">1.1</div><div class="body"><a class="tt" href="kaiseki8-1-1.html">微分方程式の導入</a><span class="pp">#1 10/2</span><p>例題 1.1.4</p></div></li>
+<li><div class="no">1.2</div><div class="body"><a class="tt" href="kaiseki8-1-2.html">変数分離形</a><span class="pp">#1 10/2</span><p>例題 1.2.3</p></div></li>
+<li><div class="no">1.3</div><div class="body"><a class="tt" href="kaiseki8-1-3.html">同次常微分方程式</a><span class="pp">#2 10/9</span><p>例題 1.3.4</p></div></li>
+<li><div class="no">1.4</div><div class="body"><a class="tt" href="kaiseki8-1-4.html">1階線形常微分方程式</a><span class="pp">#2 10/9</span><p>例題 1.4.5</p></div></li>
+<li><div class="no">1.5</div><div class="body"><a class="tt" href="kaiseki8-1-5.html">Bernoulli（ベルヌーイ）の常微分方程式</a><span class="pp">#3 10/16</span><p>例題 1.5.4</p></div></li>
+<li><div class="no">1.6</div><div class="body"><a class="tt" href="kaiseki8-1-6.html">線積分</a><span class="pp">#3 10/16・#4 10/23</span><p>例題 1.6.7</p></div></li>
+<li><div class="no">1.7</div><div class="body"><a class="tt" href="kaiseki8-1-7.html">完全形</a><span class="pp">#4 10/23</span><p>例題 1.7.7</p></div></li>
+<li><div class="no">1.8</div><div class="body"><a class="tt" href="kaiseki8-1-8.html">積分因子</a><span class="pp">#5 10/30</span><p>例題 1.8.11</p></div></li>
+<li><div class="no">1.9</div><div class="body"><a class="tt" href="kaiseki8-1-9.html">作用素</a><span class="pp">#5 10/30</span></div></li>
+<li><div class="no">1.10</div><div class="body"><a class="tt" href="kaiseki8-1-10.html">作用素の公式</a><span class="pp">#6 11/6</span><p>例題 1.10.8</p></div></li>
+<li><div class="no">1.11</div><div class="body"><a class="tt" href="kaiseki8-1-11.html">定数係数の線形微分方程式</a><span class="pp">#7 11/13</span></div></li>
+</ol>
+<h3 class="grp">第2章　級数<small>節ごとのページ</small></h3>
+<ol class="rounds">
+<li><div class="no">2.1</div><div class="body"><a class="tt" href="kaiseki8-2-1.html">級数</a><span class="pp">#8 11/27</span><p>級数と部分和、級数の線形性、等比級数、例題 2.1.6</p></div></li>
+<li><div class="no">2.2</div><div class="body"><a class="tt" href="kaiseki8-2-2.html">級数の比較</a><span class="pp">#8 11/27</span><p>正項級数、大小関係と比による比較判定法</p></div></li>
+<li><div class="no">2.3</div><div class="body"><a class="tt" href="kaiseki8-2-3.html">級数の収束性</a><span class="pp">#9 12/4</span><p>n^m の級数の収束条件、例題 2.3.4</p></div></li>
+<li><div class="no">2.4</div><div class="body"><a class="tt" href="kaiseki8-2-4.html">正項級数</a><span class="pp">#9 12/4</span><p>項の並べかえと極限</p></div></li>
+</ol>
+</div>
+</details>
+
+<!-- 離散数学 -->
+<details class="part c-ri" id="risan">
+<summary><h2>離散数学</h2><span class="meta">第1章</span></summary>
+<div class="inner">
+<p class="sub">教科書の章ごとに、授業内容・記号と用語・章末の演習問題の解答と解説をまとめたノートです。</p>
+<h3 class="grp">ノート<small>章ごとのページ</small></h3>
+<ol class="rounds">
+<li><div class="no">第1章</div><div class="body"><a class="tt" href="risan-ch1.html">命題と証明</a><span class="pp">第1回 10/5</span><p>離散数学とは、証明の定義、間違った「証明」の見抜き方、命題、公理・定理・補題・系、高校と大学の証明の違い、問題1.1〜1.3の解答</p></div></li>
+</ol>
+</div>
+</details>
+
+<!-- 数学演習第二 -->
+<details class="part c-su" id="suen">
+<summary><h2>数学演習第二</h2><span class="meta">第1〜8回・中間試験対策・過去問解説（2020〜2026年度）</span></summary>
+<div class="inner">
+<p class="sub">演習プリントの各回のノートと、中間統一試験の過去問解説です。</p>
+<h3 class="grp">ノート<small>各回</small></h3>
+<ol class="rounds">
+<li><div class="no">第1回</div><div class="body"><a class="tt" href="suen-01.html">連立1次方程式と行列式</a><span class="pp">10/7・線形</span><p>行基本変形と簡約行列、連立1次方程式の解き方、行列式と正則、空間の直線と正射影、集合の記法、写像と全射・単射、問題1〜4とレポート問題の解き方</p></div></li>
+<li><div class="no">第2回</div><div class="body"><a class="tt" href="suen-02.html">広義積分</a><span class="pp">10/14・微積</span><p>広義積分の定義と計算、優関数による収束・発散の判定、区間を分けて調べる方法、問題1〜3とレポート問題の解き方</p></div></li>
+<li><div class="no">第3回</div><div class="body"><a class="tt" href="suen-03.html">ベクトル空間・部分空間</a><span class="pp">10/28・線形</span><p>部分空間の条件、生成される部分空間、共通部分と和空間、部分空間を図形として見る方法、問題1〜4とレポート問題の解き方</p></div></li>
+<li><div class="no">第4回</div><div class="body"><a class="tt" href="suen-04.html">偏微分・合成関数の微分</a><span class="pp">11/4</span><p>多変数関数の極限と連続性、偏微分と接平面・ヤコビアン、高次偏導関数、連鎖律、問題1〜6とレポート問題の解き方</p></div></li>
+<li><div class="no">第5回</div><div class="body"><a class="tt" href="suen-05.html">1次独立・1次従属、基底と次元</a><span class="pp">11/11</span><p>1次独立と1次従属、列ベクトルでの判定、基底と次元（生成された空間・方程式の解空間）、問題1〜5とレポート問題の解き方</p></div></li>
+<li><div class="no">第6回</div><div class="body"><a class="tt" href="suen-06.html">2変数のテーラーの定理と極値</a><span class="pp">11/18</span><p>2変数のテーラーの定理とマクローリン展開、1変数の展開の一覧、判別式による極値の判定、問題1〜3とレポート問題の解き方</p></div></li>
+<li><div class="no">第7回</div><div class="body"><a class="tt" href="suen-07.html">座標と、零空間・行空間・列空間</a><span class="pp">11/25</span><p>基底によるベクトルの座標、和空間・共通部分と次元公式、零空間・行空間・列空間の基底と次元、問題1〜5とレポート問題の解き方</p></div></li>
+<li><div class="no">第8回</div><div class="body"><a class="tt" href="suen-08.html">陰関数・ラグランジュの未定乗数法</a><span class="pp">12/16</span><p>陰関数定理、陰関数の導関数と接線・2次までの漸近展開・極値、条件付き極値（ラグランジュの未定乗数法）、問題1・2とレポート問題の解き方</p></div></li>
+</ol>
+<h3 class="grp">中間統一試験対策<small>全20問の番号ごとの型</small></h3>
+<ol class="rounds">
+<li><div class="no">対策</div><div class="body"><a class="tt" href="suen-taisaku.html">数学演習第二 中間試験対策</a><p>番号ごとの出題の型と過去6年の対照表、最重要事項のまとめ、公式集、番号別演習40問、90分の模擬テスト</p></div></li>
+</ol>
+<h3 class="grp">中間統一試験の過去問解説<small>全20問：(1)〜(10) 微積、(11)〜(20) 線形</small></h3>
+<p class="sub">各年度とも、出題の一覧と答えの一覧、使う公式と手順、1問ずつの途中計算をまとめています。</p>
+<ol class="rounds">
+<li><div class="no">2026年度</div><div class="body"><a class="tt" href="suen-2026.html">2026年度 中間統一試験 解説</a><span class="pp">2026年12月9日実施</span></div></li>
+<li><div class="no">2025年度</div><div class="body"><a class="tt" href="suen-2025.html">2025年度 中間統一試験 解説</a><span class="pp">2025年11月26日実施</span></div></li>
+<li><div class="no">2024年度</div><div class="body"><a class="tt" href="suen-2024.html">2024年度 中間統一試験 解説</a><span class="pp">2024年11月27日実施</span></div></li>
+<li><div class="no">2023年度</div><div class="body"><a class="tt" href="suen-2023.html">2023年度 中間統一試験 解説</a><span class="pp">2023年11月29日実施</span></div></li>
+<li><div class="no">2022年度</div><div class="body"><a class="tt" href="suen-2022.html">2022年度 中間統一試験 解説</a><span class="pp">2022年12月7日実施</span></div></li>
+<li><div class="no">2021年度</div><div class="body"><a class="tt" href="suen-2021.html">2021年度 中間統一試験 解説</a><span class="pp">2021年12月8日実施</span></div></li>
+<li><div class="no">2020年度</div><div class="body"><a class="tt" href="suen-2020.html">2020年度 中間統一試験 解説</a><span class="pp">2020年12月2日実施</span></div></li>
+</ol>
+</div>
+</details>
+
+<!-- 基礎プログラミング演習 -->
+<details class="part c-pg" id="kisopro">
+<summary><h2>基礎プログラミング演習</h2><span class="meta">第1〜15回（Ruby・C）・初期設定・コマンド一覧</span></summary>
+<div class="inner">
+<p class="sub">全15回で、教科書（基本編・完全編・解説編）の回の番号と対応しています。第1〜10回は Ruby、第11〜15回は C言語です。</p>
+<h3 class="grp">はじめに・一覧<small>第1回の前に</small></h3>
+<ol class="rounds">
+<li><div class="no">最初に</div><div class="body"><a class="tt" href="kisopro-setup.html">初期設定（VS Code から sol を使う）</a><p>VS Code の Remote - SSH で大学のサーバ sol に入り、Ruby（irb）と C（gcc）を動かすまで。Mac と Windows の準備、学外から入るための鍵の登録、毎回の使い方と注意</p></div></li>
+<li><div class="no">一覧</div><div class="body"><a class="tt" href="kisopro-cmdlist.html">全15回のコマンド一覧</a><p>第1〜15回で出てくるコマンド（メソッド・関数、構文、演算子など）を初めて出てきた回ごとに並べた一覧。各回ノートの説明の節へのリンク付き</p></div></li>
+</ol>
+<h3 class="grp">Ruby<small>第1〜10回</small></h3>
+<ol class="rounds">
+<li><div class="no">第1回</div><div class="body"><a class="tt" href="kisopro-01.html">プログラム入門＋さまざまな誤差</a><p>Rubyのメソッドとirb、整数と実数の違い、浮動小数点と3種類の誤差、printf、桁落ちの回避</p></div></li>
+<li><div class="no">第2回</div><div class="body"><a class="tt" href="kisopro-02.html">分岐と反復＋数値積分</a><p>if文による枝分かれ、while文の繰り返し、計数ループ、数値積分</p></div></li>
+<li><div class="no">第3回</div><div class="body"><a class="tt" href="kisopro-03.html">制御構造＋配列とその利用</a><p>制御構造の組み合わせ、配列の生成・参照・書き換え</p></div></li>
+<li><div class="no">第4回</div><div class="body"><a class="tt" href="kisopro-04.html">配列（再）＋手続きと再帰</a><p>配列の復習、手続きと副作用、RPN電卓、再帰呼び出し</p></div></li>
+<li><div class="no">第5回</div><div class="body"><a class="tt" href="kisopro-05.html">2次元配列＋レコード＋画像</a><p>2次元配列、レコード型、ピクセルの配列による画像、図形の塗りつぶし</p></div></li>
+<li><div class="no">第6回</div><div class="body"><a class="tt" href="kisopro-06.html">画像の生成（総合実習）</a><p>三角形や多角形、楕円、フラクタルなど、さまざまな図形の描画</p></div></li>
+<li><div class="no">第7回</div><div class="body"><a class="tt" href="kisopro-07.html">整列アルゴリズム＋時間計測</a><p>バブルソート、選択ソート、挿入ソート、マージソート、実行時間の計測</p></div></li>
+<li><div class="no">第8回</div><div class="body"><a class="tt" href="kisopro-08.html">時間計算量＋乱数とランダム性</a><p>時間計算量の考え方、擬似乱数、ランダムアルゴリズム、モンテカルロ法、シミュレーション</p></div></li>
+<li><div class="no">第9回</div><div class="body"><a class="tt" href="kisopro-09.html">オブジェクト指向</a><p>クラスとインスタンス、Rubyでのクラス定義、有理数クラス</p></div></li>
+<li><div class="no">第10回</div><div class="body"><a class="tt" href="kisopro-10.html">動的データ構造＋情報隠蔽</a><p>動的データ構造、単連結リストの操作・構築・加工</p></div></li>
+</ol>
+<h3 class="grp">C言語<small>第11〜15回</small></h3>
+<ol class="rounds">
+<li><div class="no">第11回</div><div class="body"><a class="tt" href="kisopro-11.html">C言語入門　型と宣言</a><p>弱い型と強い型、最初のCプログラム、演算子、繰り返しの構文、f(x)=0 の求解</p></div></li>
+<li><div class="no">第12回</div><div class="body"><a class="tt" href="kisopro-12.html">C言語のさまざまな型</a><p>アドレスとポインタ型、配列型とポインタ演算、配列への入力、動的計画法</p></div></li>
+<li><div class="no">第13回</div><div class="body"><a class="tt" href="kisopro-13.html">構造体とファイルの分割</a><p>構造体とそのポインタ、ファイルの分割とヘッダファイル、表と探索</p></div></li>
+<li><div class="no">第14回</div><div class="body"><a class="tt" href="kisopro-14.html">チームによるソフトウェア開発（総合実習）</a><p>ソフトウェア開発のプロセス、共同作業のためのCの機能、動画ファイルのAPIの設計と実装</p></div></li>
+<li><div class="no">第15回</div><div class="body"><a class="tt" href="kisopro-15.html">C言語の文字列操作</a><p>文字型と文字列、文字列の入力、文字列ライブラリ、数値への変換、パターン探索</p></div></li>
+</ol>
+</div>
+</details>
+
+<!-- 情報領域演習 -->
+<details class="part c-pe" id="pen">
+<summary><h2>情報領域演習第一：P演習</h2><span class="meta">課題A〜G・提出方法</span></summary>
+<div class="inner">
+<p class="sub">課題A〜Gの7回で、第1回が課題Aです。</p>
+<div class="tools">
+  <a class="tool main" href="pensyu-teishutsu.html">提出方法・確認<small>CED で list.rb を実行</small></a>
+</div>
+<h3 class="grp">課題<small>第1〜7回（課題A〜G）</small></h3>
+<ol class="rounds">
+<li><div class="no">第1回</div><div class="body"><a class="tt" href="pensyu-01.html">課題A　Ruby：式と演算</a><p>課題A1〜A5（ken2m、distance、table、digits、missing_number）の問題文、コード例、実行例、解説、考察</p></div></li>
+<li><div class="no">第2回</div><div class="body"><a class="tt" href="pensyu-02.html">課題B　Ruby：条件分岐と繰り返し</a><p>課題B1〜B5の問題文、コード例、実行例、解説、考察</p></div></li>
+<li><div class="no">第3回</div><div class="body"><a class="tt" href="pensyu-03.html">課題C　Ruby：配列</a><p>課題C1〜C5（vec_norm、prefix_sum、has_duplicates?、regression、janken）の問題文、コード例、実行例、解説、考察</p></div></li>
+<li><div class="no">第4回</div><div class="body"><a class="tt" href="pensyu-04.html">課題D　Ruby：広域変数</a><p>課題D1〜D5（銀行口座、自動販売機、append と swap、2つのバケツ、蛙跳びパズル）の問題文、コード例、実行例、解説、考察</p></div></li>
+<li><div class="no">第5回</div><div class="body"><a class="tt" href="pensyu-05.html">課題E　Ruby：2次元配列</a><p>課題E1〜E5（block_sum、sweep、laplacian、trans!、オセロ）の問題文、コード例、実行例、解説、考察</p></div></li>
+<li class="is-yet"><div class="no">第6回</div><div class="body"><span class="tt">課題F</span><span class="yet">ノートなし</span><p>課題F1〜F5</p></div></li>
+<li class="is-yet"><div class="no">第7回</div><div class="body"><span class="tt">課題G</span><span class="yet">ノートなし</span><p>課題G1〜G5</p></div></li>
+</ol>
+</div>
+</details>
+
+<!-- ドイツ語 -->
+<details class="part c-de" id="german">
+<summary><h2>ドイツ語</h2><span class="meta">Lektion 1〜12・まとめ・変化表・暗記</span></summary>
+<div class="inner">
+<p class="sub">教科書の Lektion・Teil ごとに、文法の説明と Übung の和訳・考察・品詞分解をまとめたページです。ページ数は教科書のページです。</p>
+<div class="tools">
+  <a class="tool main" href="german-matome.html">まとめ<small>L1〜8 の文法をテーマ別に</small></a>
+  <a class="tool" href="german-matome-teil1.html">まとめ（Teil 1）<small>Teil 1 の文法だけ</small></a>
+  <a class="tool" href="german-henka.html">変化表<small>L1〜8 の表</small></a>
+  <a class="tool" href="german-henka-teil1.html">変化表（Teil 1）<small>Teil 1 の表だけ</small></a>
+  <a class="tool" href="german-anki.html">暗記<small>答えを隠して覚える</small></a>
+</div>
+<h3 class="grp">Lektion 1〜12<small>各 Lektion は Teil 1・Teil 2 の2ページ</small></h3>
+<ol class="rounds">
+<li><div class="no">L1 Teil 1</div><div class="body"><a class="tt" href="german-l01-1.html">動詞の人称変化と定動詞第2位</a><span class="pp">p.2–3</span></div></li>
+<li><div class="no">L1 Teil 2</div><div class="body"><a class="tt" href="german-l01-2.html">人称変化の補足と不定詞の名詞的用法</a><span class="pp">p.4–5</span></div></li>
+<li><div class="no">L2 Teil 1</div><div class="body"><a class="tt" href="german-l02-1.html">名詞の性と定冠詞、格変化</a><span class="pp">p.6–7</span></div></li>
+<li><div class="no">L2 Teil 2</div><div class="body"><a class="tt" href="german-l02-2.html">名詞の複数形</a><span class="pp">p.8–9</span></div></li>
+<li><div class="no">L3 Teil 1</div><div class="body"><a class="tt" href="german-l03-1.html">不定冠詞と不定冠詞類、格の用法</a><span class="pp">p.10–11</span></div></li>
+<li><div class="no">L3 Teil 2</div><div class="body"><a class="tt" href="german-l03-2.html">nicht の用法と不規則変化名詞</a><span class="pp">p.12–13</span></div></li>
+<li><div class="no">L4 Teil 1</div><div class="body"><a class="tt" href="german-l04-1.html">前置詞の格支配と幹母音の変化する動詞</a><span class="pp">p.14–15</span></div></li>
+<li><div class="no">L4 Teil 2</div><div class="body"><a class="tt" href="german-l04-2.html">前置詞の補足と幹母音変化の詳細</a><span class="pp">p.16–17</span></div></li>
+<li><div class="no">L5 Teil 1</div><div class="body"><a class="tt" href="german-l05-1.html">接続詞と分離動詞・非分離動詞</a><span class="pp">p.18–19</span></div></li>
+<li><div class="no">L5 Teil 2</div><div class="body"><a class="tt" href="german-l05-2.html">接続詞と分離・非分離動詞の補足</a><span class="pp">p.20–21</span></div></li>
+<li><div class="no">L6 Teil 1</div><div class="body"><a class="tt" href="german-l06-1.html">人称代名詞・再帰代名詞・不定代名詞</a><span class="pp">p.22–23</span></div></li>
+<li><div class="no">L6 Teil 2</div><div class="body"><a class="tt" href="german-l06-2.html">人称代名詞と再帰代名詞の補足</a><span class="pp">p.24–25</span></div></li>
+<li><div class="no">L7 Teil 1</div><div class="body"><a class="tt" href="german-l07-1.html">助動詞 werden と話法の助動詞、特殊な es</a><span class="pp">p.26–27</span></div></li>
+<li><div class="no">L7 Teil 2</div><div class="body"><a class="tt" href="german-l07-2.html">助動詞と特殊な es の補足</a><span class="pp">p.28–29</span></div></li>
+<li><div class="no">L8 Teil 1</div><div class="body"><a class="tt" href="german-l08-1.html">zu不定詞と命令形</a><span class="pp">p.30–31</span></div></li>
+<li><div class="no">L8 Teil 2</div><div class="body"><a class="tt" href="german-l08-2.html">zu不定詞と命令形の補足</a><span class="pp">p.32–33</span></div></li>
+<li><div class="no">L9 Teil 1</div><div class="body"><a class="tt" href="german-l09-1.html">3基本形・過去・完了時称</a><span class="pp">p.34–35</span></div></li>
+<li><div class="no">L9 Teil 2</div><div class="body"><a class="tt" href="german-l09-2.html">強変化・混合変化と助動詞の完了</a><span class="pp">p.36–37</span></div></li>
+<li><div class="no">L10 Teil 1</div><div class="body"><a class="tt" href="german-l10-1.html">sein の完了・受動文・過去分詞</a><span class="pp">p.38–39</span></div></li>
+<li><div class="no">L10 Teil 2</div><div class="body"><a class="tt" href="german-l10-2.html">受動文と過去分詞の補足</a><span class="pp">p.40–41</span></div></li>
+<li><div class="no">L11 Teil 1</div><div class="body"><a class="tt" href="german-l11-1.html">形容詞の格変化と現在分詞</a><span class="pp">p.42–43</span></div></li>
+<li><div class="no">L11 Teil 2</div><div class="body"><a class="tt" href="german-l11-2.html">形容詞の語尾表・冠飾句・未来分詞</a><span class="pp">p.44–45</span></div></li>
+<li><div class="no">L12 Teil 1</div><div class="body"><a class="tt" href="german-l12-1.html">形容詞の名詞化と比較</a><span class="pp">p.46–47</span></div></li>
+<li><div class="no">L12 Teil 2</div><div class="body"><a class="tt" href="german-l12-2.html">比較級と最上級の補足</a><span class="pp">p.48–49</span></div></li>
+</ol>
+</div>
+</details>
+
+<footer>「準備中」「ノートなし」のページは、できしだいリンクを付けます。個人用のまとめなので、答えや説明に間違いがあるかもしれません。</footer>
+</div>
+
+
+</body></html>

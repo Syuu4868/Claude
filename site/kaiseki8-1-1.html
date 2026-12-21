@@ -1,0 +1,123 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解析学 1.1 微分方程式の導入</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#f7f8f6; --paper:#ffffff; --fg:#1d2321; --muted:#5c6764; --rule:#d9dfdc;
+  --accent:#1f6f62; --def:#2f5f9e; --fix:#b23a48; --fixbg:#fbeef0; --notebg:#eef4f2;
+  --display:"Zen Old Mincho","Hiragino Mincho ProN",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.85;padding:0 16px}
+main{max-width:46rem;margin:0 auto;padding-block:2rem 4rem}
+header{border-bottom:2px solid var(--fg);padding-bottom:.8rem;margin-bottom:1.5rem}
+header .meta{color:var(--muted);font-size:.85rem;letter-spacing:.08em}
+h1{font-family:var(--display);font-size:1.9rem;margin:.2rem 0;text-wrap:balance}
+h2{font-family:var(--display);font-size:1.4rem;margin:3rem 0 1rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule);text-wrap:balance}
+h2 .lec{display:block;font-family:var(--body);font-size:.78rem;color:var(--muted);letter-spacing:.08em;font-weight:400}
+h3{font-size:1.02rem;margin:1.8rem 0 .4rem;color:var(--accent);letter-spacing:.04em}
+p{margin:.5rem 0}
+.box{background:var(--paper);border-left:4px solid var(--def);padding:.6rem 1rem;margin:.8rem 0;border-radius:2px}
+.box.proc{border-left-color:var(--accent)}
+.box.note{border-left-color:var(--muted);background:var(--notebg)}
+.box .lbl{font-weight:700;font-size:.85rem;color:var(--def);letter-spacing:.05em}
+.box.proc .lbl{color:var(--accent)} .box.note .lbl{color:var(--muted)}
+.fix{background:var(--fixbg);border-left:4px solid var(--fix);padding:.5rem 1rem;margin:.6rem 0;border-radius:2px;font-size:.95rem}
+.fix b{color:var(--fix)}
+.eq{overflow-x:auto;overflow-y:hidden;padding:.2rem 0;min-width:0}
+ol,ul{padding-left:1.4rem} li{margin:.35rem 0}
+.ans{border:1.5px solid var(--accent);border-radius:4px;padding:.3rem .8rem;margin:.6rem 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.82rem;color:var(--muted);margin-top:.4rem}
+.legend span::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.3rem;vertical-align:-1px;background:var(--c)}
+.stp{margin:1.1rem 0;padding:.2rem 0 .4rem 1rem;border-left:2px solid var(--rule)}
+.sh{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.hw{margin-top:1.2rem;padding:.5rem 1rem;border:1px dashed var(--rule);color:var(--muted);font-size:.92rem}
+nav.toc{background:var(--paper);padding:.8rem 1rem;border-radius:4px;margin-bottom:1rem;font-size:.92rem}
+nav.toc ol{margin:.2rem 0;padding-left:1.2rem}
+nav.toc a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--rule)}
+.fixlist li{margin:.2rem 0}
+a{color:var(--accent)}
+mjx-container{color:var(--fg)}
+svg.fig text{fill:var(--fg);font-size:13px}
+</style></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>:root{--f-body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;--body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif}</style>
+<style>:root{--r-d:#2f5f9e;--r-db:#eef3fa;--r-t:#2e7d4f;--r-tb:#edf6f0;--r-p:#6b4fa0;--r-pb:#f3effa;--r-n:#b8650f;--r-nb:#fbf3e8;--r-e:#6b7280;--r-eb:#f2f3f4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}}
+:root[data-theme="dark"]{--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}
+.box{border-left-color:var(--r-d)!important;background:var(--r-db)!important}.box .lbl{color:var(--r-d)!important}.box.thm{border-left-color:var(--r-t)!important;background:var(--r-tb)!important}.box.thm .lbl{color:var(--r-t)!important}.box.proc{border-left-color:var(--r-p)!important;background:var(--r-pb)!important}.box.proc .lbl{color:var(--r-p)!important}.box.note{border-left-color:var(--r-n)!important;background:var(--r-nb)!important}.box.note .lbl{color:var(--r-n)!important}.legend span[style*="--r-"]::before{background:var(--c)}</style>
+<main>
+<p class="homebar-x" style="font-size:1.25em;font-weight:700;margin:0 0 16px;line-height:1.5"><a href="index.html">ホームページへ</a></p>
+<header>
+  <div class="meta">解析学 第1章　1.1　（#1　10/2（金））</div>
+  <h1>1.1　微分方程式の導入</h1>
+  <div class="legend"><span style="--c:var(--r-d)">定義</span><span style="--c:var(--r-t)">定理・命題</span><span style="--c:var(--r-p)">手順</span><span style="--c:var(--r-n)">注意・解説</span></div>
+</header>
+
+
+
+<div class="box note"><div class="lbl">概略 1.1.1</div>
+解析学の前半は微分方程式を扱う。微分方程式にはさまざまなタイプがある。そのタイプごとに解法を覚えていく。</div>
+
+<div class="box"><div class="lbl">定義 1.1.2</div>微分を含んだ方程式を<b>微分方程式</b>と呼ぶ。</div>
+
+<div class="box"><div class="lbl">定義 1.1.3</div>微分方程式を<b>解く</b>とは、その微分方程式を満たす関数を求めることである。その関数を、その微分方程式の<b>解</b>と呼ぶ。</div>
+
+<h3>例題 1.1.4</h3>
+<p>\(r\) を \(t\) の関数とし、\(m,\ g\) を定数とする。次の微分方程式を解け。</p>
+<div class="eq">\[ (1)\ \ m\,\frac{d^2 r}{dt^2} = mg \qquad (2)\ \ m\,\frac{d^2 r}{dt^2} = mg,\quad r(0) = 2,\quad \frac{dr}{dt}(0) = 3 \]</div>
+
+<div class="box note"><div class="lbl">解説 1.1.5</div>(1) を解くには両辺を \(t\) で2回積分すればよい。微分方程式を解くときには積分を使う。</div>
+
+<div class="stp"><div class="sh">解答 (1)</div>
+<p>両辺を \(m\) で割ります。</p>
+<div class="eq">\[ \frac{d^2 r}{dt^2} = g \]</div>
+<p>両辺を \(t\) で積分します。ノートの注意の通り、\(\int\) は「1」のように縦にまっすぐ書かず、上下を曲げて書きます。</p>
+<div class="eq">\[ \int \frac{d^2 r}{dt^2}\,dt = \int g\,dt \quad\Longrightarrow\quad \frac{dr}{dt} = gt + C_1 \]</div>
+<p>\(\dfrac{d^2r}{dt^2}\) を積分すると1回分の微分が外れて \(\dfrac{dr}{dt}\) になります。積分定数 \(C_1\) は省略しません。もう一度 \(t\) で積分します。</p>
+<div class="eq">\[ \int \frac{dr}{dt}\,dt = \int (gt + C_1)\,dt \]</div>
+<div class="ans eq">\[ r(t) = \frac{1}{2}gt^2 + C_1 t + C_2 \]</div>
+</div>
+
+<div class="box"><div class="lbl">定義 1.1.6</div>例題1.1.4 (1) の \(C_1,\ C_2\) のように、積分などにより生じた適当な定数を<b>任意定数</b>と呼ぶ。（積分定数も任意定数の一種）</div>
+
+<div class="box note"><div class="lbl">注意 1.1.7</div>この授業の微分方程式では、定義されていない不明な文字は、すべて任意定数を表すことにする。「ただし、\(C\) を任意定数とする。」と書かなくてよい。</div>
+
+<div class="box note"><div class="lbl">注意 1.1.8</div>微分を扱っているので、任意定数に \({}'\)（ダッシュ）を使うことを禁止する。任意定数を \(C'\) と書いてはいけない。<br>（\(C'\) と書くと「\(C\) の導関数」と区別がつかないためです。別の定数が必要なら \(C_1,\ C_2\) や \(\alpha\) を使います。）</div>
+
+<div class="box note"><div class="lbl">解説 1.1.9</div>微分方程式の解のうち、ある1つの解を<b>特殊解</b>と呼び、すべての解を<b>一般解</b>と呼ぶ。<br><span style="font-size:.92rem">（注：これは授業での定義です。多くの教科書では「任意定数を含み、定数を決めると個々の解が得られる式」を一般解と呼び、その形では表せない解を<b>特異解</b>と呼びます。教科書によって言葉の使い方が違うので注意してください。）</span></div>
+
+<div class="box note"><div class="lbl">解説 1.1.10</div>(2) は (1) に \(r(0) = 2,\ \dfrac{dr}{dt}(0) = 3\) という条件が加えられている。物理学では \(t\) を時間と見なしており、時間に関する条件を<b>初期条件</b>と呼ぶ。初期条件が与えられている状態で微分方程式を解く問題を<b>初期値問題</b>と呼ぶ。</div>
+
+<div class="stp"><div class="sh">解答 (2)</div>
+<p>(1) の一般解から始めます。</p>
+<div class="eq">\[ r(t) = \frac{1}{2}gt^2 + C_1 t + C_2 \]</div>
+<p>\(t = 0\) を代入すると \(r(0) = C_2\) なので、初期条件 \(r(0) = 2\) より次のようになります。</p>
+<div class="eq">\[ 2 = r(0) = C_2 \]</div>
+<div class="box note"><div class="lbl">注意 1.1.11</div>「\(2 = r(0)\) であり、\(r(0) = C_2\) である。したがって、\(2 = C_2\) である。」の略記。</div>
+<p>次に \(\dfrac{dr}{dt}(t) = gt + C_1\) に \(t = 0\) を代入します。</p>
+<div class="eq">\[ 3 = \frac{dr}{dt}(0) = C_1 \]</div>
+<p>\(C_1 = 3,\ C_2 = 2\) を代入します。</p>
+<div class="ans eq">\[ r(t) = \frac{1}{2}gt^2 + 3t + 2 \]</div></div>
+
+</main>
+
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+</body></html>
+
+<style>mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.3rem 0}</style>
+<script>(function(){function fit(){document.querySelectorAll('mjx-container:not([display="true"])').forEach(function(m){m.classList.remove("wide");var s=m.firstElementChild,p=m.parentElement;if(s&&p&&p.clientWidth>0&&s.getBoundingClientRect().width>p.clientWidth)m.classList.add("wide");});}function go(){fit();addEventListener("resize",fit);document.addEventListener("toggle",fit,true);}if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(go);else if(document.readyState!=="loading")go();else addEventListener("DOMContentLoaded",go);})();</script>
+</body></html>

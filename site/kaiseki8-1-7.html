@@ -1,0 +1,136 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解析学 1.7 完全形</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#f7f8f6; --paper:#ffffff; --fg:#1d2321; --muted:#5c6764; --rule:#d9dfdc;
+  --accent:#1f6f62; --def:#2f5f9e; --fix:#b23a48; --fixbg:#fbeef0; --notebg:#eef4f2;
+  --display:"Zen Old Mincho","Hiragino Mincho ProN",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.85;padding:0 16px}
+main{max-width:46rem;margin:0 auto;padding-block:2rem 4rem}
+header{border-bottom:2px solid var(--fg);padding-bottom:.8rem;margin-bottom:1.5rem}
+header .meta{color:var(--muted);font-size:.85rem;letter-spacing:.08em}
+h1{font-family:var(--display);font-size:1.9rem;margin:.2rem 0;text-wrap:balance}
+h2{font-family:var(--display);font-size:1.4rem;margin:3rem 0 1rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule);text-wrap:balance}
+h2 .lec{display:block;font-family:var(--body);font-size:.78rem;color:var(--muted);letter-spacing:.08em;font-weight:400}
+h3{font-size:1.02rem;margin:1.8rem 0 .4rem;color:var(--accent);letter-spacing:.04em}
+p{margin:.5rem 0}
+.box{background:var(--paper);border-left:4px solid var(--def);padding:.6rem 1rem;margin:.8rem 0;border-radius:2px}
+.box.proc{border-left-color:var(--accent)}
+.box.note{border-left-color:var(--muted);background:var(--notebg)}
+.box .lbl{font-weight:700;font-size:.85rem;color:var(--def);letter-spacing:.05em}
+.box.proc .lbl{color:var(--accent)} .box.note .lbl{color:var(--muted)}
+.fix{background:var(--fixbg);border-left:4px solid var(--fix);padding:.5rem 1rem;margin:.6rem 0;border-radius:2px;font-size:.95rem}
+.fix b{color:var(--fix)}
+.eq{overflow-x:auto;overflow-y:hidden;padding:.2rem 0;min-width:0}
+ol,ul{padding-left:1.4rem} li{margin:.35rem 0}
+.ans{border:1.5px solid var(--accent);border-radius:4px;padding:.3rem .8rem;margin:.6rem 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.82rem;color:var(--muted);margin-top:.4rem}
+.legend span::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.3rem;vertical-align:-1px;background:var(--c)}
+.stp{margin:1.1rem 0;padding:.2rem 0 .4rem 1rem;border-left:2px solid var(--rule)}
+.sh{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.hw{margin-top:1.2rem;padding:.5rem 1rem;border:1px dashed var(--rule);color:var(--muted);font-size:.92rem}
+nav.toc{background:var(--paper);padding:.8rem 1rem;border-radius:4px;margin-bottom:1rem;font-size:.92rem}
+nav.toc ol{margin:.2rem 0;padding-left:1.2rem}
+nav.toc a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--rule)}
+.fixlist li{margin:.2rem 0}
+a{color:var(--accent)}
+mjx-container{color:var(--fg)}
+svg.fig text{fill:var(--fg);font-size:13px}
+</style></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>:root{--f-body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;--body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif}</style>
+<style>:root{--r-d:#2f5f9e;--r-db:#eef3fa;--r-t:#2e7d4f;--r-tb:#edf6f0;--r-p:#6b4fa0;--r-pb:#f3effa;--r-n:#b8650f;--r-nb:#fbf3e8;--r-e:#6b7280;--r-eb:#f2f3f4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}}
+:root[data-theme="dark"]{--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}
+.box{border-left-color:var(--r-d)!important;background:var(--r-db)!important}.box .lbl{color:var(--r-d)!important}.box.thm{border-left-color:var(--r-t)!important;background:var(--r-tb)!important}.box.thm .lbl{color:var(--r-t)!important}.box.proc{border-left-color:var(--r-p)!important;background:var(--r-pb)!important}.box.proc .lbl{color:var(--r-p)!important}.box.note{border-left-color:var(--r-n)!important;background:var(--r-nb)!important}.box.note .lbl{color:var(--r-n)!important}.legend span[style*="--r-"]::before{background:var(--c)}</style>
+<main>
+<p class="homebar-x" style="font-size:1.25em;font-weight:700;margin:0 0 16px;line-height:1.5"><a href="index.html">ホームページへ</a></p>
+<header>
+  <div class="meta">解析学 第1章　1.7　（#4　10/23（金））</div>
+  <h1>1.7　完全形</h1>
+  <div class="legend"><span style="--c:var(--r-d)">定義</span><span style="--c:var(--r-t)">定理・命題</span><span style="--c:var(--r-p)">手順</span><span style="--c:var(--r-n)">注意・解説</span></div>
+</header>
+<div class="box note"><div class="lbl">表記について</div>
+偏微分は \(\dfrac{\partial P}{\partial y}\) のように書きます。ノートの \(P_y\) と同じ意味です（\(P_y = \dfrac{\partial P}{\partial y}\)、\(Q_x = \dfrac{\partial Q}{\partial x}\)、\(F_{xy} = \dfrac{\partial}{\partial y}\!\left(\dfrac{\partial F}{\partial x}\right)\)）。</div>
+
+<p>\(P,\ Q\) を2変数関数とする。</p>
+
+<div class="box note"><div class="lbl">概略 1.7.1</div>この節では \(P + Q\,\dfrac{dy}{dx} = 0\) という微分方程式を解く。この微分方程式を \(P\,dx + Q\,dy = 0\) と書きなおしておく。</div>
+
+<div class="box"><div class="lbl">定義 1.7.2</div>1-形式 \(P\,dx + Q\,dy\) が<b>完全</b>であるとは、ある関数 \(F\) が存在し、\(\dfrac{\partial F}{\partial x} = P,\ \dfrac{\partial F}{\partial y} = Q\) であることである。\(P\,dx + Q\,dy\) が完全形式であるときの微分方程式 \(P\,dx + Q\,dy = 0\) を<b>完全形</b>と呼ぶ。</div>
+
+<div class="box thm"><div class="lbl">命題 1.7.3</div>微分方程式 \(P\,dx + Q\,dy = 0\) を完全形とし、ある関数 \(F(x,y)\) が存在し、\(\dfrac{\partial F}{\partial x} = P,\ \dfrac{\partial F}{\partial y} = Q\) とする。このとき、\(F(x,y) = 0\) はその解である。</div>
+<div class="stp"><div class="sh">証明</div>
+<p>\(F(x,y) = 0\) とします。両辺の全微分をとると</p>
+<div class="eq">\[ \frac{\partial F}{\partial x}\,dx + \frac{\partial F}{\partial y}\,dy = 0 \]</div>
+<p>であり、\(\dfrac{\partial F}{\partial x} = P,\ \dfrac{\partial F}{\partial y} = Q\) を代入すると \(P\,dx + Q\,dy = 0\) です。以上により、\(F(x,y) = 0\) は \(P\,dx + Q\,dy = 0\) の解です。\(\square\)</p>
+<p style="color:var(--muted);font-size:.92rem">（\(F\) には定数を足す自由があるので、「\(F = C\)」ではなく、定数を \(F\) に含めた「\(F = 0\)」の形で書いています。）</p>
+</div>
+
+<div class="box thm"><div class="lbl">定理 1.7.4</div>(1) 完全形式は閉形式である。　(2) 閉形式は完全形式である。</div>
+<div class="stp"><div class="sh">証明 (1)</div>
+<p>\(P\,dx + Q\,dy\) を完全形式とします。したがって、ある \(F(x,y)\) が存在し、\(\dfrac{\partial F}{\partial x} = P,\ \dfrac{\partial F}{\partial y} = Q\) です。</p>
+<div class="eq">\[ -\frac{\partial P}{\partial y} + \frac{\partial Q}{\partial x} = -\frac{\partial}{\partial y}\!\left(\frac{\partial F}{\partial x}\right) + \frac{\partial}{\partial x}\!\left(\frac{\partial F}{\partial y}\right) = -\frac{\partial^2 F}{\partial y\,\partial x} + \frac{\partial^2 F}{\partial x\,\partial y} = 0 \]</div>
+<p>最後の \(=0\) は、偏微分の順序を入れかえても結果が同じ（\(F\) がなめらかなとき）ことによります。以上により、\(P\,dx + Q\,dy\) は閉形式です。</p>
+</div>
+<div class="stp"><div class="sh">証明 (2)</div>
+<p>\(P\,dx + Q\,dy\) を閉形式とします。したがって、\(-\dfrac{\partial P}{\partial y} + \dfrac{\partial Q}{\partial x} = 0\)、つまり \(\dfrac{\partial Q}{\partial x} = \dfrac{\partial P}{\partial y}\) です。節1.6の線積分を使って、次のように定義します（\(\xi\) はクシー、\(\eta\) はイータ。\(\xi\) は左に3回巻くように書きます）。</p>
+<div class="eq">\[ F(x,y) = \int_a^{x} P(\xi,b)\,d\xi + \int_b^{y} Q(x,\eta)\,d\eta \]</div>
+<p><b>\(x\) で偏微分</b>　第1項は「上端 \(x\) で微分すると被積分関数に戻る」、第2項は積分の中で \(x\) について偏微分します。</p>
+<div class="eq">\[ \frac{\partial F}{\partial x} = P(x,b) + \int_b^{y} \frac{\partial Q}{\partial x}(x,\eta)\,d\eta = P(x,b) + \int_b^{y} \frac{\partial P}{\partial y}(x,\eta)\,d\eta \]</div>
+<p>閉形式の条件 \(\dfrac{\partial Q}{\partial x} = \dfrac{\partial P}{\partial y}\) で置きかえました。\(\dfrac{\partial P}{\partial y}\) を \(\eta\) で積分すると \(P\) に戻ります。</p>
+<div class="eq">\[ = P(x,b) + \Bigl[P(x,\eta)\Bigr]_{\eta=b}^{y} = P(x,b) + P(x,y) - P(x,b) = P(x,y) \]</div>
+<p><b>\(y\) で偏微分</b>　第1項は \(y\) を含まないので0、第2項は上端 \(y\) で微分して被積分関数に戻ります。</p>
+<div class="eq">\[ \frac{\partial F}{\partial y} = 0 + Q(x,y) = Q(x,y) \]</div>
+<p>以上により、\(P\,dx + Q\,dy\) は完全形式です。\(\square\)</p>
+</div>
+
+<div class="box note"><div class="lbl">解説 1.7.5</div>解は一般に \(F(x,y) = 0\) という形をしていると想定してよい。（\(y = \cdots\) の形に解けなくてよい。）</div>
+
+<div class="box thm"><div class="lbl">定理 1.7.6</div>\(-\dfrac{\partial P}{\partial y} + \dfrac{\partial Q}{\partial x} = 0\) ならば、微分方程式 \(P\,dx + Q\,dy = 0\) は完全形であり、その解は
+<div class="eq">\[ \int_a^{x} P(\xi,b)\,d\xi + \int_b^{y} Q(x,\eta)\,d\eta = 0 \]</div>
+である。</div>
+<div class="stp"><div class="sh">証明</div>
+<p>\(-\dfrac{\partial P}{\partial y} + \dfrac{\partial Q}{\partial x} = 0\) とします。\(P\,dx + Q\,dy\) は閉形式です。定理1.7.4 (2) より \(P\,dx + Q\,dy\) は完全形式であり、\(P\,dx + Q\,dy = 0\) は完全形です。その証明の \(F\) を使うと、命題1.7.3より \(\displaystyle\int_a^x P(\xi,b)\,d\xi + \int_b^y Q(x,\eta)\,d\eta = 0\) はその解です。\(\square\)</p>
+</div>
+
+<h3>例題 1.7.7</h3>
+<p>次の微分方程式が完全形であるかを確認し、完全形であればその微分方程式を解け。完全形でなければ「完全形でない」と書け。</p>
+<div class="eq">\[ (6x + 3y + 5)\,dx + (3x - 4y + 3)\,dy = 0 \]</div>
+<div class="stp"><div class="sh">解答</div>
+<p><b>完全形か確認する</b>（定義1.6.5と定理1.7.4を使う）。\(-\dfrac{\partial P}{\partial y} + \dfrac{\partial Q}{\partial x}\) に代入しただけの式を書きます。</p>
+<div class="eq">\[ -\frac{\partial}{\partial y}(6x + 3y + 5) + \frac{\partial}{\partial x}(3x - 4y + 3) = -3 + 3 = 0 \]</div>
+<p>より、この微分方程式は完全形である。（この一文を書く）</p>
+<p><b>線積分を計算する</b>（例題1.6.7と同じ計算）</p>
+<div class="eq">\[ \int_a^{x} (6\xi + 3b + 5)\,d\xi + \int_b^{y} (3x - 4\eta + 3)\,d\eta = 3x^2 + 3bx + 5x - (3a^2 + 3ab + 5a) + 3xy - 2y^2 + 3y - (3xb - 2b^2 + 3b) \]</div>
+<p>積分変数を \(\xi\)（クシー）、\(\eta\)（イータ）と書いて、上端の \(x,\ y\) と区別しています（定理1.7.6と同じ書き方）。\(+3bx\) と \(-3xb\) が打ち消し合うので、残りの定数の項をまとめて \(C = 3a^2 + 3ab - 2b^2 + 5a + 3b\) とおきます。</p>
+<p>答案では、上の式のあとに「より、」と書いて一度文を区切り、整理した次の式を書けば十分です。</p>
+<div class="ans eq">\[ 3x^2 + 3xy - 2y^2 + 5x + 3y - C = 0 \]</div>
+<p>である。</p>
+</div>
+<div class="hw">課題：演習問題4をやる。　小テスト：Bernoulli の常微分方程式</div>
+
+</main>
+
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+</body></html>
+
+<style>mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.3rem 0}</style>
+<script>(function(){function fit(){document.querySelectorAll('mjx-container:not([display="true"])').forEach(function(m){m.classList.remove("wide");var s=m.firstElementChild,p=m.parentElement;if(s&&p&&p.clientWidth>0&&s.getBoundingClientRect().width>p.clientWidth)m.classList.add("wide");});}function go(){fit();addEventListener("resize",fit);document.addEventListener("toggle",fit,true);}if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(go);else if(document.readyState!=="loading")go();else addEventListener("DOMContentLoaded",go);})();</script>
+</body></html>

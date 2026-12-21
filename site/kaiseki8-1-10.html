@@ -1,0 +1,154 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解析学 1.10 作用素の公式</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#f7f8f6; --paper:#ffffff; --fg:#1d2321; --muted:#5c6764; --rule:#d9dfdc;
+  --accent:#1f6f62; --def:#2f5f9e; --fix:#b23a48; --fixbg:#fbeef0; --notebg:#eef4f2;
+  --display:"Zen Old Mincho","Hiragino Mincho ProN",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.85;padding:0 16px}
+main{max-width:46rem;margin:0 auto;padding-block:2rem 4rem}
+header{border-bottom:2px solid var(--fg);padding-bottom:.8rem;margin-bottom:1.5rem}
+header .meta{color:var(--muted);font-size:.85rem;letter-spacing:.08em}
+h1{font-family:var(--display);font-size:1.9rem;margin:.2rem 0;text-wrap:balance}
+h2{font-family:var(--display);font-size:1.4rem;margin:3rem 0 1rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule);text-wrap:balance}
+h2 .lec{display:block;font-family:var(--body);font-size:.78rem;color:var(--muted);letter-spacing:.08em;font-weight:400}
+h3{font-size:1.02rem;margin:1.8rem 0 .4rem;color:var(--accent);letter-spacing:.04em}
+p{margin:.5rem 0}
+.box{background:var(--paper);border-left:4px solid var(--def);padding:.6rem 1rem;margin:.8rem 0;border-radius:2px}
+.box.proc{border-left-color:var(--accent)}
+.box.note{border-left-color:var(--muted);background:var(--notebg)}
+.box .lbl{font-weight:700;font-size:.85rem;color:var(--def);letter-spacing:.05em}
+.box.proc .lbl{color:var(--accent)} .box.note .lbl{color:var(--muted)}
+.fix{background:var(--fixbg);border-left:4px solid var(--fix);padding:.5rem 1rem;margin:.6rem 0;border-radius:2px;font-size:.95rem}
+.fix b{color:var(--fix)}
+.eq{overflow-x:auto;overflow-y:hidden;padding:.2rem 0;min-width:0}
+ol,ul{padding-left:1.4rem} li{margin:.35rem 0}
+.ans{border:1.5px solid var(--accent);border-radius:4px;padding:.3rem .8rem;margin:.6rem 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.82rem;color:var(--muted);margin-top:.4rem}
+.legend span::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.3rem;vertical-align:-1px;background:var(--c)}
+.stp{margin:1.1rem 0;padding:.2rem 0 .4rem 1rem;border-left:2px solid var(--rule)}
+.sh{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.hw{margin-top:1.2rem;padding:.5rem 1rem;border:1px dashed var(--rule);color:var(--muted);font-size:.92rem}
+nav.toc{background:var(--paper);padding:.8rem 1rem;border-radius:4px;margin-bottom:1rem;font-size:.92rem}
+nav.toc ol{margin:.2rem 0;padding-left:1.2rem}
+nav.toc a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--rule)}
+.fixlist li{margin:.2rem 0}
+a{color:var(--accent)}
+mjx-container{color:var(--fg)}
+svg.fig text{fill:var(--fg);font-size:13px}
+</style></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>:root{--f-body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;--body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif}</style>
+<style>:root{--r-d:#2f5f9e;--r-db:#eef3fa;--r-t:#2e7d4f;--r-tb:#edf6f0;--r-p:#6b4fa0;--r-pb:#f3effa;--r-n:#b8650f;--r-nb:#fbf3e8;--r-e:#6b7280;--r-eb:#f2f3f4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}}
+:root[data-theme="dark"]{--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}
+.box{border-left-color:var(--r-d)!important;background:var(--r-db)!important}.box .lbl{color:var(--r-d)!important}.box.thm{border-left-color:var(--r-t)!important;background:var(--r-tb)!important}.box.thm .lbl{color:var(--r-t)!important}.box.proc{border-left-color:var(--r-p)!important;background:var(--r-pb)!important}.box.proc .lbl{color:var(--r-p)!important}.box.note{border-left-color:var(--r-n)!important;background:var(--r-nb)!important}.box.note .lbl{color:var(--r-n)!important}.legend span[style*="--r-"]::before{background:var(--c)}</style>
+<main>
+<p class="homebar-x" style="font-size:1.25em;font-weight:700;margin:0 0 16px;line-height:1.5"><a href="index.html">ホームページへ</a></p>
+<header>
+  <div class="meta">解析学 第1章　1.10　（#6　11/6（金））</div>
+  <h1>1.10　作用素の公式</h1>
+  <div class="legend"><span style="--c:var(--r-d)">定義</span><span style="--c:var(--r-t)">定理・命題</span><span style="--c:var(--r-p)">手順</span><span style="--c:var(--r-n)">注意・解説</span></div>
+</header>
+
+
+<p>\(\dfrac{1}{D - \lambda}\,f(x)\) の公式を作る。</p>
+
+<div class="box thm"><div class="lbl">補題 1.10.1</div>
+<div class="eq">\[ (D - \lambda)\bigl(e^{\lambda x}y\bigr) = e^{\lambda x}\,Dy \]</div></div>
+<div class="stp"><div class="sh">証明</div>
+<p>\(D - \lambda\) を分配し、積の微分を使います。\(De^{\lambda x} = \lambda e^{\lambda x}\) です。</p>
+<div class="eq">\[ \begin{aligned} (D - \lambda)\bigl(e^{\lambda x}y\bigr) &= D\bigl(e^{\lambda x}y\bigr) - \lambda e^{\lambda x}y \\ &= \bigl(De^{\lambda x}\bigr)y + e^{\lambda x}Dy - \lambda e^{\lambda x}y \\ &= \lambda e^{\lambda x}y + e^{\lambda x}Dy - \lambda e^{\lambda x}y \\ &= e^{\lambda x}Dy \qquad \square \end{aligned} \]</div>
+</div>
+
+<div class="box thm"><div class="lbl">命題 1.10.2</div>
+<div class="eq">\[ (1)\ \ \frac{1}{D - \lambda}\,f(x) = e^{\lambda x}\int dx\,e^{-\lambda x}f(x) \qquad (2)\ \ \frac{1}{D - \lambda} = e^{\lambda x}\int dx\,e^{-\lambda x} \]</div></div>
+<div class="stp"><div class="sh">証明</div>
+<p>(1)　\(e^{\lambda x}v = \dfrac{1}{D - \lambda}\,f(x)\) と置きます。定義1.9.5より、両辺に \(D - \lambda\) を作用させると \(f(x)\) になります。</p>
+<div class="eq">\[ (D - \lambda)\bigl(e^{\lambda x}v\bigr) = f(x) \]</div>
+<p>補題1.10.1より左辺は \(e^{\lambda x}Dv\) です。</p>
+<div class="eq">\[ e^{\lambda x}Dv = f(x) \quad\Longrightarrow\quad Dv = e^{-\lambda x}f(x) \quad\Longrightarrow\quad v = \int dx\,e^{-\lambda x}f(x) \]</div>
+<div class="eq">\[ \frac{1}{D - \lambda}\,f(x) = e^{\lambda x}v = e^{\lambda x}\int dx\,e^{-\lambda x}f(x) \]</div>
+<p>(2)　すべての関数 \(f(x)\) にたいして (1) が成り立つので、\(f(x)\) を消して \(\dfrac{1}{D - \lambda} = e^{\lambda x}\displaystyle\int dx\,e^{-\lambda x}\) です。\(\square\)</p>
+<p style="color:var(--muted);font-size:.92rem">（1.4節の定数変化法で \(y = v\,u_0\) と置いたのと同じ発想です。\(e^{\lambda x}\) は \((D - \lambda)y = 0\) の解です。）</p>
+</div>
+
+<div class="box note"><div class="lbl">解説 1.10.3</div>命題1.10.2は繰りかえし適用できる。
+<div class="eq">\[ \begin{aligned} \frac{1}{(D - \lambda)^n}\,f(x) &= \left(e^{\lambda x}\int dx\,e^{-\lambda x}\right)^n f(x) \\ &= e^{\lambda x}\int dx\,\boxed{e^{-\lambda x}e^{\lambda x}}\int dx\,e^{-\lambda x}\cdots e^{\lambda x}\int dx\,e^{-\lambda x}f(x) \\ &= e^{\lambda x}\int dx\int dx\cdots\int dx\,e^{-\lambda x}f(x) \end{aligned} \]</div>
+間の \(e^{-\lambda x}e^{\lambda x} = 1\) が次々に消えて、\(\int dx\) が \(n\) 個並ぶ。</div>
+
+<div class="box thm"><div class="lbl">系 1.10.4</div>
+<div class="eq">\[ \frac{1}{(D - \lambda)^n}\,0 = \bigl(C_1x^{n-1} + \cdots + C_n\bigr)e^{\lambda x} \]</div></div>
+<div class="stp"><div class="sh">証明</div>
+<p>命題1.10.2（解説1.10.3）より、</p>
+<div class="eq">\[ \frac{1}{(D - \lambda)^n}\,0 = e^{\lambda x}\int dx\cdots\boxed{\int dx\,e^{-\lambda x}\,0} \]</div>
+<p>一番後ろの \(\int dx\,0\) は0を積分するので任意定数 \(B_1\) になります。</p>
+<div class="eq">\[ = e^{\lambda x}\int dx\cdots\int dx\,B_1 \]</div>
+<p>残り \(n-1\) 回積分するたびに、\(x\) の次数が1つ上がり、新しい任意定数 \(B_2,\ \ldots,\ B_n\) が1つずつ加わります。</p>
+<div class="eq">\[ = e^{\lambda x}\left(\frac{B_1}{(n-1)!}\,x^{n-1} + \frac{B_2}{(n-2)!}\,x^{n-2} + \cdots + B_n\right) \]</div>
+<p>各 \(i = 1,\ \ldots,\ n\) にたいして \(C_i = \dfrac{1}{(n-i)!}\,B_i\) と置くと、</p>
+<div class="eq">\[ \frac{1}{(D - \lambda)^n}\,0 = \bigl(C_1x^{n-1} + \cdots + C_n\bigr)e^{\lambda x} \qquad \square \]</div>
+</div>
+
+<p>\(\dfrac{1}{P(D)}\) を部分分数分解して、任意定数を考慮に入れて計算すると、次の命題が得られる。</p>
+
+<div class="box thm"><div class="lbl">命題 1.10.5</div>\(\lambda_1,\ \ldots,\ \lambda_m \in \mathbb{C}\) とし、各 \(i \neq j\) にたいして \(\lambda_i \neq \lambda_j\) とする。\(P(\lambda)\) を多項式とし、
+<div class="eq">\[ P(\lambda) = (\lambda - \lambda_1)^{n_1}(\lambda - \lambda_2)^{n_2}\cdots(\lambda - \lambda_m)^{n_m} \]</div>
+と因数分解されている。このとき、
+<div class="eq">\[ \frac{1}{P(D)}\,0 = \frac{1}{(D - \lambda_1)^{n_1}}\,0 + \frac{1}{(D - \lambda_2)^{n_2}}\,0 + \cdots + \frac{1}{(D - \lambda_m)^{n_m}}\,0 \]</div>
+である。</div>
+
+<div class="box thm"><div class="lbl">定理 1.10.6（Euler（オイラー）の公式）</div>
+<div class="eq">\[ e^{i\theta} = \cos(\theta) + i\sin(\theta) \]</div></div>
+
+<div class="box thm"><div class="lbl">命題 1.10.7</div>\(p,\ q \in \mathbb{R}\) とする。このとき、
+<div class="eq">\[ \frac{1}{(D - p)^2 + q^2}\,0 = e^{px}\bigl(C_1\cos(qx) + C_2\sin(qx)\bigr) \]</div></div>
+<div class="box note"><div class="lbl">命題1.10.7の理由</div>\((\lambda - p)^2 + q^2 = 0\) の解は \(\lambda = p \pm iq\) なので、命題1.10.5より \(\frac{1}{(D-p)^2+q^2}\,0 = A\,e^{(p+iq)x} + B\,e^{(p-iq)x}\) です。Euler の公式で
+<div class="eq">\[ e^{(p \pm iq)x} = e^{px}\bigl(\cos(qx) \pm i\sin(qx)\bigr) \]</div>
+と書きかえ、\(\cos(qx)\) と \(\sin(qx)\) の係数をそれぞれ \(C_1 = A + B,\ C_2 = i(A - B)\) とまとめると命題の形になります。</div>
+
+<h3>例題 1.10.8</h3>
+<p>次を計算せよ。</p>
+<div class="eq">\[ (1)\ \frac{1}{D^2 + 8D + 16}\,0 \qquad (2)\ \frac{1}{D^2 + 8D + 7}\,0 \qquad (3)\ \frac{1}{D^2 + 8D + 25}\,0 \]</div>
+<p>どれも「分母の多項式を因数分解（できなければ平方完成）して、対応する命題を使う」だけです。</p>
+
+<div class="stp"><div class="sh">(1)　重解 → 系1.10.4</div>
+<p>\(D^2 + 8D + 16 = (D + 4)^2\) です。\(\lambda = -4,\ n = 2\) として系1.10.4を使います。</p>
+<div class="ans eq">\[ \frac{1}{D^2 + 8D + 16}\,0 = \frac{1}{(D + 4)^2}\,0 = (C_1x + C_2)\,e^{-4x} \]</div>
+</div>
+<div class="stp"><div class="sh">(2)　異なる2つの実数解 → 命題1.10.5</div>
+<p>\(D^2 + 8D + 7 = (D + 1)(D + 7)\) です（掛けて7、足して8）。命題1.10.5で分け、それぞれ \(n = 1\) の系1.10.4を使います。</p>
+<div class="ans eq">\[ \frac{1}{D^2 + 8D + 7}\,0 = \frac{1}{(D + 1)(D + 7)}\,0 = C_1e^{-x} + C_2e^{-7x} \]</div>
+</div>
+<div class="stp"><div class="sh">(3)　因数分解できない → 平方完成して命題1.10.7</div>
+<p>判別式が \(8^2 - 4 \cdot 25 = -36 < 0\) なので実数の範囲で因数分解できません。平方完成を使うとよいです。</p>
+<div class="eq">\[ D^2 + 8D + 25 = (D + 4)^2 - 16 + 25 = (D + 4)^2 + 3^2 \]</div>
+<p>\(p = -4,\ q = 3\) として命題1.10.7を使います。</p>
+<div class="ans eq">\[ \frac{1}{D^2 + 8D + 25}\,0 = \frac{1}{(D + 4)^2 + 3^2}\,0 = e^{-4x}\bigl(C_1\cos(3x) + C_2\sin(3x)\bigr) \]</div>
+</div>
+<div class="hw">課題：演習問題6をやる。　小テスト：完全形、積分因子</div>
+
+</main>
+
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+</body></html>
+
+<style>mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.3rem 0}</style>
+<script>(function(){function fit(){document.querySelectorAll('mjx-container:not([display="true"])').forEach(function(m){m.classList.remove("wide");var s=m.firstElementChild,p=m.parentElement;if(s&&p&&p.clientWidth>0&&s.getBoundingClientRect().width>p.clientWidth)m.classList.add("wide");});}function go(){fit();addEventListener("resize",fit);document.addEventListener("toggle",fit,true);}if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(go);else if(document.readyState!=="loading")go();else addEventListener("DOMContentLoaded",go);})();</script>
+</body></html>

@@ -1,0 +1,2313 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>基礎プログラミング 第1回ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* 講義ノート型。白地に黒、差し色は紺だけ。読みやすさのための区切り（薄い地色、罫線）は残す。 */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --sunken:#F2F4F7; --ink:#1B1F27; --muted:#535B67; --line:#D7DBE2;
+  --accent:#23406B; --err:#9B2D2D;
+  --code-bg:#F6F7F9; --code-fg:#1B1F27; --code-dim:#646B76; --code-acc:#23406B; --code-str:#3E6B3A; --code-num:#7A4A12; --code-line:#DDE1E7;
+  --bit-s:#EADCDC; --bit-e:#DCE3EE; --bit-m:#E2EADF;
+  --f-head:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --f-mono:"BIZ UDGothic","Menlo","Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  --bit-s:#4A3434; --bit-e:#2F3A4C; --bit-m:#33402F;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  --bit-s:#4A3434; --bit-e:#2F3A4C; --bit-m:#33402F;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.95;letter-spacing:.02em;margin:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px;padding-block:32px 80px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:56px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-inline:16px}}
+@media (max-width:640px){body{font-size:16px;line-height:1.9}h3{margin-top:52px}}
+main{min-width:0;max-width:720px}
+
+/* 目次 */
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 28px);align-self:start;font-family:var(--f-head);font-size:13px;line-height:1.6}
+nav.toc .label{font-weight:700;color:var(--muted);margin-bottom:8px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{color:var(--muted);text-decoration:none;display:block;padding:3px 0}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);text-decoration:underline}
+nav.toc .part{color:var(--ink);font-weight:700;margin-top:12px}
+@media (max-width:860px){nav.toc{display:none}}
+/* スマホ用の目次（860px 以下だけ） */
+nav.toc-m{display:none}
+@media (max-width:860px){nav.toc-m{display:block;margin:-8px 0 20px;border-bottom:1px solid var(--line);font-family:var(--f-head)}}
+nav.toc-m summary{list-style:none;cursor:pointer;font-size:14.5px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:10px}
+nav.toc-m summary::-webkit-details-marker{display:none}
+nav.toc-m summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+nav.toc-m details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+nav.toc-m summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.toc-m ol{list-style:none;margin:0 0 12px;padding:0;font-size:14.5px;line-height:1.5}
+nav.toc-m li{margin:0}
+nav.toc-m a{display:block;padding:8px 0;color:var(--ink);text-decoration:none}
+nav.toc-m a.part{font-weight:700;margin-top:6px}
+nav.toc-m a:not(.part){color:var(--muted)}
+nav.toc li.sub,nav.toc-m li.sub{padding-left:1em}
+nav.toc-m a:hover,nav.toc-m a:focus-visible{color:var(--ink);text-decoration:underline}
+
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.45;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:26px}
+@media (max-width:640px){h2{font-size:23px}}
+p{text-wrap:pretty}
+h3{font-size:20px;margin-top:64px;margin-bottom:18px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;scroll-margin-top:16px}
+h3 .sec{font-family:var(--f-head);font-size:12px;color:var(--muted);font-weight:400;margin-left:auto}
+h4{font-size:17px;margin-top:34px;margin-bottom:10px;scroll-margin-top:16px}
+p{margin:0 0 18px}
+ul,ol{margin:0 0 18px;padding-left:1.5em}
+li{margin-bottom:6px}
+a{color:var(--accent)}
+strong{font-weight:700}
+sup{line-height:0}
+code{font-family:var(--f-mono);font-size:.95em}
+.ex{display:inline-block;font-family:var(--f-mono);font-size:11px;font-weight:400;color:var(--muted);border:1px solid var(--muted);border-radius:2px;padding:0 4px;line-height:1.5;vertical-align:2px}
+
+/* 表題 */
+header.hero{padding-bottom:20px;border-bottom:1px solid var(--ink);margin-bottom:24px}
+.hero .course{font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.hero h1{font-size:clamp(24px,4vw,30px);margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
+/* 冒頭の近道（文字リンクだけ） */
+.hero .quick{margin:8px 0 0;font-family:var(--f-head);font-size:14px;line-height:1.6}
+.hero .quick a{display:inline-block;padding:9px 0;margin-right:.6em;text-underline-offset:3px}
+.hero .quick~.toplink{display:none}
+.hero .src{margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+.lead{font-size:14.5px;color:var(--muted)}
+
+/* 部の扉 */
+.part-head{margin-top:64px;padding-top:14px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.part-head p{margin-top:8px}
+
+/* コード */
+pre{font-family:var(--f-mono);font-size:14px;line-height:1.75;letter-spacing:0;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:3px;padding:14px 16px;margin:0 0 20px;overflow-x:auto;tab-size:2}
+pre .c{color:var(--code-dim)} pre .k{color:var(--code-acc)} pre .s{color:var(--code-str)} pre .n{color:var(--code-num)} pre .p{color:var(--code-dim);user-select:none}
+pre .o{color:var(--code-fg)} pre .er{color:var(--code-fg)}
+/* 横にスクロールできるときだけ、右端（左端）に薄い影を出す。端まで送ると消える。 */
+pre,.tbl{background-repeat:no-repeat;background-size:28px 100%,28px 100%,12px 100%,12px 100%;background-position:left center,right center,left center,right center;background-attachment:local,local,scroll,scroll}
+pre{background-image:linear-gradient(to right,var(--code-bg) 40%,transparent),linear-gradient(to left,var(--code-bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 16%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 16%,transparent),transparent)}
+.tbl{background-color:var(--bg);background-image:linear-gradient(to right,var(--bg) 40%,transparent),linear-gradient(to left,var(--bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 14%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 14%,transparent),transparent)}
+/* スマホでは irb の実行例と実行結果だけ折り返して、エラー名や値が画面の外に出ないようにする */
+@media (max-width:640px){pre:has(.p),.try-out{white-space:pre-wrap;overflow-wrap:break-word}}
+/* スマホでは実行例の行末コメントを次の行に回し、字下げして読む */
+@media (max-width:640px){pre:has(.p) .c{display:inline-block;width:100%;box-sizing:border-box;padding-left:2em}}
+
+/* 表 */
+.tbl{overflow-x:auto;margin-bottom:22px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7;letter-spacing:0}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--f-head);font-weight:700;font-size:13px;white-space:nowrap;border-bottom:1px solid var(--ink);background:var(--sunken)}
+td.mono,td code{font-family:var(--f-mono)}
+@media (min-width:641px){td.mono{white-space:nowrap}}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--f-mono);white-space:nowrap}
+.bad{color:var(--err);font-weight:700;text-decoration:underline 1px;text-underline-offset:3px}
+.good{color:inherit}
+td code{white-space:nowrap}
+td:first-child{min-width:4.5em}
+/* スマホでは table.stack を1行ずつ縦に積む（JS が各 td に data-th を入れる） */
+@media (max-width:640px){
+  table.stack thead,table.stack tr:has(>th){display:none}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:auto}
+  table.stack tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{border:0;padding:1px 0;min-width:0}
+  table.stack td::before{content:attr(data-th);display:block;font-family:var(--f-head);font-size:12px;font-weight:400;color:var(--muted);line-height:1.5;margin-top:4px;letter-spacing:.02em}
+  table.stack td:first-child::before{margin-top:0}
+  table.stack td:not([data-th])::before,table.stack td[data-th=""]::before{content:none}
+  table.stack td:first-child:not([data-th]){font-family:var(--f-head);font-weight:700}
+  table.stack td.num{white-space:normal;overflow-wrap:normal}
+}
+
+/* 64ビット図 */
+.bits{margin-block:10px 8px}
+.bits .bar{display:flex;height:38px;border:1px solid var(--ink);font-family:var(--f-mono);font-size:12px}
+.bits .bar div{display:grid;place-items:center;color:var(--ink);min-width:0;white-space:nowrap;overflow:hidden}
+.bits .s{flex:1 1 0;background:var(--bit-s);min-width:22px!important}
+.bits .e{flex:11 1 0;background:var(--bit-e);border-left:1px solid var(--ink)}
+.bits .m{flex:52 1 0;background:var(--bit-m);border-left:1px solid var(--ink)}
+.bits .scale{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:4px}
+
+/* 補足（注意・ヒントを1種類にまとめた控えめな書き方） */
+.aside{font-size:15.5px;line-height:1.85;color:var(--ink);background:var(--sunken);border-left:3px solid var(--accent);padding:12px 16px;margin:0 0 20px}
+.aside ul{margin-bottom:0}
+.small{font-size:14px;color:var(--muted)}
+
+/* 小さな例 */
+.demo{font-family:var(--f-mono);font-size:14px;line-height:1.7;margin:-8px 0 20px;padding-left:14px;white-space:pre;overflow-x:auto;color:var(--ink)}
+
+/* 演習 */
+details.exr{border-top:1px solid var(--line)}
+details.exr:last-of-type,details.exr:has(+h4.exg){border-bottom:1px solid var(--line)}
+details.exr>summary{list-style:none;cursor:pointer;padding:14px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:baseline}
+details.exr>summary::-webkit-details-marker{display:none}
+details.exr>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.exr>summary:hover{background:var(--sunken)}
+.exr .no{font-family:var(--f-head);font-weight:700;font-size:16px;color:var(--accent);white-space:nowrap;min-width:4.2em}
+.exr .tt{font-family:var(--f-head);font-weight:700;font-size:16px;line-height:1.55}
+.exr .tt small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
+.exr .tt{text-wrap:balance}
+.exr .done{align-self:center}
+/* 開いている演習の見出し行は、読み進めても上に残す */
+details.exr[open]>summary{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+details.exr[open]>summary:hover{background:var(--sunken)}
+@media (max-width:640px){
+  details.exr>summary{grid-template-columns:minmax(0,1fr) auto auto;gap:0 10px;padding:10px 4px 12px}
+  .exr .no{grid-column:1;grid-row:1;font-size:13.5px;min-width:0;line-height:1.5}
+  .exr .tt{grid-column:1;grid-row:2}
+  .exr .done{grid-column:2;grid-row:1/3}
+  .exr .chev{grid-column:3;grid-row:1/3}
+}
+/* 大問の見出し（3a・4a・5a・6a の前に1回だけ） */
+h4.exg{font-size:17px;margin:48px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;scroll-margin-top:16px}
+h4.exg span{font-size:12.5px;font-weight:400;color:var(--muted)}
+p.rel{margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+p.rel a{color:var(--muted);text-underline-offset:3px}
+p.rel a:hover,p.rel a:focus-visible{color:var(--ink)}
+@media (pointer:coarse){p.rel a{display:inline-block;padding:12px 0;margin:-12px 0}}
+/* 演習の最後の「閉じる」（JS が入れる） */
+.exr-close{display:inline-flex;align-items:center;min-height:44px;margin:20px 0 -12px;padding:0 4px;font-family:var(--f-head);font-size:13.5px;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.exr-close:hover{color:var(--ink)}
+.exr-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.exr .chev{width:16px;height:16px;transition:transform .2s;color:var(--muted);align-self:center}
+details.exr[open] .chev{transform:rotate(180deg)}
+.exr .body{padding:4px 8px 32px}
+.lbl{font-family:var(--f-head);font-weight:700;font-size:14.5px;margin:30px 0 10px;padding-left:8px;border-left:3px solid var(--ink);line-height:1.3}
+.kaisetsu,.kousatsu{font-size:16px}
+/* 字下げ: 演習の中は「コード例」「解説」などのラベルを左端に置き、その中身を1段下げる */
+:root{--ind:18px}
+@media (max-width:640px){:root{--ind:10px}}
+.exr .body>:is(pre,.codewrap,.pic,.kaisetsu,.tbl,.aside,.try,.demo,ul,ol,p:not(.cond):not(.rel)),
+.exr .body>details.ks>.kousatsu{margin-left:var(--ind)}
+.kaisetsu ul,.kaisetsu ol,.kousatsu ul,.kousatsu ol{padding-left:1.3em}
+.kousatsu{background:var(--sunken);padding:16px 18px}
+/* 考察は畳んでおく（.lbl と同じ格の小見出し。開くと .kousatsu） */
+details.ks{margin:30px 0 0}
+details.ks>summary{list-style:none;cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;min-height:44px;padding:4px 0 4px 11px;font-family:var(--f-head);font-weight:700;font-size:14.5px;line-height:1.3;background:linear-gradient(var(--ink),var(--ink)) left center/3px 1.3em no-repeat}
+details.ks>summary::-webkit-details-marker{display:none}
+details.ks>summary span{font-weight:400;font-size:12.5px;color:var(--muted)}
+details.ks>summary::after{content:"";width:6px;height:6px;margin-left:2px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+details.ks[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+details.ks>summary:hover span{color:var(--ink)}
+details.ks>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.ks>.kousatsu{margin-top:6px}
+.kousatsu p:last-child{margin-bottom:0}
+.kousatsu .tbl{background-color:var(--bg)}
+.kaisetsu h4{font-size:15px}
+.mondai{border:1px solid var(--line);border-left:3px solid var(--ink);padding:14px 18px;margin:8px 0 6px;font-size:15.5px;line-height:1.9}
+.mondai .mh{font-family:var(--f-head);font-weight:700;font-size:13px;margin-bottom:2px}
+.mondai .mh span{font-weight:400;color:var(--muted);margin-left:8px}
+.mondai p{margin:0 0 6px}.mondai p:last-child{margin:0}
+.mondai .stem{font-size:14px}
+/* 小問の文は「a.」をぶら下げて、折り返しても本文の頭がそろうようにする */
+.mondai p.item{padding-left:2.5em;text-indent:-1.5em}
+.mondai .fn{font-size:13px;color:var(--muted)}
+.mondai .mpre{font-family:var(--f-mono);font-size:13px;background:none;border:0;color:var(--ink);padding:4px 0 0 1em;margin:0;white-space:pre;overflow-x:auto}
+.cond{font-size:14px;color:var(--muted);margin:10px 0 0}
+
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== 追加機能 ===== */
+/* コピー */
+.codewrap{position:relative;margin:0 0 16px;min-width:0}
+.codewrap>pre{margin:0}
+.copybtn{position:absolute;top:6px;right:6px;font-family:var(--f-head);font-size:11.5px;line-height:1;padding:5px 8px;border-radius:2px;border:1px solid var(--code-line);background:var(--code-bg);color:var(--code-dim);cursor:pointer}
+.copybtn:hover,.copybtn:focus-visible{color:var(--code-fg);border-color:var(--code-dim)}
+.copybtn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+/* 本文欄が 720px より狭くなる幅では、ボタンをコード欄の上に出し、1行目と重ねない */
+@media (max-width:1020px){
+  .codewrap{display:flex;flex-direction:column}
+  .codewrap>pre{order:2}
+  .copybtn{position:static;order:1;align-self:flex-end;min-height:40px;padding:0 12px;margin:0 0 4px;font-size:12.5px;background:var(--bg);border-color:var(--line)}
+}
+
+/* ページ上で実行 */
+.try{margin:-8px 0 16px}
+.try-open{font-family:var(--f-head);font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--accent);border-radius:3px;background:var(--bg);color:var(--accent);cursor:pointer}
+.try-open:hover{background:var(--sunken)}
+.try-open:focus-visible,.try-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.try-open svg{flex:none;width:11px;height:11px}
+.try-panel{border:1px solid var(--line);padding:12px 14px;margin-top:6px;display:flex;flex-direction:column;gap:8px}
+.try-panel[hidden],.try-out[hidden]{display:none!important}
+.try-panel label{font-family:var(--f-head);font-size:12.5px;color:var(--muted)}
+.try-panel textarea{width:100%;font-family:var(--f-mono);font-size:13.5px;line-height:1.6;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:2px;padding:8px 10px;resize:vertical;tab-size:2;white-space:pre;overflow-x:auto}
+.try-panel textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.try-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.try-btn{font-family:var(--f-head);font-size:13px;padding:5px 14px;border-radius:2px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.try-btn.run{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.try-btn:disabled{opacity:.55;cursor:default}
+.try-status{font-size:13px;color:var(--muted)}
+.try-out{margin:0;max-height:24em;overflow:auto}
+.try-out .p{color:var(--code-dim)}
+.try-out .e{color:var(--err)}
+.try-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:0}
+@media (hover:none){.kbd-hint{display:none}}
+
+/* 実数の中身を見る */
+.fx{border:1px solid var(--line);padding:14px 16px;margin-bottom:18px;display:flex;flex-direction:column;gap:12px}
+.fx-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fx-in label{font-family:var(--f-head);font-size:14px}
+.fx-in input{flex:1 1 220px;min-width:0;font-family:var(--f-mono);font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink)}
+.fx-in input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.fx-chips{display:flex;flex-wrap:wrap;gap:4px 12px}
+.fx-chips button{font-family:var(--f-mono);font-size:12.5px;padding:2px 8px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);cursor:pointer}
+.fx-chips button:hover{border-color:var(--accent);color:var(--accent)}
+.fx-chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fx-bits{font-family:var(--f-mono);font-size:13px;line-height:1.7;word-break:break-all;letter-spacing:.04em;background:var(--code-bg);padding:8px 10px}
+.fx-bits .bs{background:var(--bit-s)}
+.fx-bits .be{background:var(--bit-e)}
+.fx-bits .bm{background:var(--bit-m)}
+.fx-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted)}
+.fx-legend i{display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px;border:1px solid var(--line)}
+.fx dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0;font-size:14.5px;line-height:1.6}
+.fx dt{font-family:var(--f-head);color:var(--muted);font-size:13px;padding-top:1px}
+.fx dd{margin:0;min-width:0;font-family:var(--f-mono);font-size:13.5px;word-break:break-all}
+.fx dd .d{color:var(--err)}
+.fx dd .note2{font-family:var(--f-body);font-size:13.5px;word-break:normal}
+@media (max-width:520px){.fx dl{grid-template-columns:minmax(0,1fr)}.fx dt{padding-top:6px}}
+.fx-verdict{font-size:14.5px;line-height:1.7;border-left:2px solid var(--line);padding-left:12px}
+.fx-verdict.n{border-left-color:var(--err)}
+
+@media (max-width:640px){.try-panel textarea{font-size:16px}}
+/* 指で押す場所を広げる（見た目の大きさはほぼそのまま） */
+@media (max-width:640px),(pointer:coarse){
+  .try-open{min-height:44px;padding:8px 14px}
+  .try-btn{min-height:44px;padding:8px 16px}
+  .fx-chips{gap:8px 10px}
+  .fx-chips button{min-height:40px;padding:6px 10px}
+  .done{padding:12px 10px;margin:-12px -10px}
+  .done input{width:18px;height:18px}
+  .copybtn{min-height:40px}
+}
+.nw{white-space:nowrap}
+/* 用語 */
+.term{border-bottom:1px dotted var(--muted);cursor:help}
+.term:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gpop{position:absolute;z-index:20;max-width:min(320px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--ink);font-size:13.5px;line-height:1.7;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.gpop b{display:block;font-family:var(--f-head);font-size:13.5px;margin-bottom:2px}
+
+/* 済 */
+.done{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-head);font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none}
+.done input{width:14px;height:14px;margin:0;accent-color:var(--accent);cursor:pointer}
+.done:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+details.exr.is-done>summary .tt{color:var(--muted)}
+.prog{display:flex;align-items:center;gap:12px;margin:4px 0 16px;font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.prog .bar{flex:1 1 auto;height:6px;background:var(--line);overflow:hidden;max-width:240px}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.prog b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums}
+
+/* 全15回の一覧 */
+.rounds td:first-child{white-space:nowrap}
+.rounds td.yet{color:var(--muted)}
+.rounds tr.cur td{background:var(--sunken)}
+.rounds .lang{font-size:12px;color:var(--muted);margin-left:6px;white-space:nowrap;display:inline-block}
+.toplink{font-family:var(--f-head);font-size:13.5px;margin:10px 0 0}
+.homelink{font-family:var(--f-head);font-size:13.5px;margin:0 0 6px}
+@media print{.homelink{display:none!important}}
+@media (max-width:640px){.rounds thead{display:none}.rounds tr{display:block;border-bottom:1px solid var(--line);padding:8px 10px}.rounds tr:last-child{border-bottom:0}.rounds td{display:block;border:0;padding:0}.rounds td:first-child{min-width:0;font-size:13px;color:var(--muted)}.rounds td:nth-child(3){font-size:14px}}
+
+/* 印刷 */
+@media print{
+  html:root:not([data-theme="none"]){--bg:#fff;--surface:#fff;--sunken:#F2F2F2;--ink:#000;--muted:#333;--line:#BBB;--accent:#23406B;--err:#9B2D2D;--code-bg:#fff;--code-fg:#000;--code-dim:#555;--code-acc:#000;--code-str:#000;--code-num:#000;--code-line:#BBB;--bit-s:#EADCDC;--bit-e:#DCE3EE;--bit-m:#E2EADF;color-scheme:light}
+  body{font-size:10.5pt;line-height:1.7}
+  .wrap{display:block;padding:0;max-width:none}
+  main{max-width:none}
+  #s-rounds,.rounds-wrap,.toplink{display:none!important}
+  nav.toc,nav.toc-m,.hero .quick,.copybtn,.try,.done,.prog,.fx-chips,.gpop,.exr-close,.kbd-hint,.screen-only{display:none!important}
+  pre{white-space:pre-wrap;word-break:break-all}
+  pre,.tbl{background-image:none}
+  .try-out{max-height:none;overflow:visible}
+  /* 1ページ目が白紙にならないよう、大きな塊は途中で分けてよい。行と小さな枠だけ分けない */
+  .mondai,pre,tr{break-inside:avoid}
+  h2,h3,h4,.lbl,.mondai .mh,details.exr>summary,details.ks>summary{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  details.exr>summary .chev{display:none}
+  details.exr[open]>summary{position:static;border-bottom:0}
+  details.ks>summary{min-height:0;padding:0 0 0 8px;margin-bottom:10px;background:none;border-left:3px solid var(--ink)}
+  details.ks>summary span,details.ks>summary::after{display:none}
+  .term{border-bottom:0}
+  #tasks.part-head{break-before:page}
+}
+/* beforeprint が来ない経路でも、印刷では演習と考察の中身を出す（対応ブラウザのみ） */
+@media print{details.exr::details-content,details.ks::details-content{content-visibility:visible}}
+
+/* ===== 見やすさの調整（Version 22。refactoring-ui の考え方: 見出しの段差、余白の段階、ラベルは控えめ、値ははっきり） ===== */
+/* 見出しの段差をはっきりさせる（28 / 21 / 18 / 本文16.5） */
+h2{font-size:28px;letter-spacing:.01em}
+h3{font-size:21px;margin-top:72px;margin-bottom:20px;padding-bottom:8px}
+h4{font-size:18px;margin-top:40px;margin-bottom:8px}
+.kaisetsu h4{font-size:16px;margin-top:28px}
+@media (max-width:640px){h2{font-size:24px}h3{font-size:19.5px;margin-top:56px}h4{font-size:17px;margin-top:32px}}
+/* 部の扉は前とのあいだを広く取る */
+.part-head{margin-top:96px;padding-top:20px}
+.part-head p{color:var(--muted);font-size:15.5px}
+@media (max-width:640px){.part-head{margin-top:72px}}
+/* 表題まわり: 区切りは薄い線にし、導入文は本文に近い濃さで読めるように */
+header.hero{border-bottom-color:var(--line);padding-bottom:24px;margin-bottom:28px}
+.lead{font-size:15px;color:var(--ink);line-height:1.9}
+/* 本文中のコード（code）は薄い地色で本文と区別する */
+:where(p,li,td,dd,.aside,.mondai,.cond) code{background:var(--sunken);border-radius:3px;padding:.08em .38em;font-size:.92em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.aside code,.kousatsu code,th code,tr:has(>th) code{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+/* 表: 見出しは小さく薄く、値ははっきり。行の文字の高さをそろえる */
+th{color:var(--muted);font-size:12.5px;letter-spacing:.04em;padding-block:8px}
+th,td{vertical-align:baseline}
+td{padding-block:10px}
+/* コード欄: 行間を少し詰めて1行ずつ追いやすく */
+pre{line-height:1.7;padding:16px 18px}
+@media (max-width:640px){pre{padding:14px 14px;font-size:13.5px}}
+/* 演習の一覧: 番号と題名のすき間を詰め、開いた演習の中身との間をあける */
+details.exr>summary{gap:12px;padding-block:16px}
+.exr .body{padding-top:8px;padding-bottom:40px}
+.lbl{margin-top:36px}
+details.ks{margin-top:36px}
+/* 目次: いま読んでいる節を示す */
+nav.toc a{border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+nav.toc a.is-cur{color:var(--ink);border-left-color:var(--accent);font-weight:700}
+nav.toc li.sub a{padding-left:10px}
+/* スマホで縦に積んだ表は、1件ごとの区切りをはっきり */
+@media (max-width:640px){table.stack tr{padding:14px 12px}table.stack td::before{color:var(--muted)}}
+
+/* ===== 用語と説明（Version 23）=====
+   用語は左の欄に太字で置き、説明は右の欄にまとめる（用語集の「ぶら下げ」の組み方）。
+   1語ごとに罫線で区切り、説明の左には縦の線を引いて、どこまでがその用語の説明かを目で追えるようにする。 */
+.tdefs{margin:8px 0 28px;border-top:1px solid var(--line)}
+.tdef{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:0 24px;padding:20px 0 6px;border-bottom:1px solid var(--line)}
+.tdef-h{margin:0;font-size:17px;line-height:1.5;color:var(--accent);padding-top:2px}
+.tdef-h span{display:block;margin-top:2px;font-family:var(--f-body);font-weight:400;font-size:12.5px;letter-spacing:.02em;color:var(--muted)}
+.tdef-d{min-width:0;border-left:2px solid var(--line);padding-left:18px}
+.tdef-d>:last-child{margin-bottom:14px}
+.tdef-d .demo{margin-top:-6px}
+@media (max-width:640px){
+  .tdef{grid-template-columns:minmax(0,1fr);padding-top:16px}
+  .tdef-h{margin-bottom:8px}
+  .tdef-h span{display:inline;margin-left:.6em}
+  .tdef-d{padding-left:12px}
+}
+
+/* ===== 見分けやすさ（Version 24） ===== */
+/* コード例の行番号（解説の「1行目」と対応） */
+pre.lnum{counter-reset:ln;padding-left:12px}
+pre.lnum .ln{counter-increment:ln}
+pre.lnum .ln::before{content:counter(ln);display:inline-block;width:1.6em;margin-right:14px;text-align:right;color:var(--code-dim);opacity:.75;user-select:none;-webkit-user-select:none}
+/* 実行例: 自分で打つ行は濃く、返ってきた行は一段下げる */
+pre.io .io-in{font-weight:700}
+pre.io .io-in .p{font-weight:400}
+pre.io .io-out{display:inline-block;padding-left:2ch;color:var(--code-fg)}
+pre.io .io-out .c{font-weight:400}
+@media (max-width:640px){pre.io .io-out{display:inline;padding-left:0}pre.io .io-out::before{content:"  "}}
+/* 本文で初めて出る用語 */
+strong.def{font-weight:700;color:var(--ink)}
+/* 用語欄の詰めた形（記号や短い説明用） */
+.tdefs.compact .tdef{grid-template-columns:7em minmax(0,1fr);padding:14px 0 2px}
+.tdefs.compact .tdef-h{font-size:15.5px}
+.tdefs.compact .tdef-h code{background:none;padding:0;font-size:16px;color:var(--accent)}
+.tdefs.compact .tdef-d>:last-child{margin-bottom:12px}
+@media (max-width:640px){.tdefs.compact .tdef{grid-template-columns:minmax(0,1fr)}.tdefs.compact .tdef-h br{display:none}}
+/* 提出物の中の小見出し（書くこと・アンケート） */
+.tdef-d .sub-h{font-family:var(--f-head);font-weight:700;font-size:13.5px;color:var(--muted);margin:16px 0 4px;letter-spacing:.04em}
+.tdef-d ul,.tdef-d ol{margin-bottom:8px}
+.tdef-d li{margin-bottom:2px}
+.prog small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.prog b{white-space:nowrap}
+pre.io .io-in .c{font-weight:400}
+@media (max-width:640px){.prog{flex-wrap:wrap;row-gap:6px}.prog>span:first-child{flex-basis:100%}.prog .bar{max-width:none}}
+/* ===== 見出し番号と演算子の表（Version 25） ===== */
+h4 .hn{color:var(--accent);margin-right:.65em;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+table.op td{vertical-align:middle;padding-block:12px}
+table.op td:first-child{width:2.2em;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+table.op td:nth-child(2) code{font-size:16px;font-weight:700;padding:2px 8px;margin-right:6px}
+table.op td small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);font-family:var(--f-body)}
+table.op td:nth-child(3){white-space:nowrap}
+table.op .op-s{display:block;color:var(--muted)}
+@media (max-width:640px){table.op th,table.op td{padding-inline:6px}table.op td:nth-child(2) code{font-size:15px;padding:1px 6px;margin-right:4px}table.op td.mono{font-size:14px}table.op td:first-child{width:1.4em;padding-inline:4px}table.op .op-s{white-space:nowrap;font-size:13px}}
+.homebar{font-family:var(--f-head);font-size:1.25em;font-weight:bold;padding:0 0 12px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.homebar a{text-decoration:none}.homebar a:hover{text-decoration:underline}
+@media print{.homebar{display:none!important}}
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="目次">
+  <div class="label">目次</div>
+  <ol>
+    <li><a class="part" href="#lesson">第1部　授業内容</a></li>
+    <li><a href="#s-setup">1. 作業の流れ</a></li>
+    <li><a href="#s-algo">2. アルゴリズムと代入</a></li>
+    <li><a href="#s-method">3. メソッドの書き方</a></li>
+    <li><a href="#s-irb">4. irbで動かす</a></li>
+    <li><a href="#s-int">5. 整数と実数</a></li>
+    <li><a href="#s-float">6. 浮動小数点と誤差</a></li>
+    <li class="sub"><a href="#s-fx">6.3 実数の中身を見る</a></li>
+    <li><a href="#s-cancel">7. 桁落ちを避ける</a></li>
+    <li><a href="#s-printf">8. printf</a></li>
+    <li><a class="part" href="#cmds">第2部　新しく出てきたコマンド</a></li>
+    <li><a href="#s-cmd-method">1. メソッドと irb</a></li>
+    <li><a href="#s-cmd-calc">2. 計算と表示</a></li>
+    <li><a class="part" href="#tasks">第3部　課題のやり方</a></li>
+    <li><a href="#s-submit">1. 提出物の条件</a></li>
+    <li><a href="#s-ex">2. 演習1〜6</a></li>
+    <li class="sub"><a href="#ex-1">演習1</a></li>
+    <li class="sub"><a href="#ex-2">演習2</a></li>
+    <li class="sub"><a href="#ex-g3">演習3</a></li>
+    <li class="sub"><a href="#ex-g4">演習4</a></li>
+    <li class="sub"><a href="#ex-g5">演習5</a></li>
+    <li class="sub"><a href="#ex-g6">演習6</a></li>
+  </ol>
+</nav>
+
+<main>
+<div class="homebar"><a href="index.html">ホームページへ</a></div>
+<header class="hero">
+  <div class="course">基礎プログラミングおよび演習　第1回</div>
+  <h1>プログラム入門と<wbr>さまざまな誤差</h1>
+  <p class="src">教科書：基本編 p.5–10、完全編 p.125–130、解説編 p.191–196、演習ガイド #01。言語は Ruby。</p>
+  <p class="quick"><a href="#cmds">新しいコマンド一覧</a>　<a href="#s-submit">提出物の条件</a>　<a href="#s-ex">演習1〜6</a></p>
+</header>
+
+<nav class="toc-m" aria-label="目次"><details><summary>目次</summary><ol>
+    <li><a class="part" href="#lesson">第1部　授業内容</a></li>
+    <li><a href="#s-setup">1. 作業の流れ</a></li>
+    <li><a href="#s-algo">2. アルゴリズムと代入</a></li>
+    <li><a href="#s-method">3. メソッドの書き方</a></li>
+    <li><a href="#s-irb">4. irbで動かす</a></li>
+    <li><a href="#s-int">5. 整数と実数</a></li>
+    <li><a href="#s-float">6. 浮動小数点と誤差</a></li>
+    <li class="sub"><a href="#s-fx">6.3 実数の中身を見る</a></li>
+    <li><a href="#s-cancel">7. 桁落ちを避ける</a></li>
+    <li><a href="#s-printf">8. printf</a></li>
+    <li><a class="part" href="#cmds">第2部　新しく出てきたコマンド</a></li>
+    <li><a href="#s-cmd-method">1. メソッドと irb</a></li>
+    <li><a href="#s-cmd-calc">2. 計算と表示</a></li>
+    <li><a class="part" href="#tasks">第3部　課題のやり方</a></li>
+    <li><a href="#s-submit">1. 提出物の条件</a></li>
+    <li><a href="#s-ex">2. 演習1〜6</a></li>
+    <li class="sub"><a href="#ex-1">演習1</a></li>
+    <li class="sub"><a href="#ex-2">演習2</a></li>
+    <li class="sub"><a href="#ex-g3">演習3</a></li>
+    <li class="sub"><a href="#ex-g4">演習4</a></li>
+    <li class="sub"><a href="#ex-g5">演習5</a></li>
+    <li class="sub"><a href="#ex-g6">演習6</a></li>
+</ol></details></nav>
+
+<p class="lead">第1部が授業の内容、第2部が第1回で新しく出てきたコマンドの一覧、第3部が課題（演習1〜6）のやり方です。見出しに <span class="ex">ex</span> とある節は、教科書で「特に重要な必須内容（試験範囲など）」とされている部分です。<span class="screen-only">点線の下線が付いた用語は、触れると説明が出ます。実行例の下の「このページ上で実行してみる」を押すと、その場で Ruby が動き、値を変えて試せます。</span></p>
+
+<!-- ======================= 第1部 ======================= -->
+<section class="part-head" id="lesson">
+  <h2>第1部　授業内容</h2>
+  <p>基本編の順に沿って進め、完全編の必須部分（ex）も途中に入れました。</p>
+</section>
+
+<h3 id="s-setup">1. 毎回の作業の流れ <span class="sec">演習ガイド#01</span></h3>
+<p>プログラムはエディタで <code>.rb</code> ファイルに書いて保存し、irb に読み込んで動かします。irb は Ruby を1行ずつ打ち込んで試せる道具で、使い方は4節で説明します。演習のあいだは、次の手順を何度も繰り返します。</p>
+<ol>
+  <li>エディタでプログラムを書き、<code>sample1.rb</code> のような名前で保存する。</li>
+  <li>irb で <code>load "sample1.rb"</code> と打ち、ファイルを読み込む。</li>
+  <li>ファイルに書いたメソッドを呼び出して試す。3節で作る三角形の面積のメソッド triarea なら、<code>triarea(8, 5)</code> と打つ。</li>
+  <li>おかしければファイルを直して保存し、もう一度 <code>load</code> する。</li>
+</ol>
+<p>保存を忘れると、古い内容のまま動きます。</p>
+<p>演習ガイドには、例題は必ず自分の手で打ち込むようにと書かれています。コピーで済ませていると、後の回で自分でプログラムを書く力がつかないからです。<span class="screen-only">コードの右上のコピーは、このページ上で試しに動かすためのものです。</span></p>
+
+<h3 id="s-algo">2. アルゴリズム、モデル、変数と代入 <span class="sec">完全編 1.1</span></h3>
+<div class="tdefs">
+<div class="tdef">
+<h4 class="tdef-h">アルゴリズム</h4>
+<div class="tdef-d">
+<p>計算の手順をアルゴリズムと呼びます。ただし、どんな手順でもよいわけではありません。有限の長さで書かれていて、どの段階にも曖昧さがなく、必ず停止して答えを出す。この条件を満たしたものだけがアルゴリズムです。</p>
+<p>アルゴリズムをコンピュータが実行できる形で書いたものがプログラムで、その書き方の規則がプログラミング言語です。日本語のような自然言語と比べると、規則はずっと厳密です。</p>
+</div>
+</div>
+<div class="tdef">
+<h4 class="tdef-h">モデル</h4>
+<div class="tdef-d">
+<p>電卓なら、毎回「10 × 8 ÷ 2 ＝」とボタンを押します。プログラムでは先に「☆ × ◇ ÷ 2」という手順を用意しておき、あとから「☆は10、◇は8」とデータを与えます。具体的な数字を取り除いて手順だけを取り出すことを<strong class="def">抽象化</strong>、取り出したものを<strong class="def">モデル</strong>といいます。</p>
+</div>
+</div>
+<div class="tdef">
+<h4 class="tdef-h">擬似コード</h4>
+<div class="tdef-d">
+<p>アルゴリズムを日本語の箇条書きで書いたものです。</p>
+<pre><span class="c">•</span> triarea: 底辺 w、高さ h の三角形の面積を返す
+<span class="c">•</span>   s ← w × h ÷ 2
+<span class="c">•</span>   面積 s を返す</pre>
+</div>
+</div>
+<div class="tdef">
+<h4 class="tdef-h">代入</h4>
+<div class="tdef-d">
+<p><strong class="def">変数</strong>は、値をしまっておく名前付きの箱（メモリ上の場所）です。代入（擬似コードでは <code>←</code>、Ruby では <code>=</code>）は、右辺を計算した結果を左辺の箱に入れる動作を指します。数学の「=」とは意味が違います。</p>
+<div class="tbl"><table class="stack">
+  <thead><tr><th></th><th>数学の「=」</th><th>Rubyの「=」（代入）</th></tr></thead>
+  <tbody>
+    <tr><td>意味</td><td>左右が等しいという関係</td><td>右を計算して左に入れる動作</td></tr>
+    <tr><td><code>x = x + 1</code></td><td>成り立たない</td><td>x の中身を1増やす（正しい文）</td></tr>
+    <tr><td>式の変形</td><td>s = wh/2 から h = 2s/w にできる</td><td>できない。書いた順に計算するだけ</td></tr>
+  </tbody>
+</table></div>
+<p>式の計算と代入を順に実行して計算を進めていく考え方は、<strong class="def">手続き型計算モデル</strong>と呼ばれます。Ruby も C 言語もこの型の言語（命令型言語、手続き型言語）です。</p>
+</div>
+</div>
+</div>
+
+<h3 id="s-method">3. Rubyのメソッドの書き方 <span class="ex">ex</span> <span class="sec">基本編 1.1.2</span></h3>
+<p><strong class="def">メソッド</strong>は、一連の処理に名前を付けたものです。数学の関数 f(x) に近く、ほかの言語でいう「関数」にあたります。三角形の面積を求める例で、各行の役割を見ていきます。</p>
+<pre><span class="k">def</span> triarea(w, h)    <span class="c"># 底辺 w、高さ h を受け取る</span>
+  s = (w * h) / <span class="n">2.0</span>  <span class="c"># 面積を計算して s に入れる</span>
+  <span class="k">return</span> s           <span class="c"># s を呼び出し元に返す</span>
+<span class="k">end</span>                  <span class="c"># メソッドの終わり</span></pre>
+<p>1行目の <code>def</code> の後ろがメソッド名で、名前は自由に付けられます（英小文字で始めるのがふつうです）。かっこの中の <code>w</code> と <code>h</code> は<strong class="def">パラメタ</strong>（引数）といい、呼び出すたびに違う値を渡せます。</p>
+<p>2行目で計算した結果を変数 s に代入し、3行目の <code>return</code> で s を呼び出し元に返します。文は上から順に実行され、<code>return</code> に来た時点でメソッドは終わります。<code>end</code> までが1つのメソッドの定義です。</p>
+<h4><span class="hn">3.1</span>ほかに覚えておく記号と決まり</h4>
+<div class="tdefs compact">
+<div class="tdef"><h4 class="tdef-h"><code>return</code></h4><div class="tdef-d"><p>より後ろに書いた文は実行されない。1回の <code>return</code> で返せる値は1つで、複数返したいときは配列 <code>[a, b]</code> にまとめる。</p></div></div>
+<div class="tdef"><h4 class="tdef-h"><code>;</code></h4><div class="tdef-d"><p>1行に複数の文を書くときの区切り。例：<code>s = (w * h) / 2.0; return s</code>。このノートのコードでは使わず、1行に1つの文を書きます。</p></div></div>
+<div class="tdef"><h4 class="tdef-h"><code>#</code></h4><div class="tdef-d"><p>ここから行末まではコメントで、実行されない。</p></div></div>
+</div>
+<p>計算式を直接 <code>return</code> に書いても結果は同じです。</p>
+<pre><span class="k">def</span> triarea(w, h)       <span class="c"># 底辺 w、高さ h を受け取る</span>
+  <span class="k">return</span> (w * h) / <span class="n">2.0</span>  <span class="c"># 計算した面積をそのまま返す</span>
+<span class="k">end</span>                     <span class="c"># メソッドの終わり</span></pre>
+
+<h3 id="s-irb">4. irbで動かす <span class="ex">ex</span> <span class="sec">基本編 1.1.3</span></h3>
+<p>irb は、Ruby を1行ずつ打ち込んでその場で結果を見られる道具です。</p>
+<pre><span class="p">$ </span>irb
+<span class="p">irb&gt; </span>load <span class="s">"sample1.rb"</span>
+<span class="o">=&gt; true</span>                 <span class="c"># true なら読み込み成功</span>
+<span class="p">irb&gt; </span>triarea(<span class="n">8</span>, <span class="n">5</span>)
+<span class="o">=&gt; 20.0</span>                 <span class="c"># =&gt; の後ろが戻り値</span>
+<span class="p">irb&gt; </span>triarea <span class="n">7</span>, <span class="n">3</span>       <span class="c"># かっこは省略できる</span>
+<span class="o">=&gt; 10.5</span>
+<span class="p">irb&gt; </span><span class="n">1.0</span> / <span class="n">3</span>            <span class="c"># 式を直接打って計算することもできる</span>
+<span class="o">=&gt; 0.3333333333333333</span>
+<span class="p">irb&gt; </span>quit</pre>
+<div class="try" data-run="0"></div>
+<p>行の先頭の <code>irb&gt;</code> の後ろが自分で打つ部分で、その下の <code>=&gt;</code> の後ろに出るのが、その式やメソッドの値（<strong class="def">戻り値</strong>）です。メソッドを呼ぶときのかっこは省略でき、<code>triarea 7, 3</code> とも書けます。</p>
+<h4><span class="hn">4.1</span>プロンプトの読み方</h4>
+<p>irb を起動すると、<code>irb(main):001:0&gt;</code> のような入力待ちの印が出ます。これを<strong class="def">プロンプト</strong>といいます。</p>
+<div class="tbl"><table>
+  <thead><tr><th>部分</th><th>意味</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">main</td><td>今打ち込んでいるのがメインプログラム（最初に実行される部分）であること</td></tr>
+    <tr><td class="mono">001</td><td>何行目の入力か</td></tr>
+    <tr><td class="mono">0</td><td>入れ子（<code>def</code> と <code>end</code> のように「はじめ」と「おわり」で囲む部分）の深さ。中に入るごとに1増え、出ると1減る</td></tr>
+  </tbody>
+</table></div>
+<p>教科書には「とりあえずあまり気にしなくてよい」とあり、このノートの実行例でも <code>irb&gt;</code> とだけ書いています。新しいバージョンの irb では最後の数字が出ず、<code>irb(main):001&gt;</code> と表示されます。</p>
+<p class="aside"><code>load</code> で true が出ないときは、ファイル名の綴り、今いるフォルダ（<code>ls</code> でファイルが見えるか）、プログラムの打ち間違いの順に確かめます。打ち間違いでは <code>end</code> の書き忘れがよくあります。</p>
+<p>メソッドをファイルに書いてから <code>load</code> するのは、間違いを直すたびに irb で定義を打ち直さなくて済むからです。なお、文字列は <code>"..."</code> か <code>'...'</code> で囲みます。</p>
+
+<h3 id="s-int">5. 整数と実数 <span class="ex">ex</span> <span class="sec">基本編 1.2.1</span></h3>
+<p>数学では整数は実数の一部ですが、コンピュータは整数型（Integer）と実数型（Float）をはっきり区別します。<code>3</code> と書けば整数、<code>3.0</code> と書けば実数です。</p>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>式</th><th>Rubyの結果</th><th>数学では</th><th>理由</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">1 / 3</td><td class="num bad">0</td><td class="num">0.333…</td><td>整数どうしの割り算は小数点以下を切り捨てる（<strong class="def">整数除算</strong>）</td></tr>
+    <tr><td class="mono">1.0 / 3</td><td class="num">0.3333333333333333</td><td class="num">0.333…</td><td>片方でも実数なら実数の割り算</td></tr>
+    <tr><td class="mono">7 / 2</td><td class="num bad">3</td><td class="num">3.5</td><td>「商と余り」の商</td></tr>
+    <tr><td class="mono">7 % 2</td><td class="num">1</td><td class="num">1</td><td><code>%</code> は余り（<strong class="def">剰余</strong>）</td></tr>
+    <tr><td class="mono">7.0 / 2</td><td class="num">3.5</td><td class="num">3.5</td><td></td></tr>
+    <tr><td class="mono">-7 / 2</td><td class="num bad">-4</td><td class="num">−3.5</td><td>Rubyの整数除算は小さい方向に切り捨てる</td></tr>
+    <tr><td class="mono">-8 % 5</td><td class="num">2</td><td class="num">2</td><td>余りの符号は割る数（5）と同じになる</td></tr>
+  </tbody>
+</table></div>
+<p>赤い下線の値は、数学での答えと違うところです。三角形の面積を <code>/ 2</code> で書くと、<code>triarea(7, 3)</code> は 10.5 にならず 10 になります。教科書が <code>2.0</code> で割っているのはそのためです。</p>
+<p>演算子の強さ（Rubyの書き方のまとめ資料より）は次のとおりです。上の行の演算子ほど先に計算されます。たとえば <code>1 + 2 * 3</code> は <code>2 * 3</code> が先で、7 になります。</p>
+<div class="tbl"><table class="op">
+  <thead><tr><th>順</th><th>演算子</th><th>並んだら</th><th>例と計算の順</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><code>**</code><small>べき乗</small></td><td>右から</td><td class="mono">2 ** 3 ** 2<span class="op-s">= 2 ** 9 = 512</span></td></tr>
+    <tr><td>2</td><td><code>*</code><code>/</code><code>%</code><small>かけ算・割り算・余り</small></td><td>左から</td><td class="mono">7 / 2 * 2<span class="op-s">= 3 * 2 = 6</span></td></tr>
+    <tr><td>3</td><td><code>+</code><code>-</code><small>足し算・引き算</small></td><td>左から</td><td class="mono">10 - 4 - 3<span class="op-s">= 6 - 3 = 3</span></td></tr>
+  </tbody>
+</table></div>
+<p>また、数学のように <code>0 &lt; x &lt; 10</code> とは書けないので、<code>0 &lt; x &amp;&amp; x &lt; 10</code> と書きます（<code>&amp;&amp;</code> は「かつ」の意味です）。</p>
+
+<h3 id="s-float">6. 浮動小数点と3種類の誤差 <span class="ex">ex</span> <span class="sec">基本編 1.2.2</span></h3>
+<p>理科では 3×10<sup>8</sup> のように、<strong class="def">有効数字</strong>（仮数）と桁（指数）に分けて数を書きます。コンピュータは同じことを2進数で行い、実数を「仮数 × 2<sup>指数</sup>」の形で記録します。指数によって小数点の位置が動くので、<strong class="def">浮動小数点</strong>と呼ばれます。</p>
+<div class="bits" role="img" aria-label="64ビットの内訳。符号1ビット、指数部11ビット、仮数部52ビット">
+  <div class="bar"><div class="s">符</div><div class="e"><span>指数部 11</span></div><div class="m"><span>仮数部（有効数字）52ビット</span></div></div>
+  <div class="scale"><span>符号 1ビット</span><span>合計 64ビット（IEEE754）</span></div>
+</div>
+<p>仮数部は52ビットで、その前に書かれていない「1.」が付く決まりなので（下の「実数の中身を見てみる」で説明します）、2進数で53桁ぶんの精度があります。10進数にするとおよそ16桁です。そのため、コンピュータの実数計算は基本的に近似値の計算になります。桁数に限りがあるために、次の3種類の誤差が生じます。</p>
+
+<div class="tdefs">
+<div class="tdef">
+<h4 class="tdef-h">丸め誤差<span lang="en">rounding error</span></h4>
+<div class="tdef-d">
+<p>入りきらない桁を丸める（四捨五入のようなことをする）ときに生じる誤差で、ほぼすべての実数計算で起きています。0.1 は2進数にすると無限小数になるので、ぴったりには表せません。</p>
+<div class="demo">0.1 + 0.2   =&gt; 0.30000000000000004</div>
+</div>
+</div>
+<div class="tdef">
+<h4 class="tdef-h">情報落ち<span lang="en">loss of information</span></h4>
+<div class="tdef-d">
+<p>大きさが極端に違う数を足したり引いたりすると起きます。桁をそろえるときに小さいほうの数の下の桁が捨てられ、ひどいときは足しても値が変わりません。</p>
+<div class="demo">1.0e16 + 1.0   =&gt; 1.0e+16   （1が消えた）</div>
+<p><code>1.0e16</code> や <code>1.0e+16</code> は 1.0 × 10<sup>16</sup> のことです。Ruby は、とても大きい数や0に近い数をこの <strong class="def">e 表記</strong>で表示します。<code>e-06</code> なら × 10<sup>−6</sup> で、<code>1.0e-05</code> は 0.00001 です。</p>
+</div>
+</div>
+<div class="tdef">
+<h4 class="tdef-h">桁落ち<span lang="en">cancellation</span></h4>
+<div class="tdef-d">
+<p>ほぼ等しい数どうしを引き算すると、上の桁が打ち消し合って 0 になり、もとの数の下のほう、つまり誤差を含んだ部分しか残りません。有効数字が一気に減ります。</p>
+<div class="demo">1.1234512345 - 1.12345   =&gt; 1.2345000000024697e-06</div>
+</div>
+</div>
+</div>
+
+<h4><span class="hn">6.1</span>3つの見分け方</h4>
+<p>符号まで含めて、絶対値のほぼ等しい2つの数が打ち消し合っていないかを見ます。打ち消し合っていれば桁落ちです。式の上では足し算でも、符号が逆なら引き算と同じことになります。演習5bの <code>−b + √D</code> は、b が正で √D が b に近いとき、−b と √D が打ち消し合うので桁落ちします。大きさが何桁も違う2つの数を足したり引いたりしていれば情報落ちです。どちらでもなく、桁数に収まらないこと自体から来る誤差が丸め誤差です。</p>
+
+<h4><span class="hn">6.2</span>特別な値</h4>
+<div class="tbl"><table>
+  <thead><tr><th>式</th><th>結果</th><th>意味</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">1.0 / 0</td><td class="mono">Infinity</td><td>正の無限大（エラーではない）</td></tr>
+    <tr><td class="mono">-1.0 / 0</td><td class="mono">-Infinity</td><td>負の無限大</td></tr>
+    <tr><td class="mono">0.0 / 0.0</td><td class="mono">NaN</td><td>非数（Not a Number）</td></tr>
+    <tr><td class="mono">1 / 0</td><td class="mono bad">ZeroDivisionError</td><td>整数の0割りはエラーになる</td></tr>
+  </tbody>
+</table></div>
+<p>浮動小数点には <code>+0</code> と <code>-0</code> もあります。教科書には、こうした値が表示されても驚かないように、とあります。</p>
+
+<h4 id="s-fx"><span class="hn">6.3</span>実数の中身を見てみる</h4>
+<p>下の欄に数を入れると、コンピュータがその数を実際にどんな64ビットで記録しているかと、その64ビットが表している正確な値が出ます。<code>1.12345 - 1.0</code> や <code>3.0 * 0.1</code> のような、2つの数の <code>+ - * /</code> も計算できます。計算は Ruby の実数と同じ規格で行っています。数は <code>3.0</code> のように小数点を付けて入れてください。<code>7 / 2</code> のように小数点のない数どうしで入れると、Ruby の整数の計算になります。</p>
+<p>「内訳」は次のように読みます。</p>
+<div class="tdefs compact">
+<div class="tdef"><h4 class="tdef-h">指数部<span>11ビット</span></h4><div class="tdef-d"><p>0〜2047 の整数として読み、そこから1023を引いた値が「2の何乗か」。1023を引くのは、負の指数も0以上の整数で書けるようにする決まりです。0.1 なら指数部は 1019 で、1019 − 1023 = −4、つまり × 2<sup>−4</sup>。</p></div></div>
+<div class="tdef"><h4 class="tdef-h">仮数部<span>52ビット</span></h4><div class="tdef-d"><p>前に、書かれていない「1.」が付くと考えます。</p></div></div>
+<div class="tdef"><h4 class="tdef-h">指数部が<br>すべて0</h4><div class="tdef-d"><p>前に付くのが「0.」になり、指数は −1022 に決まっています（2<sup>−1022</sup> × 0.仮数）。0.0 と、<strong class="def">非正規化数</strong>と呼ばれる0にごく近い数がこれにあたります。</p></div></div>
+<div class="tdef"><h4 class="tdef-h">指数部が<br>すべて1</h4><div class="tdef-d"><p>Infinity や NaN を表します。</p></div></div>
+</div>
+<div class="fx" id="fx">
+  <div class="fx-in"><label for="fx-input">数または式</label><input id="fx-input" type="text" autocomplete="off" spellcheck="false" value="0.1"></div>
+  <div class="fx-chips" aria-label="例">
+    <button type="button" data-v="0.1">0.1</button>
+    <button type="button" data-v="0.125">0.125</button>
+    <button type="button" data-v="0.1 + 0.2">0.1 + 0.2</button>
+    <button type="button" data-v="1.12345 - 1.0">1.12345 - 1.0</button>
+    <button type="button" data-v="1.0 + 0.00000000012345">1.0 + 0.00000000012345</button>
+    <button type="button" data-v="3.0 * 0.1">3.0 * 0.1</button>
+    <button type="button" data-v="3.0 / 10.0">3.0 / 10.0</button>
+    <button type="button" data-v="1.0e16 + 1.0">1.0e16 + 1.0</button>
+    <button type="button" data-v="7 / 2">7 / 2</button>
+  </div>
+  <div>
+    <div class="fx-bits" id="fx-bits" aria-label="64ビットの並び"></div>
+    <div class="fx-legend" style="margin-top:6px"><span><i style="background:var(--bit-s)"></i>符号 1ビット</span><span><i style="background:var(--bit-e)"></i>指数部 11ビット</span><span><i style="background:var(--bit-m)"></i>仮数部 52ビット</span></div>
+  </div>
+  <div class="fx-verdict" id="fx-verdict"></div>
+  <dl id="fx-dl"></dl>
+</div>
+
+<h3 id="s-cancel">7. 桁落ちを式の変形で避ける <span class="ex">ex</span> <span class="sec">完全編 1.3</span></h3>
+<p>x が 0 に近いと √(x+1) は 1 に近くなるので、√(x+1) − 1 はほぼ等しい数の引き算になり、桁落ちします。そこで分子を有理化します。</p>
+<pre>√(x+1) − 1  =  (√(x+1) − 1)(√(x+1) + 1) / (√(x+1) + 1)  =  <span class="o">x / (√(x+1) + 1)</span></pre>
+<p>変形したあとの式には引き算がないので、桁落ちは起きません。x が 0 に近いときの値は、およそ x/2 になるはずです。</p>
+<pre><span class="k">def</span> calc1(x)                      <span class="c"># そのまま計算する版</span>
+  <span class="k">return</span> Math.sqrt(x + <span class="n">1.0</span>) - <span class="n">1.0</span>  <span class="c"># √(x+1) − 1。x が 0 に近いと桁落ち</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span>
+<span class="k">def</span> calc2(x)                      <span class="c"># 変形した版</span>
+  <span class="k">return</span> x / (Math.sqrt(x + <span class="n">1.0</span>) + <span class="n">1.0</span>)  <span class="c"># x ÷ (√(x+1) + 1)。引き算がない</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span></pre>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>x</th><th>calc1（そのまま）</th><th>calc2（変形後）</th><th>正しい値</th></tr></thead>
+  <tbody>
+    <tr><td class="num">0.00000000001</td><td class="num bad">5.000000413701855e-12</td><td class="num good">4.9999999999875e-12</td><td class="num">4.9999999999875e-12</td></tr>
+    <tr><td class="num">0.0000000000001</td><td class="num bad">4.9960036108132044e-14</td><td class="num good">4.999999999999876e-14</td><td class="num">4.999999999999875e-14</td></tr>
+    <tr><td class="num">0.000000000000001</td><td class="num bad">4.440892098500626e-16</td><td class="num good">4.999999999999999e-16</td><td class="num">4.999999999999999e-16</td></tr>
+  </tbody>
+</table></div>
+<p>「正しい値」は、桁数を多くとって計算した √(x+1) − 1 を、Ruby の実数でいちばん近い値に直したものです。どれも x/2 よりほんの少しだけ小さくなります。calc2 は表示した桁でほぼ一致し（2行目は最後の1桁だけ違います）、calc1 は x が小さくなるほど合う桁が減っていきます。<code>Math.sqrt(x)</code> は平方根を求めるメソッドです。</p>
+
+<h3 id="s-printf">8. printf で表示を整える <span class="ex">ex</span> <span class="sec">完全編 1.2</span></h3>
+<p><code>printf("書式文字列", 値1, 値2, ...)</code> の形で使います。<strong class="def">書式文字列</strong>の中の <code>%○</code> の位置に、後ろの値が順番に埋め込まれます。</p>
+<pre><span class="k">def</span> pmikan(n, m)                  <span class="c"># n 人に m 個ずつ配る</span>
+  printf(<span class="s">"%d人に%d個ずつみかんを配るには%d個必要です。\n"</span>, n, m, n*m)  <span class="c"># 3つの %d に n、m、n*m が順に入る</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span>
+<span class="p">irb&gt; </span>pmikan(<span class="n">3</span>, <span class="n">5</span>)
+3人に5個ずつみかんを配るには15個必要です。
+<span class="o">=&gt; nil</span>                         <span class="c"># printf の戻り値は「値なし」</span></pre>
+<div class="try" data-run="1"></div>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>書式</th><th>意味</th><th>例</th><th>表示</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">%d</td><td>整数</td><td class="mono">printf("%d", 42)</td><td class="mono">42</td></tr>
+    <tr><td class="mono">%f</td><td>実数を小数で</td><td class="mono">printf("%f", 3.14159)</td><td class="mono">3.141590</td></tr>
+    <tr><td class="mono">%e</td><td>実数を指数形式で</td><td class="mono">printf("%e", 123456.0)</td><td class="mono">1.234560e+05</td></tr>
+    <tr><td class="mono">%g</td><td>実数をおまかせで</td><td class="mono">printf("%g", 0.0001)</td><td class="mono">0.0001</td></tr>
+    <tr><td class="mono">%s</td><td>文字列</td><td class="mono">printf("%s", "abc")</td><td class="mono">abc</td></tr>
+    <tr><td class="mono">%5d</td><td>幅5で右寄せ</td><td class="mono">printf("[%5d]", 42)</td><td class="mono">[&nbsp;&nbsp;&nbsp;42]</td></tr>
+    <tr><td class="mono">%.2f</td><td>小数点以下2桁</td><td class="mono">printf("%.2f", 3.14159)</td><td class="mono">3.14</td></tr>
+    <tr><td class="mono">%.20g</td><td>有効数字20桁で</td><td class="mono">printf("%.20g", 1.0/3)</td><td class="mono">0.33333333333333331483</td></tr>
+  </tbody>
+</table></div>
+<p>改行は自動では入らないので、最後に <code>\n</code> を書きます。<code>1.234560e+05</code> は6節で見た e 表記で、1.23456 × 10<sup>5</sup> のことです。</p>
+<p><code>%.20g</code> は有効数字20桁で表示する書式です。教科書（完全編 p.127）の例には「小数点以下20桁指定」と添えてありますが、<code>%g</code> に付けた <code>.20</code> は小数点以下ではなく、全体の有効数字の桁数を表します。<code>1.0/3</code> を20桁で出すと、17桁目から先が <code>1483</code> になります。記録されているのは 1/3 にいちばん近い2進数の値で、精度は約16桁なので、その先の桁は 1/3 とは関係がありません。</p>
+<p>irb がふつうに表示する <code>0.3333333333333333</code> は、記録された値をほかの値と区別できる最短の桁数で書いたものです。ずれを隠すように止めているわけではないので、<code>0.1 + 0.2</code> が <code>0.30000000000000004</code> と出るように、誤差がそのまま見えることもあります。</p>
+
+<!-- ======================= 第2部 ======================= -->
+<section class="part-head" id="cmds">
+  <h2>第2部　新しく出てきたコマンド</h2>
+  <p>第1回で初めて出てきたコマンドの一覧です。右の列の節で詳しく説明しています。第3部の演習のコード例は、ここにあるものだけで書いています。</p>
+</section>
+
+<h3 id="s-cmd-method">1. メソッドと irb のコマンド</h3>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>書き方</th><th>意味</th><th>説明している節</th></tr></thead>
+  <tbody>
+    <tr><td><code>def 名前(x, y)</code> … <code>end</code></td><td>メソッドを作る。x, y は呼び出すときに受け取る値（パラメタ）</td><td><a href="#s-method">3. Rubyのメソッドの書き方</a></td></tr>
+    <tr><td><code>return 式</code></td><td>式の値を呼び出し元に返して、メソッドを終える</td><td><a href="#s-method">3. Rubyのメソッドの書き方</a></td></tr>
+    <tr><td><code>s = 式</code></td><td>式の値を変数 s に入れる（代入）</td><td><a href="#s-algo">2. アルゴリズム、モデル、変数と代入</a></td></tr>
+    <tr><td><code># …</code></td><td>行の終わりまでがコメント。実行されない</td><td><a href="#s-method">3. Rubyのメソッドの書き方</a></td></tr>
+    <tr><td><code>irb</code></td><td>Ruby を1行ずつ動かす道具を起動する（シェルで打つ）</td><td><a href="#s-irb">4. irbで動かす</a></td></tr>
+    <tr><td><code>load "sample1.rb"</code></td><td>ファイルに書いたメソッドを irb に読み込む</td><td><a href="#s-irb">4. irbで動かす</a></td></tr>
+    <tr><td><code>triarea 8, 5</code></td><td>メソッドを呼ぶ。irb ではかっこを省ける</td><td><a href="#s-irb">4. irbで動かす</a></td></tr>
+    <tr><td><code>quit</code></td><td>irb を終える</td><td><a href="#s-irb">4. irbで動かす</a></td></tr>
+    <tr><td><code>true</code></td><td>「はい」を表す値。load が成功すると返る</td><td><a href="#s-irb">4. irbで動かす</a></td></tr>
+    <tr><td><code>nil</code></td><td>「何もない」を表す値。printf や puts は表示するだけで、値としては nil を返す</td><td><a href="#s-printf">8. printf で表示を整える</a></td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="s-cmd-calc">2. 計算と表示のコマンド</h3>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>書き方</th><th>意味</th><th>説明している節</th></tr></thead>
+  <tbody>
+    <tr><td><code>+</code> <code>-</code> <code>*</code> <code>/</code></td><td>四則演算。整数どうしの <code>/</code> は小数点以下を切り捨てる</td><td><a href="#s-int">5. 整数と実数</a></td></tr>
+    <tr><td><code>%</code></td><td>割り算の余り</td><td><a href="#s-int">5. 整数と実数</a></td></tr>
+    <tr><td><code>**</code></td><td>べき乗（<code>2 ** 3</code> は 8）</td><td><a href="#s-int">5. 整数と実数</a></td></tr>
+    <tr><td><code>3.0</code>、<code>1.2e-5</code></td><td>実数の書き方。<code>e-5</code> は ×10<sup>−5</sup></td><td><a href="#s-float">6. 浮動小数点と3種類の誤差</a></td></tr>
+    <tr><td><code>Math.sqrt(x)</code></td><td>x の平方根</td><td><a href="#s-cancel">7. 桁落ちを式の変形で避ける</a></td></tr>
+    <tr><td><code>Math::PI</code></td><td>円周率 3.141592653589793</td><td><a href="#ex-3e">演習3e</a></td></tr>
+    <tr><td><code>printf("書式", 値, …)</code></td><td>書式どおりに表示する。<code>%d</code> 整数、<code>%f</code> <code>%e</code> <code>%g</code> 実数、<code>%s</code> 文字列、<code>\n</code> 改行</td><td><a href="#s-printf">8. printf で表示を整える</a></td></tr>
+    <tr><td><code>puts(x)</code></td><td>値を1つ表示して改行する</td><td><a href="#ex-3a">演習3a の別解</a></td></tr>
+    <tr><td><code>"… #{式} …"</code></td><td>ダブルクォートの文字列に式の値を埋め込む</td><td><a href="#ex-3a">演習3a の別解</a></td></tr>
+    <tr><td><code>[x1, x2]</code></td><td>値を並べた配列。2つ以上の値をまとめて返すときに使う</td><td><a href="#ex-g5">演習5</a></td></tr>
+  </tbody>
+</table></div>
+<p>第1回が最初の回なので、前の回から引き続き使うものはありません。<code>;</code>（1行に複数の文を書く区切り）も教科書に出てきますが、このノートのコードでは使わず、1行に1つの文を書いています。</p>
+
+<!-- ======================= 第3部 ======================= -->
+<section class="part-head" id="tasks">
+  <h2>第3部　課題のやり方</h2>
+  <p>提出物の条件を確かめてから、演習1〜6に進みます。演習は見出しを開くと、小問ごとの問題文と解き方が読めます。</p>
+</section>
+
+<h3 id="s-submit">1. 提出物の条件</h3>
+<div class="tdefs">
+<div class="tdef"><h4 class="tdef-h">1A<span>本日の課題</span></h4><div class="tdef-d">
+<p>演習1〜3で動かしたプログラムのうち、どれか1つを含むレポート。</p>
+<p class="sub-h">書くこと</p>
+<ul><li>プログラム</li><li>実行例</li><li>簡単な説明</li></ul>
+<p class="sub-h">アンケート</p>
+<ol>
+  <li>プログラム、って恐そうですか? 第2外国語と比べてどう?</li>
+  <li>Ruby 言語のプログラムを打ち込んで実行してみて、どのような感想を持ちましたか?</li>
+  <li>リフレクション（今回の課題で分かったこと）・感想・要望をどうぞ。</li>
+</ol>
+</div></div>
+<div class="tdef"><h4 class="tdef-h">1B<span>次回までの課題</span></h4><div class="tdef-d">
+<p>演習3〜6の小課題から1つ以上を選んでプログラムを作る。数えるのは 3a や 5b のような小課題1問ずつで、1Aで出したものは除く。</p>
+<p class="sub-h">書くこと</p>
+<ul><li>プログラム</li><li>実行例</li><li>説明</li><li>結果の報告と考察（やってみて新たに分かったこと）</li><li>解説を読んで取り組んだ場合はそのこと（このページを見た場合も）</li></ul>
+<p class="sub-h">アンケート</p>
+<ol>
+  <li>プログラムを作るという課題はどれくらい大変でしたか?</li>
+  <li>コンピュータでの数値の計算に対する数学とは違う挙動についてどう思いましたか?</li>
+  <li>リフレクション（今回の課題で分かったこと）・感想・要望をどうぞ。</li>
+</ol>
+</div></div>
+</div>
+<p>1Aなら<a href="#ex-2">演習2</a>（割る数を2.0から2にする）が短く、違いもはっきり出ます。1Bなら、<a href="#ex-g5">演習5</a>は 5b で桁落ちを起こし、5d で同じ値を 5c の方法で解き直すと、2つの結果を並べて比べられます。<a href="#ex-g6">演習6</a>はどの小問も短く、<code>%.20g</code> で出した値と正しい値を並べれば誤差が見えます。</p>
+
+<h3 id="s-ex">2. 演習1〜6の解き方</h3>
+<p>小問ごとに問題文、コード例と解説、実行例、考察（閉じてあります）を載せています。5b・5d のコードは 5a・5c と同じです。コードは1つのファイル（例：<code>ensyu1.rb</code>）にまとめて書いて構いません。</p>
+<p class="aside">コードは解き方の一例です。まず自分で書き、自分で打ち込んで動かしたプログラムと結果、それをもとに自分の言葉で書いた考察を提出します。実行例は Ruby 3.3 の結果で、演習室ではエラー文の言い回しが少し違うことがあります。</p>
+<div class="zipdl" id="zipdl" data-zip="fp01.zip" data-src="fp01-code.json" style="border:1px solid var(--line);background:var(--surface);padding:12px 14px;margin:8px 0 18px;font-size:14px">
+<p style="margin:0 0 6px"><b>この回の演習のコードをまとめた zip（fp01.zip、19ファイル）</b></p>
+<p style="margin:0 0 8px;color:var(--muted)">下の演習のコード例を、演習ごとに1ファイルにしたものです。irb で load "ファイル名" してから呼んで確かめられます。中身: 1-1.rb、1-2.rb、1-3a.rb、1-3b.rb、1-3c.rb、1-3d.rb、1-3e.rb、1-3f.rb、1-3g.rb、1-4a.rb、1-4b.rb、1-4c.rb、1-4d.rb、1-5a.rb、1-5c.rb、1-6a.rb、1-6b.rb、1-6c.rb、1-6d.rb</p>
+<button type="button" id="zipdl-btn" hidden style="font:inherit;font-size:14px;padding:6px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:3px;cursor:pointer">fp01.zip をダウンロード</button> <span id="zipdl-msg" style="color:var(--muted);font-size:13px"></span>
+</div>
+<script src="zipdl.js"></script>
+<div class="prog" id="prog"><span>「済」にした演習<small class="screen-only">（見出しの右で付けられます。この端末だけに残ります）</small></span><span class="bar"><i></i></span><b>0 / 21</b></div>
+
+<details class="exr" id="ex-1">
+  <summary><span class="no">演習1</span><span class="tt">例題をそのまま打ち込んで動かす<small>数字でないものを渡すとどうなるか</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 基本編 p.7</span></div><p>演習1 例題の三角形の面積計算メソッドをそのまま打ち込み、irb で実行させてみよ。数字でないものを与えたりするとどうなるかも試せ。</p></div>
+    <p class="rel">関連: <a href="#s-method">第1部 3. Rubyのメソッドの書き方</a>、<a href="#s-irb">4. irbで動かす</a></p>
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> triarea(w, h)    <span class="c"># 底辺 w、高さ h を受け取る</span>
+  s = (w * h) / <span class="n">2.0</span>  <span class="c"># 面積を計算して s に入れる</span>
+  <span class="k">return</span> s           <span class="c"># s を呼び出し元に返す</span>
+<span class="k">end</span>                  <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>底辺 w と高さ h を受け取り、面積を返すメソッドです。1行目の <code>def triarea(w, h)</code> で、triarea という名前のメソッドを作ること、受け取る値を w と h と呼ぶことを宣言しています。</p>
+<p>2行目では w × h を2.0で割り、その結果を変数 s に代入します。かっこがあるので掛け算が先です。3行目の <code>return s</code> で s を呼び出し元に返してメソッドを終え、4行目の <code>end</code> で定義を閉じます。</p>
+<p>irb で <code>triarea 8, 5</code> と呼ぶと w に 8、h に 5 が入り、40 ÷ 2.0 = 20.0 が返ってきます。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"ensyu1.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>triarea <span class="n">8</span>, <span class="n">5</span>
+<span class="o">=&gt; 20.0</span>
+<span class="p">irb&gt; </span>triarea <span class="n">7</span>, <span class="n">3</span>
+<span class="o">=&gt; 10.5</span>
+<span class="p">irb&gt; </span>triarea <span class="s">"aa"</span>, <span class="s">"5"</span>
+<span class="er">no implicit conversion of String into Integer (TypeError)</span>
+<span class="p">irb&gt; </span>triarea <span class="s">"aa"</span>, <span class="n">5</span>
+<span class="er">undefined method `/' for an instance of String (NoMethodError)</span>
+<span class="p">irb&gt; </span>triarea a, <span class="n">5</span>
+<span class="er">undefined local variable or method `a' for main (NameError)</span></pre>
+<div class="try" data-run="2"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p><code>triarea 8, 5</code> は 20.0、<code>triarea 7, 3</code> は 10.5 で、手計算と合います。</p>
+<p>数字でないものを渡すと、渡し方によって出るエラーが違います。</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>呼び出し</th><th>エラー</th><th>止まったところ</th></tr></thead>
+<tbody>
+<tr><td class="mono">triarea "aa", "5"</td><td class="mono">TypeError</td><td><code>"aa" * "5"</code>。文字列どうしの掛け算は Ruby にない</td></tr>
+<tr><td class="mono">triarea "aa", 5</td><td class="mono">NoMethodError</td><td><code>"aa" * 5</code> は通って <code>"aaaaaaaaaa"</code> になり、次の <code>/ 2.0</code> で止まる。文字列には割り算がない</td></tr>
+<tr><td class="mono">triarea a, 5</td><td class="mono">NameError</td><td>引用符のない <code>a</code> は名前として読まれるが、そういう変数もメソッドもない</td></tr>
+</tbody></table></div>
+<p>2行目の結果を見ると、<code>*</code> は数どうしなら掛け算、文字列と整数なら「繰り返してつなぐ」で、値の種類（型）によって意味が変わります。</p></div></details>
+
+  </div>
+</details>
+<details class="exr" id="ex-2">
+  <summary><span class="no">演習2</span><span class="tt">「2.0」で割るか「2」で割るか<small>整数除算の違いを確かめる</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 基本編 p.7</span></div><p>演習2 三角形の面積計算で割る数を「2.0」でなく「2」にした場合に違いがあるか試せ。</p></div>
+    <p class="cond">同じファイルに両方書くときは、2つ目のメソッド名を変えます。同じ名前だと後の定義で上書きされます。</p>
+    <p class="rel">関連: <a href="#s-int">第1部 5. 整数と実数</a></p>
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> triarea(w, h)    <span class="c"># 2.0 で割る版</span>
+  s = (w * h) / <span class="n">2.0</span>  <span class="c"># 実数で割るので小数まで残る</span>
+  <span class="k">return</span> s           <span class="c"># s を返す</span>
+<span class="k">end</span>                  <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> triarea2(w, h)   <span class="c"># 2 で割る版</span>
+  s = (w * h) / <span class="n">2</span>    <span class="c"># 整数どうしなら小数点以下を切り捨て</span>
+  <span class="k">return</span> s           <span class="c"># s を返す</span>
+<span class="k">end</span>                  <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>2つのメソッドの違いは、最後に割る数が <code>2.0</code>（実数）か <code>2</code>（整数）かだけです。同じファイルに同じ名前で書くと前の定義が消えるので、2つ目は <code>triarea2</code> にしました。</p>
+<p>Ruby の <code>/</code> は、両側が整数なら整数除算（小数点以下を切り捨て）になり、どちらかが実数なら実数の割り算になります。<code>w * h</code> が整数になるか実数になるかは、渡した w と h で決まります。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>triarea <span class="n">8</span>, <span class="n">5</span>
+<span class="o">=&gt; 20.0</span>
+<span class="p">irb&gt; </span>triarea2 <span class="n">8</span>, <span class="n">5</span>
+<span class="o">=&gt; 20</span>                   <span class="c"># 割り切れても型が違う</span>
+<span class="p">irb&gt; </span>triarea <span class="n">7</span>, <span class="n">3</span>
+<span class="o">=&gt; 10.5</span>
+<span class="p">irb&gt; </span>triarea2 <span class="n">7</span>, <span class="n">3</span>
+<span class="o">=&gt; 10</span>                   <span class="c"># 0.5 が切り捨てられた</span>
+<span class="p">irb&gt; </span>triarea2 <span class="n">7.0</span>, <span class="n">3</span>
+<span class="o">=&gt; 10.5</span>                 <span class="c"># 片方が実数なら実数の割り算</span></pre>
+<div class="try" data-run="3"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><div class="tbl"><table class="stack">
+<thead><tr><th>呼び出し</th><th>w*h</th><th>/ 2.0 の版</th><th>/ 2 の版</th><th>読み取れること</th></tr></thead>
+<tbody>
+<tr><td class="mono">8, 5</td><td class="num">40</td><td class="num">20.0</td><td class="num">20</td><td>値は同じでも、整数で返ってくる</td></tr>
+<tr><td class="mono">7, 3</td><td class="num">21</td><td class="num">10.5</td><td class="num bad">10</td><td>0.5 が切り捨てられ、面積として誤り</td></tr>
+<tr><td class="mono">7.0, 3</td><td class="num">21.0</td><td class="num">10.5</td><td class="num">10.5</td><td>片方が実数なら、/ 2 でも実数の割り算</td></tr>
+</tbody></table></div>
+<p>答えそのものが狂うのは <code>7, 3</code> の行だけです。w * h が偶数になる値ばかり試していると、<code>/ 2</code> の版の誤りは型の違いとしてしか見えません。</p>
+<p>教科書の例題が <code>2.0</code> で割っているのは、整数を渡されても面積が狂わないようにするためです。</p></div></details>
+
+  </div>
+</details>
+<h4 class="exg" id="ex-g3">演習3　いろいろな計算のメソッドを作る<span>基本編 p.8</span></h4>
+<details class="exr" id="ex-3a">
+  <summary><span class="no">演習3a</span><span class="tt">2つの実数の和・差・積・商</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 基本編 p.8</span></div><p class="stem">演習3 次のような計算をするメソッドを作って動かせ。</p><p class="item">a. 2 つの実数を与え、和を返す（差、商、積も）。気づいたことがあれば述べよ。</p></div>
+    <p class="rel">関連: <a href="#s-int">第1部 5. 整数と実数</a>、<a href="#s-float">6. 浮動小数点と3種類の誤差</a></p>
+
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> wa(x, y)    <span class="c"># 和</span>
+  <span class="k">return</span> x + y  <span class="c"># x と y を足して返す</span>
+<span class="k">end</span>             <span class="c"># メソッドの終わり</span>
+<span class="k">def</span> sa(x, y)    <span class="c"># 差</span>
+  <span class="k">return</span> x - y  <span class="c"># x から y を引いて返す</span>
+<span class="k">end</span>             <span class="c"># メソッドの終わり</span>
+<span class="k">def</span> seki(x, y)  <span class="c"># 積</span>
+  <span class="k">return</span> x * y  <span class="c"># x と y を掛けて返す</span>
+<span class="k">end</span>             <span class="c"># メソッドの終わり</span>
+<span class="k">def</span> sho(x, y)   <span class="c"># 商</span>
+  <span class="k">return</span> x / y  <span class="c"># x を y で割って返す</span>
+<span class="k">end</span>             <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>4つのメソッドは、受け取った x と y に演算子を1つ使い、その結果を <code>return</code> で返すだけです。違いは演算子（<code>+ - * /</code>）しかないので、1つ書けば残りは演算子を差し替えるだけで済みます。</p>
+<p>名前は何をするか分かるものにします。例では日本語のローマ字にしましたが、add、sub、mul、div などでも構いません。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>wa <span class="n">3.3</span>, <span class="n">4.7</span>
+<span class="o">=&gt; 8.0</span>
+<span class="p">irb&gt; </span>sa <span class="n">3.3</span>, <span class="n">4.7</span>
+<span class="o">=&gt; -1.4000000000000004</span>    <span class="c"># 誤差が出た</span>
+<span class="p">irb&gt; </span>seki <span class="n">3.3</span>, <span class="n">4.7</span>
+<span class="o">=&gt; 15.51</span>
+<span class="p">irb&gt; </span>sho <span class="n">3.3</span>, <span class="n">4.7</span>
+<span class="o">=&gt; 0.702127659574468</span>
+<span class="p">irb&gt; </span>sho <span class="n">7</span>, <span class="n">2</span>
+<span class="o">=&gt; 3</span>                      <span class="c"># 整数を渡すと切り捨て</span></pre>
+<div class="try" data-run="4"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>3.3 と 4.7 で4つを試すと、差だけが <code>-1.4000000000000004</code> になります。3.3 も 4.7 も2進数では正確に表せないので、最初から小さな誤差を含んでいます。引き算ではその誤差が表示に出ました。和のほうは、丸めた結果がちょうど 8.0 になっています。</p>
+<p><code>sho 7, 2</code> は 3.5 にならず 3 です。整数どうしの <code>/</code> は整数除算になります。和・差・積は整数を渡しても値が変わらないので、渡す型で答えが変わるのは商だけです。</p></div></details>
+
+    <div class="lbl">別解（解説編 1.1.1 より）</div>
+    <div class="kaisetsu">
+    <p>解説編には、4つのメソッドを作らずに1つのメソッドで和・差・積・商をまとめて出す方法が3通り載っています。</p>
+    <h4>方法1：puts で順に画面に出す</h4>
+<pre><span class="k">def</span> shisoku0(x, y)  <span class="c"># 4つの結果を画面に出す</span>
+  puts(x+y)         <span class="c"># 和を表示して改行</span>
+  puts(x-y)         <span class="c"># 差を表示して改行</span>
+  puts(x*y)         <span class="c"># 積を表示して改行</span>
+  puts(x/y)         <span class="c"># 商を表示して改行</span>
+<span class="k">end</span>                 <span class="c"># メソッドの終わり（返す値は nil）</span>
+<span class="p">irb&gt; </span>shisoku0 <span class="n">3.3</span>, <span class="n">4.7</span>
+8.0
+-1.4000000000000004
+15.51
+0.702127659574468
+<span class="o">=&gt; nil</span></pre>
+<div class="try" data-run="5"></div>
+    <p>解説編では4つの <code>puts</code> を <code>;</code> で区切って1行に書いていますが、ここでは1行に1つずつ書きました。<code>puts</code> は値を1つ表示して改行する命令です。4つの値は画面に出ますが、メソッドとしては何も返していません。そのため最後に <code>nil</code>（何もないことを表す値）が表示されます。</p>
+    <h4>方法2：4つの値を埋め込んだ文字列を返す</h4>
+<pre><span class="k">def</span> shisoku1(x, y)                <span class="c"># 4つの結果を1つの文字列にして返す</span>
+  <span class="k">return</span> <span class="s">"#{x+y} #{x-y} #{x*y} #{x/y}"</span>  <span class="c"># #{式} の所に計算結果が入る</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span>
+<span class="p">irb&gt; </span>shisoku1 <span class="n">3.3</span>, <span class="n">4.7</span>
+<span class="o">=&gt; "8.0 -1.4000000000000004 15.51 0.702127659574468"</span></pre>
+<div class="try" data-run="6"></div>
+    <p>ダブルクォート <code>"..."</code> の文字列の中に <code>#{式}</code> と書くと、式を計算した結果が埋め込まれます。シングルクォート <code>'...'</code> では埋め込みが起きず、書いた文字がそのまま出ます。</p>
+    <h4>方法3：4つの値を配列で返す</h4>
+<pre><span class="k">def</span> shisoku2(x, y)             <span class="c"># 4つの結果を配列にして返す</span>
+  <span class="k">return</span> [x+y, x-y, x*y, x/y]  <span class="c"># [ ] の中にカンマで区切って並べる</span>
+<span class="k">end</span>                            <span class="c"># メソッドの終わり</span>
+<span class="p">irb&gt; </span>shisoku2 <span class="n">3.3</span>, <span class="n">4.7</span>
+<span class="o">=&gt; [8.0, -1.4000000000000004, 15.51, 0.702127659574468]</span></pre>
+<div class="try" data-run="7"></div>
+    <p><code>[ ]</code> の中に値をカンマで区切って並べたものが配列で、複数の値を1つにまとめて返せます。見た目は方法2の文字列と似ていますが、配列は「0番目」「1番目」と番号で1つずつ取り出せるので、あとで値を使うときに便利です。</p>
+    <p class="aside">解説編の実行例では差が <code>-1.4</code> と表示されていますが、Ruby 3.3 で動かすと <code>-1.4000000000000004</code> になりました（丸め誤差）。レポートには、自分の環境で表示された値をそのまま書いてください。</p>
+    </div>
+
+  </div>
+</details>
+<details class="exr" id="ex-3b">
+  <summary><span class="no">演習3b</span><span class="tt">剰余（%）</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 基本編 p.8</span></div><p class="stem">演習3 次のような計算をするメソッドを作って動かせ。</p><p class="item">b. 「%」という演算子は剰余（remainder）を求める演算である。上と同様にやってみよ。</p></div>
+    <p class="rel">関連: <a href="#s-int">第1部 5. 整数と実数</a></p>
+
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> jouyo(x, y)  <span class="c"># 余りを求める</span>
+  <span class="k">return</span> x % y   <span class="c"># x を y で割った余り</span>
+<span class="k">end</span>              <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p><code>x % y</code> は、x を y で割った余りを求める演算子です。メソッドはその結果を返すだけです。</p>
+<p>8 ÷ 5 は商が 1 で余りが 3 なので、<code>8 % 5</code> は 3 になります。商のほうは整数除算 <code>8 / 5</code> で 1 と出ます。<code>/</code> と <code>%</code> を組み合わせれば、商と余りの両方が求まります。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>jouyo <span class="n">8</span>, <span class="n">5</span>
+<span class="o">=&gt; 3</span>
+<span class="p">irb&gt; </span>jouyo <span class="n">-8</span>, <span class="n">5</span>
+<span class="o">=&gt; 2</span>          <span class="c"># 負の数を割ったとき</span>
+<span class="p">irb&gt; </span>jouyo <span class="n">8</span>, <span class="n">-5</span>
+<span class="o">=&gt; -2</span>         <span class="c"># 負の数で割ったとき</span>
+<span class="p">irb&gt; </span>jouyo <span class="n">7.5</span>, <span class="n">2</span>
+<span class="o">=&gt; 1.5</span>        <span class="c"># 実数でも使える</span></pre>
+<div class="try" data-run="8"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>解説編が「マイナスのときも試しましたか？」と聞いているので、負の数も入れて確かめ算をします。</p>
+<div class="tbl"><table>
+<thead><tr><th>式</th><th>結果</th><th>確かめ算（割る数 × 商 + 余り）</th></tr></thead>
+<tbody>
+<tr><td class="mono">8 % 5</td><td class="num">3</td><td class="mono">5 × 1 + 3 = 8</td></tr>
+<tr><td class="mono">-8 % 5</td><td class="num">2</td><td class="mono">5 × (−2) + 2 = −8</td></tr>
+<tr><td class="mono">8 % -5</td><td class="num">-2</td><td class="mono">(−5) × (−2) + (−2) = 8</td></tr>
+</tbody></table></div>
+<p>Ruby の整数除算は小さいほうへ切り捨てるので、−8 / 5（−1.6）の商は −2 です。その結果、余りの符号は割る数と同じになり、<code>-8 % 5</code> は 2 です。C言語では同じ式が −3 になります。後半で C を使うときに比べてみてください。</p>
+<p><code>7.5 % 2</code> は 1.5 で、<code>%</code> は実数にも使えます。</p></div></details>
+
+  </div>
+</details>
+<details class="exr" id="ex-3c">
+  <summary><span class="no">演習3c</span><span class="tt">逆数 1/x</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 基本編 p.8</span></div><p class="stem">演習3 次のような計算をするメソッドを作って動かせ。</p><p class="item">c. 数値 x を与え、逆数 1/x を出力する（分子は「1.0」とした方がいいかもしれない）。</p></div>
+    <p class="rel">関連: <a href="#s-int">第1部 5. 整数と実数</a></p>
+
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> inverse(x)    <span class="c"># 逆数を求める</span>
+  <span class="k">return</span> <span class="n">1.0</span> / x  <span class="c"># 1 ではなく 1.0。整数除算を避ける</span>
+<span class="k">end</span>               <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>x の逆数は 1/x なので、<code>1.0 / x</code> を返します。分子を <code>1</code> でなく <code>1.0</code> にしてあります。</p>
+<p>分子が実数の 1.0 なら、x に整数が来ても「実数 ÷ 整数」になり、実数の割り算が行われます。分子を <code>1</code> にすると、x が整数のときに「整数 ÷ 整数」となって整数除算になってしまいます。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>inverse <span class="n">4</span>
+<span class="o">=&gt; 0.25</span>
+<span class="p">irb&gt; </span>inverse <span class="n">3</span>
+<span class="o">=&gt; 0.3333333333333333</span>
+<span class="p">irb&gt; </span>inverse <span class="n">0</span>
+<span class="o">=&gt; Infinity</span>            <span class="c"># エラーではなく無限大</span></pre>
+<div class="try" data-run="9"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p><code>inverse 3</code> は 0.3333333333333333 です。無限に続く 1/3 を、約16桁に丸めた値です。</p>
+<p>分子を <code>1</code> にすると、<code>1 / 3</code> も <code>1 / 4</code> も 0 になります。問題文の「分子は 1.0 とした方がいいかもしれない」は、このことを言っています。</p>
+<p><code>inverse 0</code> はエラーにならず、<code>Infinity</code>（無限大）が返ります。整数どうしの <code>1 / 0</code> なら ZeroDivisionError で止まります。</p></div></details>
+
+  </div>
+</details>
+<details class="exr" id="ex-3d">
+  <summary><span class="no">演習3d</span><span class="tt">8乗（6乗、7乗も）。** を使わず、掛け算を少なく</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 基本編 p.8</span></div><p class="stem">演習3 次のような計算をするメソッドを作って動かせ。</p><p class="item">d. 数値 x を与え、その 8 乗を返す。ついでに 6 乗、7 乗もやるとなおよい。なお、Ruby のべき乗演算「**」は使わず、なおかつ乗除算が少ないことが望ましい。</p></div>
+    <p class="rel">関連: <a href="#s-algo">第1部 2. アルゴリズム、モデル、変数と代入</a></p>
+
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> pow8(x)           <span class="c"># x の8乗</span>
+  x2 = x * x          <span class="c"># x²（掛け算1回目）</span>
+  x4 = x2 * x2        <span class="c"># x⁴（2回目）</span>
+  <span class="k">return</span> x4 * x4      <span class="c"># x⁸（3回目）</span>
+<span class="k">end</span>                   <span class="c"># メソッドの終わり</span>
+<span class="k">def</span> pow6(x)           <span class="c"># x の6乗</span>
+  x2 = x * x          <span class="c"># x²（1回目）</span>
+  x4 = x2 * x2        <span class="c"># x⁴（2回目）</span>
+  <span class="k">return</span> x4 * x2      <span class="c"># x⁴ × x² = x⁶（3回目）</span>
+<span class="k">end</span>                   <span class="c"># メソッドの終わり</span>
+<span class="k">def</span> pow7(x)           <span class="c"># x の7乗</span>
+  x2 = x * x          <span class="c"># x²（1回目）</span>
+  x4 = x2 * x2        <span class="c"># x⁴（2回目）</span>
+  <span class="k">return</span> x4 * x2 * x  <span class="c"># x⁴ × x² × x = x⁷（3、4回目）</span>
+<span class="k">end</span>                   <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>一度計算した結果を変数にしまい、使い回します。まず <code>x2 = x * x</code> で x² を作り（掛け算1回目）、<code>x4 = x2 * x2</code> で x⁴ にします（2回目）。最後に <code>x4 * x4</code> で x⁸ を返せば、掛け算は3回で済みます。</p>
+<p>累乗どうしを掛けると指数は足し算になります（x<sup>m</sup> × x<sup>n</sup> = x<sup>m+n</sup>）。6乗は 6 = 4 + 2 と分けて <code>x4 * x2</code>、7乗は 7 = 4 + 2 + 1 と分けて <code>x4 * x2 * x</code> です。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>pow8 <span class="n">2</span>
+<span class="o">=&gt; 256</span>
+<span class="p">irb&gt; </span>pow6 <span class="n">2</span>
+<span class="o">=&gt; 64</span>
+<span class="p">irb&gt; </span>pow7 <span class="n">2</span>
+<span class="o">=&gt; 128</span>
+<span class="p">irb&gt; </span>pow8 <span class="n">1.1</span>
+<span class="o">=&gt; 2.143588810000001</span>     <span class="c"># 実数だと丸め誤差も見える</span></pre>
+<div class="try" data-run="10"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><div class="tbl"><table>
+<thead><tr><th></th><th>素直な書き方</th><th>掛け算の回数</th><th>工夫した書き方</th><th>掛け算の回数</th></tr></thead>
+<tbody>
+<tr><td>8乗</td><td class="mono">x*x*x*x*x*x*x*x</td><td class="num">7</td><td class="mono">x4 * x4</td><td class="num good">3</td></tr>
+<tr><td>6乗</td><td class="mono">x*x*x*x*x*x</td><td class="num">5</td><td class="mono">x4 * x2</td><td class="num good">3</td></tr>
+<tr><td>7乗</td><td class="mono">x*x*x*x*x*x*x</td><td class="num">6</td><td class="mono">x4 * x2 * x</td><td class="num good">4</td></tr>
+</tbody></table></div>
+<p>答えは同じで、掛け算の回数だけが減ります。指数が大きいほど差は開き、x<sup>1024</sup> なら素直に書くと 1023 回、2乗を繰り返せば 10 回です。</p>
+<p><code>x4 * x4 / x</code> でも7乗は出ます。ただ、割り算は掛け算より時間がかかるので、解説編は避けるほうをすすめています。</p>
+<p><code>pow8 1.1</code> は 2.143588810000001 で、正しい値 2.14358881 の後ろに 0000001 が付きました。掛け算のたびに丸め誤差が入ります。</p></div></details>
+
+  </div>
+</details>
+<details class="exr" id="ex-3e">
+  <summary><span class="no">演習3e</span><span class="tt">円錐の体積</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 基本編 p.8</span></div><p class="stem">演習3 次のような計算をするメソッドを作って動かせ。</p><p class="item">e. 円錐の底面の半径と高さを与え、体積を返す。</p></div>
+    <p class="rel">関連: <a href="#s-int">第1部 5. 整数と実数</a></p>
+
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> conevol(r, h)                 <span class="c"># 底面の半径 r、高さ h の円錐</span>
+  <span class="k">return</span> Math::PI * r * r * h / <span class="n">3.0</span>  <span class="c"># 底面積 πr² × 高さ ÷ 3</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>円錐の体積は、底面積 πr² に高さを掛けて 3 で割ったものです。コードの <code>Math::PI * r * r * h / 3.0</code> は、この式をそのまま書いています。</p>
+<p><code>Math::PI</code> は Ruby が用意している円周率（3.141592653589793）です。最後を <code>3.0</code> にしたのは、r や h に整数が来たときに整数除算にならないようにするためです。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>conevol <span class="n">3.0</span>, <span class="n">4.0</span>
+<span class="o">=&gt; 37.69911184307752</span></pre>
+<div class="try" data-run="11"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>半径 3、高さ 4 なら体積は 12π ≒ 37.699 で、結果の 37.69911184307752 と合います。</p>
+<p>解説編のように円周率を <code>3.1416</code> と書くと 37.6992 です。解説編は、必要な有効数字を自分で決めることを求めています。5桁で足りるなら 3.1416 で十分で、<code>Math::PI</code> を使えば約16桁になります。</p></div></details>
+
+  </div>
+</details>
+<details class="exr" id="ex-3f">
+  <summary><span class="no">演習3f</span><span class="tt">平方根と、その精度</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 基本編 p.8</span></div><p class="stem">演習3 次のような計算をするメソッドを作って動かせ。</p><p class="item">f. 実数 x を与え、x の平方根を出力する。さまざまな値で計算し、精度を検討せよ。<br><span class="fn">（脚注）x の平方根（square root）は Math.sqrt(x) で計算できます。</span></p></div>
+    <p class="rel">関連: <a href="#s-float">第1部 6. 浮動小数点と3種類の誤差</a>、<a href="#s-printf">8. printf で表示を整える</a></p>
+
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> sqrt20(x)                     <span class="c"># x の平方根を20桁で見る</span>
+  printf(<span class="s">"%.20g\n"</span>, Math.sqrt(x))  <span class="c"># 有効数字20桁で表示して改行</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>x を受け取り、<code>Math.sqrt(x)</code> で平方根を求めて表示します。irb のふつうの表示では √2 が 1.4142135623730951 までしか出ないので、<code>printf("%.20g\n", ...)</code> で有効数字20桁まで出し、どこまで正しいかを見ます。</p>
+<p>printf の戻り値が nil なので、表示のあとに <code>=&gt; nil</code> と出ます。解説編の <code>sqrts</code> は 2・3・5 を書き込んで printf を3行並べた形ですが、問題文は「実数 x を与え」なので、ここでは x を受け取る形にしました。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>sqrt20 <span class="n">2</span>
+1.4142135623730951455      <span class="c"># 正しくは 1.41421356237309504880...</span>
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>sqrt20 <span class="n">3</span>
+1.7320508075688771932      <span class="c"># 正しくは 1.73205080756887729352...</span>
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>sqrt20 <span class="n">5</span>
+2.2360679774997898051      <span class="c"># 正しくは 2.23606797749978969640...</span>
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>sqrt20 <span class="n">1e-20</span>
+1.0000000000000000364e-10  <span class="c"># 正しくは 1e-10</span>
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>sqrt20 <span class="n">1e20</span>
+10000000000
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>sqrt20 <span class="n">0</span>
+0
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>sqrt20 <span class="n">-1</span>
+<span class="er">Numerical argument is out of domain - sqrt (Math::DomainError)</span>
+<span class="p">irb&gt; </span>Math.sqrt(<span class="n">2</span>) ** <span class="n">2</span>
+<span class="o">=&gt; 2.0000000000000004</span></pre>
+<div class="try" data-run="12"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>正しい値と並べると、下線の部分（先頭から16桁）が合っていて、17桁目から違います。</p>
+<div class="tbl"><table>
+<thead><tr><th></th><th>コンピュータの結果</th><th>正しい値</th></tr></thead>
+<tbody>
+<tr><td>√2</td><td class="num"><u>1.414213562373095</u>1455</td><td class="num">1.4142135623730950488…</td></tr>
+<tr><td>√3</td><td class="num"><u>1.732050807568877</u>1932</td><td class="num">1.7320508075688772935…</td></tr>
+<tr><td>√5</td><td class="num"><u>2.236067977499789</u>8051</td><td class="num">2.2360679774997896964…</td></tr>
+</tbody></table></div>
+<p>仮数部は先頭の1を含めて53ビット分で、10進数にすると約16桁です。17桁目から先は、√2 とは関係のない、記録された値そのものの桁です。</p>
+<p>1e-20 の平方根は 1.0000000000000000364e-10 で、10<sup>−10</sup> の近くでも合う桁数は同じくらいです。1e20 は 10000000000、0 は 0 で、ぴったり出ます。-1 を渡すと Math::DomainError で止まり、負の数の平方根は計算しません。</p>
+<p><code>Math.sqrt(2) ** 2</code> は 2.0000000000000004 です。√2 に含まれていた小さな誤差が、2乗すると表に出ます。</p></div></details>
+
+  </div>
+</details>
+<details class="exr" id="ex-3g">
+  <summary><span class="no">演習3g</span><span class="tt">自分が面白いと思う計算（例：BMI）</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 基本編 p.8</span></div><p class="stem">演習3 次のような計算をするメソッドを作って動かせ。</p><p class="item">g. その他、自分が面白いと思う計算を行うメソッドを作って動かせ。</p></div>
+    <p class="rel">関連: <a href="#s-int">第1部 5. 整数と実数</a></p>
+
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> bmi(kg, cm)        <span class="c"># 体重 kg、身長 cm</span>
+  m = cm / <span class="n">100.0</span>       <span class="c"># cm を m に直す（100 だと整数除算）</span>
+  <span class="k">return</span> kg / (m * m)  <span class="c"># 体重 ÷ 身長²</span>
+<span class="k">end</span>                    <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>BMI は体重(kg) ÷ 身長(m)² です。身長は cm で受け取るほうが使いやすいので、メソッドの中で <code>cm / 100.0</code> として m に直してから計算しています。</p>
+<p>ここも <code>100</code> でなく <code>100.0</code> で割ります。<code>170 / 100</code> だと整数除算で 1 になり、BMI が 60 という誤った値になります。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>bmi <span class="n">60</span>, <span class="n">170</span>
+<span class="o">=&gt; 20.761245674740486</span></pre>
+<div class="try" data-run="13"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>60kg、170cm で 20.761245674740486。手計算の 60 ÷ 1.7² = 60 ÷ 2.89 ≒ 20.76 と合います。</p>
+<p><code>cm / 100</code> と書いた場合は、170 / 100 が 1 になり、結果は 60 です。体重がそのまま出てくるので、値を見れば気づけます。</p>
+<p>題材は、単位換算、割り勘、税込み金額のような身近な計算で十分です。</p></div></details>
+
+  </div>
+</details>
+<h4 class="exg" id="ex-g4">演習4　printf を使って英文で表示する<span>完全編 p.128</span></h4>
+<details class="exr" id="ex-4a">
+  <summary><span class="no">演習4a</span><span class="tt">円の面積</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 完全編 p.128</span></div><p class="stem">演習4 printf を使って次のような表示（計算した数値を含む）を行うプログラムを作成しなさい。ただし表示は和文を英文に直すこと。英訳は自力でおこなうこと。</p><p class="item">a. 実数 r を受け取り「半径 r センチの円の面積は s 平方センチです」と出力。</p></div>
+    <p class="cond">コード例の英文は一例です。英訳は自分でするのが条件なので、そのまま写さず、自分で訳した文に置き換えてください。</p>
+    <p class="rel">関連: <a href="#s-printf">第1部 8. printf で表示を整える</a></p>
+
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> circlearea(r)                 <span class="c"># 半径 r の円</span>
+  s = Math::PI * r * r            <span class="c"># 面積 πr²</span>
+  printf(<span class="s">"The area of a circle with radius %g cm is %g square cm.\n"</span>,  <span class="c"># 2つの %g に r、s が入る</span>
+         r, s)                    <span class="c"># 書式の後ろに並べる値</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>先に面積 πr² を計算して s に入れ、それから表示します。<code>printf</code> は、1つ目の引数（書式文字列）の中の <code>%g</code> の位置に、2つ目以降の値を順に埋め込みます。1つ目の <code>%g</code> には半径 r が、2つ目には面積 s が入ります。引数の途中で改行しても、かっこが閉じるまでは1つの printf として読まれます。</p>
+<p><code>%g</code> は実数を見やすく表示する書式で、何も指定しなければ有効数字6桁です。最後の <code>\n</code> は改行です。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>circlearea <span class="n">2.0</span>
+The area of a circle with radius 2 cm is 12.5664 square cm.
+<span class="o">=&gt; nil</span></pre>
+<div class="try" data-run="14"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>半径 2 の円の面積 4π ≒ 12.566… が <code>12.5664</code> と出ます。<code>%g</code> の有効数字6桁に丸めた値です。<code>%.10g</code> にすると 12.56637061 まで出ます。</p>
+<p>半径の 2.0 は <code>2</code> と表示されます。<code>%g</code> は余分な 0 を省くからです。<code>%f</code> にすると <code>2.000000</code>（小数点以下6桁）になります。</p></div></details>
+
+  </div>
+</details>
+<details class="exr" id="ex-4b">
+  <summary><span class="no">演習4b</span><span class="tt">立方体の体積</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 完全編 p.128</span></div><p class="stem">演習4 printf を使って次のような表示（計算した数値を含む）を行うプログラムを作成しなさい。ただし表示は和文を英文に直すこと。英訳は自力でおこなうこと。</p><p class="item">b. 実数 x を受け取り「一辺 x センチの立方体の体積は v 立方センチです」と出力。</p></div>
+    <p class="cond">コード例の英文は一例です。自分で訳した文に置き換えてください。</p>
+    <p class="rel">関連: <a href="#s-printf">第1部 8. printf で表示を整える</a></p>
+
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> cubevol(x)                    <span class="c"># 一辺 x の立方体</span>
+  v = x * x * x                   <span class="c"># 体積 x³</span>
+  printf(<span class="s">"The volume of a cube with side %g cm is %g cubic cm.\n"</span>,  <span class="c"># 2つの %g に x、v が入る</span>
+         x, v)                    <span class="c"># 書式の後ろに並べる値</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>立方体の体積は一辺の3乗なので、<code>x * x * x</code> を v に入れ、2つ目の <code>%g</code> で表示します。4a と同じ形で、文と式を入れ替えただけです。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>cubevol <span class="n">3</span>
+The volume of a cube with side 3 cm is 27 cubic cm.
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>cubevol <span class="n">2.5</span>
+The volume of a cube with side 2.5 cm is 15.625 cubic cm.
+<span class="o">=&gt; nil</span></pre>
+<div class="try" data-run="15"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>一辺 3 で 27、一辺 2.5 で 15.625。<code>%g</code> は整数の 3 も実数の 2.5 もそのまま表示できます。</p>
+<p>2つ目を <code>%d</code> にすると、15.625 は 15 と表示されます。小数点以下が切り捨てられ、エラーは出ません。</p></div></details>
+
+  </div>
+</details>
+<details class="exr" id="ex-4c">
+  <summary><span class="no">演習4c</span><span class="tt">りんごの分配</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 完全編 p.128</span></div><p class="stem">演習4 printf を使って次のような表示（計算した数値を含む）を行うプログラムを作成しなさい。ただし表示は和文を英文に直すこと。英訳は自力でおこなうこと。</p><p class="item">c. 整数 m と n を受け取り「m 個のりんごを n 人で分けると、一人 d 個ずつもらえ、r 個余ります」と出力。</p></div>
+    <p class="cond">コード例の英文は一例です。自分で訳した文に置き換えてください。</p>
+    <p class="rel">関連: <a href="#s-printf">第1部 8. printf で表示を整える</a>、<a href="#s-int">5. 整数と実数</a></p>
+
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> papple(m, n)                  <span class="c"># m 個を n 人で分ける</span>
+  printf(<span class="s">"When %d apples are divided among %d people,\n"</span>, m, n)  <span class="c"># 1行目：個数と人数</span>
+  printf(<span class="s">"each person gets %d, with %d left over.\n"</span>, m / n, m % n)  <span class="c"># 2行目：1人分と余り</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>1つ目の printf で何個を何人で分けるかを、2つ目の printf で1人何個もらえて何個余るかを表示します。1人分の個数は整数除算 <code>m / n</code> で出ます（13 ÷ 4 の商は 3）。余りは剰余 <code>m % n</code> です（13 ÷ 4 の余りは 1）。</p>
+<p>文が長いので2行に分けましたが、1つの printf にまとめても構いません。"with %d left over" としておくと、余りが 1 個でも 2 個でも英文として不自然になりません。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>papple <span class="n">13</span>, <span class="n">4</span>
+When 13 apples are divided among 4 people,
+each person gets 3, with 1 left over.
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>papple <span class="n">37</span>, <span class="n">5</span>
+When 37 apples are divided among 5 people,
+each person gets 7, with 2 left over.
+<span class="o">=&gt; nil</span></pre>
+<div class="try" data-run="16"></div>
+    <p class="aside">個数を扱うので、書式は整数の <code>%d</code>、計算は整数除算 <code>/</code> と剰余 <code>%</code> です。書式の <code>%d</code> と演算子の <code>%</code>（余り）を取り違えないようにしてください。</p>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>13個を4人で分けると1人3個で余り1、37個を5人なら1人7個で余り2です。</p>
+<p>演習2では、整数除算の切り捨てが面積を狂わせました。りんごは割らずに配るので、ここでは切り捨てた商がそのまま1人分の個数になります。</p></div></details>
+
+  </div>
+</details>
+<details class="exr" id="ex-4d">
+  <summary><span class="no">演習4d</span><span class="tt">自分が面白いと思う計算・表示（例：平均の速さ）</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 完全編 p.128</span></div><p class="stem">演習4 printf を使って次のような表示（計算した数値を含む）を行うプログラムを作成しなさい。ただし表示は和文を英文に直すこと。英訳は自力でおこなうこと。</p><p class="item">d. その他面白いと思う計算・表示をおこなう。</p></div>
+    <p class="cond">コード例の英文は一例です。自分で訳した文に置き換えてください。</p>
+    <p class="rel">関連: <a href="#s-printf">第1部 8. printf で表示を整える</a>、<a href="#s-int">5. 整数と実数</a></p>
+
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> speed(km, h)                  <span class="c"># 距離 km、時間 h</span>
+  v = km * <span class="n">1.0</span> / h                <span class="c"># 1.0 を掛けて実数にしてから割る</span>
+  printf(<span class="s">"Driving %g km in %g hours means %.1f km/h.\n"</span>, km, h, v)  <span class="c"># %.1f は小数点以下1桁</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>平均の速さ（km/h）は距離 ÷ 時間です。2行目の <code>km * 1.0</code> で距離を実数に直してから h で割ります。こうしておくと、距離と時間に整数を渡しても実数の割り算になります。演習3c で分子を <code>1.0</code> にしたのと同じ考え方です。</p>
+<p><code>%.1f</code> は小数点以下1桁の小数で表示する書式で、速さを 80.0 や 33.3 のような形にそろえます。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>speed <span class="n">120</span>, <span class="n">1.5</span>
+Driving 120 km in 1.5 hours means 80.0 km/h.
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>speed <span class="n">100</span>, <span class="n">3</span>
+Driving 100 km in 3 hours means 33.3 km/h.
+<span class="o">=&gt; nil</span></pre>
+<div class="try" data-run="17"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>120km を 1.5 時間で 80.0、100km を 3 時間で 33.3 です。</p>
+<p><code>* 1.0</code> を付けずに <code>km / h</code> と書くと、<code>speed 100, 3</code> は整数除算で 33 になり、それを <code>%.1f</code> が <code>33.0</code> と表示します。小数点が付いているので、正しく計算できたように見えます。<code>speed 120, 1.5</code> は時間が実数なのでどちらの書き方でも 80.0 になり、この例だけでは誤りに気づけません。</p></div></details>
+
+  </div>
+</details>
+<h4 class="exg" id="ex-g5">演習5　2次方程式の解の公式と桁落ち<span>完全編 p.129</span></h4>
+<details class="exr" id="ex-5a">
+  <summary><span class="no">演習5a</span><span class="tt">解の公式をそのまま書く</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 完全編 p.129</span></div><p class="stem">演習5 2 次方程式の解の公式「(−b ± √(b² − 4ac)) / 2a」について、次のことをやりなさい。</p><p class="item">a. 係数 a, b, c の値を引数として渡すと、2 つの解を出力する（または「[値, 値]」の形で返す）メソッドを作成しなさい。いくつかの値で実行例を示すこと。</p></div>
+    <p class="rel">関連: <a href="#s-float">第1部 6. 浮動小数点と3種類の誤差</a>、<a href="#s-cancel">7. 桁落ちを式の変形で避ける</a></p>
+
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> solve1(a, b, c)             <span class="c"># ax² + bx + c = 0 を解く</span>
+  rd = Math.sqrt(b**<span class="n">2</span> - <span class="n">4</span>*a*c)  <span class="c"># √D を一度だけ計算</span>
+  x1 = (-b - rd) / (<span class="n">2.0</span> * a)    <span class="c"># −√D の側の解</span>
+  x2 = (-b + rd) / (<span class="n">2.0</span> * a)    <span class="c"># +√D の側の解（ここで桁落ち）</span>
+  <span class="k">return</span> [x1, x2]               <span class="c"># 2つの解を配列で返す</span>
+<span class="k">end</span>                             <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>2次方程式 ax² + bx + c = 0 の解の公式 x = (−b ± √(b² − 4ac)) / 2a を、そのまま書きました。</p>
+<p>最初の行で √D（判別式の平方根）を計算し、変数 rd にしまいます。2つの解のどちらでも使うので、計算は1回だけにして使い回します。<code>x1</code> が − のほうの解、<code>x2</code> が + のほうの解です。<code>2.0 * a</code> と実数にしているのは、整数除算を避けるためです。</p>
+<p>分母の <code>(2.0 * a)</code> のかっこは外せません。<code>/ 2.0 * a</code> と書くと、2.0 で割ったあとに a を掛ける計算になります。a = 1 の式では違いが出ないので、a が 1 でない例でも試しておきます。実行例の3つ目がそれです。</p>
+<p><code>return</code> は1回しか使えないので、2つの解は <code>return [x1, x2]</code> のように配列（<code>[ ]</code> に値を並べたもの）にまとめて返します。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>solve1 <span class="n">1</span>, <span class="n">-3</span>, <span class="n">2</span>         <span class="c"># x² − 3x + 2 = 0</span>
+<span class="o">=&gt; [1.0, 2.0]</span>
+<span class="p">irb&gt; </span>solve1 <span class="n">1</span>, <span class="n">5</span>, <span class="n">6</span>          <span class="c"># x² + 5x + 6 = 0</span>
+<span class="o">=&gt; [-3.0, -2.0]</span>
+<span class="p">irb&gt; </span>solve1 <span class="n">2</span>, <span class="n">-6</span>, <span class="n">4</span>         <span class="c"># 2x² − 6x + 4 = 0</span>
+<span class="o">=&gt; [1.0, 2.0]</span></pre>
+<div class="try" data-run="18"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>x² − 3x + 2 = (x − 1)(x − 2) で 1 と 2、x² + 5x + 6 = (x + 2)(x + 3) で −3 と −2、2x² − 6x + 4 = 2(x − 1)(x − 2) で 1 と 2。どれも因数分解の答えと合います。</p>
+<p>分母のかっこを外して <code>/ 2.0 * a</code> にすると、<code>solve1 2, -6, 4</code> は [4.0, 8.0] になります。a = 1 の2つの例は、かっこがなくても同じ答えのままです。</p></div></details>
+
+  </div>
+</details>
+<details class="exr" id="ex-5b">
+  <summary><span class="no">演習5b</span><span class="tt">桁落ちを起こしてみる</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 完全編 p.129</span></div><p class="stem">演習5 2 次方程式の解の公式「(−b ± √(b² − 4ac)) / 2a」について、次のことをやりなさい。</p><p class="item">b. 上記に加えて、|b| と |√(b² − 4ac)| が非常に近い場合を解かせてみて、桁落ちによる誤差が現れることを観察しなさい。いくつかの実行例を示すこと。<br>ヒント：(x + d)(x + 1) で d が非常に 0 に近い値（たとえば 0.000000000012345 とか）はそうなるでしょう。この式を展開して a, b, c を決めればいいわけです。</p></div>
+    <p class="rel">関連: <a href="#s-float">第1部 6. 浮動小数点と3種類の誤差</a>、<a href="#s-cancel">7. 桁落ちを式の変形で避ける</a></p>
+
+    <div class="lbl">コード例（5a と同じ）</div>
+<div class="kaisetsu"><p>新しいコードは書きません。<a href="#ex-5a">演習5a</a> の <code>solve1</code> をそのまま使い、渡す値だけを変えます。</p></div>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>桁落ちを起こすには、√D と b がほぼ同じ大きさになる式を作ります。ヒントのとおり (x + d)(x + 1) を展開すると x² + (1 + d)x + d なので、a = 1、b = 1 + d、c = d とすれば解は −1 と −d です。d をごく小さく（0.000000000012345 など）すれば、ねらった状態になります。</p>
+<p>このとき D = b² − 4ac = (1 + d)² − 4d = (1 − d)² で、√D = 1 − d です。b = 1 + d とほとんど同じ大きさになります。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>solve1 <span class="n">1</span>, <span class="n">1.000000000012345</span>, <span class="n">0.000000000012345</span>
+<span class="o">=&gt; [-1.0, -1.2345013900016966e-11]</span>    <span class="c"># 正しくは -1.2345e-11</span>
+<span class="p">irb&gt; </span>solve1 <span class="n">1</span>, <span class="n">1.000000000000012345</span>, <span class="n">0.000000000000012345</span>
+<span class="o">=&gt; [-1.0, -1.2378986724570495e-14]</span>    <span class="c"># 正しくは -1.2345e-14</span></pre>
+<div class="try" data-run="19"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><div class="tbl"><table>
+<thead><tr><th>d</th><th>x2 の結果</th><th>合っている桁</th></tr></thead>
+<tbody>
+<tr><td>1.2345×10⁻¹¹</td><td class="num">−1.2345013900016966e-11</td><td>先頭6桁（1.23450）</td></tr>
+<tr><td>1.2345×10⁻¹⁴</td><td class="num bad">−1.2378986724570495e-14</td><td>先頭3桁（1.23）</td></tr>
+</tbody></table></div>
+<p>d を小さくすると、合っている桁が減ります。</p>
+<p>ずれるのは x2 = (−b + √D) / 2a のほうです。式には + と書いてありますが、−b ≒ −(1 + d) と √D ≒ 1 − d は符号が逆でほぼ同じ大きさなので、分子は実際にはほぼ等しい数の引き算です。上の桁が打ち消し合い、もとの数に含まれていた誤差の部分が残ります。x1 は同じ符号どうしを足すことになるので、−1.0 がそのまま出ています。</p></div></details>
+
+  </div>
+</details>
+<details class="exr" id="ex-5c">
+  <summary><span class="no">演習5c</span><span class="tt">桁落ちしない版</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 完全編 p.129</span></div><p class="stem">演習5 2 次方程式の解の公式「(−b ± √(b² − 4ac)) / 2a」について、次のことをやりなさい。</p><p class="item">c. 仮に b ≥ 0 とする（負なら a, b, c すべてに −1 を掛ければ解は同じで b ≥ 0 とできる）。すると、± のうち − については両方の符号が同じなので桁落ちなしに解が求まる。これを α とおき、解と係数の関係 αβ = c/a を利用して他方の解 β を求めることができる。この方法で 2 つの解を求めて出力する（または「[値, 値]」の形で返す）メソッドを作成しなさい。いくつかの値で実行例を示すこと。</p></div>
+    <p class="rel">関連: <a href="#s-cancel">第1部 7. 桁落ちを式の変形で避ける</a></p>
+
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> solve2(a, b, c)             <span class="c"># 桁落ちを避けた版</span>
+  rd = Math.sqrt(b**<span class="n">2</span> - <span class="n">4</span>*a*c)  <span class="c"># √D を一度だけ計算</span>
+  x1 = (-b - rd) / (<span class="n">2.0</span> * a)    <span class="c"># 桁落ちしない側（b &gt; 0 のとき）</span>
+  x2 = c / (a * x1)             <span class="c"># 解と係数の関係 x1·x2 = c/a から</span>
+  <span class="k">return</span> [x1, x2]               <span class="c"># 2つの解を配列で返す</span>
+<span class="k">end</span>                             <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>桁落ちが起きるのは + の側だけです。そこで、桁落ちしない − の側だけを解の公式で求め、もう一方は別の方法で出します。</p>
+<p>b ≥ 0 のとき、<code>-b - rd</code> は「負の数 − 正の数」で、実際には同じ符号どうしの足し算です。桁落ちしないので、こちらで x1 を求めます。残りの解には、2次方程式の解と係数の関係 αβ = c/a を使います。β = c / (aα) なので <code>x2 = c / (a * x1)</code> です。掛け算と割り算しかないので、ここでも桁落ちは起きません。</p>
+<p>b が負のときは、a、b、c すべてに −1 を掛けます。方程式の両辺に −1 を掛けても解は変わらないので、b ≥ 0 の形にそろえてから使えます。実行例の <code>solve2 -1, 3, -2</code> は、x² − 3x + 2 = 0 をこうして b ≥ 0 にしたものです。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>solve2 <span class="n">-1</span>, <span class="n">3</span>, <span class="n">-2</span>         <span class="c"># x² − 3x + 2 = 0 の両辺に −1 を掛けた形</span>
+<span class="o">=&gt; [2.0, 1.0]</span>
+<span class="p">irb&gt; </span>solve2 <span class="n">1</span>, <span class="n">5</span>, <span class="n">6</span>          <span class="c"># x² + 5x + 6 = 0</span>
+<span class="o">=&gt; [-3.0, -2.0]</span>
+<span class="p">irb&gt; </span>solve2 <span class="n">2</span>, <span class="n">5</span>, <span class="n">2</span>          <span class="c"># 2x² + 5x + 2 = 0</span>
+<span class="o">=&gt; [-2.0, -0.5]</span>
+<span class="p">irb&gt; </span>solve2 <span class="n">1</span>, <span class="n">-1.000000000012345</span>, <span class="n">0.000000000012345</span>   <span class="c"># b &lt; 0 のまま入れた</span>
+<span class="o">=&gt; [1.2345013900016966e-11, 0.9999988740379656]</span></pre>
+<div class="try" data-run="20"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>b ≥ 0 にそろえた3つは、<code>solve2 -1, 3, -2</code> が 2 と 1、<code>solve2 1, 5, 6</code> が −3 と −2、<code>solve2 2, 5, 2</code> が −2 と −0.5 で、ふつうの値では 5a と同じ答えです。</p>
+<p>最後の例は (x − d)(x − 1) = 0（d = 0.000000000012345）を、b が負のまま入れたものです。正しい解は 1.2345e-11 と 1 ですが、結果は 1.2345013900016966e-11 と 0.9999988740379656 でした。b が負だと、今度は <code>-b - rd</code> のほうがほぼ等しい数の引き算になり、x1 が桁落ちします。x2 はその x1 から計算するので、誤差を引き継いで 1 にもなりません。同じ値を 5a の <code>solve1</code> に入れると [1.2345013900016966e-11, 1.0] で、1 のほうは正しく出ます。b が負のままだと、工夫した版のほうが悪い結果になります。</p>
+<p>ほぼ等しい数の引き算が出ない式に置き換える、という点で、第1部 7. の √(x+1) − 1 の変形と同じ考え方です。</p></div></details>
+
+  </div>
+</details>
+<details class="exr" id="ex-5d">
+  <summary><span class="no">演習5d</span><span class="tt">5b の値を 5c で解いて比べる</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 完全編 p.129</span></div><p class="stem">演習5 2 次方程式の解の公式「(−b ± √(b² − 4ac)) / 2a」について、次のことをやりなさい。</p><p class="item">d. 上記の設問 b で桁落ち誤差のあった実行例が c のプログラムでは問題なく計算できることを観察しなさい。いくつかの実行例を示すこと。</p></div>
+    <p class="rel">関連: <a href="#s-cancel">第1部 7. 桁落ちを式の変形で避ける</a></p>
+
+    <div class="lbl">コード例（5c と同じ）</div>
+<div class="kaisetsu"><p>新しいコードは書きません。<a href="#ex-5c">演習5c</a> の <code>solve2</code> をそのまま使います。</p></div>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>5b で桁落ちが起きた2つの値を、5c の <code>solve2</code> でもう一度解きます。呼び出す値は 5b と同じです。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>solve2 <span class="n">1</span>, <span class="n">1.000000000012345</span>, <span class="n">0.000000000012345</span>
+<span class="o">=&gt; [-1.0, -1.2345e-11]</span>               <span class="c"># 正しい値と同じ表示</span>
+<span class="p">irb&gt; </span>solve2 <span class="n">1</span>, <span class="n">1.000000000000012345</span>, <span class="n">0.000000000000012345</span>
+<span class="o">=&gt; [-1.0, -1.2345e-14]</span>               <span class="c"># 正しい値と同じ表示</span></pre>
+<div class="try" data-run="21"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><div class="tbl"><table>
+<thead><tr><th>d の大きさ</th><th>正しい値</th><th>5a（素直な版）</th><th>5c（工夫した版）</th></tr></thead>
+<tbody>
+<tr><td>1.2345×10⁻¹¹</td><td class="num">−1.2345e-11</td><td class="num bad">−1.2345013900016966e-11</td><td class="num good">−1.2345e-11</td></tr>
+<tr><td>1.2345×10⁻¹⁴</td><td class="num">−1.2345e-14</td><td class="num bad">−1.2378986724570495e-14</td><td class="num good">−1.2345e-14</td></tr>
+</tbody></table></div>
+<p>5c の版では、どちらの d でも正しい値と同じ表示になりました。5a との違いは x2 の求め方だけで、引き算を割り算に置き換えたところで誤差が消えています。</p>
+<p>b² − 4ac が負（実数解がない）の値を渡すと、<code>Math.sqrt</code> が Math::DomainError で止まります。</p></div></details>
+
+  </div>
+</details>
+<h4 class="exg" id="ex-g6">演習6　実数計算の誤差を自分の目で確かめる<span>完全編 p.129–130</span></h4>
+<details class="exr" id="ex-6a">
+  <summary><span class="no">演習6a</span><span class="tt">桁落ち</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 完全編 p.129–130</span></div><p class="stem">演習6 実数の演算で誤差が現れるような、次のような計算をプログラムにおこなわせて、確かに誤差が現れることを確認しなさい。いずれも複数の実行例を示すこと。必要なら printf で表示桁数を増やしてみること。次のようなプログラムの形が想定されます。</p><pre class="mpre">def kadai6a
+  printf("%.20g\n", 1.12345 - 1.0);
+  # 同様の行がいくつも…
+end</pre><p class="item">a. （桁落ち）：「1.12345 - 1.0」は「0.12345」になるでしょうか。「1.1234512345 - 1.12345」はどうでしょうか。「12345」をさらに増やすとどうなるでしょうか。</p></div>
+    <p class="cond">演習6 のどの小問も、<code>printf("%.20g\n", 式)</code> で20桁まで表示して誤差を見えるようにします。</p>
+    <p class="rel">関連: <a href="#s-float">第1部 6. 浮動小数点と3種類の誤差</a>、<a href="#s-fx">実数の中身を見てみる</a></p>
+
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> kadai6a                       <span class="c"># 桁落ちを見る</span>
+  printf(<span class="s">"%.20g\n"</span>, <span class="n">1.12345</span> - <span class="n">1.0</span>)  <span class="c"># 0.12345 になるか</span>
+  printf(<span class="s">"%.20g\n"</span>, <span class="n">1.1234512345</span> - <span class="n">1.12345</span>)  <span class="c"># 12345 を1組増やす</span>
+  printf(<span class="s">"%.20g\n"</span>, <span class="n">1.123451234512345</span> - <span class="n">1.1234512345</span>)  <span class="c"># さらに1組</span>
+  printf(<span class="s">"%.20g\n"</span>, <span class="n">1.12345123451234512345</span> - <span class="n">1.123451234512345</span>)  <span class="c"># さらに1組</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>printf の <code>%.20g</code> で、引き算の結果を20桁まで表示します。行が進むごとに、引く2つの数が近くなるようにしました。1行目は 1.12345 − 1.0 で、差は 0.12345 とまだ離れています。2行目の 1.1234512345 − 1.12345 では差が 0.0000012345 になり、3行目と4行目ではさらに「12345」を付け足して2つの数を近づけています。</p>
+<p>どの行も、正しい答えは「0.000…012345」の形になるはずです。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>kadai6a
+0.12345000000000005969         <span class="c"># ほぼ正しい</span>
+1.2345000000024697329e-06      <span class="c"># 誤差が増えてきた</span>
+1.2345013900016965636e-11      <span class="c"># さらに増えた</span>
+0                              <span class="c"># 近すぎて 0 になった</span>
+<span class="o">=&gt; nil</span></pre>
+<div class="try" data-run="22"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><div class="tbl"><table>
+<thead><tr><th>行</th><th>正しい桁</th><th>正しい値</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>約16桁</td><td class="num">0.12345</td><td class="num">0.12345000000000005969</td></tr>
+<tr><td>2</td><td>約12桁</td><td class="num">1.2345e-06</td><td class="num">1.2345000000024697329e-06</td></tr>
+<tr><td>3</td><td>約6桁</td><td class="num">1.2345e-11</td><td class="num">1.2345013900016965636e-11</td></tr>
+<tr><td>4</td><td>0桁</td><td class="num">1.2345e-16</td><td class="num bad">0</td></tr>
+</tbody></table></div>
+<p>2つの数が近いほど、正しい桁が減ります。上の桁が打ち消し合うと、もとの数の下のほう、丸め誤差を含んだ部分しか残りません。3行目の 1.23450139… は、5b の <code>solve1</code> で出た値と同じ並びです。</p>
+<p>4行目が 0 なのは、1.12345123451234512345 が約16桁に収まらず、1.123451234512345 と同じ値として記録されたからです。</p></div></details>
+
+  </div>
+</details>
+<details class="exr" id="ex-6b">
+  <summary><span class="no">演習6b</span><span class="tt">情報落ち</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 完全編 p.129–130</span></div><p class="stem">演習6 実数の演算で誤差が現れるような、次のような計算をプログラムにおこなわせて、確かに誤差が現れることを確認しなさい。いずれも複数の実行例を示すこと。必要なら printf で表示桁数を増やしてみること。次のようなプログラムの形が想定されます。</p><pre class="mpre">def kadai6a
+  printf("%.20g\n", 1.12345 - 1.0);
+  # 同様の行がいくつも…
+end</pre><p class="item">b. （情報落ち）：「1.0 + 0.0012345」は「1.0012345」になるでしょうか。「1.0 + 0.00000000012345」はどうでしょうか。「0」をさらに増やすとどうなるでしょうか。</p></div>
+    <p class="rel">関連: <a href="#s-float">第1部 6. 浮動小数点と3種類の誤差</a>、<a href="#s-fx">実数の中身を見てみる</a></p>
+
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> kadai6b                       <span class="c"># 情報落ちを見る</span>
+  printf(<span class="s">"%.20g\n"</span>, <span class="n">1.0</span> + <span class="n">0.0012345</span>)  <span class="c"># 1.0012345 になるか</span>
+  printf(<span class="s">"%.20g\n"</span>, <span class="n">1.0</span> + <span class="n">0.000000012345</span>)  <span class="c"># 足す値を小さくする</span>
+  printf(<span class="s">"%.20g\n"</span>, <span class="n">1.0</span> + <span class="n">0.00000000012345</span>)  <span class="c"># さらに小さく</span>
+  printf(<span class="s">"%.20g\n"</span>, <span class="n">1.0</span> + <span class="n">0.00000000000012345</span>)  <span class="c"># さらに小さく</span>
+  printf(<span class="s">"%.20g\n"</span>, <span class="n">1.0</span> + <span class="n">0.0000000000000000012345</span>)  <span class="c"># 1.0 に比べて小さすぎる</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>1.0 に、だんだん小さくなる数を足していきます。3行目が問題文の 1.0 + 0.00000000012345 で、その前後に桁をずらした行を足しました。</p>
+<p>どの行も、正しい答えは「1.000…012345」の形になるはずです。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>kadai6b
+1.0012345000000000272          <span class="c"># ほぼ正しい</span>
+1.0000000123449999112          <span class="c"># 下の桁がずれてきた</span>
+1.000000000123449917           <span class="c"># 問題文の式</span>
+1.0000000000001234568          <span class="c"># 12345 より後ろの桁がずれた</span>
+1                              <span class="c"># 足しても 1 のまま</span>
+<span class="o">=&gt; nil</span></pre>
+<div class="try" data-run="23"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>問題文の 1.0 + 0.00000000012345 は 1.000000000123449917 で、12345 が 123449917 に変わっています（%.20g は末尾の 0 を省くので、この行だけ19桁です）。足す数が小さいほど下の桁のずれは大きくなり、5行目は <code>1</code> のままでした。1.0 に 0.0000000000000000012345 を足しても、まったく増えていません。</p>
+<p>足し算では2つの数の指数をそろえます。そのとき小さいほうの数の下の桁が、仮数部（先頭の1を含めて53ビット分）からはみ出して捨てられます。これが情報落ちです。</p>
+<p>1.0 のすぐ隣の実数との差はおよそ 2.2×10⁻¹⁶ です。5行目の 1.2345×10⁻¹⁸ はその半分にも届かないので、足しても 1.0 のまま、全部捨てられました。</p></div></details>
+
+  </div>
+</details>
+<details class="exr" id="ex-6c">
+  <summary><span class="no">演習6c</span><span class="tt">丸め誤差（×0.1 と ÷10.0、×0.125 と ÷8.0）</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 完全編 p.129–130</span></div><p class="stem">演習6 実数の演算で誤差が現れるような、次のような計算をプログラムにおこなわせて、確かに誤差が現れることを確認しなさい。いずれも複数の実行例を示すこと。必要なら printf で表示桁数を増やしてみること。次のようなプログラムの形が想定されます。</p><pre class="mpre">def kadai6a
+  printf("%.20g\n", 1.12345 - 1.0);
+  # 同様の行がいくつも…
+end</pre><p class="item">c. （丸め誤差）：「ある数に 0.1 を掛ける」場合と「ある数を 10.0 で割る（10 ではなく 10.0 にすること!）」場合では結果が違うような数があります。ところが、「0.125 を掛ける」のと「8.0 で割る（8 ではなく 8.0 にすること!）」の場合は違いはないかも知れません。どんな数がそうなるかとかその理由とかを探究してみてください。</p></div>
+    <p class="rel">関連: <a href="#s-float">第1部 6. 浮動小数点と3種類の誤差</a>、<a href="#s-fx">実数の中身を見てみる</a></p>
+
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> kadai6c(x)                    <span class="c"># 同じ数 x で比べる</span>
+  printf(<span class="s">"x*0.1   = %.20g\n"</span>, x * <span class="n">0.1</span>)  <span class="c"># 0.1 を掛ける</span>
+  printf(<span class="s">"x/10.0  = %.20g\n"</span>, x / <span class="n">10.0</span>)  <span class="c"># 10.0 で割る</span>
+  printf(<span class="s">"x*0.125 = %.20g\n"</span>, x * <span class="n">0.125</span>)  <span class="c"># 0.125 を掛ける</span>
+  printf(<span class="s">"x/8.0   = %.20g\n"</span>, x / <span class="n">8.0</span>)  <span class="c"># 8.0 で割る</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>x を受け取り、「× 0.1」「÷ 10.0」「× 0.125」「÷ 8.0」の4つの結果を20桁で表示します。数学では x × 0.1 = x ÷ 10、x × 0.125 = x ÷ 8 なので、どちらの組も同じ値になるはずです。</p>
+<p>問題文が「10 ではなく 10.0」「8 ではなく 8.0」と念を押しているのは、整数で割ると整数除算になる場合があるからです。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>kadai6c <span class="n">3.0</span>
+x*0.1   = 0.30000000000000004441     <span class="c"># 一致しない</span>
+x/10.0  = 0.2999999999999999889
+x*0.125 = 0.375                      <span class="c"># 一致する</span>
+x/8.0   = 0.375
+<span class="o">=&gt; nil</span>
+<span class="p">irb&gt; </span>kadai6c <span class="n">1.0</span>
+x*0.1   = 0.10000000000000000555     <span class="c"># この数では一致する</span>
+x/10.0  = 0.10000000000000000555
+x*0.125 = 0.125
+x/8.0   = 0.125
+<span class="o">=&gt; nil</span></pre>
+<div class="try" data-run="24"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>x = 3.0 では、× 0.1 が 0.30000000000000004441、÷ 10.0 が 0.2999999999999999889 で一致しません。× 0.125 と ÷ 8.0 はどちらも 0.375 です。</p>
+<p>x = 1, 2, …, 20 で比べると、0.1 と 10.0 の組が一致しないのは 3, 6, 7, 12, 14, 17, 19 の7つでした。0.125 と 8.0 の組はすべて一致します。</p>
+<p>0.125 = 1/8 = 2⁻³ は2進数で 0.001 とぴったり書けるので、掛けても 8.0 で割っても同じ結果になります。0.1 は2進数で 0.000110011001100… と無限に続き、<code>0.1</code> と書いた時点で 0.10000000000000000555 という近似値です。× 0.1 はこの誤差ごと掛け、÷ 10.0 は割った結果を1回丸めるだけなので、両者がずれることがあります。</p>
+<p>x = 1.0 で一致したのは、1.0 × 0.1 も 1.0 ÷ 10.0 も「0.1 にいちばん近い値」という同じ結果に丸められたからです。分母が2のべき乗（1/2、1/4、1/8 …）の数は2進数で正確に表せて、1/10 のようにそうでない数は誤差を含みます。</p></div></details>
+
+  </div>
+</details>
+<details class="exr" id="ex-6d">
+  <summary><span class="no">演習6d</span><span class="tt">その他、数学と違う例（例：0.1 を10回足す）</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>教科書 完全編 p.129–130</span></div><p class="stem">演習6 実数の演算で誤差が現れるような、次のような計算をプログラムにおこなわせて、確かに誤差が現れることを確認しなさい。いずれも複数の実行例を示すこと。必要なら printf で表示桁数を増やしてみること。次のようなプログラムの形が想定されます。</p><pre class="mpre">def kadai6a
+  printf("%.20g\n", 1.12345 - 1.0);
+  # 同様の行がいくつも…
+end</pre><p class="item">d. その他、コンピュータの実数計算が数学と違っている具体例を示すようなプログラムを好きなように探究してみてください。</p></div>
+    <p class="rel">関連: <a href="#s-float">第1部 6. 浮動小数点と3種類の誤差</a></p>
+
+    <div class="lbl">コード例</div>
+<pre><span class="k">def</span> kadai6d                       <span class="c"># 数学と違う例</span>
+  printf(<span class="s">"%.20g\n"</span>, <span class="n">0.1</span> + <span class="n">0.2</span>)    <span class="c"># 0.1 + 0.2 を20桁で</span>
+  printf(<span class="s">"%.20g\n"</span>, <span class="n">0.3</span>)          <span class="c"># 0.3 そのものを20桁で</span>
+  printf(<span class="s">"%.20g\n"</span>, <span class="n">0.1</span>+<span class="n">0.1</span>+<span class="n">0.1</span>+<span class="n">0.1</span>+<span class="n">0.1</span>+<span class="n">0.1</span>+<span class="n">0.1</span>+<span class="n">0.1</span>+<span class="n">0.1</span>+<span class="n">0.1</span>)  <span class="c"># 0.1 を10回足す</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>数学では成り立つのにコンピュータでは成り立たない計算を、3つ並べました。2行目で <code>0.1 + 0.2</code> を、3行目で <code>0.3</code> そのものを20桁で表示し、2つが同じ値か見比べます。4行目では 0.1 を10回足して 1 になるかを見ます。</p>
+<p>どの行も <code>printf</code> の <code>%.20g</code>（有効数字20桁）で表示しているので、ふだんの表示では隠れている下の桁まで見えます。</p></div>
+<div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>kadai6d
+0.30000000000000004441
+0.2999999999999999889          <span class="c"># 0.1 + 0.2 と 0.3 が違う値になっている</span>
+0.99999999999999988898         <span class="c"># 0.1 を10回足しても 1 にならない</span>
+<span class="o">=&gt; nil</span></pre>
+<div class="try" data-run="25"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>0.1 + 0.2 は 0.30000000000000004441、0.3 は 0.2999999999999999889 で、17桁目から違います。0.1 を10回足すと 0.99999999999999988898 で、1 に届きません。</p>
+<p>0.1、0.2、0.3 はどれも2進数で正確に表せず、少しずつ違う近似値になっています（6c と同じ理由）。足し算のたびに丸めが入るので、10回足すと誤差が積み重なります。</p>
+<p>0.3 そのものも 0.3 ちょうどではなく、0.1 + 0.2 の結果とは別の近似値になっています。数学では等しいはずの2つが、コンピュータの中では違う値です。</p></div></details>
+
+  </div>
+</details>
+
+<footer>出典：『基礎プログラミングおよび演習』（久野靖・電気通信大学 情報部会、2026.02.21改訂）＃1、FP演習ガイド#01、Rubyの書き方の簡単なまとめ。実行結果は Ruby 3.3 で確認。</footer>
+</main>
+</div>
+
+<script type="application/json" id="run-data">[{"p": "def triarea(w, h)       # 底辺 w、高さ h を受け取る\n  return (w * h) / 2.0  # 計算した面積をそのまま返す\nend                     # メソッドの終わり", "l": "triarea(8, 5)\ntriarea 7, 3\n1.0 / 3"}, {"p": "def pmikan(n, m)                  # n 人に m 個ずつ配る\n  printf(\"%d人に%d個ずつみかんを配るには%d個必要です。\\n\", n, m, n*m)  # 3つの %d に n、m、n*m が順に入る\nend                               # メソッドの終わり", "l": "pmikan(3, 5)"}, {"p": "def triarea(w, h)    # 底辺 w、高さ h を受け取る\n  s = (w * h) / 2.0  # 面積を計算して s に入れる\n  return s           # s を呼び出し元に返す\nend                  # メソッドの終わり", "l": "triarea 8, 5\ntriarea 7, 3\ntriarea \"aa\", \"5\"\ntriarea \"aa\", 5\ntriarea a, 5"}, {"p": "def triarea(w, h)    # 2.0 で割る版\n  s = (w * h) / 2.0  # 実数で割るので小数まで残る\n  return s           # s を返す\nend                  # メソッドの終わり\n\ndef triarea2(w, h)   # 2 で割る版\n  s = (w * h) / 2    # 整数どうしなら小数点以下を切り捨て\n  return s           # s を返す\nend                  # メソッドの終わり", "l": "triarea 8, 5\ntriarea2 8, 5\ntriarea 7, 3\ntriarea2 7, 3\ntriarea2 7.0, 3"}, {"p": "def wa(x, y)    # 和\n  return x + y  # x と y を足して返す\nend             # メソッドの終わり\n\ndef sa(x, y)    # 差\n  return x - y  # x から y を引いて返す\nend             # メソッドの終わり\n\ndef seki(x, y)  # 積\n  return x * y  # x と y を掛けて返す\nend             # メソッドの終わり\n\ndef sho(x, y)   # 商\n  return x / y  # x を y で割って返す\nend             # メソッドの終わり", "l": "wa 3.3, 4.7\nsa 3.3, 4.7\nseki 3.3, 4.7\nsho 3.3, 4.7\nsho 7, 2"}, {"p": "def shisoku0(x, y)  # 4つの結果を画面に出す\n  puts(x+y)         # 和を表示して改行\n  puts(x-y)         # 差を表示して改行\n  puts(x*y)         # 積を表示して改行\n  puts(x/y)         # 商を表示して改行\nend                 # メソッドの終わり（返す値は nil）", "l": "shisoku0 3.3, 4.7"}, {"p": "def shisoku1(x, y)                # 4つの結果を1つの文字列にして返す\n  return \"#{x+y} #{x-y} #{x*y} #{x/y}\"  # #{式} の所に計算結果が入る\nend                               # メソッドの終わり", "l": "shisoku1 3.3, 4.7"}, {"p": "def shisoku2(x, y)             # 4つの結果を配列にして返す\n  return [x+y, x-y, x*y, x/y]  # [ ] の中にカンマで区切って並べる\nend                            # メソッドの終わり", "l": "shisoku2 3.3, 4.7"}, {"p": "def jouyo(x, y)  # 余りを求める\n  return x % y   # x を y で割った余り\nend              # メソッドの終わり", "l": "jouyo 8, 5\njouyo -8, 5\njouyo 8, -5\njouyo 7.5, 2"}, {"p": "def inverse(x)    # 逆数を求める\n  return 1.0 / x  # 1 ではなく 1.0。整数除算を避ける\nend               # メソッドの終わり", "l": "inverse 4\ninverse 3\ninverse 0"}, {"p": "def pow8(x)           # x の8乗\n  x2 = x * x          # x²（掛け算1回目）\n  x4 = x2 * x2        # x⁴（2回目）\n  return x4 * x4      # x⁸（3回目）\nend                   # メソッドの終わり\n\ndef pow6(x)           # x の6乗\n  x2 = x * x          # x²（1回目）\n  x4 = x2 * x2        # x⁴（2回目）\n  return x4 * x2      # x⁴ × x² = x⁶（3回目）\nend                   # メソッドの終わり\n\ndef pow7(x)           # x の7乗\n  x2 = x * x          # x²（1回目）\n  x4 = x2 * x2        # x⁴（2回目）\n  return x4 * x2 * x  # x⁴ × x² × x = x⁷（3、4回目）\nend                   # メソッドの終わり", "l": "pow8 2\npow6 2\npow7 2\npow8 1.1"}, {"p": "def conevol(r, h)                 # 底面の半径 r、高さ h の円錐\n  return Math::PI * r * r * h / 3.0  # 底面積 πr² × 高さ ÷ 3\nend                               # メソッドの終わり", "l": "conevol 3.0, 4.0"}, {"p": "def sqrt20(x)                     # x の平方根を20桁で見る\n  printf(\"%.20g\\n\", Math.sqrt(x))  # 有効数字20桁で表示して改行\nend                               # メソッドの終わり", "l": "sqrt20 2\nsqrt20 3\nsqrt20 5\nsqrt20 1e-20\nsqrt20 1e20\nsqrt20 0\nsqrt20 -1\nMath.sqrt(2) ** 2"}, {"p": "def bmi(kg, cm)        # 体重 kg、身長 cm\n  m = cm / 100.0       # cm を m に直す（100 だと整数除算）\n  return kg / (m * m)  # 体重 ÷ 身長²\nend                    # メソッドの終わり", "l": "bmi 60, 170"}, {"p": "def circlearea(r)                 # 半径 r の円\n  s = Math::PI * r * r            # 面積 πr²\n  printf(\"The area of a circle with radius %g cm is %g square cm.\\n\",  # 2つの %g に r、s が入る\n         r, s)                    # 書式の後ろに並べる値\nend                               # メソッドの終わり", "l": "circlearea 2.0"}, {"p": "def cubevol(x)                    # 一辺 x の立方体\n  v = x * x * x                   # 体積 x³\n  printf(\"The volume of a cube with side %g cm is %g cubic cm.\\n\",  # 2つの %g に x、v が入る\n         x, v)                    # 書式の後ろに並べる値\nend                               # メソッドの終わり", "l": "cubevol 3\ncubevol 2.5"}, {"p": "def papple(m, n)                  # m 個を n 人で分ける\n  printf(\"When %d apples are divided among %d people,\\n\", m, n)  # 1行目：個数と人数\n  printf(\"each person gets %d, with %d left over.\\n\", m / n, m % n)  # 2行目：1人分と余り\nend                               # メソッドの終わり", "l": "papple 13, 4\npapple 37, 5"}, {"p": "def speed(km, h)                  # 距離 km、時間 h\n  v = km * 1.0 / h                # 1.0 を掛けて実数にしてから割る\n  printf(\"Driving %g km in %g hours means %.1f km/h.\\n\", km, h, v)  # %.1f は小数点以下1桁\nend                               # メソッドの終わり", "l": "speed 120, 1.5\nspeed 100, 3"}, {"p": "def solve1(a, b, c)             # ax² + bx + c = 0 を解く\n  rd = Math.sqrt(b**2 - 4*a*c)  # √D を一度だけ計算\n  x1 = (-b - rd) / (2.0 * a)    # −√D の側の解\n  x2 = (-b + rd) / (2.0 * a)    # +√D の側の解（ここで桁落ち）\n  return [x1, x2]               # 2つの解を配列で返す\nend                             # メソッドの終わり", "l": "solve1 1, -3, 2\nsolve1 1, 5, 6\nsolve1 2, -6, 4"}, {"p": "def solve1(a, b, c)             # ax² + bx + c = 0 を解く\n  rd = Math.sqrt(b**2 - 4*a*c)  # √D を一度だけ計算\n  x1 = (-b - rd) / (2.0 * a)    # −√D の側の解\n  x2 = (-b + rd) / (2.0 * a)    # +√D の側の解（ここで桁落ち）\n  return [x1, x2]               # 2つの解を配列で返す\nend                             # メソッドの終わり", "l": "solve1 1, 1.000000000012345, 0.000000000012345\nsolve1 1, 1.000000000000012345, 0.000000000000012345"}, {"p": "def solve2(a, b, c)             # 桁落ちを避けた版\n  rd = Math.sqrt(b**2 - 4*a*c)  # √D を一度だけ計算\n  x1 = (-b - rd) / (2.0 * a)    # 桁落ちしない側（b > 0 のとき）\n  x2 = c / (a * x1)             # 解と係数の関係 x1·x2 = c/a から\n  return [x1, x2]               # 2つの解を配列で返す\nend                             # メソッドの終わり", "l": "solve2 -1, 3, -2\nsolve2 1, 5, 6\nsolve2 2, 5, 2\nsolve2 1, -1.000000000012345, 0.000000000012345"}, {"p": "def solve2(a, b, c)             # 桁落ちを避けた版\n  rd = Math.sqrt(b**2 - 4*a*c)  # √D を一度だけ計算\n  x1 = (-b - rd) / (2.0 * a)    # 桁落ちしない側（b > 0 のとき）\n  x2 = c / (a * x1)             # 解と係数の関係 x1·x2 = c/a から\n  return [x1, x2]               # 2つの解を配列で返す\nend                             # メソッドの終わり", "l": "solve2 1, 1.000000000012345, 0.000000000012345\nsolve2 1, 1.000000000000012345, 0.000000000000012345"}, {"p": "def kadai6a                       # 桁落ちを見る\n  printf(\"%.20g\\n\", 1.12345 - 1.0)  # 0.12345 になるか\n  printf(\"%.20g\\n\", 1.1234512345 - 1.12345)  # 12345 を1組増やす\n  printf(\"%.20g\\n\", 1.123451234512345 - 1.1234512345)  # さらに1組\n  printf(\"%.20g\\n\", 1.12345123451234512345 - 1.123451234512345)  # さらに1組\nend                               # メソッドの終わり", "l": "kadai6a"}, {"p": "def kadai6b                       # 情報落ちを見る\n  printf(\"%.20g\\n\", 1.0 + 0.0012345)  # 1.0012345 になるか\n  printf(\"%.20g\\n\", 1.0 + 0.000000012345)  # 足す値を小さくする\n  printf(\"%.20g\\n\", 1.0 + 0.00000000012345)  # さらに小さく\n  printf(\"%.20g\\n\", 1.0 + 0.00000000000012345)  # さらに小さく\n  printf(\"%.20g\\n\", 1.0 + 0.0000000000000000012345)  # 1.0 に比べて小さすぎる\nend                               # メソッドの終わり", "l": "kadai6b"}, {"p": "def kadai6c(x)                    # 同じ数 x で比べる\n  printf(\"x*0.1   = %.20g\\n\", x * 0.1)  # 0.1 を掛ける\n  printf(\"x/10.0  = %.20g\\n\", x / 10.0)  # 10.0 で割る\n  printf(\"x*0.125 = %.20g\\n\", x * 0.125)  # 0.125 を掛ける\n  printf(\"x/8.0   = %.20g\\n\", x / 8.0)  # 8.0 で割る\nend                               # メソッドの終わり", "l": "kadai6c 3.0\nkadai6c 1.0"}, {"p": "def kadai6d                       # 数学と違う例\n  printf(\"%.20g\\n\", 0.1 + 0.2)    # 0.1 + 0.2 を20桁で\n  printf(\"%.20g\\n\", 0.3)          # 0.3 そのものを20桁で\n  printf(\"%.20g\\n\", 0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1)  # 0.1 を10回足す\nend                               # メソッドの終わり", "l": "kadai6d"}]</script>
+<script type="text/plain" id="runner-rb">require "js"
+class FpOut
+  def initialize; @s = +""; end
+  def write(*a); a.each { |x| @s << x.to_s }; a.sum { |x| x.to_s.bytesize }; end
+  def <<(x); write(x); self; end
+  def print(*a); a.each { |x| write(x) }; nil; end
+  def puts(*a)
+    if a.empty?
+      write("\n")
+    else
+      a.flatten.each { |x| s = x.nil? ? "" : x.to_s; write(s); write("\n") unless s.end_with?("\n") }
+    end
+    nil
+  end
+  def printf(*a); write(format(*a)) unless a.empty?; nil; end
+  def flush; self; end
+  def sync; true; end
+  def sync=(v); end
+  def fileno; 1; end
+  def tty?; false; end
+  def take; s = @s; @s = +""; s; end
+end
+$fp_out = FpOut.new
+$stdout = $fp_out
+$stderr = $fp_out
+def __fp_err(e)
+  "#{e.message} (#{e.class})"
+end
+FP_QUIT = "（ここで irb を終了しました）\n"
+def __fp_run(prog, lines, file = "ensyu1.rb")
+  out = +""
+  unless prog.strip.empty?
+    out << "irb> load \"#{file}\"\n"
+    begin
+      eval(prog, TOPLEVEL_BINDING, file, 1)
+      out << $fp_out.take << "=> true\n"
+    rescue SystemExit
+      return out << $fp_out.take << FP_QUIT
+    rescue StandardError, ScriptError, SystemStackError => e
+      out << $fp_out.take << __fp_err(e) << "\n"
+      return out
+    end
+  end
+  buf = +""
+  lines.each_line do |l|
+    l = l.chomp
+    next if buf.empty? && l.strip.empty?
+    if buf.empty?
+      t = l.strip
+      if t.match?(/\Aload[\s(]/)
+        out << "irb> " << l << "\n" << "=> true\n"
+        next
+      end
+      if t.match?(/\A(quit|exit)(!|\b)/)
+        out << "irb> " << l << "\n" << FP_QUIT
+        return out
+      end
+    end
+    out << (buf.empty? ? "irb> " : "irb* ") << l << "\n"
+    buf << l << "\n"
+    begin
+      RubyVM::InstructionSequence.compile(buf)
+    rescue SyntaxError => e
+      next if e.message.include?("end-of-input")
+    end
+    code = buf
+    buf = +""
+    begin
+      r = eval(code, TOPLEVEL_BINDING, "(irb)", 1)
+      out << $fp_out.take << "=> " << r.inspect << "\n"
+    rescue SystemExit
+      return out << $fp_out.take << FP_QUIT
+    rescue StandardError, ScriptError, SystemStackError => e
+      out << $fp_out.take << __fp_err(e) << "\n"
+    end
+  end
+  out << "（入力が途中で終わっています。end が足りないかもしれません）\n" unless buf.empty?
+  out
+end
+def __fp_run_js
+  f = JS.global[:__fpFile]
+  f = f.typeof == "string" ? f.to_s : "ensyu1.rb"
+  __fp_run(JS.global[:__fpProg].to_s, JS.global[:__fpLines].to_s, f)
+end
+</script>
+<script>
+(function(){
+"use strict";
+var main=document.querySelector('main');
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+
+/* ---------- 1. コピーボタン ---------- */
+/* # から行末までのメモ（コメント）はコピーしない。文字列の中の # と #{ } は残す。コメントだけの行は行ごと外す */
+function stripComment(l){
+  var q=null,st=[];
+  for(var i=0;i<l.length;i++){
+    var ch=l[i];
+    if(q){
+      if(ch==='\\'){i++;continue;}
+      if(q==='"'&&ch==='#'&&l[i+1]==='{'){st.push('"');q=null;i++;continue;}
+      if(ch===q)q=null;
+      continue;
+    }
+    if(ch==='"'||ch==="'"){q=ch;continue;}
+    if(ch==='{'){st.push('{');continue;}
+    if(ch==='}'){if(st.pop()==='"')q='"';continue;}
+    if(ch==='#')return {s:l.slice(0,i).replace(/\s+$/,''),c:true};
+  }
+  return {s:l.replace(/\s+$/,''),c:false};
+}
+function stripLines(lines){
+  var out=[];
+  lines.forEach(function(l){var r=stripComment(l);if(r.c&&!r.s.trim())return;out.push(r.s);});
+  return out;
+}
+function copyText(pre){
+  var hasPrompt=!!pre.querySelector('.p');
+  var c=pre.cloneNode(true);
+  c.querySelectorAll('.badge').forEach(function(b){b.remove();});
+  var lines=c.textContent.split('\n');
+  if(!hasPrompt)return stripLines(lines).join('\n').replace(/\s+$/,'')+'\n';
+  var out=[],inDef=false;
+  lines.forEach(function(l){
+    if(/^def /.test(l))inDef=true;
+    if(inDef){out.push(l);if(/^end/.test(l)){inDef=false;out.push('');}return;}
+    var m=l.match(/^irb[>*] (.*)$/);
+    if(m)out.push(m[1]);
+  });
+  return stripLines(out).join('\n').replace(/\n+$/,'')+'\n';
+}
+function fallbackSelect(pre){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);}
+main.querySelectorAll('pre').forEach(function(pre){
+  if(pre.classList.contains('mpre')||pre.classList.contains('try-out'))return;
+  var w=el('div','codewrap');pre.parentNode.insertBefore(w,pre);w.appendChild(pre);
+  var hasPrompt=!!pre.querySelector('.p');
+  var label=hasPrompt?'入力をコピー':'コピー';
+  var b=el('button','copybtn',label);b.type='button';
+  b.setAttribute('aria-label',hasPrompt?'irb に打ち込む行とプログラムをコピー':'このコードをコピー');
+  b.addEventListener('click',function(){
+    var t=copyText(pre);
+    var done=function(){b.textContent='コピーしました';setTimeout(function(){b.textContent=label;},1600);};
+    try{navigator.clipboard.writeText(t).then(done,function(){fallbackSelect(pre);b.textContent='選択しました';setTimeout(function(){b.textContent=label;},1600);});}
+    catch(e){fallbackSelect(pre);}
+  });
+  w.appendChild(b);
+});
+
+/* ---------- 2. ページ上で実行（ruby.wasm） ---------- */
+var RUNS=JSON.parse(document.getElementById('run-data').textContent);
+var RUNNER=document.getElementById('runner-rb').textContent;
+var LIB='https://cdn.jsdelivr.net/npm/@ruby/wasm-wasi@2.10.1/dist/browser.umd.js';
+var TIMEOUT=8000;
+var wasmModule=null,engine=null,bootP=null;
+
+function loadModule(onStatus){
+  if(wasmModule)return Promise.resolve(wasmModule);
+  onStatus('Ruby を読み込んでいます（初回のみ、約5MB）…');
+  return fetch('ruby33-gz.wasm').then(function(r){
+    if(!r.ok)throw new Error('ruby33-gz.wasm '+r.status);
+    return r.arrayBuffer();
+  }).then(function(ab){
+    var u=new Uint8Array(ab);
+    if(u[0]===0x1f&&u[1]===0x8b){
+      var s=new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'));
+      return new Response(s).arrayBuffer();
+    }
+    return ab;
+  }).then(function(ab){return WebAssembly.compile(ab);}).then(function(m){wasmModule=m;return m;});
+}
+/* 実行のたびに新しい VM を使う（前の実行の定義を持ち越さない）。コンパイル済みの wasm モジュールを使い回し、次の VM は実行のあとで先に用意しておく */
+var WORKER_SRC='importScripts('+JSON.stringify(LIB)+');var mod,runner,vmP;'+
+ 'function fresh(){var p=self["ruby-wasm-wasi"].DefaultRubyVM(mod,{consolePrint:false}).then(function(r){r.vm.eval(runner);return r.vm;});p.catch(function(){});return p;}'+
+ 'function msg(err){return String(err&&err.message||err);}'+
+ 'self.onmessage=function(e){var d=e.data;'+
+ 'if(d.type==="init"){mod=d.module;runner=d.runner;vmP=fresh();vmP.then(function(){postMessage({type:"ready"});},function(err){postMessage({type:"fail",message:msg(err)});});}'+
+ 'else if(d.type==="run"){var p=vmP;vmP=null;p.then(function(vm){self.__fpProg=d.prog;self.__fpLines=d.lines;self.__fpFile=d.file;var t;try{t=vm.eval("__fp_run_js").toString();}catch(err){t=msg(err);}return t;},msg).then(function(t){postMessage({type:"result",id:d.id,text:t});vmP=fresh();});}};';
+function workerEngine(mod){
+  return new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(new Blob([WORKER_SRC],{type:'text/javascript'}));
+    var w;try{w=new Worker(url);}catch(e){reject(e);return;}
+    var ok=false;
+    w.onerror=function(ev){if(!ok){ev.preventDefault&&ev.preventDefault();w.terminate();reject(new Error('worker'));}};
+    w.onmessage=function(e){
+      if(e.data.type==='ready'){ok=true;resolve(makeWorkerApi(w));}
+      else if(e.data.type==='fail'){w.terminate();reject(new Error(e.data.message));}
+    };
+    w.postMessage({type:'init',module:mod,runner:RUNNER});
+  });
+}
+function makeWorkerApi(w){
+  var seq=0,chain=Promise.resolve(),dead=false;
+  function one(prog,lines,file){
+    return new Promise(function(resolve){
+      if(dead){resolve(null);return;}
+      var id=++seq,timer;
+      w.onmessage=function(e){if(e.data.type==='result'&&e.data.id===id){clearTimeout(timer);resolve(e.data.text);}};
+      timer=setTimeout(function(){
+        dead=true;w.terminate();if(engine===api){engine=null;bootP=null;}
+        resolve('（'+(TIMEOUT/1000)+'秒たっても終わらなかったので止めました。終わらない繰り返しになっていないか確認してください）\n');
+      },TIMEOUT);
+      w.postMessage({type:'run',id:id,prog:prog,lines:lines,file:file});
+    });
+  }
+  var api={kind:'worker',run:function(prog,lines,file){
+    /* 1つずつ順に実行する（同時に押されたときに取り違えないように） */
+    var r=chain.then(function(){return one(prog,lines,file);});
+    chain=r.then(function(){},function(){});
+    return r.then(function(t){
+      if(t!==null)return t;
+      /* 前の実行が止められて VM ごと作り直したときは、新しい VM でやり直す */
+      return boot(function(){}).then(function(e){return e.run(prog,lines,file);});
+    });
+  }};
+  return api;
+}
+function mainEngine(mod){
+  return new Promise(function(resolve,reject){
+    var lib;
+    function fresh(){var p=lib.DefaultRubyVM(mod,{consolePrint:false}).then(function(r){r.vm.eval(RUNNER);return r.vm;});p.catch(function(){});return p;}
+    var go=function(){
+      lib=self["ruby-wasm-wasi"];
+      var vmP=fresh();
+      vmP.then(function(){
+        var chain=Promise.resolve();
+        resolve({kind:'main',run:function(prog,lines,file){
+          var r=chain.then(function(){return vmP;}).then(function(vm){
+            window.__fpProg=prog;window.__fpLines=lines;window.__fpFile=file;
+            try{return vm.eval('__fp_run_js').toString();}catch(err){return String(err&&err.message||err);}
+          },function(err){return String(err&&err.message||err);}).then(function(t){vmP=fresh();return t;});
+          chain=r.then(function(){},function(){});
+          return r;
+        }});
+      },reject);
+    };
+    if(self["ruby-wasm-wasi"])return go();
+    var s=document.createElement('script');s.src=LIB;s.onload=go;s.onerror=function(){reject(new Error('script'));};document.head.appendChild(s);
+  });
+}
+function boot(onStatus){
+  if(engine)return Promise.resolve(engine);
+  if(bootP)return bootP;
+  bootP=loadModule(onStatus).then(function(mod){
+    onStatus('Ruby を起動しています…');
+    return workerEngine(mod).catch(function(){return mainEngine(mod);});
+  }).then(function(e){engine=e;return e;});
+  bootP.catch(function(){bootP=null;});
+  return bootP;
+}
+function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+function renderOut(pre,text){
+  pre.innerHTML=text.replace(/\n$/,'').split('\n').map(function(l){
+    var m=l.match(/^(irb[>*] )(.*)$/);
+    if(m)return '<span class="p">'+m[1]+'</span>'+esc(m[2]);
+    if(/^=&gt; |^=> /.test(l))return '<span class="o">'+esc(l)+'</span>';
+    if(/\((\w+Error|\w+Exception|SyntaxError)\)$/.test(l))return '<span class="e">'+esc(l)+'</span>';
+    return esc(l);
+  }).join('\n');
+}
+var PLAY='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
+/* hidden 属性だけだと CSS の display 指定に負けることがあるので、style でも確実に隠す */
+function setShown(e,on){e.hidden=!on;e.style.display=on?'':'none';}
+var HOVER=!!(window.matchMedia&&matchMedia('(hover: hover)').matches);
+document.querySelectorAll('.try').forEach(function(box){
+  var i=+box.getAttribute('data-run'),R=RUNS[i];
+  /* 約束9: 演習（details.exr）の中なら ensyu1.rb、それ以外（第1部）は sample1.rb */
+  var file=box.closest('details.exr')?'ensyu1.rb':'sample1.rb';
+  var open=el('button','try-open');open.type='button';open.setAttribute('aria-expanded','false');
+  open.innerHTML=PLAY+'<span>このページ上で実行してみる</span>';open.title='初回だけ Ruby（約5MB）を読み込みます';
+  box.appendChild(open);
+  var panel=null;
+  open.addEventListener('click',function(){
+    if(!panel){panel=buildPanel(box,R,i,file);open.setAttribute('aria-controls',panel.id);setShown(panel,true);}
+    else setShown(panel,panel.hidden);
+    var shown=!panel.hidden;
+    open.setAttribute('aria-expanded',String(shown));
+    open.querySelector('span').textContent=shown?'実行パネルを閉じる':'このページ上で実行してみる';
+  });
+});
+function rows(s){return Math.min(14,Math.max(2,s.split('\n').length+1));}
+function buildPanel(box,R,i,file){
+  var p=el('div','try-panel');p.id='try-panel-'+i;
+  var l1=el('label',null,'プログラム（'+file+' の中身）');l1.htmlFor='try-prog-'+i;
+  var t1=el('textarea');t1.id='try-prog-'+i;t1.value=R.p;t1.rows=rows(R.p);t1.spellcheck=false;
+  var l2=el('label',null,'irb に打ち込む行（1行に1つ。値を変えて試せます）');l2.htmlFor='try-lines-'+i;
+  var t2=el('textarea');t2.id='try-lines-'+i;t2.value=R.l;t2.rows=rows(R.l);t2.spellcheck=false;
+  /* Tab は字下げに使わず、ふつうどおり次の欄へ移る（キーボードで抜けられるように） */
+  [t1,t2].forEach(function(t){t.setAttribute('autocapitalize','off');t.setAttribute('autocomplete','off');
+    t.addEventListener('keydown',function(e){
+      if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();go();}
+    });});
+  var row=el('div','try-row');
+  var run=el('button','try-btn run','実行');run.type='button';
+  var reset=el('button','try-btn','元に戻す');reset.type='button';
+  var st=el('span','try-status');st.setAttribute('aria-live','polite');
+  row.append(run,reset,st);
+  var out=el('pre','try-out');setShown(out,false);
+  var note=el('p','try-note','Ruby 3.3 をこのブラウザの中で動かしています。'+file+' を load したあと、下の行を1行ずつ irb に打ち込んだのと同じ結果が出ます。実行するたびに新しく起動するので、前に実行した定義は残りません。'+(HOVER?'Ctrl+Enter でも実行できます。':''));
+  p.append(l1,t1,l2,t2,row,out,note);
+  box.appendChild(p);
+  function go(){
+    if(run.disabled)return;
+    run.disabled=true;st.textContent='';
+    boot(function(m){st.textContent=m;}).then(function(e){
+      st.textContent='実行しています…';
+      return e.run(t1.value,t2.value,file);
+    }).then(function(text){
+      renderOut(out,text);setShown(out,true);st.textContent='';
+    },function(){
+      st.textContent='この閲覧環境では Ruby を読み込めませんでした。別のブラウザで開くか、自分の irb で試してください。';
+    }).then(function(){run.disabled=false;});
+  }
+  run.addEventListener('click',go);
+  reset.addEventListener('click',function(){t1.value=R.p;t2.value=R.l;setShown(out,false);st.textContent='';});
+  return p;
+}
+
+/* ---------- 3. 実数の中身を見る ---------- */
+(function(){
+  var root=document.getElementById('fx');if(!root)return;
+  var inp=document.getElementById('fx-input'),bitsEl=document.getElementById('fx-bits'),dl=document.getElementById('fx-dl'),vd=document.getElementById('fx-verdict');
+  var NUM=/^[+-]?(\d+(\.\d+)?)([eE][+-]?\d+)?$/;
+  function pow(b,e){var r=1n;b=BigInt(b);while(e>0){if(e&1)r*=b;b*=b;e>>=1;}return r;}
+  function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){var t=a%b;a=b;b=t;}return a;}
+  function rat(n,d){if(d<0n){n=-n;d=-d;}var g=gcd(n,d)||1n;return {n:n/g,d:d/g};}
+  function decRat(s){ // 10進の文字列 → 有理数
+    var m=s.match(NUM);var sign=s[0]==='-'?-1n:1n;var ip=m[1].split('.');var frac=ip[1]||'';
+    var n=BigInt(ip[0]+frac)*sign,e=(m[3]?parseInt(m[3].slice(1),10):0)-frac.length;
+    return e>=0?rat(n*pow(10,e),1n):rat(n,pow(10,-e));
+  }
+  function dblParts(x){
+    var dv=new DataView(new ArrayBuffer(8));dv.setFloat64(0,x);
+    var hi=dv.getUint32(0),lo=dv.getUint32(4);
+    var bits=hi.toString(2).padStart(32,'0')+lo.toString(2).padStart(32,'0');
+    var s=+bits[0],E=parseInt(bits.slice(1,12),2),F=BigInt('0b'+bits.slice(12));
+    return {bits:bits,s:s,E:E,F:F};
+  }
+  function dblRat(x){
+    var p=dblParts(x),m,e;
+    if(p.E===0){m=p.F;e=-1074;}else{m=p.F+(1n<<52n);e=p.E-1075;}
+    if(p.s)m=-m;
+    return e>=0?rat(m*pow(2,e),1n):rat(m,pow(2,-e));
+  }
+  function ratStr(r,maxFrac){ // 有理数 → 10進表記（割り切れなければ maxFrac 桁で打ち切り）
+    var neg=r.n<0n,n=neg?-r.n:r.n,d=r.d;var ip=n/d,rem=n%d,fr='';
+    while(rem&&fr.length<maxFrac){rem*=10n;fr+=(rem/d).toString();rem%=d;}
+    return (neg?'-':'')+ip.toString()+(fr?'.'+fr:'')+(rem?'…':'');
+  }
+  function rubyInspect(x){
+    if(isNaN(x))return 'NaN';if(x===Infinity)return 'Infinity';if(x===-Infinity)return '-Infinity';
+    if(x===0)return Object.is(x,-0)?'-0.0':'0.0';
+    var t=Math.abs(x).toExponential(),m=t.split('e'),dg=m[0].replace('.',''),ex=parseInt(m[1],10),decpt=ex+1,sg=x<0?'-':'',s;
+    if(decpt<-3||decpt>16||(decpt>=dg.length&&decpt>15)){s=dg[0]+'.'+(dg.slice(1)||'0')+'e'+(ex<0?'-':'+')+String(Math.abs(ex)).padStart(2,'0');}
+    else if(decpt<=0){s='0.'+'0'.repeat(-decpt)+dg;}
+    else if(decpt>=dg.length){s=dg+'0'.repeat(decpt-dg.length)+'.0';}
+    else{s=dg.slice(0,decpt)+'.'+dg.slice(decpt);}
+    return sg+s;
+  }
+  function g20(x){ // printf("%.20g")
+    if(!isFinite(x))return isNaN(x)?'NaN':(x>0?'Inf':'-Inf');
+    if(x===0)return Object.is(x,-0)?'-0':'0';
+    var r=dblRat(x),neg=r.n<0n,n=neg?-r.n:r.n,d=r.d,P=20;
+    // 10進の指数 k: 10^k <= |x| < 10^(k+1)
+    var k=Math.floor(Math.log10(Math.abs(x)));
+    var cmp=function(k){return k>=0?n>=d*pow(10,k):n*pow(10,-k)>=d;};
+    while(!cmp(k))k--;while(cmp(k+1))k++;
+    var sh=P-1-k,num=sh>=0?n*pow(10,sh):n,den=sh>=0?d:d*pow(10,-sh);
+    var q=num/den,rm=num%den;
+    if(rm*2n>den||(rm*2n===den&&(q&1n)))q+=1n;
+    var ds=q.toString();if(ds.length>P){k++;ds=ds.slice(0,P);}
+    var s;
+    if(k<-4||k>=P){var mt=strip(ds[0]+'.'+ds.slice(1));s=mt+'e'+(k<0?'-':'+')+String(Math.abs(k)).padStart(2,'0');}
+    else if(k>=0){s=strip(ds.slice(0,k+1)+'.'+ds.slice(k+1));}
+    else{s=strip('0.'+'0'.repeat(-k-1)+ds);}
+    return (neg?'-':'')+s;
+  }
+  function strip(x){return x.indexOf('.')<0?x:x.replace(/0+$/,'').replace(/\.$/,'');}
+  function ratEq(a,b){return a.n*b.d===b.n*a.d;}
+  function dd(t,html){var a=el('dt',null,t),b=el('dd');b.innerHTML=html;dl.append(a,b);}
+  function digits(x){return (x<0n?-x:x).toString().length;}
+  function ratSci(r){ // 有理数 → 「1.23e-17」（Number に直すと 0 や Infinity になる大きさでも指数で出す）
+    var n=r.n<0n?-r.n:r.n,d=r.d;if(n===0n)return '0';
+    var k=digits(n)-digits(d); // 10^k <= n/d < 10^(k+1) になるよう調整
+    var ge=function(k){return k>=0?n>=d*pow(10,k):n*pow(10,-k)>=d;};
+    while(!ge(k))k--;while(ge(k+1))k++;
+    var sh=2-k,num=sh>=0?n*pow(10,sh):n,den=sh>=0?d:d*pow(10,-sh);
+    var q=num/den,rm=num%den;if(rm*2n>=den)q+=1n;
+    if(q>=1000n){q=q/10n;k++;}
+    var ds=q.toString();
+    return (r.n<0n?'-':'')+ds[0]+'.'+ds.slice(1)+'e'+(k<0?'-':'+')+String(Math.abs(k)).padStart(2,'0');
+  }
+  var INT=/^[+-]?\d+$/;
+  function norm(v){ // 全角の数字・記号を半角に（NFKC）。マイナス記号・×・÷ も演算子にそろえる
+    v=String(v);try{v=v.normalize('NFKC');}catch(e){}
+    return v.replace(/[−‒–—﹣]/g,'-').replace(/×/g,'*').replace(/÷/g,'/').trim().replace(/\s+/g,' ');
+  }
+  function showInt(src,m){ // 整数どうしの式: Ruby と同じく Integer として計算
+    bitsEl.textContent='';
+    var A=BigInt(m?m[1]:src),B=m?BigInt(m[3]):null,op=m?m[2]:null,r=null,err=null;
+    if(!m)r=A;
+    else if(op==='+')r=A+B;else if(op==='-')r=A-B;else if(op==='*')r=A*B;
+    else if(B===0n)err='divided by 0 (ZeroDivisionError)';
+    else{r=A/B;if(A%B!==0n&&((A<0n)!==(B<0n)))r-=1n;} // Ruby は小さいほうへ切り捨てる
+    dd('Ruby での表示',err?'<span class="d">'+esc(err)+'</span>':esc(r.toString()));
+    vd.hidden=false;
+    if(err){vd.classList.add('n');vd.textContent='整数を 0 で割ったので、Ruby ではエラー（ZeroDivisionError）になります。実数の 1.0 / 0 なら Infinity です。';return;}
+    if(op==='/'&&A%B!==0n){
+      dd('数学での答え',esc(ratStr(rat(A,B),60)));
+      vd.classList.add('n');
+      vd.textContent='整数どうしの割り算なので、小数点以下を切り捨てた '+r.toString()+' になります（負の数では小さいほうへ切り捨て）。実数で計算するには '+m[1]+'.0 '+op+' '+m[3]+' のように書きます。';
+      return;
+    }
+    vd.classList.add('y');
+    vd.textContent=(m?'整数どうしの計算なので、Ruby では整数（Integer）として計算します。':'小数点のない数は、Ruby では整数（Integer）です。')+'整数は桁数に関係なく正確に記録されるので、誤差はありません。'+(m?'':'実数として記録した中身を見るには '+src+'.0 と入力してください。');
+  }
+  function show(){
+    var src=norm(inp.value);
+    dl.innerHTML='';vd.className='fx-verdict';vd.hidden=false;
+    var m=src.match(/^([+-]?[\d.eE+-]+?) ?([+\-*\/]) ?([+-]?[\d.eE+-]+)$/),x,exact=null,label;
+    if(INT.test(src)){showInt(src,null);return;}
+    if(m&&INT.test(m[1])&&INT.test(m[3])){showInt(src,m);return;}
+    if(NUM.test(src)){x=parseFloat(src);exact=decRat(src);label='入力した数';}
+    else if(m&&NUM.test(m[1])&&NUM.test(m[3])){
+      var a=parseFloat(m[1]),b=parseFloat(m[3]),A=decRat(m[1]),B=decRat(m[3]);
+      x=m[2]==='+'?a+b:m[2]==='-'?a-b:m[2]==='*'?a*b:a/b;
+      if(m[2]==='+')exact=rat(A.n*B.d+B.n*A.d,A.d*B.d);
+      else if(m[2]==='-')exact=rat(A.n*B.d-B.n*A.d,A.d*B.d);
+      else if(m[2]==='*')exact=rat(A.n*B.n,A.d*B.d);
+      else if(B.n!==0n)exact=rat(A.n*B.d,A.d*B.n);
+      label='数学での答え';
+    } else {
+      bitsEl.textContent='';vd.classList.add('n');
+      vd.textContent='「0.1」のような数か、「1.12345 - 1.0」のような「数 演算子 数」の形で入力してください（小数点の前後には数字が必要です）。';return;
+    }
+    var p=dblParts(x);
+    bitsEl.innerHTML='<span class="bs">'+p.bits[0]+'</span> <span class="be">'+p.bits.slice(1,12)+'</span> <span class="bm">'+p.bits.slice(12)+'</span>';
+    dd('Ruby での表示',esc(rubyInspect(x)));
+    if(!isFinite(x)){dd('説明','<span class="note2">指数部がすべて1のときは特別な値（Infinity や NaN）を表します。</span>');vd.hidden=true;return;}
+    var e=p.E===0?-1022:p.E-1023;
+    var mant=(p.E===0?'0.':'1.')+(p.bits.slice(12).replace(/0+$/,'')||'0');
+    var expNote=p.E===0
+      ?'指数部がすべて0のときは特別に、指数を −1022、仮数の先頭を「0.」として扱います（0 やとても小さい数）。'
+      :'指数部 '+p.bits.slice(1,12)+' は '+p.E+'。そこから 1023 を引いた '+e+' が指数です（1023 を引くのは、負の指数も表せるようにするための決まり）。仮数の先頭の「1.」は記録せず、いつも 1 とみなします。';
+    dd('内訳',(p.s?'−':'+')+' '+mant+'<sub>(2)</sub> <span class="nw">× 2<sup>'+e+'</sup></span><br><span class="note2">'+expNote+'</span>');
+    var R=dblRat(x);
+    dd('記録されている正確な値',esc(ratStr(R,1100)));
+    dd('printf("%.20g")',esc(g20(x)));
+    if(exact){
+      var rs=ratStr(exact,60);dd(label,esc(/^-?0\.0+…?$/.test(rs)&&exact.n!==0n?ratSci(exact)+'（0 の後に 60 桁以上 0 が続く）':rs));
+      if(ratEq(R,exact)){vd.classList.add('y');vd.textContent=label==='入力した数'?'この数は2進数でぴったり表せるので、誤差はありません。':'この計算結果は、数学での答えと完全に一致しています。';}
+      else{
+        var diff=rat(R.n*exact.d-exact.n*R.d,R.d*exact.d);
+        vd.classList.add('n');
+        vd.textContent=(label==='入力した数'?'この数は2進数でぴったり表せません。「記録されている正確な値」との差が丸め誤差です':'数学での答えとずれています。これが実数計算の誤差です')+'（差はおよそ '+ratSci(diff)+'）。';
+      }
+    } else vd.hidden=true;
+  }
+  inp.addEventListener('input',show);
+  root.querySelectorAll('.fx-chips button').forEach(function(b){b.addEventListener('click',function(){inp.value=b.getAttribute('data-v');show();});});
+  show();
+  window.__fxTest={rubyInspect:rubyInspect,g20:g20,ratStr:ratStr,dblRat:dblRat};
+})();
+
+/* ---------- 4. 用語の説明 ---------- */
+var GLOSS={
+ 'アルゴリズム':'計算の手順。有限の長さで書かれ、どの段階にも曖昧さがなく、必ず停止して答えを出すもの。',
+ '抽象化':'具体的な数字などを取り除いて、手順だけを取り出すこと。取り出したものをモデルと呼ぶ。',
+ '擬似コード':'アルゴリズムを、プログラミング言語ではなく日本語などの箇条書きで書いたもの。',
+ '変数':'値をしまっておく、名前の付いた箱（メモリ上の場所）。',
+ '代入':'右辺を計算した結果を、左辺の変数に入れる動作。Ruby では「=」と書く。数学の「等しい」とは意味が違う。',
+ '手続き型計算モデル':'式の計算と代入を順番に実行して計算を進める考え方。Ruby も C 言語もこの型。',
+ 'メソッド':'一連の処理に名前を付けたもの。def ～ end で定義する。他の言語の「関数」にあたる。',
+ 'パラメタ':'メソッドが受け取る値を入れる変数。引数とも言う。呼び出すたびに違う値を渡せる。',
+ '戻り値':'メソッドが return で呼び出し元に返す値。irb では「=>」の後ろに表示される。',
+ 'コメント':'# から行末までの部分。プログラムの説明のために書き、実行はされない。',
+ 'プロンプト':'irb が入力を待っていることを示す印。irb(main):001:0> のように表示される。',
+ '整数除算':'整数どうしの割り算。小数点以下が切り捨てられ、商だけが得られる。Ruby では小さいほうへ切り捨てる（-7 / 2 は -4）。',
+ '剰余':'割り算の余り。演算子 % で求める。Ruby では余りの符号は割る数と同じになる。',
+ '浮動小数点':'実数を「仮数 × 2の指数乗」の形で記録する方式。指数によって小数点の位置が動く。',
+ '仮数部':'浮動小数点の、有効数字を表す部分。64ビットのうち52ビットで、先頭の1を含めて53ビット分あり、10進数でおよそ16桁の精度。',
+ '指数部':'浮動小数点の、桁（2の何乗か）を表す部分。64ビットのうち11ビット。',
+ '丸め誤差':'入りきらない桁を丸めるときに生じる誤差。0.1 のように2進数でぴったり表せない数で必ず生じる。',
+ '情報落ち':'大きさが極端に違う数を足し引きするとき、小さいほうの数の下の桁が捨てられること。',
+ '桁落ち':'ほぼ等しい数どうしを引き算したとき、上の桁が打ち消し合い、有効数字が大きく減ること。',
+ '有効数字':'数のうち、意味のある（信頼できる）桁。',
+ '解と係数の関係':'2次方程式 ax² + bx + c = 0 の2つの解 α、β について、α + β = −b/a、αβ = c/a が成り立つこと。',
+ '配列':'複数の値を [ ] の中にカンマで並べて1つにまとめたもの。0番目、1番目と番号で取り出せる。'
+};
+(function(){
+  var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
+  var re=new RegExp(keys.join('|'),'g');
+  var SKIP={PRE:1,CODE:1,H1:1,H2:1,H3:1,H4:1,SUMMARY:1,BUTTON:1,LABEL:1,TEXTAREA:1,A:1,NAV:1,FOOTER:1,TH:1,SCRIPT:1,STYLE:1,DT:1,DD:1};
+  var SKIPCLS=['rounds-wrap','mondai','term','fx','jump','tag','lbl','badge','nm','en','try','hero','codewrap','sec','k','h'];
+  var scope='top',used={},items=[];
+  function exrScope(d){var no=d.querySelector('.no');return 'det:'+(d.id||(no?no.textContent:'')||Math.random());}
+  var w=document.createTreeWalker(main,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    if(n.nodeType===1){
+      if(n.tagName==='H3'){scope='h3:'+(n.id||Math.random());return NodeFilter.FILTER_REJECT;}
+      /* 約束10: scope を切り替えるのは演習（details.exr）だけ。考察の details.ks などには .no がない */
+      if(n.tagName==='DETAILS'&&n.classList.contains('exr'))scope=exrScope(n);
+      if(SKIP[n.tagName])return NodeFilter.FILTER_REJECT;
+      for(var i=0;i<SKIPCLS.length;i++)if(n.classList.contains(SKIPCLS[i]))return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_SKIP;
+    }
+    var d=n.parentElement&&n.parentElement.closest('details.exr');
+    items.push({node:n,scope:d?exrScope(d):scope});
+    return NodeFilter.FILTER_ACCEPT;
+  }});
+  while(w.nextNode()){}
+  items.forEach(function(it){
+    var t=it.node.nodeValue;if(!re.test(t)){re.lastIndex=0;return;}re.lastIndex=0;
+    var u=used[it.scope]||(used[it.scope]={}),frag=document.createDocumentFragment(),last=0,m,any=false;
+    while((m=re.exec(t))){
+      if(u[m[0]])continue;u[m[0]]=1;any=true;
+      frag.appendChild(document.createTextNode(t.slice(last,m.index)));
+      var s=el('span','term',m[0]);s.tabIndex=0;s.setAttribute('data-term',m[0]);s.setAttribute('role','button');s.setAttribute('aria-label',m[0]+'（用語の説明を表示）');
+      frag.appendChild(s);last=m.index+m[0].length;
+    }
+    if(!any)return;
+    frag.appendChild(document.createTextNode(t.slice(last)));
+    it.node.parentNode.replaceChild(frag,it.node);
+  });
+  var pop=el('div','gpop');pop.hidden=true;pop.setAttribute('role','tooltip');pop.id='gpop';document.body.appendChild(pop);
+  var cur=null;
+  var hideTimer=0;
+  function showT(t){
+    clearTimeout(hideTimer);
+    if(cur&&cur!==t)hideT();
+    cur=t;t.setAttribute('aria-expanded','true');var k=t.getAttribute('data-term');
+    pop.innerHTML='';pop.append(el('b',null,k),document.createTextNode(GLOSS[k]));pop.hidden=false;
+    t.setAttribute('aria-describedby','gpop');
+    var r=t.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+    var left=Math.min(Math.max(16,r.left+window.scrollX),window.scrollX+document.documentElement.clientWidth-pw-16);
+    var top=r.bottom+window.scrollY+6;
+    if(r.bottom+ph+12>window.innerHeight&&r.top>ph+12)top=r.top+window.scrollY-ph-6;
+    pop.style.left=left+'px';pop.style.top=top+'px';
+  }
+  function hideT(){clearTimeout(hideTimer);if(cur){cur.removeAttribute('aria-describedby');cur.setAttribute('aria-expanded','false');}cur=null;pop.hidden=true;}
+  function isOpen(t){return cur===t&&!pop.hidden;}
+  function termOf(e){return e.target&&e.target.closest?e.target.closest('.term'):null;}
+  main.querySelectorAll('.term').forEach(function(t){t.setAttribute('aria-expanded','false');});
+  /* マウスは乗せると出て、外すと消える。タッチやペンでは hover 系に反応せず、タップ（click）で開閉する */
+  var down=null; // 直前の pointerdown: {t: 押した用語, type: pointerType, was: 押す前に開いていたか}
+  document.addEventListener('pointerdown',function(e){var t=termOf(e);down=t?{t:t,type:e.pointerType,was:isOpen(t),at:Date.now()}:null;},true);
+  main.addEventListener('pointerover',function(e){if(e.pointerType!=='mouse')return;var t=termOf(e);if(t){if(isOpen(t))clearTimeout(hideTimer);else showT(t);}});
+  pop.addEventListener('pointerover',function(e){if(e.pointerType==='mouse')clearTimeout(hideTimer);});
+  function leave(e){
+    if(e.pointerType!=='mouse'||!cur)return;
+    var to=e.relatedTarget;
+    if(to&&(pop.contains(to)||cur.contains(to)))return; // 用語から説明の上へ、またはその逆へ動かしたときは消さない
+    if(cur===document.activeElement)return; // キーボードで開いているときは残す
+    clearTimeout(hideTimer);hideTimer=setTimeout(hideT,250); // 用語と説明のあいだのすき間を通るあいだは待つ
+  }
+  main.addEventListener('pointerout',function(e){if(termOf(e))leave(e);});
+  pop.addEventListener('pointerout',function(e){if(!pop.contains(e.relatedTarget))leave(e);});
+  main.addEventListener('focusin',function(e){
+    var t=e.target;if(!t.classList||!t.classList.contains('term'))return;
+    if(down&&down.t===t&&Date.now()-down.at<1500)return; // 押したことによる focus は click 側で扱う（二重に開閉しないように）
+    showT(t);
+  });
+  main.addEventListener('focusout',function(e){if(e.target.classList&&e.target.classList.contains('term')&&!pop.contains(e.relatedTarget))hideT();});
+  main.addEventListener('click',function(e){
+    var t=termOf(e);if(!t)return;
+    var d=down;down=null;
+    if(d&&d.t===t&&d.type!=='mouse'){if(d.was)hideT();else showT(t);} // タッチ・ペン: 押す前の状態で開閉を切り替える
+    else showT(t); // マウス: 乗せた時点で開いているので、押しても閉じない
+  });
+  main.addEventListener('keydown',function(e){
+    var t=termOf(e);if(!t||e.target!==t)return;
+    if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();if(isOpen(t))hideT();else showT(t);}
+  });
+  document.addEventListener('click',function(e){if(!termOf(e)&&!pop.contains(e.target))hideT();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hideT();});
+  window.addEventListener('resize',hideT);
+})();
+
+/* ---------- 5. 取り組み済みの印 ---------- */
+(function(){
+  var KEY='fp01-done',done={};
+  try{done=JSON.parse(store(KEY)||'{}')||{};}catch(e){done={};}
+  var all=[].slice.call(document.querySelectorAll('details.exr'));
+  var prog=document.getElementById('prog');
+  function update(){
+    var n=all.filter(function(d){return d.classList.contains('is-done');}).length;
+    if(prog){prog.querySelector('b').textContent=n+' / '+all.length;prog.querySelector('.bar i').style.width=(100*n/all.length)+'%';}
+  }
+  all.forEach(function(d){
+    var id=d.querySelector('.no').textContent.trim();
+    var lab=el('label','done'),cb=el('input');cb.type='checkbox';cb.id='done-'+id;
+    cb.setAttribute('aria-label',id+' に取り組んだ');
+    lab.append(cb,el('span',null,'済'));
+    var chev=d.querySelector('summary .chev');chev.parentNode.insertBefore(lab,chev);
+    if(done[id]){cb.checked=true;d.classList.add('is-done');}
+    lab.addEventListener('click',function(e){e.stopPropagation();});
+    cb.addEventListener('change',function(){
+      d.classList.toggle('is-done',cb.checked);
+      if(cb.checked)done[id]=1;else delete done[id];
+      store(KEY,JSON.stringify(done));update();
+    });
+  });
+  update();
+})();
+
+/* ---------- 6. 印刷のときは演習と考察を全部開く（印刷後は元に戻す。元から開いていたものは開いたまま） ---------- */
+(function(){
+  var opened=[];
+  window.addEventListener('beforeprint',function(){
+    opened=[];
+    document.querySelectorAll('details.exr, details.ks').forEach(function(d){if(!d.open){d.open=true;opened.push(d);}});
+  });
+  window.addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false;});opened=[];});
+})();
+
+/* ---------- 7. スマホで縦に積む表: 各 td に列名（data-th）を入れる（約束4） ---------- */
+document.querySelectorAll('table.stack').forEach(function(tb){
+  var hr=tb.querySelector('thead tr')||tb.querySelector('tr');if(!hr)return;
+  var names=[];
+  [].forEach.call(hr.children,function(c){var n=+(c.getAttribute('colspan')||1);for(var k=0;k<n;k++)names.push(c.textContent.replace(/\s+/g,' ').trim());});
+  tb.querySelectorAll('tr').forEach(function(tr){
+    if(tr===hr)return;
+    var col=0;
+    [].forEach.call(tr.children,function(c){
+      if(c.tagName==='TD'&&!c.hasAttribute('data-th')&&names[col])c.setAttribute('data-th',names[col]);
+      col+=+(c.getAttribute('colspan')||1);
+    });
+  });
+});
+
+/* ---------- 8. 各演習の末尾に「この演習を閉じる」（約束8） ---------- */
+var REDUCE=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+document.querySelectorAll('details.exr').forEach(function(d){
+  var sum=d.querySelector('summary');
+  var b=el('button','exr-close','この演習を閉じる');b.type='button';
+  var no=d.querySelector('.no');if(no)b.setAttribute('aria-label',no.textContent.trim()+' を閉じる');
+  b.addEventListener('click',function(){
+    d.open=false;
+    if(!sum)return;
+    var r=sum.getBoundingClientRect();
+    if(r.top<0||r.top>window.innerHeight)sum.scrollIntoView({block:'start',behavior:REDUCE?'auto':'smooth'});
+    try{sum.focus({preventScroll:true});}catch(e){sum.focus();}
+  });
+  (d.querySelector(':scope > .body')||d).appendChild(b);
+});
+
+/* ---------- 9. URL の #ex-… で演習を開く（約束2）。大問の見出し（#ex-g3 など）は何もしない ---------- */
+(function(){
+  function openFromHash(scroll){
+    var h=location.hash;if(!/^#ex-/.test(h))return;
+    var id;try{id=decodeURIComponent(h.slice(1));}catch(e){id=h.slice(1);}
+    var d=document.getElementById(id);
+    if(!d||!d.matches('details.exr'))return;
+    d.open=true;
+    if(scroll)requestAnimationFrame(function(){d.scrollIntoView({block:'start'});});
+  }
+  openFromHash(true);
+  window.addEventListener('hashchange',function(){openFromHash(true);});
+  /* 同じ # のリンクをもう一度押したときは hashchange が来ないので、ここでも開く */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#ex-"]');
+    if(!a||a.getAttribute('href')!==location.hash)return;
+    var d=document.getElementById(a.getAttribute('href').slice(1));
+    if(d&&d.matches('details.exr'))d.open=true;
+  });
+})();
+})();
+</script>
+<script>
+/* 目次で、いま読んでいる節に印を付ける */
+(function(){
+  var toc=document.querySelector('nav.toc');if(!toc||!('IntersectionObserver' in window))return;
+  var links={};toc.querySelectorAll('a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var heads=[].slice.call(document.querySelectorAll('h3[id],h4.exg[id],.part-head[id],details.exr[id]')).filter(function(h){return links[h.id];});
+  var cur=null;
+  function pick(){
+    var y=window.innerHeight*0.25,best=null;
+    heads.forEach(function(h){if(h.getBoundingClientRect().top<=y)best=h;});
+    var a=best?links[best.id]:null;if(a===cur)return;
+    if(cur)cur.classList.remove('is-cur'),cur.removeAttribute('aria-current');
+    cur=a;if(cur){cur.classList.add('is-cur');cur.setAttribute('aria-current','location');}
+  }
+  var io=new IntersectionObserver(pick,{rootMargin:'0px 0px -60% 0px'});heads.forEach(function(h){io.observe(h);});
+  window.addEventListener('scroll',function(){window.requestAnimationFrame(pick);},{passive:true});pick();
+})();
+</script>
+<script>
+/* コード例には行番号、irb の実行例には「打つ行」と「返ってきた行」の区別を付ける（表示だけ。コピーされる文字は変わらない） */
+(function(){
+  function bal(l){return (l.match(/<span\b/g)||[]).length===(l.match(/<\/span>/g)||[]).length;}
+  document.querySelectorAll('main pre').forEach(function(pre){
+    if(pre.classList.contains('mpre')||pre.classList.contains('try-out')||pre.closest('.try'))return;
+    var html=pre.innerHTML.replace(/\n$/,''),lines=html.split('\n');
+    if(!lines.every(bal))return;
+    var txt=pre.textContent;
+    if(pre.querySelector('.p')||/^\$ /.test(txt)){
+      var inDef=false;
+      pre.innerHTML=lines.map(function(l){
+        var plain=l.replace(/<[^>]+>/g,'').replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&amp;/g,'&');
+        if(/^def /.test(plain))inDef=true;
+        var cls=inDef?'io-code':(/^(irb[>*] |\$ )/.test(plain)?'io-in':(plain.trim()?'io-out':''));
+        if(inDef&&/^end\b/.test(plain))inDef=false;
+        return cls?'<span class="'+cls+'">'+l+'</span>':l;
+      }).join('\n');
+      pre.classList.add('io');
+    }else if(lines.length>=3&&/^(def |[a-z_]+\(|\s)/.test(txt)&&!/^<span class="c">•/.test(html)){
+      pre.innerHTML=lines.map(function(l){return '<span class="ln">'+l+'</span>';}).join('\n');
+      pre.classList.add('lnum');
+    }
+  });
+})();
+</script>
+
+</body></html>

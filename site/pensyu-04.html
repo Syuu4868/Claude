@@ -1,0 +1,2200 @@
+<!DOCTYPE html>
+<title>P演習 課題D</title>
+<meta name="claude:search" content="情報領域演習（P演習）の課題D1〜D5を解説する講義ノート風のページ。Ruby の広域変数で銀行口座、自動販売機、配列の交換、2つのバケツ、蛙跳びパズルの状態を管理するメソッドの問題文、コード例、解説、実行例、考察を載せ、ページ上で Ruby を実行して試せる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* 講義ノート型。白地に黒、差し色は紺だけ。読みやすさのための区切り（薄い地色、罫線）は残す。 */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --sunken:#F2F4F7; --ink:#1B1F27; --muted:#535B67; --line:#D7DBE2;
+  --accent:#23406B; --err:#9B2D2D;
+  --code-bg:#F6F7F9; --code-fg:#1B1F27; --code-dim:#646B76; --code-acc:#23406B; --code-str:#3E6B3A; --code-num:#7A4A12; --code-line:#DDE1E7;
+  --bit-s:#EADCDC; --bit-e:#DCE3EE; --bit-m:#E2EADF;
+  --f-head:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --f-mono:"BIZ UDGothic","Menlo","Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  --bit-s:#4A3434; --bit-e:#2F3A4C; --bit-m:#33402F;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  --bit-s:#4A3434; --bit-e:#2F3A4C; --bit-m:#33402F;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.95;letter-spacing:.02em;margin:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px;padding-block:32px 80px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:56px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-inline:16px}}
+@media (max-width:640px){body{font-size:16px;line-height:1.9}h3{margin-top:52px}}
+main{min-width:0;max-width:720px}
+
+/* 目次 */
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 28px);align-self:start;font-family:var(--f-head);font-size:13px;line-height:1.6}
+nav.toc .label{font-weight:700;color:var(--muted);margin-bottom:8px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{color:var(--muted);text-decoration:none;display:block;padding:3px 0}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);text-decoration:underline}
+nav.toc .part{color:var(--ink);font-weight:700;margin-top:12px}
+@media (max-width:860px){nav.toc{display:none}}
+/* スマホ用の目次（860px 以下だけ） */
+nav.toc-m{display:none}
+@media (max-width:860px){nav.toc-m{display:block;margin:-8px 0 20px;border-bottom:1px solid var(--line);font-family:var(--f-head)}}
+nav.toc-m summary{list-style:none;cursor:pointer;font-size:14.5px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:10px}
+nav.toc-m summary::-webkit-details-marker{display:none}
+nav.toc-m summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+nav.toc-m details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+nav.toc-m summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.toc-m ol{list-style:none;margin:0 0 12px;padding:0;font-size:14.5px;line-height:1.5}
+nav.toc-m li{margin:0}
+nav.toc-m a{display:block;padding:8px 0;color:var(--ink);text-decoration:none}
+nav.toc-m a.part{font-weight:700;margin-top:6px}
+nav.toc-m a:not(.part){color:var(--muted)}
+nav.toc li.sub,nav.toc-m li.sub{padding-left:1em}
+nav.toc-m a:hover,nav.toc-m a:focus-visible{color:var(--ink);text-decoration:underline}
+
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.45;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:26px}
+@media (max-width:640px){h2{font-size:23px}}
+p{text-wrap:pretty}
+h3{font-size:20px;margin-top:64px;margin-bottom:18px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;scroll-margin-top:16px}
+h3 .sec{font-family:var(--f-head);font-size:12px;color:var(--muted);font-weight:400;margin-left:auto}
+h4{font-size:17px;margin-top:34px;margin-bottom:10px;scroll-margin-top:16px}
+p{margin:0 0 18px}
+ul,ol{margin:0 0 18px;padding-left:1.5em}
+li{margin-bottom:6px}
+a{color:var(--accent)}
+strong{font-weight:700}
+sup{line-height:0}
+code{font-family:var(--f-mono);font-size:.95em}
+.ex{display:inline-block;font-family:var(--f-mono);font-size:11px;font-weight:400;color:var(--muted);border:1px solid var(--muted);border-radius:2px;padding:0 4px;line-height:1.5;vertical-align:2px}
+
+/* 表題 */
+header.hero{padding-bottom:20px;border-bottom:1px solid var(--ink);margin-bottom:24px}
+.hero .course{font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.hero h1{font-size:clamp(24px,4vw,30px);margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
+/* 冒頭の近道（文字リンクだけ） */
+.hero .quick{margin:8px 0 0;font-family:var(--f-head);font-size:14px;line-height:1.6}
+.hero .quick a{display:inline-block;padding:9px 0;margin-right:.6em;text-underline-offset:3px}
+.hero .quick~.toplink{display:none}
+.hero .src{margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+.lead{font-size:14.5px;color:var(--muted)}
+
+/* 部の扉 */
+.part-head{margin-top:64px;padding-top:14px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.part-head p{margin-top:8px}
+
+/* コード */
+pre{font-family:var(--f-mono);font-size:14px;line-height:1.75;letter-spacing:0;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:3px;padding:14px 16px;margin:0 0 20px;overflow-x:auto;tab-size:2}
+pre .c{color:var(--code-dim)} pre .k{color:var(--code-acc)} pre .s{color:var(--code-str)} pre .n{color:var(--code-num)} pre .p{color:var(--code-dim);user-select:none}
+pre .o{color:var(--code-fg)} pre .er{color:var(--code-fg)}
+/* 横にスクロールできるときだけ、右端（左端）に薄い影を出す。端まで送ると消える。 */
+pre,.tbl{background-repeat:no-repeat;background-size:28px 100%,28px 100%,12px 100%,12px 100%;background-position:left center,right center,left center,right center;background-attachment:local,local,scroll,scroll}
+pre{background-image:linear-gradient(to right,var(--code-bg) 40%,transparent),linear-gradient(to left,var(--code-bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 16%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 16%,transparent),transparent)}
+.tbl{background-color:var(--bg);background-image:linear-gradient(to right,var(--bg) 40%,transparent),linear-gradient(to left,var(--bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 14%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 14%,transparent),transparent)}
+/* スマホでは irb の実行例と実行結果だけ折り返して、エラー名や値が画面の外に出ないようにする */
+@media (max-width:640px){pre:has(.p),.try-out{white-space:pre-wrap;overflow-wrap:break-word}}
+/* スマホでは実行例の行末コメントを次の行に回し、字下げして読む */
+@media (max-width:640px){pre:has(.p) .c{display:inline-block;width:100%;box-sizing:border-box;padding-left:2em}}
+
+/* 表 */
+.tbl{overflow-x:auto;margin-bottom:22px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7;letter-spacing:0}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--f-head);font-weight:700;font-size:13px;white-space:nowrap;border-bottom:1px solid var(--ink);background:var(--sunken)}
+td.mono,td code{font-family:var(--f-mono)}
+@media (min-width:641px){td.mono{white-space:nowrap}}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--f-mono);white-space:nowrap}
+.bad{color:var(--err);font-weight:700;text-decoration:underline 1px;text-underline-offset:3px}
+.good{color:inherit}
+td code{white-space:nowrap}
+td:first-child{min-width:4.5em}
+/* スマホでは table.stack を1行ずつ縦に積む（JS が各 td に data-th を入れる） */
+@media (max-width:640px){
+  table.stack thead,table.stack tr:has(>th){display:none}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:auto}
+  table.stack tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{border:0;padding:1px 0;min-width:0}
+  table.stack td::before{content:attr(data-th);display:block;font-family:var(--f-head);font-size:12px;font-weight:400;color:var(--muted);line-height:1.5;margin-top:4px;letter-spacing:.02em}
+  table.stack td:first-child::before{margin-top:0}
+  table.stack td:not([data-th])::before,table.stack td[data-th=""]::before{content:none}
+  table.stack td:first-child:not([data-th]){font-family:var(--f-head);font-weight:700}
+  table.stack td.num{white-space:normal;overflow-wrap:normal}
+}
+
+/* 64ビット図 */
+.bits{margin-block:10px 8px}
+.bits .bar{display:flex;height:38px;border:1px solid var(--ink);font-family:var(--f-mono);font-size:12px}
+.bits .bar div{display:grid;place-items:center;color:var(--ink);min-width:0;white-space:nowrap;overflow:hidden}
+.bits .s{flex:1 1 0;background:var(--bit-s);min-width:22px!important}
+.bits .e{flex:11 1 0;background:var(--bit-e);border-left:1px solid var(--ink)}
+.bits .m{flex:52 1 0;background:var(--bit-m);border-left:1px solid var(--ink)}
+.bits .scale{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:4px}
+
+/* 補足（注意・ヒントを1種類にまとめた控えめな書き方） */
+.aside{font-size:15.5px;line-height:1.85;color:var(--ink);background:var(--sunken);border-left:3px solid var(--accent);padding:12px 16px;margin:0 0 20px}
+.aside ul{margin-bottom:0}
+.small{font-size:14px;color:var(--muted)}
+
+/* 小さな例 */
+.demo{font-family:var(--f-mono);font-size:14px;line-height:1.7;margin:-8px 0 20px;padding-left:14px;white-space:pre;overflow-x:auto;color:var(--ink)}
+
+/* 演習 */
+details.exr{border-top:1px solid var(--line)}
+details.exr:last-of-type,details.exr:has(+h4.exg){border-bottom:1px solid var(--line)}
+details.exr>summary{list-style:none;cursor:pointer;padding:14px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:baseline}
+details.exr>summary::-webkit-details-marker{display:none}
+details.exr>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.exr>summary:hover{background:var(--sunken)}
+.exr .no{font-family:var(--f-head);font-weight:700;font-size:16px;color:var(--accent);white-space:nowrap;min-width:4.2em}
+.exr .tt{font-family:var(--f-head);font-weight:700;font-size:16px;line-height:1.55}
+.exr .tt small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
+.exr .tt{text-wrap:balance}
+.exr .done{align-self:center}
+/* 開いている演習の見出し行は、読み進めても上に残す */
+details.exr[open]>summary{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+details.exr[open]>summary:hover{background:var(--sunken)}
+@media (max-width:640px){
+  details.exr>summary{grid-template-columns:minmax(0,1fr) auto auto;gap:0 10px;padding:10px 4px 12px}
+  .exr .no{grid-column:1;grid-row:1;font-size:13.5px;min-width:0;line-height:1.5}
+  .exr .tt{grid-column:1;grid-row:2}
+  .exr .done{grid-column:2;grid-row:1/3}
+  .exr .chev{grid-column:3;grid-row:1/3}
+}
+/* 大問の見出し（3a・4a・5a・6a の前に1回だけ） */
+h4.exg{font-size:17px;margin:48px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;scroll-margin-top:16px}
+h4.exg span{font-size:12.5px;font-weight:400;color:var(--muted)}
+p.rel{margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+p.rel a{color:var(--muted);text-underline-offset:3px}
+p.rel a:hover,p.rel a:focus-visible{color:var(--ink)}
+@media (pointer:coarse){p.rel a{display:inline-block;padding:12px 0;margin:-12px 0}}
+/* 演習の最後の「閉じる」（JS が入れる） */
+.exr-close{display:inline-flex;align-items:center;min-height:44px;margin:20px 0 -12px;padding:0 4px;font-family:var(--f-head);font-size:13.5px;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.exr-close:hover{color:var(--ink)}
+.exr-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.exr .chev{width:16px;height:16px;transition:transform .2s;color:var(--muted);align-self:center}
+details.exr[open] .chev{transform:rotate(180deg)}
+.exr .body{padding:4px 8px 32px}
+.lbl{font-family:var(--f-head);font-weight:700;font-size:14.5px;margin:30px 0 10px;padding-left:8px;border-left:3px solid var(--ink);line-height:1.3}
+.kaisetsu,.kousatsu{font-size:16px}
+/* 字下げ: 演習の中は「コード例」「解説」などのラベルを左端に置き、その中身を1段下げる */
+:root{--ind:18px}
+@media (max-width:640px){:root{--ind:10px}}
+.exr .body>:is(pre,.codewrap,.pic,.kaisetsu,.tbl,.aside,.try,.demo,ul,ol,p:not(.cond):not(.rel)),
+.exr .body>details.ks>.kousatsu{margin-left:var(--ind)}
+.kaisetsu ul,.kaisetsu ol,.kousatsu ul,.kousatsu ol{padding-left:1.3em}
+.kousatsu{background:var(--sunken);padding:16px 18px}
+/* 考察は畳んでおく（.lbl と同じ格の小見出し。開くと .kousatsu） */
+details.ks{margin:30px 0 0}
+details.ks>summary{list-style:none;cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;min-height:44px;padding:4px 0 4px 11px;font-family:var(--f-head);font-weight:700;font-size:14.5px;line-height:1.3;background:linear-gradient(var(--ink),var(--ink)) left center/3px 1.3em no-repeat}
+details.ks>summary::-webkit-details-marker{display:none}
+details.ks>summary span{font-weight:400;font-size:12.5px;color:var(--muted)}
+details.ks>summary::after{content:"";width:6px;height:6px;margin-left:2px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+details.ks[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+details.ks>summary:hover span{color:var(--ink)}
+details.ks>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.ks>.kousatsu{margin-top:6px}
+.kousatsu p:last-child{margin-bottom:0}
+.kousatsu .tbl{background-color:var(--bg)}
+.kaisetsu h4{font-size:15px}
+.mondai{border:1px solid var(--line);border-left:3px solid var(--ink);padding:14px 18px;margin:8px 0 6px;font-size:15.5px;line-height:1.9}
+.mondai .mh{font-family:var(--f-head);font-weight:700;font-size:13px;margin-bottom:2px}
+.mondai .mh span{font-weight:400;color:var(--muted);margin-left:8px}
+.mondai p{margin:0 0 6px}.mondai p:last-child{margin:0}
+.mondai .stem{font-size:14px}
+/* 小問の文は「a.」をぶら下げて、折り返しても本文の頭がそろうようにする */
+.mondai p.item{padding-left:2.5em;text-indent:-1.5em}
+.mondai .fn{font-size:13px;color:var(--muted)}
+.mondai .mpre{font-family:var(--f-mono);font-size:13px;background:none;border:0;color:var(--ink);padding:4px 0 0 1em;margin:0;white-space:pre;overflow-x:auto}
+.cond{font-size:14px;color:var(--muted);margin:10px 0 0}
+
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== 追加機能 ===== */
+/* コピー */
+.codewrap{position:relative;margin:0 0 16px;min-width:0}
+.codewrap>pre{margin:0}
+.copybtn{position:absolute;top:6px;right:6px;font-family:var(--f-head);font-size:11.5px;line-height:1;padding:5px 8px;border-radius:2px;border:1px solid var(--code-line);background:var(--code-bg);color:var(--code-dim);cursor:pointer}
+.copybtn:hover,.copybtn:focus-visible{color:var(--code-fg);border-color:var(--code-dim)}
+.copybtn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+/* 本文欄が 720px より狭くなる幅では、ボタンをコード欄の上に出し、1行目と重ねない */
+@media (max-width:1020px){
+  .codewrap{display:flex;flex-direction:column}
+  .codewrap>pre{order:2}
+  .copybtn{position:static;order:1;align-self:flex-end;min-height:40px;padding:0 12px;margin:0 0 4px;font-size:12.5px;background:var(--bg);border-color:var(--line)}
+}
+
+/* ページ上で実行 */
+.try{margin:-8px 0 16px}
+.try-open{font-family:var(--f-head);font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--accent);border-radius:3px;background:var(--bg);color:var(--accent);cursor:pointer}
+.try-open:hover{background:var(--sunken)}
+.try-open:focus-visible,.try-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.try-open svg{flex:none;width:11px;height:11px}
+.try-panel{border:1px solid var(--line);padding:12px 14px;margin-top:6px;display:flex;flex-direction:column;gap:8px}
+.try-panel[hidden],.try-out[hidden]{display:none!important}
+.try-panel label{font-family:var(--f-head);font-size:12.5px;color:var(--muted)}
+.try-panel textarea{width:100%;font-family:var(--f-mono);font-size:13.5px;line-height:1.6;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:2px;padding:8px 10px;resize:vertical;tab-size:2;white-space:pre;overflow-x:auto}
+.try-panel textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.try-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.try-btn{font-family:var(--f-head);font-size:13px;padding:5px 14px;border-radius:2px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.try-btn.run{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.try-btn:disabled{opacity:.55;cursor:default}
+.try-status{font-size:13px;color:var(--muted)}
+.try-out{margin:0;max-height:24em;overflow:auto}
+.try-out .p{color:var(--code-dim)}
+.try-out .e{color:var(--err)}
+.try-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:0}
+@media (hover:none){.kbd-hint{display:none}}
+
+/* 実数の中身を見る */
+.fx{border:1px solid var(--line);padding:14px 16px;margin-bottom:18px;display:flex;flex-direction:column;gap:12px}
+.fx-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fx-in label{font-family:var(--f-head);font-size:14px}
+.fx-in input{flex:1 1 220px;min-width:0;font-family:var(--f-mono);font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink)}
+.fx-in input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.fx-chips{display:flex;flex-wrap:wrap;gap:4px 12px}
+.fx-chips button{font-family:var(--f-mono);font-size:12.5px;padding:2px 8px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);cursor:pointer}
+.fx-chips button:hover{border-color:var(--accent);color:var(--accent)}
+.fx-chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fx-bits{font-family:var(--f-mono);font-size:13px;line-height:1.7;word-break:break-all;letter-spacing:.04em;background:var(--code-bg);padding:8px 10px}
+.fx-bits .bs{background:var(--bit-s)}
+.fx-bits .be{background:var(--bit-e)}
+.fx-bits .bm{background:var(--bit-m)}
+.fx-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted)}
+.fx-legend i{display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px;border:1px solid var(--line)}
+.fx dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0;font-size:14.5px;line-height:1.6}
+.fx dt{font-family:var(--f-head);color:var(--muted);font-size:13px;padding-top:1px}
+.fx dd{margin:0;min-width:0;font-family:var(--f-mono);font-size:13.5px;word-break:break-all}
+.fx dd .d{color:var(--err)}
+.fx dd .note2{font-family:var(--f-body);font-size:13.5px;word-break:normal}
+@media (max-width:520px){.fx dl{grid-template-columns:minmax(0,1fr)}.fx dt{padding-top:6px}}
+.fx-verdict{font-size:14.5px;line-height:1.7;border-left:2px solid var(--line);padding-left:12px}
+.fx-verdict.n{border-left-color:var(--err)}
+
+@media (max-width:640px){.try-panel textarea{font-size:16px}}
+/* 指で押す場所を広げる（見た目の大きさはほぼそのまま） */
+@media (max-width:640px),(pointer:coarse){
+  .try-open{min-height:44px;padding:8px 14px}
+  .try-btn{min-height:44px;padding:8px 16px}
+  .fx-chips{gap:8px 10px}
+  .fx-chips button{min-height:40px;padding:6px 10px}
+  .done{padding:12px 10px;margin:-12px -10px}
+  .done input{width:18px;height:18px}
+  .copybtn{min-height:40px}
+}
+.nw{white-space:nowrap}
+/* 用語 */
+.term{border-bottom:1px dotted var(--muted);cursor:help}
+.term:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gpop{position:absolute;z-index:20;max-width:min(320px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--ink);font-size:13.5px;line-height:1.7;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.gpop b{display:block;font-family:var(--f-head);font-size:13.5px;margin-bottom:2px}
+
+/* 済 */
+.done{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-head);font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none}
+.done input{width:14px;height:14px;margin:0;accent-color:var(--accent);cursor:pointer}
+.done:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+details.exr.is-done>summary .tt{color:var(--muted)}
+.prog{display:flex;align-items:center;gap:12px;margin:4px 0 16px;font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.prog .bar{flex:1 1 auto;height:6px;background:var(--line);overflow:hidden;max-width:240px}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.prog b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums}
+
+/* 全15回の一覧 */
+.rounds td:first-child{white-space:nowrap}
+.rounds td.yet{color:var(--muted)}
+.rounds tr.cur td{background:var(--sunken)}
+.rounds .lang{font-size:12px;color:var(--muted);margin-left:6px;white-space:nowrap;display:inline-block}
+.toplink{font-family:var(--f-head);font-size:13.5px;margin:10px 0 0}
+.homelink{font-family:var(--f-head);font-size:13.5px;margin:0 0 6px}
+@media print{.homelink{display:none!important}}
+@media (max-width:640px){.rounds thead{display:none}.rounds tr{display:block;border-bottom:1px solid var(--line);padding:8px 10px}.rounds tr:last-child{border-bottom:0}.rounds td{display:block;border:0;padding:0}.rounds td:first-child{min-width:0;font-size:13px;color:var(--muted)}.rounds td:nth-child(3){font-size:14px}}
+
+/* 印刷 */
+@media print{
+  html:root:not([data-theme="none"]){--bg:#fff;--surface:#fff;--sunken:#F2F2F2;--ink:#000;--muted:#333;--line:#BBB;--accent:#23406B;--err:#9B2D2D;--code-bg:#fff;--code-fg:#000;--code-dim:#555;--code-acc:#000;--code-str:#000;--code-num:#000;--code-line:#BBB;--bit-s:#EADCDC;--bit-e:#DCE3EE;--bit-m:#E2EADF;color-scheme:light}
+  body{font-size:10.5pt;line-height:1.7}
+  .wrap{display:block;padding:0;max-width:none}
+  main{max-width:none}
+  #s-rounds,.rounds-wrap,.toplink{display:none!important}
+  nav.toc,nav.toc-m,.hero .quick,.copybtn,.try,.done,.prog,.fx-chips,.gpop,.exr-close,.kbd-hint,.screen-only{display:none!important}
+  pre{white-space:pre-wrap;word-break:break-all}
+  pre,.tbl{background-image:none}
+  .try-out{max-height:none;overflow:visible}
+  /* 1ページ目が白紙にならないよう、大きな塊は途中で分けてよい。行と小さな枠だけ分けない */
+  .mondai,pre,tr{break-inside:avoid}
+  h2,h3,h4,.lbl,.mondai .mh,details.exr>summary,details.ks>summary{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  details.exr>summary .chev{display:none}
+  details.exr[open]>summary{position:static;border-bottom:0}
+  details.ks>summary{min-height:0;padding:0 0 0 8px;margin-bottom:10px;background:none;border-left:3px solid var(--ink)}
+  details.ks>summary span,details.ks>summary::after{display:none}
+  .term{border-bottom:0}
+  #tasks.part-head{break-before:page}
+}
+/* beforeprint が来ない経路でも、印刷では演習と考察の中身を出す（対応ブラウザのみ） */
+@media print{details.exr::details-content,details.ks::details-content{content-visibility:visible}}
+
+/* ===== 見やすさの調整（Version 22。refactoring-ui の考え方: 見出しの段差、余白の段階、ラベルは控えめ、値ははっきり） ===== */
+/* 見出しの段差をはっきりさせる（28 / 21 / 18 / 本文16.5） */
+h2{font-size:28px;letter-spacing:.01em}
+h3{font-size:21px;margin-top:72px;margin-bottom:20px;padding-bottom:8px}
+h4{font-size:18px;margin-top:40px;margin-bottom:8px}
+.kaisetsu h4{font-size:16px;margin-top:28px}
+@media (max-width:640px){h2{font-size:24px}h3{font-size:19.5px;margin-top:56px}h4{font-size:17px;margin-top:32px}}
+/* 部の扉は前とのあいだを広く取る */
+.part-head{margin-top:96px;padding-top:20px}
+.part-head p{color:var(--muted);font-size:15.5px}
+@media (max-width:640px){.part-head{margin-top:72px}}
+/* 表題まわり: 区切りは薄い線にし、導入文は本文に近い濃さで読めるように */
+header.hero{border-bottom-color:var(--line);padding-bottom:24px;margin-bottom:28px}
+.lead{font-size:15px;color:var(--ink);line-height:1.9}
+/* 本文中のコード（code）は薄い地色で本文と区別する */
+:where(p,li,td,dd,.aside,.mondai,.cond) code{background:var(--sunken);border-radius:3px;padding:.08em .38em;font-size:.92em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.aside code,.kousatsu code,th code,tr:has(>th) code{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+/* 表: 見出しは小さく薄く、値ははっきり。行の文字の高さをそろえる */
+th{color:var(--muted);font-size:12.5px;letter-spacing:.04em;padding-block:8px}
+th,td{vertical-align:baseline}
+td{padding-block:10px}
+/* コード欄: 行間を少し詰めて1行ずつ追いやすく */
+pre{line-height:1.7;padding:16px 18px}
+@media (max-width:640px){pre{padding:14px 14px;font-size:13.5px}}
+/* 演習の一覧: 番号と題名のすき間を詰め、開いた演習の中身との間をあける */
+details.exr>summary{gap:12px;padding-block:16px}
+.exr .body{padding-top:8px;padding-bottom:40px}
+.lbl{margin-top:36px}
+details.ks{margin-top:36px}
+/* 目次: いま読んでいる節を示す */
+nav.toc a{border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+nav.toc a.is-cur{color:var(--ink);border-left-color:var(--accent);font-weight:700}
+nav.toc li.sub a{padding-left:10px}
+/* スマホで縦に積んだ表は、1件ごとの区切りをはっきり */
+@media (max-width:640px){table.stack tr{padding:14px 12px}table.stack td::before{color:var(--muted)}}
+
+/* ===== 用語と説明（Version 23）=====
+   用語は左の欄に太字で置き、説明は右の欄にまとめる（用語集の「ぶら下げ」の組み方）。
+   1語ごとに罫線で区切り、説明の左には縦の線を引いて、どこまでがその用語の説明かを目で追えるようにする。 */
+.tdefs{margin:8px 0 28px;border-top:1px solid var(--line)}
+.tdef{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:0 24px;padding:20px 0 6px;border-bottom:1px solid var(--line)}
+.tdef-h{margin:0;font-size:17px;line-height:1.5;color:var(--accent);padding-top:2px}
+.tdef-h span{display:block;margin-top:2px;font-family:var(--f-body);font-weight:400;font-size:12.5px;letter-spacing:.02em;color:var(--muted)}
+.tdef-d{min-width:0;border-left:2px solid var(--line);padding-left:18px}
+.tdef-d>:last-child{margin-bottom:14px}
+.tdef-d .demo{margin-top:-6px}
+@media (max-width:640px){
+  .tdef{grid-template-columns:minmax(0,1fr);padding-top:16px}
+  .tdef-h{margin-bottom:8px}
+  .tdef-h span{display:inline;margin-left:.6em}
+  .tdef-d{padding-left:12px}
+}
+
+/* ===== 見分けやすさ（Version 24） ===== */
+/* コード例の行番号（解説の「1行目」と対応） */
+pre.lnum{counter-reset:ln;padding-left:12px}
+pre.lnum .ln{counter-increment:ln}
+pre.lnum .ln::before{content:counter(ln);display:inline-block;width:1.6em;margin-right:14px;text-align:right;color:var(--code-dim);opacity:.75;user-select:none;-webkit-user-select:none}
+/* 実行例: 自分で打つ行は濃く、返ってきた行は一段下げる */
+pre.io .io-in{font-weight:700}
+pre.io .io-in .p{font-weight:400}
+pre.io .io-out{display:inline-block;padding-left:2ch;color:var(--code-fg)}
+pre.io .io-out .c{font-weight:400}
+@media (max-width:640px){pre.io .io-out{display:inline;padding-left:0}pre.io .io-out::before{content:"  "}}
+/* 本文で初めて出る用語 */
+strong.def{font-weight:700;color:var(--ink)}
+/* 用語欄の詰めた形（記号や短い説明用） */
+.tdefs.compact .tdef{grid-template-columns:7em minmax(0,1fr);padding:14px 0 2px}
+.tdefs.compact .tdef-h{font-size:15.5px}
+.tdefs.compact .tdef-h code{background:none;padding:0;font-size:16px;color:var(--accent)}
+.tdefs.compact .tdef-d>:last-child{margin-bottom:12px}
+@media (max-width:640px){.tdefs.compact .tdef{grid-template-columns:minmax(0,1fr)}.tdefs.compact .tdef-h br{display:none}}
+/* 提出物の中の小見出し（書くこと・アンケート） */
+.tdef-d .sub-h{font-family:var(--f-head);font-weight:700;font-size:13.5px;color:var(--muted);margin:16px 0 4px;letter-spacing:.04em}
+.tdef-d ul,.tdef-d ol{margin-bottom:8px}
+.tdef-d li{margin-bottom:2px}
+.prog small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.prog b{white-space:nowrap}
+pre.io .io-in .c{font-weight:400}
+@media (max-width:640px){.prog{flex-wrap:wrap;row-gap:6px}.prog>span:first-child{flex-basis:100%}.prog .bar{max-width:none}}
+/* ===== 見出し番号と演算子の表（Version 25） ===== */
+h4 .hn{color:var(--accent);margin-right:.65em;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+table.op td{vertical-align:middle;padding-block:12px}
+table.op td:first-child{width:2.2em;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+table.op td:nth-child(2) code{font-size:16px;font-weight:700;padding:2px 8px;margin-right:6px}
+table.op td small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);font-family:var(--f-body)}
+table.op td:nth-child(3){white-space:nowrap}
+table.op .op-s{display:block;color:var(--muted)}
+@media (max-width:640px){table.op th,table.op td{padding-inline:6px}table.op td:nth-child(2) code{font-size:15px;padding:1px 6px;margin-right:4px}table.op td.mono{font-size:14px}table.op td:first-child{width:1.4em;padding-inline:4px}table.op .op-s{white-space:nowrap;font-size:13px}}
+
+/* P演習: 問題文の中の小見出しと箇条書き */
+.mondai .ms{font-family:var(--f-head);font-weight:700;font-size:13.5px;margin:14px 0 2px}
+.mondai .mh+.ms{margin-top:4px}
+.mondai ul{margin:0 0 6px;padding-left:1.4em}
+.mondai li{margin:0}
+/* D5 の盤面の図 */
+.mondai .kb{display:flex;justify-content:center;margin:8px 0}
+.mondai .kb span{width:34px;height:34px;border:1px solid var(--rule,#bbb);margin-left:-1px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700}
+.mondai .kbc{text-align:center;margin:0}
+.homebar{font-family:var(--f-head);font-size:1.25em;font-weight:bold;padding:0 0 12px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.homebar a{text-decoration:none}.homebar a:hover{text-decoration:underline}
+@media print{.homebar{display:none!important}}
+</style>
+<div class="wrap">
+<nav class="toc" aria-label="目次">
+  <div class="label">目次</div>
+  <ol>
+    <li><a href="#s-howto">1. 取り組み方と提出のしかた</a></li>
+    <li><a href="#s-gv">2. 広域変数で状態を覚えておく</a></li>
+    <li><a href="#s-ex">3. 課題D</a></li>
+    <li class="sub"><a href="#ex-d1">D1　銀行口座</a></li>
+    <li class="sub"><a href="#ex-d2">D2　自動販売機</a></li>
+    <li class="sub"><a href="#ex-d3">D3　append と swap</a></li>
+    <li class="sub"><a href="#ex-d4">D4　2つのバケツ</a></li>
+    <li class="sub"><a href="#ex-d5">D5　蛙跳びパズル</a></li>
+  </ol>
+</nav>
+
+<main>
+<div class="homebar"><a href="index.html">ホームページへ</a></div>
+<header class="hero">
+  <div class="course">情報領域演習第一：P演習　第4回</div>
+  <h1>課題D　Ruby: 広域変数</h1>
+  <p class="src">電気通信大学 情報理工学域 I類（情報系）、2026年度後学期。授業日は Aクラス 12/9(水)、Bクラス 12/16(水)、Cクラス 11/30(月)。基礎プログラミングおよび演習に付随する演習で、言語は Ruby。このページは課題D1〜D5 を扱います。</p>
+  <p class="quick"><a href="#s-howto">提出のしかた</a>　<a href="#s-gv">広域変数</a>　<a href="#s-ex">課題D</a></p>
+</header>
+
+<nav class="toc-m" aria-label="目次"><details><summary>目次</summary><ol>
+    <li><a href="#s-howto">1. 取り組み方と提出のしかた</a></li>
+    <li><a href="#s-gv">2. 広域変数で状態を覚えておく</a></li>
+    <li><a href="#s-ex">3. 課題D</a></li>
+    <li class="sub"><a href="#ex-d1">D1　銀行口座</a></li>
+    <li class="sub"><a href="#ex-d2">D2　自動販売機</a></li>
+    <li class="sub"><a href="#ex-d3">D3　append と swap</a></li>
+    <li class="sub"><a href="#ex-d4">D4　2つのバケツ</a></li>
+    <li class="sub"><a href="#ex-d5">D5　蛙跳びパズル</a></li>
+</ol></details></nav>
+
+<p class="lead">課題ごとに、問題文、コード例とその解説、実行例、考察を載せています。実行例は Ruby 3.3 で実際に動かしたものです。課題Dはどれも、広域変数（<code>$</code> で始まる変数）に「今の状態」を入れておき、いくつかのメソッドでそれを見たり書き換えたりする問題です。どのメソッドも、課題Bと同じく実行後の状態を戻り値として返す形にしています（「1. 取り組み方と提出のしかた」を参照）。<span class="screen-only">点線の下線が付いた用語は、触れると説明が出ます。実行例の下の「このページ上で実行してみる」を押すと、その場で Ruby が動き、値を変えて試せます。</span></p>
+
+<h3 id="s-howto">1. 取り組み方と提出のしかた</h3>
+<p>これまでと違い、課題Dは1つの課題で複数のメソッドを作ります（D1 なら initialize_balance、get_balance、deposit、withdraw の4つ）。全部を1つのファイル（例：<code>d1.rb</code>）に書いて保存し、irb で <code>load "d1.rb"</code> としてから、問題文の「例」と同じ順に呼び出して結果を見比べます。例は上から順に続けて打つものです。1つ前の呼び出しで変わった状態が、次の呼び出しに引き継がれます。</p>
+<p>チェッカーの判定は課題ごとに違いました。課題Aは画面に出した文字だけを比べ（改行なしの print・printf で通った）、課題Bは「画面に出した文字＋戻り値」を比べていました（値を返す形で通った）。課題Dは、D1 を値を返す形で出したところ「Submission successfully completed.」と表示されて合格しました。課題Bと同じく、値を返す形で通ります。</p>
+<p>課題Dの出力仕様は「実行後の $balance の値を出力する」のような書き方ですが、例はどれも <code>=&gt;</code> の行だけで、文字の行も <code>=&gt; nil</code> もありません。そこでこのページでは、課題Bと同じく print も puts も使わず、実行後の状態をメソッドの最後の式に置いて戻り値として返す形にしました。D1 はこの形でチェッカーに合格したので、D2〜D5 も同じ形にしています。</p>
+<p>通らなかったときは、Your output に出た文字（余計な nil や改行がないか）を見てください。print や puts を残していると、余計な文字が出て通らないことがあります。</p>
+<p>提出は CED の端末で、プログラムを置いたディレクトリ（例: <code>~/Penshu</code>）に移ってから、<code>/home3/staff/ca004966/enshu1p-checker/checker_d1.rb d1.rb</code> のように課題ごとのチェッカーを実行します（<code>d1</code> を課題の番号に変える）。問題文の「提出法」には <code>/ced-home/staff/enshu1p/</code> と書いてありますが、実際に合格を確かめたのはこの <code>/home3/staff/ca004966/enshu1p-checker/</code> の方です。提出のしかたと、提出済みかどうかの確かめ方は<a href="pensyu-teishutsu.html">「情報領域演習 提出方法・確認」のページ</a>にまとめてあります。</p>
+
+<h3 id="s-gv">2. 広域変数で状態を覚えておく</h3>
+<p>メソッドの中で作った普通の変数（局所変数）は、メソッドが終わると消えます。<code>deposit 50</code> のあとに <code>deposit 30</code> を呼んだとき、前の 50 を覚えておくことはできません。そこで、名前の先頭に <code>$</code> を付けた広域変数を使います。広域変数はどのメソッドからも同じものが見え、プログラムが動いている間ずっと値が残ります。基礎プログラミングの第4回（基本編 4.2.2「局所変数と広域変数」）で出てきたものです。詳しくは<a href="kisopro-04.html">第4回のノート</a>の4節を見てください。</p>
+<p>課題Dのコードは、どれも次の形をしています。</p>
+<pre>$x = <span class="n">0</span>         <span class="c"># ファイルの先頭で広域変数に最初の値を入れる</span>
+
+<span class="k">def</span> reset_x    <span class="c"># 状態を最初に戻すメソッド</span>
+  $x = <span class="n">0</span>       <span class="c"># 広域変数に最初の値を入れ直す</span>
+  $x           <span class="c"># 実行後の状態を返す</span>
+<span class="k">end</span>            <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> add_x(a)   <span class="c"># 状態を変えるメソッド</span>
+  $x = $x + a  <span class="c"># 広域変数を書き換える</span>
+  $x           <span class="c"># 実行後の状態を返す</span>
+<span class="k">end</span>            <span class="c"># メソッドの終わり</span></pre>
+<pre><span class="p">irb&gt; </span>load <span class="s">"x.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>add_x <span class="n">3</span>
+<span class="o">=&gt; 3</span>
+<span class="p">irb&gt; </span>add_x <span class="n">4</span>
+<span class="o">=&gt; 7</span>
+<span class="p">irb&gt; </span>reset_x
+<span class="o">=&gt; 0</span>
+<span class="p">irb&gt; </span>add_x <span class="n">10</span>
+<span class="o">=&gt; 10</span></pre>
+<div class="try" data-run="0"></div>
+<p>1行目の <code>$x = 0</code> はメソッドの外にあるので、load したときに1回だけ実行されます。add_x は <code>$x</code> を書き換えるので、呼ぶたびに前の値に足されていきます。このように、メソッドが値を返すだけでなく、外にある変数を書き換えることを副作用と呼びます。</p>
+<p>メソッドの戻り値は最後に実行した式の値です。課題Dでは「実行後の状態」を返すので、最後の行に <code>$x</code> のような状態そのものを書いておきます。なお <code>$x = 0</code> のような代入も、それ自体が入れた値（ここでは 0）を値として持つ式です。代入を最後の行にしても同じ値が返りますが、このページでは何を返すのかが見て分かるように、状態を最後の行に書き直しています。</p>
+
+<h3 id="s-ex">3. 課題D</h3>
+<p>考察は閉じてあるので、自分で考えてから開いてください。見出しの右の「済」は自分用の印で、この端末のブラウザにだけ残ります。</p>
+<div class="prog" id="prog"><span>取り組み済み</span><span class="bar"><i></i></span><b>0 / 5</b></div>
+<p class="aside">ここのコードは解き方の一例です。使っているのは基礎プログラミングの第4回までに出てきた書き方（広域変数 <code>$x</code>、<code>if</code>・<code>elsif</code>・<code>else</code>、<code>while</code>、<code>&amp;&amp;</code>、配列の <code>a[i]</code>・<code>a.length</code>・<code>a.push(x)</code> など）だけです。まず自分で書いてみて、提出するのは自分で打ち込んで動かしたプログラムにしてください。</p>
+
+<h4 class="exg" id="ex-gD">課題D　広域変数<span>D1〜D5</span></h4>
+
+<!-- ===== D1 ===== -->
+<details class="exr" id="ex-d1">
+  <summary><span class="no">D1</span><span class="tt">銀行口座 initialize_balance・get_balance・deposit(x)・withdraw(x)</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>課題D1</span></div>
+      <p class="ms">問題</p>
+      <p>銀行口座の動きを真似するような，次のプログラムを作成せよ．</p>
+      <p>まず，広域変数 $balance で，残高を表す．$balance の初期値は整数0であるとする．</p>
+      <p>広域変数 $balance の値を見たり，値を変更することで，次の操作を行うメソッドを作成する．</p>
+      <ul><li>銀行口座を初期化する initialize_balance．つまり，initialize_balance を実行すると，$balance が 0 になる．</li><li>残高をそのまま返す get_balance．</li><li>xだけ預け入れる deposit(x)．つまり，deposit(x) を実行すると，$balanceが $balance + x となる．</li><li>xだけ引き出す withdraw(x)．つまり，xが$balance以下の場合は，$balanceが $balance - xとなり，xが$balanceよりも大きい場合，残高が0になる．(注：本来，xが$balanceよりも大きい場合，引出しが行われてはならないが，ここでは問題を簡単にするため，引き出せる限り引き出せるものとする．)</li></ul>
+      <p class="ms">入力仕様</p>
+      <ul><li>x は必ず1000以下の非負整数である．</li><li>プログラムの実行中で，$balance が1000000を超えることはない．</li><li>initialize_balanceの実行後にのみ，get_balance, deposit(x), withdraw(x) は実行される．</li></ul>
+      <p class="ms">出力仕様</p>
+      <ul><li>initialize_balance, get_balance, deposit(x), withdraw(x) を実行したとき，実行後の $balance の値を出力する．</li></ul>
+      <p class="ms">例</p>
+<pre class="mpre">irb&gt; initialize_balance
+=&gt; 0
+irb&gt; deposit 50
+=&gt; 50
+irb&gt; deposit 30
+=&gt; 80
+irb&gt; withdraw 40
+=&gt; 40
+irb&gt; withdraw 60
+=&gt; 0
+irb&gt; deposit 90
+=&gt; 90
+irb&gt; initialize_balance
+=&gt; 0
+irb&gt; withdraw 10
+=&gt; 0
+irb&gt; deposit 20
+=&gt; 20
+irb&gt; get_balance
+=&gt; 20</pre>
+      <p class="ms">提出法</p>
+      <p>CEDにて，プログラムを作成したディレクトリで以下を実行せよ．</p>
+<pre class="mpre">% /ced-home/staff/enshu1p/checker_d1.rb ファイル名</pre>
+      <p>「Submission successfully completed.」と表示されれば，提出が完了したことになる．</p>
+    </div>
+    <div class="lbl">コード例</div>
+<pre>$balance = <span class="n">0</span>                 <span class="c"># 残高を表す広域変数（初期値 0）</span>
+
+<span class="k">def</span> initialize_balance       <span class="c"># 口座を初期化する</span>
+  $balance = <span class="n">0</span>               <span class="c"># 残高を 0 にする</span>
+  $balance                   <span class="c"># 実行後の残高を返す</span>
+<span class="k">end</span>                          <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> get_balance              <span class="c"># 残高を見る</span>
+  $balance                   <span class="c"># 残高をそのまま返す</span>
+<span class="k">end</span>                          <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> deposit(x)               <span class="c"># x だけ預け入れる</span>
+  $balance = $balance + x    <span class="c"># 残高に x を足す</span>
+  $balance                   <span class="c"># 実行後の残高を返す</span>
+<span class="k">end</span>                          <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> withdraw(x)              <span class="c"># x だけ引き出す</span>
+  <span class="k">if</span> x &lt;= $balance           <span class="c"># 残高で足りるなら</span>
+    $balance = $balance - x  <span class="c"># x だけ減らす</span>
+  <span class="k">else</span>                       <span class="c"># 足りなければ</span>
+    $balance = <span class="n">0</span>             <span class="c"># 引き出せるだけ引き出して 0</span>
+  <span class="k">end</span>                        <span class="c"># if の終わり</span>
+  $balance                   <span class="c"># 実行後の残高を返す</span>
+<span class="k">end</span>                          <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>1行目で広域変数 <code>$balance</code> に初期値 0 を入れます。4つのメソッドはどれもこの <code>$balance</code> を見たり書き換えたりし、最後の行に <code>$balance</code> を置いて実行後の残高を返します。</p>
+<p>initialize_balance（3〜6行目）は残高を 0 に戻すだけです。get_balance（8〜10行目）は何も書き換えず、残高を返すだけです。deposit（12〜15行目）は13行目で残高に x を足します。</p>
+<p>withdraw（17〜24行目）は問題文の2つの場合をそのまま if で分けます。x が残高以下なら19行目で x だけ減らし、そうでなければ21行目で残高を 0 にします。x が残高ちょうどのときは19行目に進み、残高は 0 になります。<code>&lt;=</code> を <code>&lt;</code> にしても、このときは21行目に進んで同じ 0 になるので、結果は変わりません。</p>
+<p>出力仕様は「実行後の $balance の値を出力する」ですが、例が <code>=&gt;</code> の行だけなので、値を返す形にしました（この形でチェッカーに合格しました）。</p></div>
+    <div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"d1.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>initialize_balance
+<span class="o">=&gt; 0</span>
+<span class="p">irb&gt; </span>deposit <span class="n">50</span>
+<span class="o">=&gt; 50</span>
+<span class="p">irb&gt; </span>deposit <span class="n">30</span>
+<span class="o">=&gt; 80</span>
+<span class="p">irb&gt; </span>withdraw <span class="n">40</span>
+<span class="o">=&gt; 40</span>
+<span class="p">irb&gt; </span>withdraw <span class="n">60</span>
+<span class="o">=&gt; 0</span>
+<span class="p">irb&gt; </span>deposit <span class="n">90</span>
+<span class="o">=&gt; 90</span>
+<span class="p">irb&gt; </span>initialize_balance
+<span class="o">=&gt; 0</span>
+<span class="p">irb&gt; </span>withdraw <span class="n">10</span>
+<span class="o">=&gt; 0</span>
+<span class="p">irb&gt; </span>deposit <span class="n">20</span>
+<span class="o">=&gt; 20</span>
+<span class="p">irb&gt; </span>get_balance
+<span class="o">=&gt; 20</span></pre>
+<div class="try" data-run="1"></div>
+<p>問題文の例と1文字まで同じです。5つ目の <code>withdraw 60</code> は残高 40 より多いので、21行目に進んで 0 になっています。</p>
+    <div class="lbl">別解　代入の値をそのまま返す</div>
+<pre>$balance = <span class="n">0</span>               <span class="c"># 残高（初期値 0）</span>
+
+<span class="k">def</span> initialize_balance     <span class="c"># 口座を初期化する</span>
+  $balance = <span class="n">0</span>             <span class="c"># 代入した値 0 が戻り値になる</span>
+<span class="k">end</span>                        <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> get_balance            <span class="c"># 残高を見る</span>
+  $balance                 <span class="c"># 残高を返す</span>
+<span class="k">end</span>                        <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> deposit(x)             <span class="c"># x だけ預け入れる</span>
+  $balance = $balance + x  <span class="c"># 足した後の残高が戻り値になる</span>
+<span class="k">end</span>                        <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> withdraw(x)            <span class="c"># x だけ引き出す</span>
+  <span class="k">if</span> x &gt; $balance          <span class="c"># 残高より多く引き出そうとしたら</span>
+    x = $balance           <span class="c"># 引き出す額を残高までに抑える</span>
+  <span class="k">end</span>                      <span class="c"># if の終わり</span>
+  $balance = $balance - x  <span class="c"># 引いた後の残高が戻り値になる</span>
+<span class="k">end</span>                        <span class="c"># メソッドの終わり</span></pre>
+<div class="kaisetsu"><p>代入の式は、入れた値をそのまま値として持ちます。それを使って、各メソッドの最後を代入の行にした形です。withdraw は先に16〜18行目で引き出す額 x を残高までに抑えておき、19行目で必ず引き算をします。x が残高より多いときは x が残高と同じになるので、残高 − 残高 = 0 になり、問題文どおりです。17行目の x はパラメタですが、メソッドの中では普通の変数と同じように書き換えられます。</p></div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"d1.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>initialize_balance
+<span class="o">=&gt; 0</span>
+<span class="p">irb&gt; </span>deposit <span class="n">50</span>
+<span class="o">=&gt; 50</span>
+<span class="p">irb&gt; </span>withdraw <span class="n">60</span>
+<span class="o">=&gt; 0</span>
+<span class="p">irb&gt; </span>deposit <span class="n">20</span>
+<span class="o">=&gt; 20</span>
+<span class="p">irb&gt; </span>get_balance
+<span class="o">=&gt; 20</span></pre>
+<div class="try" data-run="2"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>コード例と別解は、問題文の10回の呼び出しでどちらも同じ値になりました。課題Dで一番間違えやすいのは <code>$</code> の付け忘れです。deposit の中で <code>$</code> を付けずに <code>balance = balance + x</code> と書くと、<code>balance</code> はそのメソッドの中だけの局所変数になります。右辺の <code>balance</code> にはまだ何も入っていない（nil）ので、足し算でエラーになります。</p>
+<pre><span class="k">def</span> deposit_ng(x)        <span class="c"># $ を付け忘れた例（誤り）</span>
+  balance = balance + x  <span class="c"># 局所変数 balance は nil のまま</span>
+  balance                <span class="c"># ここまで来ない</span>
+<span class="k">end</span>                      <span class="c"># メソッドの終わり</span></pre>
+<pre><span class="p">irb&gt; </span>load <span class="s">"d1.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>initialize_balance
+<span class="o">=&gt; 0</span>
+<span class="p">irb&gt; </span>deposit_ng <span class="n">50</span>
+<span class="er">undefined method `+' for nil (NoMethodError)</span>
+<span class="p">irb&gt; </span>get_balance
+<span class="o">=&gt; 0</span></pre>
+<div class="try" data-run="3"></div>
+<p>エラーになって、残高（<code>$balance</code>）は 0 のままです。エラーが出ればまだ気づけますが、<code>balance = $balance + x</code> のように右辺にだけ <code>$</code> を付けると、エラーも出ずに 50 が返ってしまいます。それでも <code>$balance</code> は書き換わっていないので、次の get_balance で 0 が返ります。返ってきた値だけを見ていると気づきにくい間違いなので、例のように続けて呼び出して確かめるのが大事です。</p>
+<p>1行目の <code>$balance = 0</code> は、問題の「$balance の初期値は整数0」に当たります。入力仕様で「initialize_balance の実行後にのみ」ほかのメソッドが呼ばれると決まっているので、この行がなくても例は同じになります。ただ、この行がないと load の直後に get_balance を呼んだとき nil が返るので、書いておくほうが安全です。</p>
+<p>入力仕様から残高は 1000000 を超えず、x も 0 以上なので、残高が負になることはありません。withdraw で x が残高より多い場合を 0 にしているのも、残高を負にしないためです。</p></div></details>
+  </div>
+</details>
+
+<!-- ===== D2 ===== -->
+<details class="exr" id="ex-d2">
+  <summary><span class="no">D2</span><span class="tt">自動販売機 initialize_vending_machine・show_vending_machine・pay(x)・pay_back・buy</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>課題D2</span></div>
+      <p class="ms">問題</p>
+      <p>缶飲料の自動販売機の動きを真似するような，次のプログラムを作成せよ．ただし，缶飲料は1種類しかなく，その価格は200円であるとする．</p>
+      <p>まず，広域変数 $num_cans で，自動販売機内にある缶飲料の総数を表す． そして，広域変数 $payment で，自動販売機内に投入された金額 (円) を表す． $num_cansの初期値は5，$payment の初期値は0であるとする．</p>
+      <p>広域変数 $num_cans, $payment の値を見たり，値を変更することで，次の操作を行うメソッドを作成する．</p>
+      <ul><li>自動販売機を初期化する initialize_vending_machine．つまり，initialize_vending_machine を実行すると，$num_cans が5になり，$paymentが0になる．</li><li>自動販売機にある缶飲料の数と投入されている総額を表示する show_vending_machine．</li><li>自動販売機にx円投入する pay(x)．つまり，pay(x) を実行すると，$payment が $payment + x になる．</li><li>自動販売機に投入した総額を払い戻す pay_back．つまり，pay_back を実行すると，$paymentが0になる．</li><li>缶飲料を購入する buy．つまり，buyを実行すると，$paymentが200以上であり，かつ，$num_cansが1以上であるとき，そのときに限り，$num_cansが$num_cans - 1になり，$payment が $payment - 200 になる．$paymentが200未満であるか$num_cansが0以下であるとき，$num_cansと$paymentは変わらない．</li></ul>
+      <p class="ms">入力仕様</p>
+      <ul><li>x は必ず1000以下の非負整数である．</li><li>プログラムの実行中で，$payment が1000000を超えることはない．</li><li>initialize_vending_machineの実行後にのみ，show_vending_machine, pay(x), pay_back, buyは実行される．</li></ul>
+      <p class="ms">出力仕様</p>
+      <ul><li>initialize_vending_machine, show_vending_machine, pay(x), pay_back, buyを実行したとき，実行後の $num_cansと$paymentの値を並べ，配列として出力する．</li></ul>
+      <p class="ms">例</p>
+<pre class="mpre">irb&gt; initialize_vending_machine
+=&gt; [5, 0]
+irb&gt; pay 100
+=&gt; [5, 100]
+irb&gt; pay 150
+=&gt; [5, 250]
+irb&gt; buy
+=&gt; [4, 50]
+irb&gt; buy
+=&gt; [4, 50]
+irb&gt; show_vending_machine
+=&gt; [4, 50]
+irb&gt; pay 200
+=&gt; [4, 250]
+irb&gt; buy
+=&gt; [3, 50]
+irb&gt; pay 1000
+=&gt; [3, 1050]
+irb&gt; buy
+=&gt; [2, 850]
+irb&gt; buy
+=&gt; [1, 650]
+irb&gt; buy
+=&gt; [0, 450]
+irb&gt; buy
+=&gt; [0, 450]
+irb&gt; initialize_vending_machine
+=&gt; [5, 0]</pre>
+      <p class="ms">提出法</p>
+      <p>CEDにて，プログラムを作成したディレクトリで以下を実行せよ．</p>
+<pre class="mpre">% /ced-home/staff/enshu1p/checker_d2.rb ファイル名</pre>
+      <p>「Submission successfully completed.」と表示されれば，提出が完了したことになる．</p>
+    </div>
+    <div class="lbl">コード例</div>
+<pre>$num_cans = <span class="n">5</span>                     <span class="c"># 中にある缶の数（初期値 5）</span>
+$payment = <span class="n">0</span>                      <span class="c"># 投入された金額（初期値 0）</span>
+
+<span class="k">def</span> initialize_vending_machine    <span class="c"># 自動販売機を初期化する</span>
+  $num_cans = <span class="n">5</span>                   <span class="c"># 缶を 5 本に戻す</span>
+  $payment = <span class="n">0</span>                    <span class="c"># 投入額を 0 に戻す</span>
+  [$num_cans, $payment]           <span class="c"># 2つを並べた配列を返す</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> show_vending_machine          <span class="c"># 今の状態を見る</span>
+  [$num_cans, $payment]           <span class="c"># 缶の数と投入額を並べて返す</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> pay(x)                        <span class="c"># x 円入れる</span>
+  $payment = $payment + x         <span class="c"># 投入額に x を足す</span>
+  [$num_cans, $payment]           <span class="c"># 実行後の状態を返す</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> pay_back                      <span class="c"># 払い戻す</span>
+  $payment = <span class="n">0</span>                    <span class="c"># 投入額を 0 にする</span>
+  [$num_cans, $payment]           <span class="c"># 実行後の状態を返す</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> buy                           <span class="c"># 缶を1本買う</span>
+  <span class="k">if</span> $payment &gt;= <span class="n">200</span> &amp;&amp; $num_cans &gt;= <span class="n">1</span>  <span class="c"># お金が足りて缶も残っているときだけ</span>
+    $num_cans = $num_cans - <span class="n">1</span>     <span class="c"># 缶が1本減る</span>
+    $payment = $payment - <span class="n">200</span>     <span class="c"># 投入額から 200 円引く</span>
+  <span class="k">end</span>                             <span class="c"># if の終わり</span>
+  [$num_cans, $payment]           <span class="c"># 実行後の状態を返す</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>状態が2つあるので、1・2行目で広域変数を2つ用意します。出力仕様は「$num_cans と $payment の値を並べ，配列として出力する」なので、どのメソッドも最後の行で <code>[$num_cans, $payment]</code> という2要素の配列を作って返します。角かっこの中に変数を書くと、その時点の値を並べた新しい配列ができます。</p>
+<p>buy（24〜30行目）では、25行目の <code>&amp;&amp;</code> で「200 円以上入っている」と「缶が1本以上ある」の両方が成り立つときだけ、26・27行目で缶を1本減らして 200 円引きます。どちらかが成り立たなければ if の中を飛ばし、何も変えずに今の状態を返します。問題文の「$paymentが200未満であるか$num_cansが0以下であるとき」は、25行目の条件が成り立たない場合とちょうど同じです。</p>
+<p>出力仕様は「配列として出力する」ですが、例が <code>=&gt;</code> の行だけなので、配列を返す形にしました（D1 がこの形でチェッカーに合格したので、同じ形にしています）。</p></div>
+    <div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"d2.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>initialize_vending_machine
+<span class="o">=&gt; [5, 0]</span>
+<span class="p">irb&gt; </span>pay <span class="n">100</span>
+<span class="o">=&gt; [5, 100]</span>
+<span class="p">irb&gt; </span>pay <span class="n">150</span>
+<span class="o">=&gt; [5, 250]</span>
+<span class="p">irb&gt; </span>buy
+<span class="o">=&gt; [4, 50]</span>
+<span class="p">irb&gt; </span>buy
+<span class="o">=&gt; [4, 50]</span>
+<span class="p">irb&gt; </span>show_vending_machine
+<span class="o">=&gt; [4, 50]</span>
+<span class="p">irb&gt; </span>pay <span class="n">200</span>
+<span class="o">=&gt; [4, 250]</span>
+<span class="p">irb&gt; </span>buy
+<span class="o">=&gt; [3, 50]</span>
+<span class="p">irb&gt; </span>pay <span class="n">1000</span>
+<span class="o">=&gt; [3, 1050]</span>
+<span class="p">irb&gt; </span>buy
+<span class="o">=&gt; [2, 850]</span>
+<span class="p">irb&gt; </span>buy
+<span class="o">=&gt; [1, 650]</span>
+<span class="p">irb&gt; </span>buy
+<span class="o">=&gt; [0, 450]</span>
+<span class="p">irb&gt; </span>buy
+<span class="o">=&gt; [0, 450]</span>
+<span class="p">irb&gt; </span>initialize_vending_machine
+<span class="o">=&gt; [5, 0]</span></pre>
+<div class="try" data-run="4"></div>
+<p>問題文の例と1文字まで同じです。2回目の buy は投入額が 50 円しかなく、最後の buy は 450 円あっても缶が 0 本なので、どちらも状態が変わっていません。</p>
+    <div class="lbl">別解　状態を返す部分を show_vending_machine に任せる</div>
+<pre>$num_cans = <span class="n">5</span>                   <span class="c"># 缶の数</span>
+$payment = <span class="n">0</span>                    <span class="c"># 投入額</span>
+
+<span class="k">def</span> show_vending_machine        <span class="c"># 今の状態を配列にして返す</span>
+  [$num_cans, $payment]         <span class="c"># 缶の数と投入額</span>
+<span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> initialize_vending_machine  <span class="c"># 初期化する</span>
+  $num_cans = <span class="n">5</span>                 <span class="c"># 缶を 5 本に</span>
+  $payment = <span class="n">0</span>                  <span class="c"># 投入額を 0 に</span>
+  show_vending_machine          <span class="c"># 状態を返す</span>
+<span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> pay(x)                      <span class="c"># x 円入れる</span>
+  $payment = $payment + x       <span class="c"># 投入額を増やす</span>
+  show_vending_machine          <span class="c"># 状態を返す</span>
+<span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> pay_back                    <span class="c"># 払い戻す</span>
+  $payment = <span class="n">0</span>                  <span class="c"># 投入額を 0 に</span>
+  show_vending_machine          <span class="c"># 状態を返す</span>
+<span class="k">end</span>                             <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> buy                         <span class="c"># 1本買う</span>
+  <span class="k">if</span> $payment &lt; <span class="n">200</span>             <span class="c"># お金が足りない</span>
+    show_vending_machine        <span class="c"># 何もせず状態を返す</span>
+  <span class="k">elsif</span> $num_cans &lt;= <span class="n">0</span>          <span class="c"># 缶がない</span>
+    show_vending_machine        <span class="c"># 何もせず状態を返す</span>
+  <span class="k">else</span>                          <span class="c"># 買えるとき</span>
+    $num_cans = $num_cans - <span class="n">1</span>   <span class="c"># 缶を1本減らす</span>
+    $payment = $payment - <span class="n">200</span>   <span class="c"># 200 円引く</span>
+    show_vending_machine        <span class="c"># 状態を返す</span>
+  <span class="k">end</span>                           <span class="c"># if の終わり</span>
+<span class="k">end</span>                             <span class="c"># メソッドの終わり</span></pre>
+<div class="kaisetsu"><p>どのメソッドも最後は「今の状態を配列で返す」なので、その部分を show_vending_machine にまとめ、ほかのメソッドから呼んでいます。配列の形を変えたくなったときも直すのは5行目だけで済みます。buy は買えない場合を先に2つ並べ、残り（else）を買える場合にしました。if 全体の値は、実行した枝の最後の式の値になるので、どの枝でも show_vending_machine の配列が buy の戻り値になります。</p></div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"d2.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>initialize_vending_machine
+<span class="o">=&gt; [5, 0]</span>
+<span class="p">irb&gt; </span>pay <span class="n">150</span>
+<span class="o">=&gt; [5, 150]</span>
+<span class="p">irb&gt; </span>buy
+<span class="o">=&gt; [5, 150]</span>
+<span class="p">irb&gt; </span>pay <span class="n">1000</span>
+<span class="o">=&gt; [5, 1150]</span>
+<span class="p">irb&gt; </span>buy
+<span class="o">=&gt; [4, 950]</span></pre>
+<div class="try" data-run="5"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>コード例と別解は、問題文の14回の呼び出しでどちらも同じ配列になりました。例には pay_back が出てこないので、自分で試しておきます。</p>
+<pre><span class="p">irb&gt; </span>load <span class="s">"d2.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>initialize_vending_machine
+<span class="o">=&gt; [5, 0]</span>
+<span class="p">irb&gt; </span>pay <span class="n">300</span>
+<span class="o">=&gt; [5, 300]</span>
+<span class="p">irb&gt; </span>buy
+<span class="o">=&gt; [4, 100]</span>
+<span class="p">irb&gt; </span>pay_back
+<span class="o">=&gt; [4, 0]</span>
+<span class="p">irb&gt; </span>buy
+<span class="o">=&gt; [4, 0]</span></pre>
+<div class="try" data-run="6"></div>
+<p>300 円入れて1本買うと 100 円残り、pay_back で 0 円に戻ります。そのあとの buy はお金が足りないので何も変わりません。この問題では払い戻した額は返さず、状態だけを返す決まりなので、100 円戻ってきたことは配列からは分かりません。</p>
+<p>buy で気をつけるのは、缶を減らすことと 200 円引くことを必ず一緒に行うことです。if を2つに分けて「200 円以上なら引く」「缶があれば減らす」と別々に書くと、缶が 0 本でお金だけ引かれる場合が出てしまいます。コード例は25行目で2つの条件を <code>&amp;&amp;</code> でまとめてから、両方を同じ if の中で変えているので、片方だけ変わることはありません。</p>
+<p>最後の <code>initialize_vending_machine</code> で [5, 0] に戻るように、初期化のメソッドは2つの広域変数の両方を戻す必要があります。$payment だけ戻して $num_cans を戻し忘れると、例の最後が [0, 0] になります。</p></div></details>
+  </div>
+</details>
+
+<!-- ===== D3 ===== -->
+<details class="exr" id="ex-d3">
+  <summary><span class="no">D3</span><span class="tt">配列への追加と交換 initialize_array・get_array・append(x)・swap(i, j)</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>課題D3</span></div>
+      <p class="ms">問題</p>
+      <p>広域変数として用意された配列 $arr に対して，末尾に要素を追加するメソッドと，指定した2つの要素を交換するメソッドを作成せよ．</p>
+      <p>広域変数 $arr は配列であり，空配列 [] として初期化する．</p>
+      <p>そして，次の操作を行うメソッドを作成する．</p>
+      <ul><li>$arr を初期化する initialize_array</li><li>$arr をそのまま返す get_array</li><li>$arr の末尾に要素 x を追加する append(x)．</li><li>$arr において，添え字が i と j の位置にある要素を交換する swap(i, j)．ただし，0 ≦ i ＜ j である．$arr において添え字が i である要素や j である要素が存在しない場合は，何も行わない．</li></ul>
+      <p class="ms">入力仕様</p>
+      <ul><li>append(x) において x は必ず100以下の非負整数である．</li><li>swap(i, j) において 0 ≦ i ＜ j．</li><li>プログラムの実行中で，$arr の要素数が1000を超えることはない．</li><li>initialize_array の実行後にのみ，get_array, append(x), swap(i, j) は実行される．</li></ul>
+      <p class="ms">出力仕様</p>
+      <ul><li>initialize_array, get_array, append(x), swap(i, j) を実行したとき，実行後の $arr をそのまま出力する．</li></ul>
+      <p class="ms">例</p>
+<pre class="mpre">irb&gt; initialize_array
+=&gt; []
+irb&gt; append 5
+=&gt; [5]
+irb&gt; append 8
+=&gt; [5, 8]
+irb&gt; swap 0, 1
+=&gt; [8, 5]
+irb&gt; swap 0, 2
+=&gt; [8, 5]
+irb&gt; append 9
+=&gt; [8, 5, 9]
+irb&gt; swap 0, 2
+=&gt; [9, 5, 8]
+irb&gt; append 5
+=&gt; [9, 5, 8, 5]
+irb&gt; swap 1, 3
+=&gt; [9, 5, 8, 5]
+irb&gt; get_array
+=&gt; [9, 5, 8, 5]
+irb&gt; initialize_array
+=&gt; []</pre>
+      <p class="ms">提出法</p>
+      <p>CEDにて，プログラムを作成したディレクトリで以下を実行せよ．</p>
+<pre class="mpre">% /ced-home/staff/enshu1p/checker_d3.rb ファイル名</pre>
+      <p>「Submission successfully completed.」と表示されれば，提出が完了したことになる．</p>
+    </div>
+    <div class="lbl">コード例</div>
+<pre>$arr = []              <span class="c"># 広域変数の配列（最初は空）</span>
+
+<span class="k">def</span> initialize_array   <span class="c"># 配列を初期化する</span>
+  $arr = []            <span class="c"># 新しい空の配列を入れる</span>
+  $arr                 <span class="c"># 実行後の配列を返す</span>
+<span class="k">end</span>                    <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> get_array          <span class="c"># 配列を見る</span>
+  $arr                 <span class="c"># 配列をそのまま返す</span>
+<span class="k">end</span>                    <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> append(x)          <span class="c"># 末尾に x を加える</span>
+  $arr.push(x)         <span class="c"># 配列の末尾に x を足す</span>
+  $arr                 <span class="c"># 実行後の配列を返す</span>
+<span class="k">end</span>                    <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> swap(i, j)         <span class="c"># i 番と j 番を入れ替える</span>
+  <span class="k">if</span> j &lt; $arr.length   <span class="c"># j 番の要素があるときだけ</span>
+    t = $arr[i]        <span class="c"># i 番の値を t に取っておく</span>
+    $arr[i] = $arr[j]  <span class="c"># i 番に j 番の値を入れる</span>
+    $arr[j] = t        <span class="c"># j 番に取っておいた値を入れる</span>
+  <span class="k">end</span>                  <span class="c"># if の終わり</span>
+  $arr                 <span class="c"># 実行後の配列を返す</span>
+<span class="k">end</span>                    <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>1行目で広域変数 <code>$arr</code> を空の配列にします。append（12〜15行目）は13行目の <code>$arr.push(x)</code> で末尾に x を足します。push は <code>$arr</code> そのものを書き換えるので、<code>$arr = </code> と代入し直す必要はありません。</p>
+<p>swap（17〜24行目）でまず考えるのは「その添字の要素があるか」です。長さが <code>$arr.length</code> の配列の添字は 0 から <code>$arr.length - 1</code> までなので、j 番の要素があるのは <code>j &lt; $arr.length</code> のときです。入力仕様で 0 ≦ i ＜ j と決まっているので、j 番があれば i 番も必ずあります。そこで18行目では j だけを調べています。</p>
+<p>入れ替えは19〜21行目の3行で行います。先に i 番の値を t に取っておき、i 番に j 番の値を入れてから、j 番に t を入れます。t を使わずに2行で書くとうまくいかない理由は考察で確かめます。</p>
+<p>出力仕様は「実行後の $arr をそのまま出力する」ですが、例が <code>=&gt;</code> の行だけなので、配列を返す形にしました（D1 がこの形でチェッカーに合格したので、同じ形にしています）。</p></div>
+    <div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"d3.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>initialize_array
+<span class="o">=&gt; []</span>
+<span class="p">irb&gt; </span>append <span class="n">5</span>
+<span class="o">=&gt; [5]</span>
+<span class="p">irb&gt; </span>append <span class="n">8</span>
+<span class="o">=&gt; [5, 8]</span>
+<span class="p">irb&gt; </span>swap <span class="n">0</span>, <span class="n">1</span>
+<span class="o">=&gt; [8, 5]</span>
+<span class="p">irb&gt; </span>swap <span class="n">0</span>, <span class="n">2</span>
+<span class="o">=&gt; [8, 5]</span>
+<span class="p">irb&gt; </span>append <span class="n">9</span>
+<span class="o">=&gt; [8, 5, 9]</span>
+<span class="p">irb&gt; </span>swap <span class="n">0</span>, <span class="n">2</span>
+<span class="o">=&gt; [9, 5, 8]</span>
+<span class="p">irb&gt; </span>append <span class="n">5</span>
+<span class="o">=&gt; [9, 5, 8, 5]</span>
+<span class="p">irb&gt; </span>swap <span class="n">1</span>, <span class="n">3</span>
+<span class="o">=&gt; [9, 5, 8, 5]</span>
+<span class="p">irb&gt; </span>get_array
+<span class="o">=&gt; [9, 5, 8, 5]</span>
+<span class="p">irb&gt; </span>initialize_array
+<span class="o">=&gt; []</span></pre>
+<div class="try" data-run="7"></div>
+<p>問題文の例と1文字まで同じです。5つ目の <code>swap 0, 2</code> は配列の長さが 2 で2番の要素がないので、何も変わっていません。<code>swap 1, 3</code> は 5 と 5 を入れ替えたので、見た目は変わりません。</p>
+    <div class="lbl">別解　添字を代入で書いて追加する</div>
+<pre>$arr = []                         <span class="c"># 広域変数の配列</span>
+
+<span class="k">def</span> initialize_array              <span class="c"># 初期化する</span>
+  $arr = []                       <span class="c"># 空の配列にする</span>
+  $arr                            <span class="c"># 配列を返す</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> get_array                     <span class="c"># 配列を見る</span>
+  $arr                            <span class="c"># そのまま返す</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> append(x)                     <span class="c"># 末尾に x を加える</span>
+  $arr[$arr.length] = x           <span class="c"># 今の長さの位置（末尾の次）に x を入れる</span>
+  $arr                            <span class="c"># 配列を返す</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> swap(i, j)                    <span class="c"># i 番と j 番を入れ替える</span>
+  <span class="k">if</span> i &lt; $arr.length &amp;&amp; j &lt; $arr.length  <span class="c"># 両方の要素があるとき</span>
+    t = $arr[j]                   <span class="c"># j 番の値を取っておく</span>
+    $arr[j] = $arr[i]             <span class="c"># j 番に i 番の値を入れる</span>
+    $arr[i] = t                   <span class="c"># i 番に取っておいた値を入れる</span>
+  <span class="k">end</span>                             <span class="c"># if の終わり</span>
+  $arr                            <span class="c"># 配列を返す</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span></pre>
+<div class="kaisetsu"><p>13行目は push を使わない追加のしかたです。長さ n の配列の最後の添字は n − 1 なので、添字 n（<code>$arr.length</code>）に代入すると、配列が1つ伸びて末尾に x が入ります。swap は i と j の両方を調べる形にしました。入力仕様の i ＜ j を当てにしない書き方で、結果は同じです。</p></div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"d3.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>initialize_array
+<span class="o">=&gt; []</span>
+<span class="p">irb&gt; </span>append <span class="n">5</span>
+<span class="o">=&gt; [5]</span>
+<span class="p">irb&gt; </span>append <span class="n">8</span>
+<span class="o">=&gt; [5, 8]</span>
+<span class="p">irb&gt; </span>append <span class="n">9</span>
+<span class="o">=&gt; [5, 8, 9]</span>
+<span class="p">irb&gt; </span>swap <span class="n">0</span>, <span class="n">2</span>
+<span class="o">=&gt; [9, 8, 5]</span>
+<span class="p">irb&gt; </span>swap <span class="n">1</span>, <span class="n">3</span>
+<span class="o">=&gt; [9, 8, 5]</span></pre>
+<div class="try" data-run="8"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>コード例と別解は、問題文の11回の呼び出しでどちらも同じ配列になりました。入れ替えで t を使わず <code>a[0] = a[1]</code>、<code>a[1] = a[0]</code> の2行で書くと、1行目で a[0] の元の値が上書きされて消えるので、2行目では a[1] に同じ値を入れ直すだけになります。</p>
+<pre><span class="p">irb&gt; </span>a = [<span class="n">8</span>, <span class="n">5</span>]
+<span class="o">=&gt; [8, 5]</span>
+<span class="p">irb&gt; </span>a[<span class="n">0</span>] = a[<span class="n">1</span>]
+<span class="o">=&gt; 5</span>
+<span class="p">irb&gt; </span>a[<span class="n">1</span>] = a[<span class="n">0</span>]
+<span class="o">=&gt; 5</span>
+<span class="p">irb&gt; </span>a
+<span class="o">=&gt; [5, 5]</span></pre>
+<div class="try" data-run="9"></div>
+<p>[5, 8] になってほしいのに [5, 5] になりました。コップ2つの中身を入れ替えるのに空のコップがもう1つ要るのと同じで、t がその空のコップの役です。</p>
+<p>18行目の範囲の確かめを省くとどうなるかも見ておきます。Ruby の配列は、範囲の外の添字を読むと nil を返し、範囲の外に代入すると間を nil で埋めて伸びます。長さ 2 の [8, 5] で swap 0, 2 を確かめなしで行うと、0番に nil が入り、2番に 8 が入って配列が伸びてしまいます。</p>
+<pre><span class="k">def</span> swap_ng(i, j)    <span class="c"># 範囲の確かめを省いた swap（誤り）</span>
+  t = $arr[i]        <span class="c"># i 番の値を取っておく</span>
+  $arr[i] = $arr[j]  <span class="c"># j 番がないと nil が入る</span>
+  $arr[j] = t        <span class="c"># 範囲の外に代入すると配列が伸びる</span>
+  $arr               <span class="c"># 配列を返す</span>
+<span class="k">end</span>                  <span class="c"># メソッドの終わり</span></pre>
+<pre><span class="p">irb&gt; </span>load <span class="s">"d3.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>initialize_array
+<span class="o">=&gt; []</span>
+<span class="p">irb&gt; </span>append <span class="n">5</span>
+<span class="o">=&gt; [5]</span>
+<span class="p">irb&gt; </span>append <span class="n">8</span>
+<span class="o">=&gt; [5, 8]</span>
+<span class="p">irb&gt; </span>swap_ng <span class="n">0</span>, <span class="n">1</span>
+<span class="o">=&gt; [8, 5]</span>
+<span class="p">irb&gt; </span>swap_ng <span class="n">0</span>, <span class="n">2</span>
+<span class="o">=&gt; [nil, 5, 8]</span></pre>
+<div class="try" data-run="10"></div>
+<p>エラーにはならないので、例の5つ目（<code>swap 0, 2</code> で何も変わらない）と比べないと気づけません。問題文の「存在しない場合は，何も行わない」は、この形を防ぐための条件です。</p>
+</div></details>
+  </div>
+</details>
+
+<!-- ===== D4 ===== -->
+<details class="exr" id="ex-d4">
+  <summary><span class="no">D4</span><span class="tt">2つのバケツ initialize_bucket・empty(i)・fill(i)・transfer(i)</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>課題D4</span></div>
+      <p class="ms">問題</p>
+      <p>次のようなパズルを目にしたことがあるかもしれない．</p>
+      <p style="text-align:center">容積が４リットルと７リットルのバケツを1つずつ使って，２リットルの水を汲むにはどうしたらよいか？<br>(ただし，バケツに目盛はついていない．)</p>
+      <p>このパズルにおける操作を模倣するプログラムを作成してみよ．</p>
+      <p>まず，2つのバケツの中にある水の量を，要素数が2である配列$bucketで表す． つまり，容積が4リットルの容器の番号を0，容積が7リットルの容器の番号を1とすると，容器0の中にある水の量は$bucket[0]であり，容器1の中にある水の量は$bucket[1]である．単位はリットルである． 容器の中にある水の量の初期値はどちらも0であるとする．</p>
+      <p>そして，次の操作を行うメソッドを作成する．</p>
+      <ul><li>両方のバケツを初期化する initialize_bucket．これを実行すると，2つのバケツの中にある水の量は0となる．</li><li>バケツ i を空にする empty(i)．</li><li>バケツ i を水で満たす fill(i)．</li><li>バケツ i の中の水を溢れない限り，もう一方の容器に移す transfer(i)．</li></ul>
+      <p class="ms">入力仕様</p>
+      <ul><li>i は必ず0 か 1である．</li><li>initialize_bucket の実行後にのみ，empty(i), fill(i), transfer(i) は実行される．</li></ul>
+      <p class="ms">出力仕様</p>
+      <ul><li>initialize_bucket, empty(i), fill(i), transfer(i) を実行したとき，実行後の $bucket をそのまま出力する．</li></ul>
+      <p class="ms">例</p>
+<pre class="mpre">irb&gt; initialize_bucket
+=&gt; [0, 0]
+irb&gt; fill 0
+=&gt; [4, 0]
+irb&gt; transfer 0
+=&gt; [0, 4]
+irb&gt; fill 0
+=&gt; [4, 4]
+irb&gt; transfer 0
+=&gt; [1, 7]
+irb&gt; empty 1
+=&gt; [1, 0]
+irb&gt; transfer 0
+=&gt; [0, 1]
+irb&gt; fill 0
+=&gt; [4, 1]
+irb&gt; transfer 0
+=&gt; [0, 5]
+irb&gt; fill 0
+=&gt; [4, 5]
+irb&gt; transfer 0
+=&gt; [2, 7]
+irb&gt; empty 1
+=&gt; [2, 0]</pre>
+      <p class="ms">提出法</p>
+      <p>CEDにて，プログラムを作成したディレクトリで以下を実行せよ．</p>
+<pre class="mpre">% /ced-home/staff/enshu1p/checker_d4.rb ファイル名</pre>
+      <p>「Submission successfully completed.」と表示されれば，提出が完了したことになる．</p>
+    </div>
+    <div class="lbl">コード例</div>
+<pre>$bucket = [<span class="n">0</span>, <span class="n">0</span>]                  <span class="c"># バケツ0（4L）とバケツ1（7L）の水の量</span>
+
+<span class="k">def</span> initialize_bucket             <span class="c"># 両方のバケツを初期化する</span>
+  $bucket = [<span class="n">0</span>, <span class="n">0</span>]                <span class="c"># どちらも 0 にする</span>
+  $bucket                         <span class="c"># 実行後の状態を返す</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> empty(i)                      <span class="c"># バケツ i を空にする</span>
+  $bucket[i] = <span class="n">0</span>                  <span class="c"># 水の量を 0 にする</span>
+  $bucket                         <span class="c"># 実行後の状態を返す</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> fill(i)                       <span class="c"># バケツ i を満たす</span>
+  <span class="k">if</span> i == <span class="n">0</span>                       <span class="c"># バケツ0 なら</span>
+    $bucket[<span class="n">0</span>] = <span class="n">4</span>                <span class="c"># 容積の 4 にする</span>
+  <span class="k">else</span>                            <span class="c"># バケツ1 なら</span>
+    $bucket[<span class="n">1</span>] = <span class="n">7</span>                <span class="c"># 容積の 7 にする</span>
+  <span class="k">end</span>                             <span class="c"># if の終わり</span>
+  $bucket                         <span class="c"># 実行後の状態を返す</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> transfer(i)                   <span class="c"># バケツ i の水をもう一方へ移す</span>
+  cap = [<span class="n">4</span>, <span class="n">7</span>]                    <span class="c"># 各バケツの容積</span>
+  j = <span class="n">1</span> - i                       <span class="c"># もう一方のバケツの番号</span>
+  space = cap[j] - $bucket[j]     <span class="c"># 移す先の空き</span>
+  <span class="k">if</span> $bucket[i] &lt;= space          <span class="c"># 全部移しても溢れないなら</span>
+    $bucket[j] = $bucket[j] + $bucket[i]  <span class="c"># 全部移す</span>
+    $bucket[i] = <span class="n">0</span>                <span class="c"># 移した元は空になる</span>
+  <span class="k">else</span>                            <span class="c"># 溢れるなら</span>
+    $bucket[i] = $bucket[i] - space  <span class="c"># 空きの分だけ減る</span>
+    $bucket[j] = cap[j]           <span class="c"># 移す先はいっぱいになる</span>
+  <span class="k">end</span>                             <span class="c"># if の終わり</span>
+  $bucket                         <span class="c"># 実行後の状態を返す</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>2つのバケツの水の量を、1行目で2要素の配列 <code>$bucket</code> にまとめます。empty と fill は <code>$bucket[i]</code> を 0 か容積にするだけです。fill（13〜20行目）は i が 0 なら 4、1 なら 7 を入れます。</p>
+<p>中心は transfer（22〜34行目）です。23行目で2つの容積を配列 cap にしておき、24行目の <code>j = 1 - i</code> で「もう一方」の番号を作ります。i が 0 なら j は 1、i が 1 なら j は 0 です。25行目で移す先の空き（容積 − 今の量）を求め、26行目で場合を分けます。</p>
+<p>移す元の水が空き以下なら（27・28行目）、全部移せるので、移す先に足して移す元を 0 にします。空きより多ければ（30・31行目）、空きの分だけ移して移す元にはその残りが残り、移す先はちょうど容積いっぱいになります。たとえば [4, 4] で transfer 0 をすると、空きは 7 − 4 = 3 なので、3 だけ移って [1, 7] になります。</p>
+<p>25行目で空きを先に計算して space に取っておくのは、30・31行目で <code>$bucket</code> を書き換えたあとでも、書き換える前の空きを使えるようにするためです。たとえば31行目のあとで <code>cap[j] - $bucket[j]</code> を計算すると、移す先がいっぱいになった後なので 0 になってしまいます。</p>
+<p>出力仕様は「実行後の $bucket をそのまま出力する」ですが、例が <code>=&gt;</code> の行だけなので、配列を返す形にしました（D1 がこの形でチェッカーに合格したので、同じ形にしています）。</p></div>
+    <div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"d4.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>initialize_bucket
+<span class="o">=&gt; [0, 0]</span>
+<span class="p">irb&gt; </span>fill <span class="n">0</span>
+<span class="o">=&gt; [4, 0]</span>
+<span class="p">irb&gt; </span>transfer <span class="n">0</span>
+<span class="o">=&gt; [0, 4]</span>
+<span class="p">irb&gt; </span>fill <span class="n">0</span>
+<span class="o">=&gt; [4, 4]</span>
+<span class="p">irb&gt; </span>transfer <span class="n">0</span>
+<span class="o">=&gt; [1, 7]</span>
+<span class="p">irb&gt; </span>empty <span class="n">1</span>
+<span class="o">=&gt; [1, 0]</span>
+<span class="p">irb&gt; </span>transfer <span class="n">0</span>
+<span class="o">=&gt; [0, 1]</span>
+<span class="p">irb&gt; </span>fill <span class="n">0</span>
+<span class="o">=&gt; [4, 1]</span>
+<span class="p">irb&gt; </span>transfer <span class="n">0</span>
+<span class="o">=&gt; [0, 5]</span>
+<span class="p">irb&gt; </span>fill <span class="n">0</span>
+<span class="o">=&gt; [4, 5]</span>
+<span class="p">irb&gt; </span>transfer <span class="n">0</span>
+<span class="o">=&gt; [2, 7]</span>
+<span class="p">irb&gt; </span>empty <span class="n">1</span>
+<span class="o">=&gt; [2, 0]</span></pre>
+<div class="try" data-run="11"></div>
+<p>問題文の例と1文字まで同じです。最後から2つ目の transfer 0 で、バケツ0 に 2 リットルが残っています。</p>
+    <div class="lbl">別解　移す量を先に決める</div>
+<pre>$bucket = [<span class="n">0</span>, <span class="n">0</span>]               <span class="c"># 2つのバケツの水の量</span>
+
+<span class="k">def</span> initialize_bucket          <span class="c"># 初期化する</span>
+  $bucket = [<span class="n">0</span>, <span class="n">0</span>]             <span class="c"># どちらも 0</span>
+  $bucket                      <span class="c"># 状態を返す</span>
+<span class="k">end</span>                            <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> empty(i)                   <span class="c"># バケツ i を空にする</span>
+  $bucket[i] = <span class="n">0</span>               <span class="c"># 0 にする</span>
+  $bucket                      <span class="c"># 状態を返す</span>
+<span class="k">end</span>                            <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> fill(i)                    <span class="c"># バケツ i を満たす</span>
+  cap = [<span class="n">4</span>, <span class="n">7</span>]                 <span class="c"># 各バケツの容積</span>
+  $bucket[i] = cap[i]          <span class="c"># 容積いっぱいにする</span>
+  $bucket                      <span class="c"># 状態を返す</span>
+<span class="k">end</span>                            <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> transfer(i)                <span class="c"># バケツ i からもう一方へ移す</span>
+  cap = [<span class="n">4</span>, <span class="n">7</span>]                 <span class="c"># 各バケツの容積</span>
+  j = <span class="n">1</span> - i                    <span class="c"># もう一方の番号</span>
+  m = $bucket[i]               <span class="c"># 移す量（まずは全部のつもり）</span>
+  <span class="k">if</span> m &gt; cap[j] - $bucket[j]   <span class="c"># 空きより多ければ</span>
+    m = cap[j] - $bucket[j]    <span class="c"># 空きの分だけにする</span>
+  <span class="k">end</span>                          <span class="c"># if の終わり</span>
+  $bucket[i] = $bucket[i] - m  <span class="c"># 移す元から m 減る</span>
+  $bucket[j] = $bucket[j] + m  <span class="c"># 移す先に m 増える</span>
+  $bucket                      <span class="c"># 状態を返す</span>
+<span class="k">end</span>                            <span class="c"># メソッドの終わり</span></pre>
+<div class="kaisetsu"><p>移す量 m を「移す元の量」と「移す先の空き」の小さいほうとして先に決め、そのあと26・27行目で元から m 引いて先に m 足す形です。場合分けが m を決める部分だけになり、水を動かす2行はどちらの場合も同じです。fill も容積の配列 cap を使って1行にしました。</p></div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"d4.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>initialize_bucket
+<span class="o">=&gt; [0, 0]</span>
+<span class="p">irb&gt; </span>fill <span class="n">0</span>
+<span class="o">=&gt; [4, 0]</span>
+<span class="p">irb&gt; </span>transfer <span class="n">0</span>
+<span class="o">=&gt; [0, 4]</span>
+<span class="p">irb&gt; </span>fill <span class="n">0</span>
+<span class="o">=&gt; [4, 4]</span>
+<span class="p">irb&gt; </span>transfer <span class="n">0</span>
+<span class="o">=&gt; [1, 7]</span></pre>
+<div class="try" data-run="12"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>コード例と別解は、問題文の12回の呼び出しでどちらも同じ配列になりました。transfer の前後で2つのバケツの合計は変わりません。たとえば [4, 4] → [1, 7] はどちらも合計 8 です。水をこぼさずに移しているだけなので、これは当然成り立つはずで、プログラムが正しいかの確かめにも使えます。</p>
+<p>問題文の例は、4L のバケツに水を汲んでは 7L のほうへ移すのをくり返して、10回目の操作（transfer 0）で 4L のバケツに 2L を残しています。逆に 7L のバケツから汲んで 4L のほうへ移すと、もっと少ない操作で 2L が作れます。</p>
+<pre><span class="p">irb&gt; </span>load <span class="s">"d4.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>initialize_bucket
+<span class="o">=&gt; [0, 0]</span>
+<span class="p">irb&gt; </span>fill <span class="n">1</span>
+<span class="o">=&gt; [0, 7]</span>
+<span class="p">irb&gt; </span>transfer <span class="n">1</span>
+<span class="o">=&gt; [4, 3]</span>
+<span class="p">irb&gt; </span>empty <span class="n">0</span>
+<span class="o">=&gt; [0, 3]</span>
+<span class="p">irb&gt; </span>transfer <span class="n">1</span>
+<span class="o">=&gt; [3, 0]</span>
+<span class="p">irb&gt; </span>fill <span class="n">1</span>
+<span class="o">=&gt; [3, 7]</span>
+<span class="p">irb&gt; </span>transfer <span class="n">1</span>
+<span class="o">=&gt; [4, 6]</span>
+<span class="p">irb&gt; </span>empty <span class="n">0</span>
+<span class="o">=&gt; [0, 6]</span>
+<span class="p">irb&gt; </span>transfer <span class="n">1</span>
+<span class="o">=&gt; [4, 2]</span></pre>
+<div class="try" data-run="13"></div>
+<p>こちらは8回目の操作で、7L のバケツに 2L が残りました（[4, 2]）。7 − 4 = 3、3 + 7 − 4 = 6、6 − 4 = 2 のように、7L から 4L を引けるだけ引いていく手順になっています。</p>
+<p>empty と fill は、i ではないほうのバケツには触れません。どちらも <code>$bucket</code> の要素を1つだけ書き換えているからです。transfer は両方の要素を書き換えますが、合計は変えません。</p></div></details>
+  </div>
+</details>
+
+<!-- ===== D5 ===== -->
+<details class="exr" id="ex-d5">
+  <summary><span class="no">D5</span><span class="tt">蛙跳びパズル initialize_board(n)・move(i)</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="body">
+    <div class="mondai"><div class="mh">問題文<span>課題D5</span></div>
+      <p class="ms">問題</p>
+      <p>「蛙跳びパズル」と呼ばれるパズルがある．これは，2n+1 個のマス目を左右にまっすぐつなげた盤面において，左側のnマスそれぞれに蛙を右向きに置き，右側のnマスそれぞれに蛙を左向きに置いた状況から開始する．</p>
+      <p>下の図は n = 3 の場合の例である．</p>
+      <div class="kb"><span>→</span><span>→</span><span>→</span><span></span><span>←</span><span>←</span><span>←</span></div>
+      <p>目標は，この開始状態から，次のような終了状態に蛙を動かすことである．</p>
+      <div class="kb"><span>←</span><span>←</span><span>←</span><span></span><span>→</span><span>→</span><span>→</span></div>
+      <p>右向きの蛙は右に，左向きの蛙は左にしか動かせない．また，一度に1匹の蛙しか動かすことができない．動かすための操作は次の2つのいずれかである．</p>
+      <ul><li>(1) 蛙の目の前のマスが空いているとき，蛙はそこへ移動できる．</li><li>(2) 蛙の目の前のマスが逆向きの蛙で占められているが，その奥のマスが空いているとき，蛙はその空いているマスへ移動できる．蛙は盤面をはみ出さないように移動しなくてはならないので，その点にも留意する．</li></ul>
+      <div class="kb"><span>→</span><span>→</span><span>→</span><span></span><span>←</span><span>←</span><span>←</span></div>
+      <p class="kbc">↓ (1) ↓</p>
+      <div class="kb"><span>→</span><span>→</span><span></span><span>→</span><span>←</span><span>←</span><span>←</span></div>
+      <p class="kbc">↓ (2) ↓</p>
+      <div class="kb"><span>→</span><span>→</span><span>←</span><span>→</span><span></span><span>←</span><span>←</span></div>
+      <p class="fn">（原文の図は蛙の絵。ここでは右向きの蛙を →、左向きの蛙を ← で表した）</p>
+      <p>「蛙跳びパズル」の操作を模倣するプログラムを以下のように作成せよ．</p>
+      <p>まず，盤面は要素数 2n+1 の配列で表現する．空白のマスは0，右向きの蛙は1，左向きの蛙は2で表す． 盤面を表す配列は広域変数 $board とする．</p>
+      <p>そして，次のメソッドを用いて $board の内容を変更する．</p>
+      <ul><li>盤面を初期化する initialize_board(n)．これによって，2n+1マスから成る初期盤面を作り，それを$boardとする．</li><li>蛙を動かす move(i)．i は配列の添え字を表し，0以上2n以下の整数である．move(i) によって，$board[i] にいる蛙が上に挙げた規則に従って動かせる場合，動かした後の盤面を新たに $board とする．$board[i] に蛙がいない場合，または，$board[i] にいる蛙が動かせない場合は，$board を変更せず，他に何もしない．</li></ul>
+      <p class="ms">入力仕様</p>
+      <ul><li>n は1以上20以下の整数である．</li><li>i は0以上$board.length未満の整数である．</li><li>initialize_board(n) の実行後にのみ，move(i) は実行される．</li></ul>
+      <p class="ms">出力仕様</p>
+      <ul><li>initialize_board(n), move(i) を実行したとき，実行後の $board をそのまま出力する．</li></ul>
+      <p class="ms">例</p>
+<pre class="mpre">irb&gt; initialize_board 2
+=&gt; [1, 1, 0, 2, 2]
+irb&gt; move 1
+=&gt; [1, 0, 1, 2, 2]
+irb&gt; move 3
+=&gt; [1, 2, 1, 0, 2]
+irb&gt; move 4
+=&gt; [1, 2, 1, 2, 0]
+irb&gt; move 2
+=&gt; [1, 2, 0, 2, 1]
+irb&gt; move 0
+=&gt; [0, 2, 1, 2, 1]
+irb&gt; move 1
+=&gt; [2, 0, 1, 2, 1]
+irb&gt; move 3
+=&gt; [2, 2, 1, 0, 1]
+irb&gt; move 2
+=&gt; [2, 2, 0, 1, 1]
+irb&gt; move 4
+=&gt; [2, 2, 0, 1, 1]
+irb&gt; initialize_board 3
+=&gt; [1, 1, 1, 0, 2, 2, 2]</pre>
+      <p class="ms">提出法</p>
+      <p>CEDにて，プログラムを作成したディレクトリで以下を実行せよ．</p>
+<pre class="mpre">% /ced-home/staff/enshu1p/checker_d5.rb ファイル名</pre>
+      <p>「Submission successfully completed.」と表示されれば，提出が完了したことになる．</p>
+    </div>
+    <div class="lbl">コード例</div>
+<pre>$board = []                       <span class="c"># 盤面（initialize_board で作る）</span>
+
+<span class="k">def</span> initialize_board(n)           <span class="c"># 2n+1 マスの初期盤面を作る</span>
+  $board = []                     <span class="c"># 空の配列から始める</span>
+  k = <span class="n">0</span>                           <span class="c"># 置いた数</span>
+  <span class="k">while</span> k &lt; n <span class="k">do</span>                  <span class="c"># n 回</span>
+    $board.push(<span class="n">1</span>)                <span class="c"># 右向きの蛙を置く</span>
+    k = k + <span class="n">1</span>                     <span class="c"># 次へ</span>
+  <span class="k">end</span>                             <span class="c"># 繰り返しの終わり</span>
+  $board.push(<span class="n">0</span>)                  <span class="c"># 真ん中は空き</span>
+  k = <span class="n">0</span>                           <span class="c"># 数え直す</span>
+  <span class="k">while</span> k &lt; n <span class="k">do</span>                  <span class="c"># n 回</span>
+    $board.push(<span class="n">2</span>)                <span class="c"># 左向きの蛙を置く</span>
+    k = k + <span class="n">1</span>                     <span class="c"># 次へ</span>
+  <span class="k">end</span>                             <span class="c"># 繰り返しの終わり</span>
+  $board                          <span class="c"># 初期盤面を返す</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> move(i)                       <span class="c"># i 番のマスの蛙を動かす</span>
+  last = $board.length - <span class="n">1</span>        <span class="c"># 一番右のマスの添字</span>
+  <span class="k">if</span> $board[i] == <span class="n">1</span>               <span class="c"># 右向きの蛙なら</span>
+    <span class="k">if</span> i + <span class="n">1</span> &lt;= last &amp;&amp; $board[i + <span class="n">1</span>] == <span class="n">0</span>  <span class="c"># (1) 目の前が空き</span>
+      $board[i + <span class="n">1</span>] = <span class="n">1</span>           <span class="c"># 1つ右へ進む</span>
+      $board[i] = <span class="n">0</span>               <span class="c"># 元のマスは空く</span>
+    <span class="k">elsif</span> i + <span class="n">2</span> &lt;= last &amp;&amp; $board[i + <span class="n">1</span>] == <span class="n">2</span> &amp;&amp; $board[i + <span class="n">2</span>] == <span class="n">0</span>  <span class="c"># (2) 左向きの蛙を跳び越える</span>
+      $board[i + <span class="n">2</span>] = <span class="n">1</span>           <span class="c"># 2つ右へ跳ぶ</span>
+      $board[i] = <span class="n">0</span>               <span class="c"># 元のマスは空く</span>
+    <span class="k">end</span>                           <span class="c"># 右向きの場合の終わり</span>
+  <span class="k">elsif</span> $board[i] == <span class="n">2</span>            <span class="c"># 左向きの蛙なら</span>
+    <span class="k">if</span> i - <span class="n">1</span> &gt;= <span class="n">0</span> &amp;&amp; $board[i - <span class="n">1</span>] == <span class="n">0</span>  <span class="c"># (1) 目の前が空き</span>
+      $board[i - <span class="n">1</span>] = <span class="n">2</span>           <span class="c"># 1つ左へ進む</span>
+      $board[i] = <span class="n">0</span>               <span class="c"># 元のマスは空く</span>
+    <span class="k">elsif</span> i - <span class="n">2</span> &gt;= <span class="n">0</span> &amp;&amp; $board[i - <span class="n">1</span>] == <span class="n">1</span> &amp;&amp; $board[i - <span class="n">2</span>] == <span class="n">0</span>  <span class="c"># (2) 右向きの蛙を跳び越える</span>
+      $board[i - <span class="n">2</span>] = <span class="n">2</span>           <span class="c"># 2つ左へ跳ぶ</span>
+      $board[i] = <span class="n">0</span>               <span class="c"># 元のマスは空く</span>
+    <span class="k">end</span>                           <span class="c"># 左向きの場合の終わり</span>
+  <span class="k">end</span>                             <span class="c"># 蛙がいないときは何もしない</span>
+  $board                          <span class="c"># 実行後の盤面を返す</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span></pre>
+    <div class="lbl">解説</div>
+<div class="kaisetsu"><p>initialize_board（3〜17行目）は、空の配列に 1 を n 個、0 を1個、2 を n 個の順に push して、長さ 2n+1 の盤面を作ります。n = 2 なら [1, 1, 0, 2, 2] です。</p>
+<p>move（19〜39行目）は、まず i 番のマスにいるのが右向きの蛙（1）か、左向きの蛙（2）か、空き（0）かで分けます。空きならどの枝にも入らず、38行目で盤面をそのまま返します。</p>
+<p>右向きの蛙（21〜28行目）は右にしか動けないので、i + 1 番（目の前）と i + 2 番（その奥）を調べます。22行目は操作(1)で、目の前が空いていれば1つ右へ進みます。25行目は操作(2)で、目の前が逆向きの蛙（2）で、その奥が空いていれば跳び越えます。どちらの場合も、行き先に 1 を入れて元のマスを 0 にします。どちらにも当てはまらなければ何もしません。左向きの蛙（29〜36行目）は、向きを逆にして i − 1 番と i − 2 番を調べるだけで、形は同じです。</p>
+<p>注意するのは、盤面をはみ出さないかの確かめです。22行目の <code>i + 1 &lt;= last</code>、30行目の <code>i - 1 >= 0</code> などがそれに当たります。<code>&amp;&amp;</code> は左の条件が成り立たないと右を調べないので、はみ出すときは盤面を読む前に条件全体が成り立たなくなります。左向きの確かめを省くと Ruby では困ったことが起きる（考察で確かめます）ので、両方の向きで同じように書いておきます。</p>
+<p>出力仕様は「実行後の $board をそのまま出力する」ですが、例が <code>=&gt;</code> の行だけなので、配列を返す形にしました（D1 がこの形でチェッカーに合格したので、同じ形にしています）。</p></div>
+    <div class="lbl">実行例</div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"d5.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>initialize_board <span class="n">2</span>
+<span class="o">=&gt; [1, 1, 0, 2, 2]</span>
+<span class="p">irb&gt; </span>move <span class="n">1</span>
+<span class="o">=&gt; [1, 0, 1, 2, 2]</span>
+<span class="p">irb&gt; </span>move <span class="n">3</span>
+<span class="o">=&gt; [1, 2, 1, 0, 2]</span>
+<span class="p">irb&gt; </span>move <span class="n">4</span>
+<span class="o">=&gt; [1, 2, 1, 2, 0]</span>
+<span class="p">irb&gt; </span>move <span class="n">2</span>
+<span class="o">=&gt; [1, 2, 0, 2, 1]</span>
+<span class="p">irb&gt; </span>move <span class="n">0</span>
+<span class="o">=&gt; [0, 2, 1, 2, 1]</span>
+<span class="p">irb&gt; </span>move <span class="n">1</span>
+<span class="o">=&gt; [2, 0, 1, 2, 1]</span>
+<span class="p">irb&gt; </span>move <span class="n">3</span>
+<span class="o">=&gt; [2, 2, 1, 0, 1]</span>
+<span class="p">irb&gt; </span>move <span class="n">2</span>
+<span class="o">=&gt; [2, 2, 0, 1, 1]</span>
+<span class="p">irb&gt; </span>move <span class="n">4</span>
+<span class="o">=&gt; [2, 2, 0, 1, 1]</span>
+<span class="p">irb&gt; </span>initialize_board <span class="n">3</span>
+<span class="o">=&gt; [1, 1, 1, 0, 2, 2, 2]</span></pre>
+<div class="try" data-run="14"></div>
+<p>問題文の例と1文字まで同じです。2つ目の <code>move 3</code> は左向きの蛙が右向きの蛙を跳び越える操作(2)、最後の <code>move 4</code> は右端にいる右向きの蛙で、それ以上右に行けないので何も変わっていません。</p>
+    <div class="lbl">別解　向きを数 d で表して1つにまとめる</div>
+<pre>$board = []                       <span class="c"># 盤面</span>
+
+<span class="k">def</span> initialize_board(n)           <span class="c"># 初期盤面を作る</span>
+  $board = Array.new(<span class="n">2</span> * n + <span class="n">1</span>, <span class="n">0</span>)  <span class="c"># 2n+1 マスを全部 0 で作る</span>
+  k = <span class="n">0</span>                           <span class="c"># 添字</span>
+  <span class="k">while</span> k &lt; n <span class="k">do</span>                  <span class="c"># 左側の n マスと右側の n マス</span>
+    $board[k] = <span class="n">1</span>                 <span class="c"># 左から k 番目に右向きの蛙</span>
+    $board[<span class="n">2</span> * n - k] = <span class="n">2</span>         <span class="c"># 右から k 番目に左向きの蛙</span>
+    k = k + <span class="n">1</span>                     <span class="c"># 次へ</span>
+  <span class="k">end</span>                             <span class="c"># 繰り返しの終わり</span>
+  $board                          <span class="c"># 盤面を返す</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span>
+
+<span class="k">def</span> move(i)                       <span class="c"># i 番の蛙を動かす</span>
+  f = $board[i]                   <span class="c"># その蛙の向き（0 なら空き）</span>
+  <span class="k">if</span> f != <span class="n">0</span>                       <span class="c"># 蛙がいるときだけ</span>
+    <span class="k">if</span> f == <span class="n">1</span>                     <span class="c"># 右向きなら</span>
+      d = <span class="n">1</span>                       <span class="c"># 右へ 1 ずつ</span>
+    <span class="k">else</span>                          <span class="c"># 左向きなら</span>
+      d = -<span class="n">1</span>                      <span class="c"># 左へ 1 ずつ</span>
+    <span class="k">end</span>                           <span class="c"># if の終わり</span>
+    a = i + d                     <span class="c"># 目の前のマス</span>
+    b = i + <span class="n">2</span> * d                 <span class="c"># その奥のマス</span>
+    <span class="k">if</span> a &gt;= <span class="n">0</span> &amp;&amp; a &lt; $board.length &amp;&amp; $board[a] == <span class="n">0</span>  <span class="c"># (1) 目の前が空き</span>
+      $board[a] = f               <span class="c"># 進む</span>
+      $board[i] = <span class="n">0</span>               <span class="c"># 元のマスは空く</span>
+    <span class="k">elsif</span> b &gt;= <span class="n">0</span> &amp;&amp; b &lt; $board.length &amp;&amp; $board[a] == <span class="n">3</span> - f &amp;&amp; $board[b] == <span class="n">0</span>  <span class="c"># (2) 跳び越え</span>
+      $board[b] = f               <span class="c"># 跳ぶ</span>
+      $board[i] = <span class="n">0</span>               <span class="c"># 元のマスは空く</span>
+    <span class="k">end</span>                           <span class="c"># if の終わり</span>
+  <span class="k">end</span>                             <span class="c"># 蛙がいるときの終わり</span>
+  $board                          <span class="c"># 盤面を返す</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span></pre>
+<div class="kaisetsu"><p>右向きと左向きの違いは「どちらへ進むか」だけなので、それを d（右なら 1、左なら −1）で表し、目の前を <code>i + d</code>、その奥を <code>i + 2 * d</code> として1つの if にまとめた形です。逆向きの蛙は、1 なら 2、2 なら 1 なので、27行目では <code>3 - f</code> と書いています。initialize_board は <code>Array.new</code> で全部 0 の盤面を先に作り、両端から1匹ずつ蛙を置いています。</p></div>
+<pre><span class="p">irb&gt; </span>load <span class="s">"d5.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>initialize_board <span class="n">2</span>
+<span class="o">=&gt; [1, 1, 0, 2, 2]</span>
+<span class="p">irb&gt; </span>move <span class="n">1</span>
+<span class="o">=&gt; [1, 0, 1, 2, 2]</span>
+<span class="p">irb&gt; </span>move <span class="n">3</span>
+<span class="o">=&gt; [1, 2, 1, 0, 2]</span>
+<span class="p">irb&gt; </span>move <span class="n">4</span>
+<span class="o">=&gt; [1, 2, 1, 2, 0]</span>
+<span class="p">irb&gt; </span>move <span class="n">2</span>
+<span class="o">=&gt; [1, 2, 0, 2, 1]</span>
+<span class="p">irb&gt; </span>move <span class="n">0</span>
+<span class="o">=&gt; [0, 2, 1, 2, 1]</span>
+<span class="p">irb&gt; </span>move <span class="n">1</span>
+<span class="o">=&gt; [2, 0, 1, 2, 1]</span>
+<span class="p">irb&gt; </span>move <span class="n">3</span>
+<span class="o">=&gt; [2, 2, 1, 0, 1]</span>
+<span class="p">irb&gt; </span>move <span class="n">2</span>
+<span class="o">=&gt; [2, 2, 0, 1, 1]</span>
+<span class="p">irb&gt; </span>move <span class="n">4</span>
+<span class="o">=&gt; [2, 2, 0, 1, 1]</span>
+<span class="p">irb&gt; </span>initialize_board <span class="n">3</span>
+<span class="o">=&gt; [1, 1, 1, 0, 2, 2, 2]</span></pre>
+<div class="try" data-run="15"></div>
+<details class="ks"><summary>考察<span>自分で考えてから開く</span></summary><div class="kousatsu"><p>コード例と別解は、問題文の11回の呼び出しでどちらも同じ盤面になりました。問題文の例は、n = 2 のパズルを8手で解いた手順になっています（9手目の move 4 は動かない操作）。n = 3 では、次の15手で終了状態になります。</p>
+<pre><span class="p">irb&gt; </span>load <span class="s">"d5.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>initialize_board <span class="n">3</span>
+<span class="o">=&gt; [1, 1, 1, 0, 2, 2, 2]</span>
+<span class="p">irb&gt; </span>move <span class="n">2</span>
+<span class="o">=&gt; [1, 1, 0, 1, 2, 2, 2]</span>
+<span class="p">irb&gt; </span>move <span class="n">4</span>
+<span class="o">=&gt; [1, 1, 2, 1, 0, 2, 2]</span>
+<span class="p">irb&gt; </span>move <span class="n">5</span>
+<span class="o">=&gt; [1, 1, 2, 1, 2, 0, 2]</span>
+<span class="p">irb&gt; </span>move <span class="n">3</span>
+<span class="o">=&gt; [1, 1, 2, 0, 2, 1, 2]</span>
+<span class="p">irb&gt; </span>move <span class="n">1</span>
+<span class="o">=&gt; [1, 0, 2, 1, 2, 1, 2]</span>
+<span class="p">irb&gt; </span>move <span class="n">0</span>
+<span class="o">=&gt; [0, 1, 2, 1, 2, 1, 2]</span>
+<span class="p">irb&gt; </span>move <span class="n">2</span>
+<span class="o">=&gt; [2, 1, 0, 1, 2, 1, 2]</span>
+<span class="p">irb&gt; </span>move <span class="n">4</span>
+<span class="o">=&gt; [2, 1, 2, 1, 0, 1, 2]</span>
+<span class="p">irb&gt; </span>move <span class="n">6</span>
+<span class="o">=&gt; [2, 1, 2, 1, 2, 1, 0]</span>
+<span class="p">irb&gt; </span>move <span class="n">5</span>
+<span class="o">=&gt; [2, 1, 2, 1, 2, 0, 1]</span>
+<span class="p">irb&gt; </span>move <span class="n">3</span>
+<span class="o">=&gt; [2, 1, 2, 0, 2, 1, 1]</span>
+<span class="p">irb&gt; </span>move <span class="n">1</span>
+<span class="o">=&gt; [2, 0, 2, 1, 2, 1, 1]</span>
+<span class="p">irb&gt; </span>move <span class="n">2</span>
+<span class="o">=&gt; [2, 2, 0, 1, 2, 1, 1]</span>
+<span class="p">irb&gt; </span>move <span class="n">4</span>
+<span class="o">=&gt; [2, 2, 2, 1, 0, 1, 1]</span>
+<span class="p">irb&gt; </span>move <span class="n">3</span>
+<span class="o">=&gt; [2, 2, 2, 0, 1, 1, 1]</span></pre>
+<div class="try" data-run="16"></div>
+<p>手元で全部の動かし方を調べたところ、n = 2 では8手、n = 3 では15手より短い手順はありませんでした。どの蛙も反対側の端まで行く必要があり、跳び越えは右向きと左向きの組ごとにちょうど1回起きるので、最短は n(n + 2) 手になると知られています（n = 2 で 8、n = 3 で 15）。</p>
+<p>はみ出しの確かめを省くと、Ruby では特に左向きの蛙で困ったことが起きます。Ruby の配列は、添字が負のとき後ろから数えます（<code>$board[-1]</code> は最後の要素）。左端にいる左向きの蛙を動かそうとして <code>$board[i - 1]</code> を読むと、エラーにならずに右端のマスを読んでしまいます。確かめを省いた左向き用の move_ng で試します。</p>
+<pre><span class="k">def</span> move_ng(i)                    <span class="c"># 左端の確かめを省いた左向き用（誤り）</span>
+  <span class="k">if</span> $board[i] == <span class="n">2</span>               <span class="c"># 左向きの蛙なら</span>
+    <span class="k">if</span> $board[i - <span class="n">1</span>] == <span class="n">0</span>         <span class="c"># i が 0 だと右端を見てしまう</span>
+      $board[i - <span class="n">1</span>] = <span class="n">2</span>           <span class="c"># 1つ左へ</span>
+      $board[i] = <span class="n">0</span>               <span class="c"># 元のマスは空く</span>
+    <span class="k">elsif</span> $board[i - <span class="n">1</span>] == <span class="n">1</span> &amp;&amp; $board[i - <span class="n">2</span>] == <span class="n">0</span>  <span class="c"># 負の添字でも読めてしまう</span>
+      $board[i - <span class="n">2</span>] = <span class="n">2</span>           <span class="c"># 2つ左へ跳ぶ</span>
+      $board[i] = <span class="n">0</span>               <span class="c"># 元のマスは空く</span>
+    <span class="k">end</span>                           <span class="c"># if の終わり</span>
+  <span class="k">end</span>                             <span class="c"># if の終わり</span>
+  $board                          <span class="c"># 盤面を返す</span>
+<span class="k">end</span>                               <span class="c"># メソッドの終わり</span></pre>
+<pre><span class="p">irb&gt; </span>load <span class="s">"d5.rb"</span>
+<span class="o">=&gt; true</span>
+<span class="p">irb&gt; </span>initialize_board <span class="n">1</span>
+<span class="o">=&gt; [1, 0, 2]</span>
+<span class="p">irb&gt; </span>move <span class="n">0</span>
+<span class="o">=&gt; [0, 1, 2]</span>
+<span class="p">irb&gt; </span>move <span class="n">2</span>
+<span class="o">=&gt; [2, 1, 0]</span>
+<span class="p">irb&gt; </span>move <span class="n">1</span>
+<span class="o">=&gt; [2, 0, 1]</span>
+<span class="p">irb&gt; </span>move <span class="n">0</span>
+<span class="o">=&gt; [2, 0, 1]</span>
+<span class="p">irb&gt; </span>move_ng <span class="n">0</span>
+<span class="o">=&gt; [0, 2, 1]</span></pre>
+<div class="try" data-run="17"></div>
+<p>[2, 0, 1] で左端の左向きの蛙は、もう動けません。正しい move 0 は何も変えませんが、move_ng 0 では <code>$board[-1]</code>（右端の 1）を「目の前の逆向きの蛙」、<code>$board[-2]</code>（真ん中の 0）を「その奥の空き」と読んでしまい、蛙が真ん中に移ってしまいました。添字が大きすぎる側は nil が返るだけなので条件が成り立たずに済みますが、負の側は値が読めてしまうので、<code>i - 1 >= 0</code> の確かめが欠かせません。</p></div></details>
+  </div>
+</details>
+<footer>出典：情報領域演習第一：P演習（電気通信大学 情報理工学域 I類、2026年度後学期）の課題D1〜D5の問題文。実行結果は Ruby 3.3 で確認。</footer>
+</main>
+</div>
+
+<script type="application/json" id="run-data">[{"p": "$x = 0\n\ndef reset_x    # 状態を最初に戻すメソッド\n  $x = 0       # 広域変数に最初の値を入れ直す\n  $x           # 実行後の状態を返す\nend            # メソッドの終わり\n\ndef add_x(a)   # 状態を変えるメソッド\n  $x = $x + a  # 広域変数を書き換える\n  $x           # 実行後の状態を返す\nend            # メソッドの終わり", "l": "add_x 3\nadd_x 4\nreset_x\nadd_x 10"}, {"p": "$balance = 0\n\ndef initialize_balance       # 口座を初期化する\n  $balance = 0               # 残高を 0 にする\n  $balance                   # 実行後の残高を返す\nend                          # メソッドの終わり\n\ndef get_balance              # 残高を見る\n  $balance                   # 残高をそのまま返す\nend                          # メソッドの終わり\n\ndef deposit(x)               # x だけ預け入れる\n  $balance = $balance + x    # 残高に x を足す\n  $balance                   # 実行後の残高を返す\nend                          # メソッドの終わり\n\ndef withdraw(x)              # x だけ引き出す\n  if x <= $balance           # 残高で足りるなら\n    $balance = $balance - x  # x だけ減らす\n  else                       # 足りなければ\n    $balance = 0             # 引き出せるだけ引き出して 0\n  end                        # if の終わり\n  $balance                   # 実行後の残高を返す\nend                          # メソッドの終わり", "l": "initialize_balance\ndeposit 50\ndeposit 30\nwithdraw 40\nwithdraw 60\ndeposit 90\ninitialize_balance\nwithdraw 10\ndeposit 20\nget_balance"}, {"p": "$balance = 0\n\ndef initialize_balance     # 口座を初期化する\n  $balance = 0             # 代入した値 0 が戻り値になる\nend                        # メソッドの終わり\n\ndef get_balance            # 残高を見る\n  $balance                 # 残高を返す\nend                        # メソッドの終わり\n\ndef deposit(x)             # x だけ預け入れる\n  $balance = $balance + x  # 足した後の残高が戻り値になる\nend                        # メソッドの終わり\n\ndef withdraw(x)            # x だけ引き出す\n  if x > $balance          # 残高より多く引き出そうとしたら\n    x = $balance           # 引き出す額を残高までに抑える\n  end                      # if の終わり\n  $balance = $balance - x  # 引いた後の残高が戻り値になる\nend                        # メソッドの終わり", "l": "initialize_balance\ndeposit 50\nwithdraw 60\ndeposit 20\nget_balance"}, {"p": "$balance = 0\n\ndef initialize_balance     # 口座を初期化する\n  $balance = 0             # 代入した値 0 が戻り値になる\nend                        # メソッドの終わり\n\ndef get_balance            # 残高を見る\n  $balance                 # 残高を返す\nend                        # メソッドの終わり\n\ndef deposit(x)             # x だけ預け入れる\n  $balance = $balance + x  # 足した後の残高が戻り値になる\nend                        # メソッドの終わり\n\ndef withdraw(x)            # x だけ引き出す\n  if x > $balance          # 残高より多く引き出そうとしたら\n    x = $balance           # 引き出す額を残高までに抑える\n  end                      # if の終わり\n  $balance = $balance - x  # 引いた後の残高が戻り値になる\nend                        # メソッドの終わり\n\ndef deposit_ng(x)        # $ を付け忘れた例（誤り）\n  balance = balance + x  # 局所変数 balance は nil のまま\n  balance                # ここまで来ない\nend                      # メソッドの終わり", "l": "initialize_balance\ndeposit_ng 50\nget_balance"}, {"p": "$num_cans = 5\n$payment = 0\n\ndef initialize_vending_machine    # 自動販売機を初期化する\n  $num_cans = 5                   # 缶を 5 本に戻す\n  $payment = 0                    # 投入額を 0 に戻す\n  [$num_cans, $payment]           # 2つを並べた配列を返す\nend                               # メソッドの終わり\n\ndef show_vending_machine          # 今の状態を見る\n  [$num_cans, $payment]           # 缶の数と投入額を並べて返す\nend                               # メソッドの終わり\n\ndef pay(x)                        # x 円入れる\n  $payment = $payment + x         # 投入額に x を足す\n  [$num_cans, $payment]           # 実行後の状態を返す\nend                               # メソッドの終わり\n\ndef pay_back                      # 払い戻す\n  $payment = 0                    # 投入額を 0 にする\n  [$num_cans, $payment]           # 実行後の状態を返す\nend                               # メソッドの終わり\n\ndef buy                           # 缶を1本買う\n  if $payment >= 200 && $num_cans >= 1  # お金が足りて缶も残っているときだけ\n    $num_cans = $num_cans - 1     # 缶が1本減る\n    $payment = $payment - 200     # 投入額から 200 円引く\n  end                             # if の終わり\n  [$num_cans, $payment]           # 実行後の状態を返す\nend                               # メソッドの終わり", "l": "initialize_vending_machine\npay 100\npay 150\nbuy\nbuy\nshow_vending_machine\npay 200\nbuy\npay 1000\nbuy\nbuy\nbuy\nbuy\ninitialize_vending_machine"}, {"p": "$num_cans = 5\n$payment = 0\n\ndef show_vending_machine        # 今の状態を配列にして返す\n  [$num_cans, $payment]         # 缶の数と投入額\nend                             # メソッドの終わり\n\ndef initialize_vending_machine  # 初期化する\n  $num_cans = 5                 # 缶を 5 本に\n  $payment = 0                  # 投入額を 0 に\n  show_vending_machine          # 状態を返す\nend                             # メソッドの終わり\n\ndef pay(x)                      # x 円入れる\n  $payment = $payment + x       # 投入額を増やす\n  show_vending_machine          # 状態を返す\nend                             # メソッドの終わり\n\ndef pay_back                    # 払い戻す\n  $payment = 0                  # 投入額を 0 に\n  show_vending_machine          # 状態を返す\nend                             # メソッドの終わり\n\ndef buy                         # 1本買う\n  if $payment < 200             # お金が足りない\n    show_vending_machine        # 何もせず状態を返す\n  elsif $num_cans <= 0          # 缶がない\n    show_vending_machine        # 何もせず状態を返す\n  else                          # 買えるとき\n    $num_cans = $num_cans - 1   # 缶を1本減らす\n    $payment = $payment - 200   # 200 円引く\n    show_vending_machine        # 状態を返す\n  end                           # if の終わり\nend                             # メソッドの終わり", "l": "initialize_vending_machine\npay 150\nbuy\npay 1000\nbuy"}, {"p": "$num_cans = 5\n$payment = 0\n\ndef show_vending_machine        # 今の状態を配列にして返す\n  [$num_cans, $payment]         # 缶の数と投入額\nend                             # メソッドの終わり\n\ndef initialize_vending_machine  # 初期化する\n  $num_cans = 5                 # 缶を 5 本に\n  $payment = 0                  # 投入額を 0 に\n  show_vending_machine          # 状態を返す\nend                             # メソッドの終わり\n\ndef pay(x)                      # x 円入れる\n  $payment = $payment + x       # 投入額を増やす\n  show_vending_machine          # 状態を返す\nend                             # メソッドの終わり\n\ndef pay_back                    # 払い戻す\n  $payment = 0                  # 投入額を 0 に\n  show_vending_machine          # 状態を返す\nend                             # メソッドの終わり\n\ndef buy                         # 1本買う\n  if $payment < 200             # お金が足りない\n    show_vending_machine        # 何もせず状態を返す\n  elsif $num_cans <= 0          # 缶がない\n    show_vending_machine        # 何もせず状態を返す\n  else                          # 買えるとき\n    $num_cans = $num_cans - 1   # 缶を1本減らす\n    $payment = $payment - 200   # 200 円引く\n    show_vending_machine        # 状態を返す\n  end                           # if の終わり\nend                             # メソッドの終わり", "l": "initialize_vending_machine\npay 300\nbuy\npay_back\nbuy"}, {"p": "$arr = []\n\ndef initialize_array   # 配列を初期化する\n  $arr = []            # 新しい空の配列を入れる\n  $arr                 # 実行後の配列を返す\nend                    # メソッドの終わり\n\ndef get_array          # 配列を見る\n  $arr                 # 配列をそのまま返す\nend                    # メソッドの終わり\n\ndef append(x)          # 末尾に x を加える\n  $arr.push(x)         # 配列の末尾に x を足す\n  $arr                 # 実行後の配列を返す\nend                    # メソッドの終わり\n\ndef swap(i, j)         # i 番と j 番を入れ替える\n  if j < $arr.length   # j 番の要素があるときだけ\n    t = $arr[i]        # i 番の値を t に取っておく\n    $arr[i] = $arr[j]  # i 番に j 番の値を入れる\n    $arr[j] = t        # j 番に取っておいた値を入れる\n  end                  # if の終わり\n  $arr                 # 実行後の配列を返す\nend                    # メソッドの終わり", "l": "initialize_array\nappend 5\nappend 8\nswap 0, 1\nswap 0, 2\nappend 9\nswap 0, 2\nappend 5\nswap 1, 3\nget_array\ninitialize_array"}, {"p": "$arr = []\n\ndef initialize_array              # 初期化する\n  $arr = []                       # 空の配列にする\n  $arr                            # 配列を返す\nend                               # メソッドの終わり\n\ndef get_array                     # 配列を見る\n  $arr                            # そのまま返す\nend                               # メソッドの終わり\n\ndef append(x)                     # 末尾に x を加える\n  $arr[$arr.length] = x           # 今の長さの位置（末尾の次）に x を入れる\n  $arr                            # 配列を返す\nend                               # メソッドの終わり\n\ndef swap(i, j)                    # i 番と j 番を入れ替える\n  if i < $arr.length && j < $arr.length  # 両方の要素があるとき\n    t = $arr[j]                   # j 番の値を取っておく\n    $arr[j] = $arr[i]             # j 番に i 番の値を入れる\n    $arr[i] = t                   # i 番に取っておいた値を入れる\n  end                             # if の終わり\n  $arr                            # 配列を返す\nend                               # メソッドの終わり", "l": "initialize_array\nappend 5\nappend 8\nappend 9\nswap 0, 2\nswap 1, 3"}, {"p": "$arr = []\n\ndef initialize_array              # 初期化する\n  $arr = []                       # 空の配列にする\n  $arr                            # 配列を返す\nend                               # メソッドの終わり\n\ndef get_array                     # 配列を見る\n  $arr                            # そのまま返す\nend                               # メソッドの終わり\n\ndef append(x)                     # 末尾に x を加える\n  $arr[$arr.length] = x           # 今の長さの位置（末尾の次）に x を入れる\n  $arr                            # 配列を返す\nend                               # メソッドの終わり\n\ndef swap(i, j)                    # i 番と j 番を入れ替える\n  if i < $arr.length && j < $arr.length  # 両方の要素があるとき\n    t = $arr[j]                   # j 番の値を取っておく\n    $arr[j] = $arr[i]             # j 番に i 番の値を入れる\n    $arr[i] = t                   # i 番に取っておいた値を入れる\n  end                             # if の終わり\n  $arr                            # 配列を返す\nend                               # メソッドの終わり", "l": "a = [8, 5]\na[0] = a[1]\na[1] = a[0]\na"}, {"p": "$arr = []\n\ndef initialize_array              # 初期化する\n  $arr = []                       # 空の配列にする\n  $arr                            # 配列を返す\nend                               # メソッドの終わり\n\ndef get_array                     # 配列を見る\n  $arr                            # そのまま返す\nend                               # メソッドの終わり\n\ndef append(x)                     # 末尾に x を加える\n  $arr[$arr.length] = x           # 今の長さの位置（末尾の次）に x を入れる\n  $arr                            # 配列を返す\nend                               # メソッドの終わり\n\ndef swap(i, j)                    # i 番と j 番を入れ替える\n  if i < $arr.length && j < $arr.length  # 両方の要素があるとき\n    t = $arr[j]                   # j 番の値を取っておく\n    $arr[j] = $arr[i]             # j 番に i 番の値を入れる\n    $arr[i] = t                   # i 番に取っておいた値を入れる\n  end                             # if の終わり\n  $arr                            # 配列を返す\nend                               # メソッドの終わり\n\ndef swap_ng(i, j)    # 範囲の確かめを省いた swap（誤り）\n  t = $arr[i]        # i 番の値を取っておく\n  $arr[i] = $arr[j]  # j 番がないと nil が入る\n  $arr[j] = t        # 範囲の外に代入すると配列が伸びる\n  $arr               # 配列を返す\nend                  # メソッドの終わり", "l": "initialize_array\nappend 5\nappend 8\nswap_ng 0, 1\nswap_ng 0, 2"}, {"p": "$bucket = [0, 0]\n\ndef initialize_bucket             # 両方のバケツを初期化する\n  $bucket = [0, 0]                # どちらも 0 にする\n  $bucket                         # 実行後の状態を返す\nend                               # メソッドの終わり\n\ndef empty(i)                      # バケツ i を空にする\n  $bucket[i] = 0                  # 水の量を 0 にする\n  $bucket                         # 実行後の状態を返す\nend                               # メソッドの終わり\n\ndef fill(i)                       # バケツ i を満たす\n  if i == 0                       # バケツ0 なら\n    $bucket[0] = 4                # 容積の 4 にする\n  else                            # バケツ1 なら\n    $bucket[1] = 7                # 容積の 7 にする\n  end                             # if の終わり\n  $bucket                         # 実行後の状態を返す\nend                               # メソッドの終わり\n\ndef transfer(i)                   # バケツ i の水をもう一方へ移す\n  cap = [4, 7]                    # 各バケツの容積\n  j = 1 - i                       # もう一方のバケツの番号\n  space = cap[j] - $bucket[j]     # 移す先の空き\n  if $bucket[i] <= space          # 全部移しても溢れないなら\n    $bucket[j] = $bucket[j] + $bucket[i]  # 全部移す\n    $bucket[i] = 0                # 移した元は空になる\n  else                            # 溢れるなら\n    $bucket[i] = $bucket[i] - space  # 空きの分だけ減る\n    $bucket[j] = cap[j]           # 移す先はいっぱいになる\n  end                             # if の終わり\n  $bucket                         # 実行後の状態を返す\nend                               # メソッドの終わり", "l": "initialize_bucket\nfill 0\ntransfer 0\nfill 0\ntransfer 0\nempty 1\ntransfer 0\nfill 0\ntransfer 0\nfill 0\ntransfer 0\nempty 1"}, {"p": "$bucket = [0, 0]\n\ndef initialize_bucket          # 初期化する\n  $bucket = [0, 0]             # どちらも 0\n  $bucket                      # 状態を返す\nend                            # メソッドの終わり\n\ndef empty(i)                   # バケツ i を空にする\n  $bucket[i] = 0               # 0 にする\n  $bucket                      # 状態を返す\nend                            # メソッドの終わり\n\ndef fill(i)                    # バケツ i を満たす\n  cap = [4, 7]                 # 各バケツの容積\n  $bucket[i] = cap[i]          # 容積いっぱいにする\n  $bucket                      # 状態を返す\nend                            # メソッドの終わり\n\ndef transfer(i)                # バケツ i からもう一方へ移す\n  cap = [4, 7]                 # 各バケツの容積\n  j = 1 - i                    # もう一方の番号\n  m = $bucket[i]               # 移す量（まずは全部のつもり）\n  if m > cap[j] - $bucket[j]   # 空きより多ければ\n    m = cap[j] - $bucket[j]    # 空きの分だけにする\n  end                          # if の終わり\n  $bucket[i] = $bucket[i] - m  # 移す元から m 減る\n  $bucket[j] = $bucket[j] + m  # 移す先に m 増える\n  $bucket                      # 状態を返す\nend                            # メソッドの終わり", "l": "initialize_bucket\nfill 0\ntransfer 0\nfill 0\ntransfer 0"}, {"p": "$bucket = [0, 0]\n\ndef initialize_bucket          # 初期化する\n  $bucket = [0, 0]             # どちらも 0\n  $bucket                      # 状態を返す\nend                            # メソッドの終わり\n\ndef empty(i)                   # バケツ i を空にする\n  $bucket[i] = 0               # 0 にする\n  $bucket                      # 状態を返す\nend                            # メソッドの終わり\n\ndef fill(i)                    # バケツ i を満たす\n  cap = [4, 7]                 # 各バケツの容積\n  $bucket[i] = cap[i]          # 容積いっぱいにする\n  $bucket                      # 状態を返す\nend                            # メソッドの終わり\n\ndef transfer(i)                # バケツ i からもう一方へ移す\n  cap = [4, 7]                 # 各バケツの容積\n  j = 1 - i                    # もう一方の番号\n  m = $bucket[i]               # 移す量（まずは全部のつもり）\n  if m > cap[j] - $bucket[j]   # 空きより多ければ\n    m = cap[j] - $bucket[j]    # 空きの分だけにする\n  end                          # if の終わり\n  $bucket[i] = $bucket[i] - m  # 移す元から m 減る\n  $bucket[j] = $bucket[j] + m  # 移す先に m 増える\n  $bucket                      # 状態を返す\nend                            # メソッドの終わり", "l": "initialize_bucket\nfill 1\ntransfer 1\nempty 0\ntransfer 1\nfill 1\ntransfer 1\nempty 0\ntransfer 1"}, {"p": "$board = []\n\ndef initialize_board(n)           # 2n+1 マスの初期盤面を作る\n  $board = []                     # 空の配列から始める\n  k = 0                           # 置いた数\n  while k < n do                  # n 回\n    $board.push(1)                # 右向きの蛙を置く\n    k = k + 1                     # 次へ\n  end                             # 繰り返しの終わり\n  $board.push(0)                  # 真ん中は空き\n  k = 0                           # 数え直す\n  while k < n do                  # n 回\n    $board.push(2)                # 左向きの蛙を置く\n    k = k + 1                     # 次へ\n  end                             # 繰り返しの終わり\n  $board                          # 初期盤面を返す\nend                               # メソッドの終わり\n\ndef move(i)                       # i 番のマスの蛙を動かす\n  last = $board.length - 1        # 一番右のマスの添字\n  if $board[i] == 1               # 右向きの蛙なら\n    if i + 1 <= last && $board[i + 1] == 0  # (1) 目の前が空き\n      $board[i + 1] = 1           # 1つ右へ進む\n      $board[i] = 0               # 元のマスは空く\n    elsif i + 2 <= last && $board[i + 1] == 2 && $board[i + 2] == 0  # (2) 左向きの蛙を跳び越える\n      $board[i + 2] = 1           # 2つ右へ跳ぶ\n      $board[i] = 0               # 元のマスは空く\n    end                           # 右向きの場合の終わり\n  elsif $board[i] == 2            # 左向きの蛙なら\n    if i - 1 >= 0 && $board[i - 1] == 0  # (1) 目の前が空き\n      $board[i - 1] = 2           # 1つ左へ進む\n      $board[i] = 0               # 元のマスは空く\n    elsif i - 2 >= 0 && $board[i - 1] == 1 && $board[i - 2] == 0  # (2) 右向きの蛙を跳び越える\n      $board[i - 2] = 2           # 2つ左へ跳ぶ\n      $board[i] = 0               # 元のマスは空く\n    end                           # 左向きの場合の終わり\n  end                             # 蛙がいないときは何もしない\n  $board                          # 実行後の盤面を返す\nend                               # メソッドの終わり", "l": "initialize_board 2\nmove 1\nmove 3\nmove 4\nmove 2\nmove 0\nmove 1\nmove 3\nmove 2\nmove 4\ninitialize_board 3"}, {"p": "$board = []\n\ndef initialize_board(n)           # 初期盤面を作る\n  $board = Array.new(2 * n + 1, 0)  # 2n+1 マスを全部 0 で作る\n  k = 0                           # 添字\n  while k < n do                  # 左側の n マスと右側の n マス\n    $board[k] = 1                 # 左から k 番目に右向きの蛙\n    $board[2 * n - k] = 2         # 右から k 番目に左向きの蛙\n    k = k + 1                     # 次へ\n  end                             # 繰り返しの終わり\n  $board                          # 盤面を返す\nend                               # メソッドの終わり\n\ndef move(i)                       # i 番の蛙を動かす\n  f = $board[i]                   # その蛙の向き（0 なら空き）\n  if f != 0                       # 蛙がいるときだけ\n    if f == 1                     # 右向きなら\n      d = 1                       # 右へ 1 ずつ\n    else                          # 左向きなら\n      d = -1                      # 左へ 1 ずつ\n    end                           # if の終わり\n    a = i + d                     # 目の前のマス\n    b = i + 2 * d                 # その奥のマス\n    if a >= 0 && a < $board.length && $board[a] == 0  # (1) 目の前が空き\n      $board[a] = f               # 進む\n      $board[i] = 0               # 元のマスは空く\n    elsif b >= 0 && b < $board.length && $board[a] == 3 - f && $board[b] == 0  # (2) 跳び越え\n      $board[b] = f               # 跳ぶ\n      $board[i] = 0               # 元のマスは空く\n    end                           # if の終わり\n  end                             # 蛙がいるときの終わり\n  $board                          # 盤面を返す\nend                               # メソッドの終わり", "l": "initialize_board 2\nmove 1\nmove 3\nmove 4\nmove 2\nmove 0\nmove 1\nmove 3\nmove 2\nmove 4\ninitialize_board 3"}, {"p": "$board = []\n\ndef initialize_board(n)           # 初期盤面を作る\n  $board = Array.new(2 * n + 1, 0)  # 2n+1 マスを全部 0 で作る\n  k = 0                           # 添字\n  while k < n do                  # 左側の n マスと右側の n マス\n    $board[k] = 1                 # 左から k 番目に右向きの蛙\n    $board[2 * n - k] = 2         # 右から k 番目に左向きの蛙\n    k = k + 1                     # 次へ\n  end                             # 繰り返しの終わり\n  $board                          # 盤面を返す\nend                               # メソッドの終わり\n\ndef move(i)                       # i 番の蛙を動かす\n  f = $board[i]                   # その蛙の向き（0 なら空き）\n  if f != 0                       # 蛙がいるときだけ\n    if f == 1                     # 右向きなら\n      d = 1                       # 右へ 1 ずつ\n    else                          # 左向きなら\n      d = -1                      # 左へ 1 ずつ\n    end                           # if の終わり\n    a = i + d                     # 目の前のマス\n    b = i + 2 * d                 # その奥のマス\n    if a >= 0 && a < $board.length && $board[a] == 0  # (1) 目の前が空き\n      $board[a] = f               # 進む\n      $board[i] = 0               # 元のマスは空く\n    elsif b >= 0 && b < $board.length && $board[a] == 3 - f && $board[b] == 0  # (2) 跳び越え\n      $board[b] = f               # 跳ぶ\n      $board[i] = 0               # 元のマスは空く\n    end                           # if の終わり\n  end                             # 蛙がいるときの終わり\n  $board                          # 盤面を返す\nend                               # メソッドの終わり", "l": "initialize_board 3\nmove 2\nmove 4\nmove 5\nmove 3\nmove 1\nmove 0\nmove 2\nmove 4\nmove 6\nmove 5\nmove 3\nmove 1\nmove 2\nmove 4\nmove 3"}, {"p": "$board = []\n\ndef initialize_board(n)           # 初期盤面を作る\n  $board = Array.new(2 * n + 1, 0)  # 2n+1 マスを全部 0 で作る\n  k = 0                           # 添字\n  while k < n do                  # 左側の n マスと右側の n マス\n    $board[k] = 1                 # 左から k 番目に右向きの蛙\n    $board[2 * n - k] = 2         # 右から k 番目に左向きの蛙\n    k = k + 1                     # 次へ\n  end                             # 繰り返しの終わり\n  $board                          # 盤面を返す\nend                               # メソッドの終わり\n\ndef move(i)                       # i 番の蛙を動かす\n  f = $board[i]                   # その蛙の向き（0 なら空き）\n  if f != 0                       # 蛙がいるときだけ\n    if f == 1                     # 右向きなら\n      d = 1                       # 右へ 1 ずつ\n    else                          # 左向きなら\n      d = -1                      # 左へ 1 ずつ\n    end                           # if の終わり\n    a = i + d                     # 目の前のマス\n    b = i + 2 * d                 # その奥のマス\n    if a >= 0 && a < $board.length && $board[a] == 0  # (1) 目の前が空き\n      $board[a] = f               # 進む\n      $board[i] = 0               # 元のマスは空く\n    elsif b >= 0 && b < $board.length && $board[a] == 3 - f && $board[b] == 0  # (2) 跳び越え\n      $board[b] = f               # 跳ぶ\n      $board[i] = 0               # 元のマスは空く\n    end                           # if の終わり\n  end                             # 蛙がいるときの終わり\n  $board                          # 盤面を返す\nend                               # メソッドの終わり\n\ndef move_ng(i)                    # 左端の確かめを省いた左向き用（誤り）\n  if $board[i] == 2               # 左向きの蛙なら\n    if $board[i - 1] == 0         # i が 0 だと右端を見てしまう\n      $board[i - 1] = 2           # 1つ左へ\n      $board[i] = 0               # 元のマスは空く\n    elsif $board[i - 1] == 1 && $board[i - 2] == 0  # 負の添字でも読めてしまう\n      $board[i - 2] = 2           # 2つ左へ跳ぶ\n      $board[i] = 0               # 元のマスは空く\n    end                           # if の終わり\n  end                             # if の終わり\n  $board                          # 盤面を返す\nend                               # メソッドの終わり", "l": "initialize_board 1\nmove 0\nmove 2\nmove 1\nmove 0\nmove_ng 0"}]</script>
+<script type="text/plain" id="runner-rb">require "js"
+class FpOut
+  def initialize; @s = +""; end
+  def write(*a); a.each { |x| @s << x.to_s }; a.sum { |x| x.to_s.bytesize }; end
+  def <<(x); write(x); self; end
+  def print(*a); a.each { |x| write(x) }; nil; end
+  def puts(*a)
+    if a.empty?
+      write("\n")
+    else
+      a.flatten.each { |x| s = x.nil? ? "" : x.to_s; write(s); write("\n") unless s.end_with?("\n") }
+    end
+    nil
+  end
+  def printf(*a); write(format(*a)) unless a.empty?; nil; end
+  def flush; self; end
+  def sync; true; end
+  def sync=(v); end
+  def fileno; 1; end
+  def tty?; false; end
+  def take; s = @s; @s = +""; s; end
+end
+$fp_out = FpOut.new
+$stdout = $fp_out
+$stderr = $fp_out
+def __fp_err(e)
+  "#{e.message} (#{e.class})"
+end
+FP_QUIT = "（ここで irb を終了しました）\n"
+def __fp_run(prog, lines, file = "ensyu1.rb")
+  out = +""
+  unless prog.strip.empty?
+    out << "irb> load \"#{file}\"\n"
+    begin
+      eval(prog, TOPLEVEL_BINDING, file, 1)
+      out << $fp_out.take << "=> true\n"
+    rescue SystemExit
+      return out << $fp_out.take << FP_QUIT
+    rescue StandardError, ScriptError, SystemStackError => e
+      out << $fp_out.take << __fp_err(e) << "\n"
+      return out
+    end
+  end
+  buf = +""
+  lines.each_line do |l|
+    l = l.chomp
+    next if buf.empty? && l.strip.empty?
+    if buf.empty?
+      t = l.strip
+      if t.match?(/\Aload[\s(]/)
+        out << "irb> " << l << "\n" << "=> true\n"
+        next
+      end
+      if t.match?(/\A(quit|exit)(!|\b)/)
+        out << "irb> " << l << "\n" << FP_QUIT
+        return out
+      end
+    end
+    out << (buf.empty? ? "irb> " : "irb* ") << l << "\n"
+    buf << l << "\n"
+    begin
+      RubyVM::InstructionSequence.compile(buf)
+    rescue SyntaxError => e
+      next if e.message.include?("end-of-input")
+    end
+    code = buf
+    buf = +""
+    begin
+      r = eval(code, TOPLEVEL_BINDING, "(irb)", 1)
+      out << $fp_out.take << "=> " << r.inspect << "\n"
+    rescue SystemExit
+      return out << $fp_out.take << FP_QUIT
+    rescue StandardError, ScriptError, SystemStackError => e
+      out << $fp_out.take << __fp_err(e) << "\n"
+    end
+  end
+  out << "（入力が途中で終わっています。end が足りないかもしれません）\n" unless buf.empty?
+  out
+end
+def __fp_run_js
+  f = JS.global[:__fpFile]
+  f = f.typeof == "string" ? f.to_s : "ensyu1.rb"
+  __fp_run(JS.global[:__fpProg].to_s, JS.global[:__fpLines].to_s, f)
+end
+</script>
+<script>
+(function(){
+"use strict";
+var main=document.querySelector('main');
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+
+/* ---------- 1. コピーボタン ---------- */
+/* # から行末までのメモ（コメント）はコピーしない。文字列の中の # と #{ } は残す。コメントだけの行は行ごと外す */
+function stripComment(l){
+  var q=null,st=[];
+  for(var i=0;i<l.length;i++){
+    var ch=l[i];
+    if(q){
+      if(ch==='\\'){i++;continue;}
+      if(q==='"'&&ch==='#'&&l[i+1]==='{'){st.push('"');q=null;i++;continue;}
+      if(ch===q)q=null;
+      continue;
+    }
+    if(ch==='"'||ch==="'"){q=ch;continue;}
+    if(ch==='{'){st.push('{');continue;}
+    if(ch==='}'){if(st.pop()==='"')q='"';continue;}
+    if(ch==='#')return {s:l.slice(0,i).replace(/\s+$/,''),c:true};
+  }
+  return {s:l.replace(/\s+$/,''),c:false};
+}
+function stripLines(lines){
+  var out=[];
+  lines.forEach(function(l){var r=stripComment(l);if(r.c&&!r.s.trim())return;out.push(r.s);});
+  return out;
+}
+function copyText(pre){
+  var hasPrompt=!!pre.querySelector('.p');
+  var c=pre.cloneNode(true);
+  c.querySelectorAll('.badge').forEach(function(b){b.remove();});
+  var lines=c.textContent.split('\n');
+  if(!hasPrompt)return stripLines(lines).join('\n').replace(/\s+$/,'')+'\n';
+  var out=[],inDef=false;
+  lines.forEach(function(l){
+    if(/^def /.test(l))inDef=true;
+    if(inDef){out.push(l);if(/^end/.test(l)){inDef=false;out.push('');}return;}
+    var m=l.match(/^irb[>*] (.*)$/);
+    if(m)out.push(m[1]);
+  });
+  return stripLines(out).join('\n').replace(/\n+$/,'')+'\n';
+}
+function fallbackSelect(pre){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);}
+main.querySelectorAll('pre').forEach(function(pre){
+  if(pre.classList.contains('mpre')||pre.classList.contains('try-out'))return;
+  var w=el('div','codewrap');pre.parentNode.insertBefore(w,pre);w.appendChild(pre);
+  var hasPrompt=!!pre.querySelector('.p');
+  var label=hasPrompt?'入力をコピー':'コピー';
+  var b=el('button','copybtn',label);b.type='button';
+  b.setAttribute('aria-label',hasPrompt?'irb に打ち込む行とプログラムをコピー':'このコードをコピー');
+  b.addEventListener('click',function(){
+    var t=copyText(pre);
+    var done=function(){b.textContent='コピーしました';setTimeout(function(){b.textContent=label;},1600);};
+    try{navigator.clipboard.writeText(t).then(done,function(){fallbackSelect(pre);b.textContent='選択しました';setTimeout(function(){b.textContent=label;},1600);});}
+    catch(e){fallbackSelect(pre);}
+  });
+  w.appendChild(b);
+});
+
+/* ---------- 2. ページ上で実行（ruby.wasm） ---------- */
+var RUNS=JSON.parse(document.getElementById('run-data').textContent);
+var RUNNER=document.getElementById('runner-rb').textContent;
+var LIB='https://cdn.jsdelivr.net/npm/@ruby/wasm-wasi@2.10.1/dist/browser.umd.js';
+var TIMEOUT=8000;
+var wasmModule=null,engine=null,bootP=null;
+
+function loadModule(onStatus){
+  if(wasmModule)return Promise.resolve(wasmModule);
+  onStatus('Ruby を読み込んでいます（初回のみ、約5MB）…');
+  return fetch('ruby33-gz.wasm').then(function(r){
+    if(!r.ok)throw new Error('ruby33-gz.wasm '+r.status);
+    return r.arrayBuffer();
+  }).then(function(ab){
+    var u=new Uint8Array(ab);
+    if(u[0]===0x1f&&u[1]===0x8b){
+      var s=new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'));
+      return new Response(s).arrayBuffer();
+    }
+    return ab;
+  }).then(function(ab){return WebAssembly.compile(ab);}).then(function(m){wasmModule=m;return m;});
+}
+/* 実行のたびに新しい VM を使う（前の実行の定義を持ち越さない）。コンパイル済みの wasm モジュールを使い回し、次の VM は実行のあとで先に用意しておく */
+var WORKER_SRC='importScripts('+JSON.stringify(LIB)+');var mod,runner,vmP;'+
+ 'function fresh(){var p=self["ruby-wasm-wasi"].DefaultRubyVM(mod,{consolePrint:false}).then(function(r){r.vm.eval(runner);return r.vm;});p.catch(function(){});return p;}'+
+ 'function msg(err){return String(err&&err.message||err);}'+
+ 'self.onmessage=function(e){var d=e.data;'+
+ 'if(d.type==="init"){mod=d.module;runner=d.runner;vmP=fresh();vmP.then(function(){postMessage({type:"ready"});},function(err){postMessage({type:"fail",message:msg(err)});});}'+
+ 'else if(d.type==="run"){var p=vmP;vmP=null;p.then(function(vm){self.__fpProg=d.prog;self.__fpLines=d.lines;self.__fpFile=d.file;var t;try{t=vm.eval("__fp_run_js").toString();}catch(err){t=msg(err);}return t;},msg).then(function(t){postMessage({type:"result",id:d.id,text:t});vmP=fresh();});}};';
+function workerEngine(mod){
+  return new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(new Blob([WORKER_SRC],{type:'text/javascript'}));
+    var w;try{w=new Worker(url);}catch(e){reject(e);return;}
+    var ok=false;
+    w.onerror=function(ev){if(!ok){ev.preventDefault&&ev.preventDefault();w.terminate();reject(new Error('worker'));}};
+    w.onmessage=function(e){
+      if(e.data.type==='ready'){ok=true;resolve(makeWorkerApi(w));}
+      else if(e.data.type==='fail'){w.terminate();reject(new Error(e.data.message));}
+    };
+    w.postMessage({type:'init',module:mod,runner:RUNNER});
+  });
+}
+function makeWorkerApi(w){
+  var seq=0,chain=Promise.resolve(),dead=false;
+  function one(prog,lines,file){
+    return new Promise(function(resolve){
+      if(dead){resolve(null);return;}
+      var id=++seq,timer;
+      w.onmessage=function(e){if(e.data.type==='result'&&e.data.id===id){clearTimeout(timer);resolve(e.data.text);}};
+      timer=setTimeout(function(){
+        dead=true;w.terminate();if(engine===api){engine=null;bootP=null;}
+        resolve('（'+(TIMEOUT/1000)+'秒たっても終わらなかったので止めました。終わらない繰り返しになっていないか確認してください）\n');
+      },TIMEOUT);
+      w.postMessage({type:'run',id:id,prog:prog,lines:lines,file:file});
+    });
+  }
+  var api={kind:'worker',run:function(prog,lines,file){
+    /* 1つずつ順に実行する（同時に押されたときに取り違えないように） */
+    var r=chain.then(function(){return one(prog,lines,file);});
+    chain=r.then(function(){},function(){});
+    return r.then(function(t){
+      if(t!==null)return t;
+      /* 前の実行が止められて VM ごと作り直したときは、新しい VM でやり直す */
+      return boot(function(){}).then(function(e){return e.run(prog,lines,file);});
+    });
+  }};
+  return api;
+}
+function mainEngine(mod){
+  return new Promise(function(resolve,reject){
+    var lib;
+    function fresh(){var p=lib.DefaultRubyVM(mod,{consolePrint:false}).then(function(r){r.vm.eval(RUNNER);return r.vm;});p.catch(function(){});return p;}
+    var go=function(){
+      lib=self["ruby-wasm-wasi"];
+      var vmP=fresh();
+      vmP.then(function(){
+        var chain=Promise.resolve();
+        resolve({kind:'main',run:function(prog,lines,file){
+          var r=chain.then(function(){return vmP;}).then(function(vm){
+            window.__fpProg=prog;window.__fpLines=lines;window.__fpFile=file;
+            try{return vm.eval('__fp_run_js').toString();}catch(err){return String(err&&err.message||err);}
+          },function(err){return String(err&&err.message||err);}).then(function(t){vmP=fresh();return t;});
+          chain=r.then(function(){},function(){});
+          return r;
+        }});
+      },reject);
+    };
+    if(self["ruby-wasm-wasi"])return go();
+    var s=document.createElement('script');s.src=LIB;s.onload=go;s.onerror=function(){reject(new Error('script'));};document.head.appendChild(s);
+  });
+}
+function boot(onStatus){
+  if(engine)return Promise.resolve(engine);
+  if(bootP)return bootP;
+  bootP=loadModule(onStatus).then(function(mod){
+    onStatus('Ruby を起動しています…');
+    return workerEngine(mod).catch(function(){return mainEngine(mod);});
+  }).then(function(e){engine=e;return e;});
+  bootP.catch(function(){bootP=null;});
+  return bootP;
+}
+function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+function renderOut(pre,text){
+  pre.innerHTML=text.replace(/\n$/,'').split('\n').map(function(l){
+    var m=l.match(/^(irb[>*] )(.*)$/);
+    if(m)return '<span class="p">'+m[1]+'</span>'+esc(m[2]);
+    if(/^=&gt; |^=> /.test(l))return '<span class="o">'+esc(l)+'</span>';
+    if(/\((\w+Error|\w+Exception|SyntaxError)\)$/.test(l))return '<span class="e">'+esc(l)+'</span>';
+    return esc(l);
+  }).join('\n');
+}
+var PLAY='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
+/* hidden 属性だけだと CSS の display 指定に負けることがあるので、style でも確実に隠す */
+function setShown(e,on){e.hidden=!on;e.style.display=on?'':'none';}
+var HOVER=!!(window.matchMedia&&matchMedia('(hover: hover)').matches);
+document.querySelectorAll('.try').forEach(function(box){
+  var i=+box.getAttribute('data-run'),R=RUNS[i];
+  /* 約束9: 演習（details.exr）の中なら ensyu1.rb、それ以外（第1部）は sample1.rb */
+  var ex=box.closest('details.exr');var file=ex?ex.id.replace(/^ex-/,'')+'.rb':'sample.rb';
+  var open=el('button','try-open');open.type='button';open.setAttribute('aria-expanded','false');
+  open.innerHTML=PLAY+'<span>このページ上で実行してみる</span>';open.title='初回だけ Ruby（約5MB）を読み込みます';
+  box.appendChild(open);
+  var panel=null;
+  open.addEventListener('click',function(){
+    if(!panel){panel=buildPanel(box,R,i,file);open.setAttribute('aria-controls',panel.id);setShown(panel,true);}
+    else setShown(panel,panel.hidden);
+    var shown=!panel.hidden;
+    open.setAttribute('aria-expanded',String(shown));
+    open.querySelector('span').textContent=shown?'実行パネルを閉じる':'このページ上で実行してみる';
+  });
+});
+function rows(s){return Math.min(14,Math.max(2,s.split('\n').length+1));}
+function buildPanel(box,R,i,file){
+  var p=el('div','try-panel');p.id='try-panel-'+i;
+  var l1=el('label',null,'プログラム（'+file+' の中身）');l1.htmlFor='try-prog-'+i;
+  var t1=el('textarea');t1.id='try-prog-'+i;t1.value=R.p;t1.rows=rows(R.p);t1.spellcheck=false;
+  var l2=el('label',null,'irb に打ち込む行（1行に1つ。値を変えて試せます）');l2.htmlFor='try-lines-'+i;
+  var t2=el('textarea');t2.id='try-lines-'+i;t2.value=R.l;t2.rows=rows(R.l);t2.spellcheck=false;
+  /* Tab は字下げに使わず、ふつうどおり次の欄へ移る（キーボードで抜けられるように） */
+  [t1,t2].forEach(function(t){t.setAttribute('autocapitalize','off');t.setAttribute('autocomplete','off');
+    t.addEventListener('keydown',function(e){
+      if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();go();}
+    });});
+  var row=el('div','try-row');
+  var run=el('button','try-btn run','実行');run.type='button';
+  var reset=el('button','try-btn','元に戻す');reset.type='button';
+  var st=el('span','try-status');st.setAttribute('aria-live','polite');
+  row.append(run,reset,st);
+  var out=el('pre','try-out');setShown(out,false);
+  var note=el('p','try-note','Ruby 3.3 をこのブラウザの中で動かしています。'+file+' を load したあと、下の行を1行ずつ irb に打ち込んだのと同じ結果が出ます。実行するたびに新しく起動するので、前に実行した定義は残りません。'+(HOVER?'Ctrl+Enter でも実行できます。':''));
+  p.append(l1,t1,l2,t2,row,out,note);
+  box.appendChild(p);
+  function go(){
+    if(run.disabled)return;
+    run.disabled=true;st.textContent='';
+    boot(function(m){st.textContent=m;}).then(function(e){
+      st.textContent='実行しています…';
+      return e.run(t1.value,t2.value,file);
+    }).then(function(text){
+      renderOut(out,text);setShown(out,true);st.textContent='';
+    },function(){
+      st.textContent='この閲覧環境では Ruby を読み込めませんでした。別のブラウザで開くか、自分の irb で試してください。';
+    }).then(function(){run.disabled=false;});
+  }
+  run.addEventListener('click',go);
+  reset.addEventListener('click',function(){t1.value=R.p;t2.value=R.l;setShown(out,false);st.textContent='';});
+  return p;
+}
+
+/* ---------- 3. 実数の中身を見る ---------- */
+(function(){
+  var root=document.getElementById('fx');if(!root)return;
+  var inp=document.getElementById('fx-input'),bitsEl=document.getElementById('fx-bits'),dl=document.getElementById('fx-dl'),vd=document.getElementById('fx-verdict');
+  var NUM=/^[+-]?(\d+(\.\d+)?)([eE][+-]?\d+)?$/;
+  function pow(b,e){var r=1n;b=BigInt(b);while(e>0){if(e&1)r*=b;b*=b;e>>=1;}return r;}
+  function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){var t=a%b;a=b;b=t;}return a;}
+  function rat(n,d){if(d<0n){n=-n;d=-d;}var g=gcd(n,d)||1n;return {n:n/g,d:d/g};}
+  function decRat(s){ // 10進の文字列 → 有理数
+    var m=s.match(NUM);var sign=s[0]==='-'?-1n:1n;var ip=m[1].split('.');var frac=ip[1]||'';
+    var n=BigInt(ip[0]+frac)*sign,e=(m[3]?parseInt(m[3].slice(1),10):0)-frac.length;
+    return e>=0?rat(n*pow(10,e),1n):rat(n,pow(10,-e));
+  }
+  function dblParts(x){
+    var dv=new DataView(new ArrayBuffer(8));dv.setFloat64(0,x);
+    var hi=dv.getUint32(0),lo=dv.getUint32(4);
+    var bits=hi.toString(2).padStart(32,'0')+lo.toString(2).padStart(32,'0');
+    var s=+bits[0],E=parseInt(bits.slice(1,12),2),F=BigInt('0b'+bits.slice(12));
+    return {bits:bits,s:s,E:E,F:F};
+  }
+  function dblRat(x){
+    var p=dblParts(x),m,e;
+    if(p.E===0){m=p.F;e=-1074;}else{m=p.F+(1n<<52n);e=p.E-1075;}
+    if(p.s)m=-m;
+    return e>=0?rat(m*pow(2,e),1n):rat(m,pow(2,-e));
+  }
+  function ratStr(r,maxFrac){ // 有理数 → 10進表記（割り切れなければ maxFrac 桁で打ち切り）
+    var neg=r.n<0n,n=neg?-r.n:r.n,d=r.d;var ip=n/d,rem=n%d,fr='';
+    while(rem&&fr.length<maxFrac){rem*=10n;fr+=(rem/d).toString();rem%=d;}
+    return (neg?'-':'')+ip.toString()+(fr?'.'+fr:'')+(rem?'…':'');
+  }
+  function rubyInspect(x){
+    if(isNaN(x))return 'NaN';if(x===Infinity)return 'Infinity';if(x===-Infinity)return '-Infinity';
+    if(x===0)return Object.is(x,-0)?'-0.0':'0.0';
+    var t=Math.abs(x).toExponential(),m=t.split('e'),dg=m[0].replace('.',''),ex=parseInt(m[1],10),decpt=ex+1,sg=x<0?'-':'',s;
+    if(decpt<-3||decpt>16||(decpt>=dg.length&&decpt>15)){s=dg[0]+'.'+(dg.slice(1)||'0')+'e'+(ex<0?'-':'+')+String(Math.abs(ex)).padStart(2,'0');}
+    else if(decpt<=0){s='0.'+'0'.repeat(-decpt)+dg;}
+    else if(decpt>=dg.length){s=dg+'0'.repeat(decpt-dg.length)+'.0';}
+    else{s=dg.slice(0,decpt)+'.'+dg.slice(decpt);}
+    return sg+s;
+  }
+  function g20(x){ // printf("%.20g")
+    if(!isFinite(x))return isNaN(x)?'NaN':(x>0?'Inf':'-Inf');
+    if(x===0)return Object.is(x,-0)?'-0':'0';
+    var r=dblRat(x),neg=r.n<0n,n=neg?-r.n:r.n,d=r.d,P=20;
+    // 10進の指数 k: 10^k <= |x| < 10^(k+1)
+    var k=Math.floor(Math.log10(Math.abs(x)));
+    var cmp=function(k){return k>=0?n>=d*pow(10,k):n*pow(10,-k)>=d;};
+    while(!cmp(k))k--;while(cmp(k+1))k++;
+    var sh=P-1-k,num=sh>=0?n*pow(10,sh):n,den=sh>=0?d:d*pow(10,-sh);
+    var q=num/den,rm=num%den;
+    if(rm*2n>den||(rm*2n===den&&(q&1n)))q+=1n;
+    var ds=q.toString();if(ds.length>P){k++;ds=ds.slice(0,P);}
+    var s;
+    if(k<-4||k>=P){var mt=strip(ds[0]+'.'+ds.slice(1));s=mt+'e'+(k<0?'-':'+')+String(Math.abs(k)).padStart(2,'0');}
+    else if(k>=0){s=strip(ds.slice(0,k+1)+'.'+ds.slice(k+1));}
+    else{s=strip('0.'+'0'.repeat(-k-1)+ds);}
+    return (neg?'-':'')+s;
+  }
+  function strip(x){return x.indexOf('.')<0?x:x.replace(/0+$/,'').replace(/\.$/,'');}
+  function ratEq(a,b){return a.n*b.d===b.n*a.d;}
+  function dd(t,html){var a=el('dt',null,t),b=el('dd');b.innerHTML=html;dl.append(a,b);}
+  function digits(x){return (x<0n?-x:x).toString().length;}
+  function ratSci(r){ // 有理数 → 「1.23e-17」（Number に直すと 0 や Infinity になる大きさでも指数で出す）
+    var n=r.n<0n?-r.n:r.n,d=r.d;if(n===0n)return '0';
+    var k=digits(n)-digits(d); // 10^k <= n/d < 10^(k+1) になるよう調整
+    var ge=function(k){return k>=0?n>=d*pow(10,k):n*pow(10,-k)>=d;};
+    while(!ge(k))k--;while(ge(k+1))k++;
+    var sh=2-k,num=sh>=0?n*pow(10,sh):n,den=sh>=0?d:d*pow(10,-sh);
+    var q=num/den,rm=num%den;if(rm*2n>=den)q+=1n;
+    if(q>=1000n){q=q/10n;k++;}
+    var ds=q.toString();
+    return (r.n<0n?'-':'')+ds[0]+'.'+ds.slice(1)+'e'+(k<0?'-':'+')+String(Math.abs(k)).padStart(2,'0');
+  }
+  var INT=/^[+-]?\d+$/;
+  function norm(v){ // 全角の数字・記号を半角に（NFKC）。マイナス記号・×・÷ も演算子にそろえる
+    v=String(v);try{v=v.normalize('NFKC');}catch(e){}
+    return v.replace(/[−‒–—﹣]/g,'-').replace(/×/g,'*').replace(/÷/g,'/').trim().replace(/\s+/g,' ');
+  }
+  function showInt(src,m){ // 整数どうしの式: Ruby と同じく Integer として計算
+    bitsEl.textContent='';
+    var A=BigInt(m?m[1]:src),B=m?BigInt(m[3]):null,op=m?m[2]:null,r=null,err=null;
+    if(!m)r=A;
+    else if(op==='+')r=A+B;else if(op==='-')r=A-B;else if(op==='*')r=A*B;
+    else if(B===0n)err='divided by 0 (ZeroDivisionError)';
+    else{r=A/B;if(A%B!==0n&&((A<0n)!==(B<0n)))r-=1n;} // Ruby は小さいほうへ切り捨てる
+    dd('Ruby での表示',err?'<span class="d">'+esc(err)+'</span>':esc(r.toString()));
+    vd.hidden=false;
+    if(err){vd.classList.add('n');vd.textContent='整数を 0 で割ったので、Ruby ではエラー（ZeroDivisionError）になります。実数の 1.0 / 0 なら Infinity です。';return;}
+    if(op==='/'&&A%B!==0n){
+      dd('数学での答え',esc(ratStr(rat(A,B),60)));
+      vd.classList.add('n');
+      vd.textContent='整数どうしの割り算なので、小数点以下を切り捨てた '+r.toString()+' になります（負の数では小さいほうへ切り捨て）。実数で計算するには '+m[1]+'.0 '+op+' '+m[3]+' のように書きます。';
+      return;
+    }
+    vd.classList.add('y');
+    vd.textContent=(m?'整数どうしの計算なので、Ruby では整数（Integer）として計算します。':'小数点のない数は、Ruby では整数（Integer）です。')+'整数は桁数に関係なく正確に記録されるので、誤差はありません。'+(m?'':'実数として記録した中身を見るには '+src+'.0 と入力してください。');
+  }
+  function show(){
+    var src=norm(inp.value);
+    dl.innerHTML='';vd.className='fx-verdict';vd.hidden=false;
+    var m=src.match(/^([+-]?[\d.eE+-]+?) ?([+\-*\/]) ?([+-]?[\d.eE+-]+)$/),x,exact=null,label;
+    if(INT.test(src)){showInt(src,null);return;}
+    if(m&&INT.test(m[1])&&INT.test(m[3])){showInt(src,m);return;}
+    if(NUM.test(src)){x=parseFloat(src);exact=decRat(src);label='入力した数';}
+    else if(m&&NUM.test(m[1])&&NUM.test(m[3])){
+      var a=parseFloat(m[1]),b=parseFloat(m[3]),A=decRat(m[1]),B=decRat(m[3]);
+      x=m[2]==='+'?a+b:m[2]==='-'?a-b:m[2]==='*'?a*b:a/b;
+      if(m[2]==='+')exact=rat(A.n*B.d+B.n*A.d,A.d*B.d);
+      else if(m[2]==='-')exact=rat(A.n*B.d-B.n*A.d,A.d*B.d);
+      else if(m[2]==='*')exact=rat(A.n*B.n,A.d*B.d);
+      else if(B.n!==0n)exact=rat(A.n*B.d,A.d*B.n);
+      label='数学での答え';
+    } else {
+      bitsEl.textContent='';vd.classList.add('n');
+      vd.textContent='「0.1」のような数か、「1.12345 - 1.0」のような「数 演算子 数」の形で入力してください（小数点の前後には数字が必要です）。';return;
+    }
+    var p=dblParts(x);
+    bitsEl.innerHTML='<span class="bs">'+p.bits[0]+'</span> <span class="be">'+p.bits.slice(1,12)+'</span> <span class="bm">'+p.bits.slice(12)+'</span>';
+    dd('Ruby での表示',esc(rubyInspect(x)));
+    if(!isFinite(x)){dd('説明','<span class="note2">指数部がすべて1のときは特別な値（Infinity や NaN）を表します。</span>');vd.hidden=true;return;}
+    var e=p.E===0?-1022:p.E-1023;
+    var mant=(p.E===0?'0.':'1.')+(p.bits.slice(12).replace(/0+$/,'')||'0');
+    var expNote=p.E===0
+      ?'指数部がすべて0のときは特別に、指数を −1022、仮数の先頭を「0.」として扱います（0 やとても小さい数）。'
+      :'指数部 '+p.bits.slice(1,12)+' は '+p.E+'。そこから 1023 を引いた '+e+' が指数です（1023 を引くのは、負の指数も表せるようにするための決まり）。仮数の先頭の「1.」は記録せず、いつも 1 とみなします。';
+    dd('内訳',(p.s?'−':'+')+' '+mant+'<sub>(2)</sub> <span class="nw">× 2<sup>'+e+'</sup></span><br><span class="note2">'+expNote+'</span>');
+    var R=dblRat(x);
+    dd('記録されている正確な値',esc(ratStr(R,1100)));
+    dd('printf("%.20g")',esc(g20(x)));
+    if(exact){
+      var rs=ratStr(exact,60);dd(label,esc(/^-?0\.0+…?$/.test(rs)&&exact.n!==0n?ratSci(exact)+'（0 の後に 60 桁以上 0 が続く）':rs));
+      if(ratEq(R,exact)){vd.classList.add('y');vd.textContent=label==='入力した数'?'この数は2進数でぴったり表せるので、誤差はありません。':'この計算結果は、数学での答えと完全に一致しています。';}
+      else{
+        var diff=rat(R.n*exact.d-exact.n*R.d,R.d*exact.d);
+        vd.classList.add('n');
+        vd.textContent=(label==='入力した数'?'この数は2進数でぴったり表せません。「記録されている正確な値」との差が丸め誤差です':'数学での答えとずれています。これが実数計算の誤差です')+'（差はおよそ '+ratSci(diff)+'）。';
+      }
+    } else vd.hidden=true;
+  }
+  inp.addEventListener('input',show);
+  root.querySelectorAll('.fx-chips button').forEach(function(b){b.addEventListener('click',function(){inp.value=b.getAttribute('data-v');show();});});
+  show();
+  window.__fxTest={rubyInspect:rubyInspect,g20:g20,ratStr:ratStr,dblRat:dblRat};
+})();
+
+/* ---------- 4. 用語の説明 ---------- */
+var GLOSS={
+ '広域変数':'名前の先頭に $ を付けた変数。どのメソッドからも同じものが見え、プログラムが動いている間ずっと値が残る。',
+ '副作用':'メソッドが値を返す以外に、外にある変数（広域変数など）や受け取った配列を書き換えること。',
+ 'アルゴリズム':'計算の手順。有限の長さで書かれ、どの段階にも曖昧さがなく、必ず停止して答えを出すもの。',
+ '抽象化':'具体的な数字などを取り除いて、手順だけを取り出すこと。取り出したものをモデルと呼ぶ。',
+ '擬似コード':'アルゴリズムを、プログラミング言語ではなく日本語などの箇条書きで書いたもの。',
+ '変数':'値をしまっておく、名前の付いた箱（メモリ上の場所）。',
+ '代入':'右辺を計算した結果を、左辺の変数に入れる動作。Ruby では「=」と書く。数学の「等しい」とは意味が違う。',
+ '手続き型計算モデル':'式の計算と代入を順番に実行して計算を進める考え方。Ruby も C 言語もこの型。',
+ 'メソッド':'一連の処理に名前を付けたもの。def ～ end で定義する。他の言語の「関数」にあたる。',
+ 'パラメタ':'メソッドが受け取る値を入れる変数。引数とも言う。呼び出すたびに違う値を渡せる。',
+ '戻り値':'メソッドが return で呼び出し元に返す値。irb では「=>」の後ろに表示される。',
+ 'コメント':'# から行末までの部分。プログラムの説明のために書き、実行はされない。',
+ 'プロンプト':'irb が入力を待っていることを示す印。irb(main):001:0> のように表示される。',
+ '整数除算':'整数どうしの割り算。小数点以下が切り捨てられ、商だけが得られる。Ruby では小さいほうへ切り捨てる（-7 / 2 は -4）。',
+ '剰余':'割り算の余り。演算子 % で求める。Ruby では余りの符号は割る数と同じになる。',
+ '浮動小数点':'実数を「仮数 × 2の指数乗」の形で記録する方式。指数によって小数点の位置が動く。',
+ '仮数部':'浮動小数点の、有効数字を表す部分。64ビットのうち52ビットで、先頭の1を含めて53ビット分あり、10進数でおよそ16桁の精度。',
+ '指数部':'浮動小数点の、桁（2の何乗か）を表す部分。64ビットのうち11ビット。',
+ '丸め誤差':'入りきらない桁を丸めるときに生じる誤差。0.1 のように2進数でぴったり表せない数で必ず生じる。',
+ '情報落ち':'大きさが極端に違う数を足し引きするとき、小さいほうの数の下の桁が捨てられること。',
+ '桁落ち':'ほぼ等しい数どうしを引き算したとき、上の桁が打ち消し合い、有効数字が大きく減ること。',
+ '有効数字':'数のうち、意味のある（信頼できる）桁。',
+ '解と係数の関係':'2次方程式 ax² + bx + c = 0 の2つの解 α、β について、α + β = −b/a、αβ = c/a が成り立つこと。',
+ '配列':'複数の値を [ ] の中にカンマで並べて1つにまとめたもの。0番目、1番目と番号で取り出せる。'
+};
+(function(){
+  var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
+  var re=new RegExp(keys.join('|'),'g');
+  var SKIP={PRE:1,CODE:1,H1:1,H2:1,H3:1,H4:1,SUMMARY:1,BUTTON:1,LABEL:1,TEXTAREA:1,A:1,NAV:1,FOOTER:1,TH:1,SCRIPT:1,STYLE:1,DT:1,DD:1};
+  var SKIPCLS=['rounds-wrap','mondai','term','fx','jump','tag','lbl','badge','nm','en','try','hero','codewrap','sec','k','h'];
+  var scope='top',used={},items=[];
+  function exrScope(d){var no=d.querySelector('.no');return 'det:'+(d.id||(no?no.textContent:'')||Math.random());}
+  var w=document.createTreeWalker(main,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    if(n.nodeType===1){
+      if(n.tagName==='H3'){scope='h3:'+(n.id||Math.random());return NodeFilter.FILTER_REJECT;}
+      /* 約束10: scope を切り替えるのは演習（details.exr）だけ。考察の details.ks などには .no がない */
+      if(n.tagName==='DETAILS'&&n.classList.contains('exr'))scope=exrScope(n);
+      if(SKIP[n.tagName])return NodeFilter.FILTER_REJECT;
+      for(var i=0;i<SKIPCLS.length;i++)if(n.classList.contains(SKIPCLS[i]))return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_SKIP;
+    }
+    var d=n.parentElement&&n.parentElement.closest('details.exr');
+    items.push({node:n,scope:d?exrScope(d):scope});
+    return NodeFilter.FILTER_ACCEPT;
+  }});
+  while(w.nextNode()){}
+  items.forEach(function(it){
+    var t=it.node.nodeValue;if(!re.test(t)){re.lastIndex=0;return;}re.lastIndex=0;
+    var u=used[it.scope]||(used[it.scope]={}),frag=document.createDocumentFragment(),last=0,m,any=false;
+    while((m=re.exec(t))){
+      if(u[m[0]])continue;u[m[0]]=1;any=true;
+      frag.appendChild(document.createTextNode(t.slice(last,m.index)));
+      var s=el('span','term',m[0]);s.tabIndex=0;s.setAttribute('data-term',m[0]);s.setAttribute('role','button');s.setAttribute('aria-label',m[0]+'（用語の説明を表示）');
+      frag.appendChild(s);last=m.index+m[0].length;
+    }
+    if(!any)return;
+    frag.appendChild(document.createTextNode(t.slice(last)));
+    it.node.parentNode.replaceChild(frag,it.node);
+  });
+  var pop=el('div','gpop');pop.hidden=true;pop.setAttribute('role','tooltip');pop.id='gpop';document.body.appendChild(pop);
+  var cur=null;
+  var hideTimer=0;
+  function showT(t){
+    clearTimeout(hideTimer);
+    if(cur&&cur!==t)hideT();
+    cur=t;t.setAttribute('aria-expanded','true');var k=t.getAttribute('data-term');
+    pop.innerHTML='';pop.append(el('b',null,k),document.createTextNode(GLOSS[k]));pop.hidden=false;
+    t.setAttribute('aria-describedby','gpop');
+    var r=t.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+    var left=Math.min(Math.max(16,r.left+window.scrollX),window.scrollX+document.documentElement.clientWidth-pw-16);
+    var top=r.bottom+window.scrollY+6;
+    if(r.bottom+ph+12>window.innerHeight&&r.top>ph+12)top=r.top+window.scrollY-ph-6;
+    pop.style.left=left+'px';pop.style.top=top+'px';
+  }
+  function hideT(){clearTimeout(hideTimer);if(cur){cur.removeAttribute('aria-describedby');cur.setAttribute('aria-expanded','false');}cur=null;pop.hidden=true;}
+  function isOpen(t){return cur===t&&!pop.hidden;}
+  function termOf(e){return e.target&&e.target.closest?e.target.closest('.term'):null;}
+  main.querySelectorAll('.term').forEach(function(t){t.setAttribute('aria-expanded','false');});
+  /* マウスは乗せると出て、外すと消える。タッチやペンでは hover 系に反応せず、タップ（click）で開閉する */
+  var down=null; // 直前の pointerdown: {t: 押した用語, type: pointerType, was: 押す前に開いていたか}
+  document.addEventListener('pointerdown',function(e){var t=termOf(e);down=t?{t:t,type:e.pointerType,was:isOpen(t),at:Date.now()}:null;},true);
+  main.addEventListener('pointerover',function(e){if(e.pointerType!=='mouse')return;var t=termOf(e);if(t){if(isOpen(t))clearTimeout(hideTimer);else showT(t);}});
+  pop.addEventListener('pointerover',function(e){if(e.pointerType==='mouse')clearTimeout(hideTimer);});
+  function leave(e){
+    if(e.pointerType!=='mouse'||!cur)return;
+    var to=e.relatedTarget;
+    if(to&&(pop.contains(to)||cur.contains(to)))return; // 用語から説明の上へ、またはその逆へ動かしたときは消さない
+    if(cur===document.activeElement)return; // キーボードで開いているときは残す
+    clearTimeout(hideTimer);hideTimer=setTimeout(hideT,250); // 用語と説明のあいだのすき間を通るあいだは待つ
+  }
+  main.addEventListener('pointerout',function(e){if(termOf(e))leave(e);});
+  pop.addEventListener('pointerout',function(e){if(!pop.contains(e.relatedTarget))leave(e);});
+  main.addEventListener('focusin',function(e){
+    var t=e.target;if(!t.classList||!t.classList.contains('term'))return;
+    if(down&&down.t===t&&Date.now()-down.at<1500)return; // 押したことによる focus は click 側で扱う（二重に開閉しないように）
+    showT(t);
+  });
+  main.addEventListener('focusout',function(e){if(e.target.classList&&e.target.classList.contains('term')&&!pop.contains(e.relatedTarget))hideT();});
+  main.addEventListener('click',function(e){
+    var t=termOf(e);if(!t)return;
+    var d=down;down=null;
+    if(d&&d.t===t&&d.type!=='mouse'){if(d.was)hideT();else showT(t);} // タッチ・ペン: 押す前の状態で開閉を切り替える
+    else showT(t); // マウス: 乗せた時点で開いているので、押しても閉じない
+  });
+  main.addEventListener('keydown',function(e){
+    var t=termOf(e);if(!t||e.target!==t)return;
+    if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();if(isOpen(t))hideT();else showT(t);}
+  });
+  document.addEventListener('click',function(e){if(!termOf(e)&&!pop.contains(e.target))hideT();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hideT();});
+  window.addEventListener('resize',hideT);
+})();
+
+/* ---------- 5. 取り組み済みの印 ---------- */
+(function(){
+  var KEY='pensyu-d-done',done={};
+  try{done=JSON.parse(store(KEY)||'{}')||{};}catch(e){done={};}
+  var all=[].slice.call(document.querySelectorAll('details.exr'));
+  var prog=document.getElementById('prog');
+  function update(){
+    var n=all.filter(function(d){return d.classList.contains('is-done');}).length;
+    if(prog){prog.querySelector('b').textContent=n+' / '+all.length;prog.querySelector('.bar i').style.width=(100*n/all.length)+'%';}
+  }
+  all.forEach(function(d){
+    var id=d.querySelector('.no').textContent.trim();
+    var lab=el('label','done'),cb=el('input');cb.type='checkbox';cb.id='done-'+id;
+    cb.setAttribute('aria-label',id+' に取り組んだ');
+    lab.append(cb,el('span',null,'済'));
+    var chev=d.querySelector('summary .chev');chev.parentNode.insertBefore(lab,chev);
+    if(done[id]){cb.checked=true;d.classList.add('is-done');}
+    lab.addEventListener('click',function(e){e.stopPropagation();});
+    cb.addEventListener('change',function(){
+      d.classList.toggle('is-done',cb.checked);
+      if(cb.checked)done[id]=1;else delete done[id];
+      store(KEY,JSON.stringify(done));update();
+    });
+  });
+  update();
+})();
+
+/* ---------- 6. 印刷のときは演習と考察を全部開く（印刷後は元に戻す。元から開いていたものは開いたまま） ---------- */
+(function(){
+  var opened=[];
+  window.addEventListener('beforeprint',function(){
+    opened=[];
+    document.querySelectorAll('details.exr, details.ks').forEach(function(d){if(!d.open){d.open=true;opened.push(d);}});
+  });
+  window.addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false;});opened=[];});
+})();
+
+/* ---------- 7. スマホで縦に積む表: 各 td に列名（data-th）を入れる（約束4） ---------- */
+document.querySelectorAll('table.stack').forEach(function(tb){
+  var hr=tb.querySelector('thead tr')||tb.querySelector('tr');if(!hr)return;
+  var names=[];
+  [].forEach.call(hr.children,function(c){var n=+(c.getAttribute('colspan')||1);for(var k=0;k<n;k++)names.push(c.textContent.replace(/\s+/g,' ').trim());});
+  tb.querySelectorAll('tr').forEach(function(tr){
+    if(tr===hr)return;
+    var col=0;
+    [].forEach.call(tr.children,function(c){
+      if(c.tagName==='TD'&&!c.hasAttribute('data-th')&&names[col])c.setAttribute('data-th',names[col]);
+      col+=+(c.getAttribute('colspan')||1);
+    });
+  });
+});
+
+/* ---------- 8. 各演習の末尾に「この演習を閉じる」（約束8） ---------- */
+var REDUCE=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+document.querySelectorAll('details.exr').forEach(function(d){
+  var sum=d.querySelector('summary');
+  var b=el('button','exr-close','この演習を閉じる');b.type='button';
+  var no=d.querySelector('.no');if(no)b.setAttribute('aria-label',no.textContent.trim()+' を閉じる');
+  b.addEventListener('click',function(){
+    d.open=false;
+    if(!sum)return;
+    var r=sum.getBoundingClientRect();
+    if(r.top<0||r.top>window.innerHeight)sum.scrollIntoView({block:'start',behavior:REDUCE?'auto':'smooth'});
+    try{sum.focus({preventScroll:true});}catch(e){sum.focus();}
+  });
+  (d.querySelector(':scope > .body')||d).appendChild(b);
+});
+
+/* ---------- 9. URL の #ex-… で演習を開く（約束2）。大問の見出し（#ex-g3 など）は何もしない ---------- */
+(function(){
+  function openFromHash(scroll){
+    var h=location.hash;if(!/^#ex-/.test(h))return;
+    var id;try{id=decodeURIComponent(h.slice(1));}catch(e){id=h.slice(1);}
+    var d=document.getElementById(id);
+    if(!d||!d.matches('details.exr'))return;
+    d.open=true;
+    if(scroll)requestAnimationFrame(function(){d.scrollIntoView({block:'start'});});
+  }
+  openFromHash(true);
+  window.addEventListener('hashchange',function(){openFromHash(true);});
+  /* 同じ # のリンクをもう一度押したときは hashchange が来ないので、ここでも開く */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#ex-"]');
+    if(!a||a.getAttribute('href')!==location.hash)return;
+    var d=document.getElementById(a.getAttribute('href').slice(1));
+    if(d&&d.matches('details.exr'))d.open=true;
+  });
+})();
+})();
+</script>
+<script>
+/* 目次で、いま読んでいる節に印を付ける */
+(function(){
+  var toc=document.querySelector('nav.toc');if(!toc||!('IntersectionObserver' in window))return;
+  var links={};toc.querySelectorAll('a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var heads=[].slice.call(document.querySelectorAll('h3[id],h4.exg[id],.part-head[id],details.exr[id]')).filter(function(h){return links[h.id];});
+  var cur=null;
+  function pick(){
+    var y=window.innerHeight*0.25,best=null;
+    heads.forEach(function(h){if(h.getBoundingClientRect().top<=y)best=h;});
+    var a=best?links[best.id]:null;if(a===cur)return;
+    if(cur)cur.classList.remove('is-cur'),cur.removeAttribute('aria-current');
+    cur=a;if(cur){cur.classList.add('is-cur');cur.setAttribute('aria-current','location');}
+  }
+  var io=new IntersectionObserver(pick,{rootMargin:'0px 0px -60% 0px'});heads.forEach(function(h){io.observe(h);});
+  window.addEventListener('scroll',function(){window.requestAnimationFrame(pick);},{passive:true});pick();
+})();
+</script>
+<script>
+/* コード例には行番号、irb の実行例には「打つ行」と「返ってきた行」の区別を付ける（表示だけ。コピーされる文字は変わらない） */
+(function(){
+  function bal(l){return (l.match(/<span\b/g)||[]).length===(l.match(/<\/span>/g)||[]).length;}
+  document.querySelectorAll('main pre').forEach(function(pre){
+    if(pre.classList.contains('mpre')||pre.classList.contains('try-out')||pre.closest('.try'))return;
+    var html=pre.innerHTML.replace(/\n$/,''),lines=html.split('\n');
+    if(!lines.every(bal))return;
+    var txt=pre.textContent;
+    if(pre.querySelector('.p')||/^\$ /.test(txt)){
+      var inDef=false;
+      pre.innerHTML=lines.map(function(l){
+        var plain=l.replace(/<[^>]+>/g,'').replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&amp;/g,'&');
+        if(/^def /.test(plain))inDef=true;
+        var cls=inDef?'io-code':(/^(irb[>*] |\$ )/.test(plain)?'io-in':(plain.trim()?'io-out':''));
+        if(inDef&&/^end\b/.test(plain))inDef=false;
+        return cls?'<span class="'+cls+'">'+l+'</span>':l;
+      }).join('\n');
+      pre.classList.add('io');
+    }else if(lines.length>=3&&/^(def |[a-z_]+\(|\s)/.test(txt)&&!/^<span class="c">•/.test(html)){
+      pre.innerHTML=lines.map(function(l){return '<span class="ln">'+l+'</span>';}).join('\n');
+      pre.classList.add('lnum');
+    }
+  });
+})();
+</script>

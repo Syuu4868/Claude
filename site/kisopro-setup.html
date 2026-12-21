@@ -1,0 +1,751 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>基礎プログラミング 初期設定</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* 講義ノート型。白地に黒、差し色は紺だけ。読みやすさのための区切り（薄い地色、罫線）は残す。 */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --sunken:#F2F4F7; --ink:#1B1F27; --muted:#535B67; --line:#D7DBE2;
+  --accent:#23406B; --err:#9B2D2D;
+  --code-bg:#F6F7F9; --code-fg:#1B1F27; --code-dim:#646B76; --code-acc:#23406B; --code-str:#3E6B3A; --code-num:#7A4A12; --code-line:#DDE1E7;
+  --bit-s:#EADCDC; --bit-e:#DCE3EE; --bit-m:#E2EADF;
+  --f-head:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --f-mono:"BIZ UDGothic","Menlo","Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  --bit-s:#4A3434; --bit-e:#2F3A4C; --bit-m:#33402F;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  --bit-s:#4A3434; --bit-e:#2F3A4C; --bit-m:#33402F;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.95;letter-spacing:.02em;margin:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px;padding-block:32px 80px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:56px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-inline:16px}}
+@media (max-width:640px){body{font-size:16px;line-height:1.9}h3{margin-top:52px}}
+main{min-width:0;max-width:720px}
+
+/* 目次 */
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 28px);align-self:start;font-family:var(--f-head);font-size:13px;line-height:1.6}
+nav.toc .label{font-weight:700;color:var(--muted);margin-bottom:8px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{color:var(--muted);text-decoration:none;display:block;padding:3px 0}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);text-decoration:underline}
+nav.toc .part{color:var(--ink);font-weight:700;margin-top:12px}
+@media (max-width:860px){nav.toc{display:none}}
+/* スマホ用の目次（860px 以下だけ） */
+nav.toc-m{display:none}
+@media (max-width:860px){nav.toc-m{display:block;margin:-8px 0 20px;border-bottom:1px solid var(--line);font-family:var(--f-head)}}
+nav.toc-m summary{list-style:none;cursor:pointer;font-size:14.5px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:10px}
+nav.toc-m summary::-webkit-details-marker{display:none}
+nav.toc-m summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+nav.toc-m details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+nav.toc-m summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.toc-m ol{list-style:none;margin:0 0 12px;padding:0;font-size:14.5px;line-height:1.5}
+nav.toc-m li{margin:0}
+nav.toc-m a{display:block;padding:8px 0;color:var(--ink);text-decoration:none}
+nav.toc-m a.part{font-weight:700;margin-top:6px}
+nav.toc-m a:not(.part){color:var(--muted)}
+nav.toc li.sub,nav.toc-m li.sub{padding-left:1em}
+nav.toc-m a:hover,nav.toc-m a:focus-visible{color:var(--ink);text-decoration:underline}
+
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.45;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:26px}
+@media (max-width:640px){h2{font-size:23px}}
+p{text-wrap:pretty}
+h3{font-size:20px;margin-top:64px;margin-bottom:18px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;scroll-margin-top:16px}
+h3 .sec{font-family:var(--f-head);font-size:12px;color:var(--muted);font-weight:400;margin-left:auto}
+h4{font-size:17px;margin-top:34px;margin-bottom:10px;scroll-margin-top:16px}
+p{margin:0 0 18px}
+ul,ol{margin:0 0 18px;padding-left:1.5em}
+li{margin-bottom:6px}
+a{color:var(--accent)}
+strong{font-weight:700}
+sup{line-height:0}
+code{font-family:var(--f-mono);font-size:.95em}
+.ex{display:inline-block;font-family:var(--f-mono);font-size:11px;font-weight:400;color:var(--muted);border:1px solid var(--muted);border-radius:2px;padding:0 4px;line-height:1.5;vertical-align:2px}
+
+/* 表題 */
+header.hero{padding-bottom:20px;border-bottom:1px solid var(--ink);margin-bottom:24px}
+.hero .course{font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.hero h1{font-size:clamp(24px,4vw,30px);margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
+/* 冒頭の近道（文字リンクだけ） */
+.hero .quick{margin:8px 0 0;font-family:var(--f-head);font-size:14px;line-height:1.6}
+.hero .quick a{display:inline-block;padding:9px 0;margin-right:.6em;text-underline-offset:3px}
+.hero .quick~.toplink{display:none}
+.hero .src{margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+.lead{font-size:14.5px;color:var(--muted)}
+
+/* 部の扉 */
+.part-head{margin-top:64px;padding-top:14px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.part-head p{margin-top:8px}
+
+/* コード */
+pre{font-family:var(--f-mono);font-size:14px;line-height:1.75;letter-spacing:0;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:3px;padding:14px 16px;margin:0 0 20px;overflow-x:auto;tab-size:2}
+pre .c{color:var(--code-dim)} pre .k{color:var(--code-acc)} pre .s{color:var(--code-str)} pre .n{color:var(--code-num)} pre .p{color:var(--code-dim);user-select:none}
+pre .o{color:var(--code-fg)} pre .er{color:var(--code-fg)}
+/* 横にスクロールできるときだけ、右端（左端）に薄い影を出す。端まで送ると消える。 */
+pre,.tbl{background-repeat:no-repeat;background-size:28px 100%,28px 100%,12px 100%,12px 100%;background-position:left center,right center,left center,right center;background-attachment:local,local,scroll,scroll}
+pre{background-image:linear-gradient(to right,var(--code-bg) 40%,transparent),linear-gradient(to left,var(--code-bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 16%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 16%,transparent),transparent)}
+.tbl{background-color:var(--bg);background-image:linear-gradient(to right,var(--bg) 40%,transparent),linear-gradient(to left,var(--bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 14%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 14%,transparent),transparent)}
+/* スマホでは irb の実行例と実行結果だけ折り返して、エラー名や値が画面の外に出ないようにする */
+@media (max-width:640px){pre:has(.p),.try-out{white-space:pre-wrap;overflow-wrap:break-word}}
+/* スマホでは実行例の行末コメントを次の行に回し、字下げして読む */
+@media (max-width:640px){pre:has(.p) .c{display:inline-block;width:100%;box-sizing:border-box;padding-left:2em}}
+
+/* 表 */
+.tbl{overflow-x:auto;margin-bottom:22px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7;letter-spacing:0}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--f-head);font-weight:700;font-size:13px;white-space:nowrap;border-bottom:1px solid var(--ink);background:var(--sunken)}
+td.mono,td code{font-family:var(--f-mono)}
+@media (min-width:641px){td.mono{white-space:nowrap}}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--f-mono);white-space:nowrap}
+.bad{color:var(--err);font-weight:700;text-decoration:underline 1px;text-underline-offset:3px}
+.good{color:inherit}
+td code{white-space:nowrap}
+td:first-child{min-width:4.5em}
+/* スマホでは table.stack を1行ずつ縦に積む（JS が各 td に data-th を入れる） */
+@media (max-width:640px){
+  table.stack thead,table.stack tr:has(>th){display:none}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:auto}
+  table.stack tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{border:0;padding:1px 0;min-width:0}
+  table.stack td::before{content:attr(data-th);display:block;font-family:var(--f-head);font-size:12px;font-weight:400;color:var(--muted);line-height:1.5;margin-top:4px;letter-spacing:.02em}
+  table.stack td:first-child::before{margin-top:0}
+  table.stack td:not([data-th])::before,table.stack td[data-th=""]::before{content:none}
+  table.stack td:first-child:not([data-th]){font-family:var(--f-head);font-weight:700}
+  table.stack td.num{white-space:normal;overflow-wrap:normal}
+}
+
+/* 64ビット図 */
+.bits{margin-block:10px 8px}
+.bits .bar{display:flex;height:38px;border:1px solid var(--ink);font-family:var(--f-mono);font-size:12px}
+.bits .bar div{display:grid;place-items:center;color:var(--ink);min-width:0;white-space:nowrap;overflow:hidden}
+.bits .s{flex:1 1 0;background:var(--bit-s);min-width:22px!important}
+.bits .e{flex:11 1 0;background:var(--bit-e);border-left:1px solid var(--ink)}
+.bits .m{flex:52 1 0;background:var(--bit-m);border-left:1px solid var(--ink)}
+.bits .scale{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:4px}
+
+/* 補足（注意・ヒントを1種類にまとめた控えめな書き方） */
+.aside{font-size:15.5px;line-height:1.85;color:var(--ink);background:var(--sunken);border-left:3px solid var(--accent);padding:12px 16px;margin:0 0 20px}
+.aside ul{margin-bottom:0}
+.small{font-size:14px;color:var(--muted)}
+
+/* 小さな例 */
+.demo{font-family:var(--f-mono);font-size:14px;line-height:1.7;margin:-8px 0 20px;padding-left:14px;white-space:pre;overflow-x:auto;color:var(--ink)}
+
+/* 演習 */
+details.exr{border-top:1px solid var(--line)}
+details.exr:last-of-type,details.exr:has(+h4.exg){border-bottom:1px solid var(--line)}
+details.exr>summary{list-style:none;cursor:pointer;padding:14px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:baseline}
+details.exr>summary::-webkit-details-marker{display:none}
+details.exr>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.exr>summary:hover{background:var(--sunken)}
+.exr .no{font-family:var(--f-head);font-weight:700;font-size:16px;color:var(--accent);white-space:nowrap;min-width:4.2em}
+.exr .tt{font-family:var(--f-head);font-weight:700;font-size:16px;line-height:1.55}
+.exr .tt small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
+.exr .tt{text-wrap:balance}
+.exr .done{align-self:center}
+/* 開いている演習の見出し行は、読み進めても上に残す */
+details.exr[open]>summary{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+details.exr[open]>summary:hover{background:var(--sunken)}
+@media (max-width:640px){
+  details.exr>summary{grid-template-columns:minmax(0,1fr) auto auto;gap:0 10px;padding:10px 4px 12px}
+  .exr .no{grid-column:1;grid-row:1;font-size:13.5px;min-width:0;line-height:1.5}
+  .exr .tt{grid-column:1;grid-row:2}
+  .exr .done{grid-column:2;grid-row:1/3}
+  .exr .chev{grid-column:3;grid-row:1/3}
+}
+/* 大問の見出し（3a・4a・5a・6a の前に1回だけ） */
+h4.exg{font-size:17px;margin:48px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;scroll-margin-top:16px}
+h4.exg span{font-size:12.5px;font-weight:400;color:var(--muted)}
+p.rel{margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+p.rel a{color:var(--muted);text-underline-offset:3px}
+p.rel a:hover,p.rel a:focus-visible{color:var(--ink)}
+@media (pointer:coarse){p.rel a{display:inline-block;padding:12px 0;margin:-12px 0}}
+/* 演習の最後の「閉じる」（JS が入れる） */
+.exr-close{display:inline-flex;align-items:center;min-height:44px;margin:20px 0 -12px;padding:0 4px;font-family:var(--f-head);font-size:13.5px;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.exr-close:hover{color:var(--ink)}
+.exr-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.exr .chev{width:16px;height:16px;transition:transform .2s;color:var(--muted);align-self:center}
+details.exr[open] .chev{transform:rotate(180deg)}
+.exr .body{padding:4px 8px 32px}
+.lbl{font-family:var(--f-head);font-weight:700;font-size:14.5px;margin:30px 0 10px;padding-left:8px;border-left:3px solid var(--ink);line-height:1.3}
+.kaisetsu,.kousatsu{font-size:16px}
+/* 字下げ: 演習の中は「コード例」「解説」などのラベルを左端に置き、その中身を1段下げる */
+:root{--ind:18px}
+@media (max-width:640px){:root{--ind:10px}}
+.exr .body>:is(pre,.codewrap,.pic,.kaisetsu,.tbl,.aside,.try,.demo,ul,ol,p:not(.cond):not(.rel)),
+.exr .body>details.ks>.kousatsu{margin-left:var(--ind)}
+.kaisetsu ul,.kaisetsu ol,.kousatsu ul,.kousatsu ol{padding-left:1.3em}
+.kousatsu{background:var(--sunken);padding:16px 18px}
+/* 考察は畳んでおく（.lbl と同じ格の小見出し。開くと .kousatsu） */
+details.ks{margin:30px 0 0}
+details.ks>summary{list-style:none;cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;min-height:44px;padding:4px 0 4px 11px;font-family:var(--f-head);font-weight:700;font-size:14.5px;line-height:1.3;background:linear-gradient(var(--ink),var(--ink)) left center/3px 1.3em no-repeat}
+details.ks>summary::-webkit-details-marker{display:none}
+details.ks>summary span{font-weight:400;font-size:12.5px;color:var(--muted)}
+details.ks>summary::after{content:"";width:6px;height:6px;margin-left:2px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+details.ks[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+details.ks>summary:hover span{color:var(--ink)}
+details.ks>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.ks>.kousatsu{margin-top:6px}
+.kousatsu p:last-child{margin-bottom:0}
+.kousatsu .tbl{background-color:var(--bg)}
+.kaisetsu h4{font-size:15px}
+.mondai{border:1px solid var(--line);border-left:3px solid var(--ink);padding:14px 18px;margin:8px 0 6px;font-size:15.5px;line-height:1.9}
+.mondai .mh{font-family:var(--f-head);font-weight:700;font-size:13px;margin-bottom:2px}
+.mondai .mh span{font-weight:400;color:var(--muted);margin-left:8px}
+.mondai p{margin:0 0 6px}.mondai p:last-child{margin:0}
+.mondai .stem{font-size:14px}
+/* 小問の文は「a.」をぶら下げて、折り返しても本文の頭がそろうようにする */
+.mondai p.item{padding-left:2.5em;text-indent:-1.5em}
+.mondai .fn{font-size:13px;color:var(--muted)}
+.mondai .mpre{font-family:var(--f-mono);font-size:13px;background:none;border:0;color:var(--ink);padding:4px 0 0 1em;margin:0;white-space:pre;overflow-x:auto}
+.cond{font-size:14px;color:var(--muted);margin:10px 0 0}
+
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== 追加機能 ===== */
+/* コピー */
+.codewrap{position:relative;margin:0 0 16px;min-width:0}
+.codewrap>pre{margin:0}
+.copybtn{position:absolute;top:6px;right:6px;font-family:var(--f-head);font-size:11.5px;line-height:1;padding:5px 8px;border-radius:2px;border:1px solid var(--code-line);background:var(--code-bg);color:var(--code-dim);cursor:pointer}
+.copybtn:hover,.copybtn:focus-visible{color:var(--code-fg);border-color:var(--code-dim)}
+.copybtn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+/* 本文欄が 720px より狭くなる幅では、ボタンをコード欄の上に出し、1行目と重ねない */
+@media (max-width:1020px){
+  .codewrap{display:flex;flex-direction:column}
+  .codewrap>pre{order:2}
+  .copybtn{position:static;order:1;align-self:flex-end;min-height:40px;padding:0 12px;margin:0 0 4px;font-size:12.5px;background:var(--bg);border-color:var(--line)}
+}
+
+/* ページ上で実行 */
+.try{margin:-8px 0 16px}
+.try-open{font-family:var(--f-head);font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--accent);border-radius:3px;background:var(--bg);color:var(--accent);cursor:pointer}
+.try-open:hover{background:var(--sunken)}
+.try-open:focus-visible,.try-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.try-open svg{flex:none;width:11px;height:11px}
+.try-panel{border:1px solid var(--line);padding:12px 14px;margin-top:6px;display:flex;flex-direction:column;gap:8px}
+.try-panel[hidden],.try-out[hidden]{display:none!important}
+.try-panel label{font-family:var(--f-head);font-size:12.5px;color:var(--muted)}
+.try-panel textarea{width:100%;font-family:var(--f-mono);font-size:13.5px;line-height:1.6;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:2px;padding:8px 10px;resize:vertical;tab-size:2;white-space:pre;overflow-x:auto}
+.try-panel textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.try-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.try-btn{font-family:var(--f-head);font-size:13px;padding:5px 14px;border-radius:2px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.try-btn.run{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.try-btn:disabled{opacity:.55;cursor:default}
+.try-status{font-size:13px;color:var(--muted)}
+.try-out{margin:0;max-height:24em;overflow:auto}
+.try-out .p{color:var(--code-dim)}
+.try-out .e{color:var(--err)}
+.try-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:0}
+@media (hover:none){.kbd-hint{display:none}}
+
+/* 実数の中身を見る */
+.fx{border:1px solid var(--line);padding:14px 16px;margin-bottom:18px;display:flex;flex-direction:column;gap:12px}
+.fx-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fx-in label{font-family:var(--f-head);font-size:14px}
+.fx-in input{flex:1 1 220px;min-width:0;font-family:var(--f-mono);font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink)}
+.fx-in input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.fx-chips{display:flex;flex-wrap:wrap;gap:4px 12px}
+.fx-chips button{font-family:var(--f-mono);font-size:12.5px;padding:2px 8px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);cursor:pointer}
+.fx-chips button:hover{border-color:var(--accent);color:var(--accent)}
+.fx-chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fx-bits{font-family:var(--f-mono);font-size:13px;line-height:1.7;word-break:break-all;letter-spacing:.04em;background:var(--code-bg);padding:8px 10px}
+.fx-bits .bs{background:var(--bit-s)}
+.fx-bits .be{background:var(--bit-e)}
+.fx-bits .bm{background:var(--bit-m)}
+.fx-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted)}
+.fx-legend i{display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px;border:1px solid var(--line)}
+.fx dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0;font-size:14.5px;line-height:1.6}
+.fx dt{font-family:var(--f-head);color:var(--muted);font-size:13px;padding-top:1px}
+.fx dd{margin:0;min-width:0;font-family:var(--f-mono);font-size:13.5px;word-break:break-all}
+.fx dd .d{color:var(--err)}
+.fx dd .note2{font-family:var(--f-body);font-size:13.5px;word-break:normal}
+@media (max-width:520px){.fx dl{grid-template-columns:minmax(0,1fr)}.fx dt{padding-top:6px}}
+.fx-verdict{font-size:14.5px;line-height:1.7;border-left:2px solid var(--line);padding-left:12px}
+.fx-verdict.n{border-left-color:var(--err)}
+
+@media (max-width:640px){.try-panel textarea{font-size:16px}}
+/* 指で押す場所を広げる（見た目の大きさはほぼそのまま） */
+@media (max-width:640px),(pointer:coarse){
+  .try-open{min-height:44px;padding:8px 14px}
+  .try-btn{min-height:44px;padding:8px 16px}
+  .fx-chips{gap:8px 10px}
+  .fx-chips button{min-height:40px;padding:6px 10px}
+  .done{padding:12px 10px;margin:-12px -10px}
+  .done input{width:18px;height:18px}
+  .copybtn{min-height:40px}
+}
+.nw{white-space:nowrap}
+/* 用語 */
+.term{border-bottom:1px dotted var(--muted);cursor:help}
+.term:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gpop{position:absolute;z-index:20;max-width:min(320px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--ink);font-size:13.5px;line-height:1.7;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.gpop b{display:block;font-family:var(--f-head);font-size:13.5px;margin-bottom:2px}
+
+/* 済 */
+.done{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-head);font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none}
+.done input{width:14px;height:14px;margin:0;accent-color:var(--accent);cursor:pointer}
+.done:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+details.exr.is-done>summary .tt{color:var(--muted)}
+.prog{display:flex;align-items:center;gap:12px;margin:4px 0 16px;font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.prog .bar{flex:1 1 auto;height:6px;background:var(--line);overflow:hidden;max-width:240px}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.prog b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums}
+
+/* 全15回の一覧 */
+.rounds td:first-child{white-space:nowrap}
+.rounds td.yet{color:var(--muted)}
+.rounds tr.cur td{background:var(--sunken)}
+.rounds .lang{font-size:12px;color:var(--muted);margin-left:6px;white-space:nowrap;display:inline-block}
+.toplink{font-family:var(--f-head);font-size:13.5px;margin:10px 0 0}
+.homelink{font-family:var(--f-head);font-size:13.5px;margin:0 0 6px}
+@media print{.homelink{display:none!important}}
+@media (max-width:640px){.rounds thead{display:none}.rounds tr{display:block;border-bottom:1px solid var(--line);padding:8px 10px}.rounds tr:last-child{border-bottom:0}.rounds td{display:block;border:0;padding:0}.rounds td:first-child{min-width:0;font-size:13px;color:var(--muted)}.rounds td:nth-child(3){font-size:14px}}
+
+/* 印刷 */
+@media print{
+  html:root:not([data-theme="none"]){--bg:#fff;--surface:#fff;--sunken:#F2F2F2;--ink:#000;--muted:#333;--line:#BBB;--accent:#23406B;--err:#9B2D2D;--code-bg:#fff;--code-fg:#000;--code-dim:#555;--code-acc:#000;--code-str:#000;--code-num:#000;--code-line:#BBB;--bit-s:#EADCDC;--bit-e:#DCE3EE;--bit-m:#E2EADF;color-scheme:light}
+  body{font-size:10.5pt;line-height:1.7}
+  .wrap{display:block;padding:0;max-width:none}
+  main{max-width:none}
+  #s-rounds,.rounds-wrap,.toplink{display:none!important}
+  nav.toc,nav.toc-m,.hero .quick,.copybtn,.try,.done,.prog,.fx-chips,.gpop,.exr-close,.kbd-hint,.screen-only{display:none!important}
+  pre{white-space:pre-wrap;word-break:break-all}
+  pre,.tbl{background-image:none}
+  .try-out{max-height:none;overflow:visible}
+  /* 1ページ目が白紙にならないよう、大きな塊は途中で分けてよい。行と小さな枠だけ分けない */
+  .mondai,pre,tr{break-inside:avoid}
+  h2,h3,h4,.lbl,.mondai .mh,details.exr>summary,details.ks>summary{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  details.exr>summary .chev{display:none}
+  details.exr[open]>summary{position:static;border-bottom:0}
+  details.ks>summary{min-height:0;padding:0 0 0 8px;margin-bottom:10px;background:none;border-left:3px solid var(--ink)}
+  details.ks>summary span,details.ks>summary::after{display:none}
+  .term{border-bottom:0}
+  #tasks.part-head{break-before:page}
+}
+/* beforeprint が来ない経路でも、印刷では演習と考察の中身を出す（対応ブラウザのみ） */
+@media print{details.exr::details-content,details.ks::details-content{content-visibility:visible}}
+
+/* ===== 見やすさの調整（Version 22。refactoring-ui の考え方: 見出しの段差、余白の段階、ラベルは控えめ、値ははっきり） ===== */
+/* 見出しの段差をはっきりさせる（28 / 21 / 18 / 本文16.5） */
+h2{font-size:28px;letter-spacing:.01em}
+h3{font-size:21px;margin-top:72px;margin-bottom:20px;padding-bottom:8px}
+h4{font-size:18px;margin-top:40px;margin-bottom:8px}
+.kaisetsu h4{font-size:16px;margin-top:28px}
+@media (max-width:640px){h2{font-size:24px}h3{font-size:19.5px;margin-top:56px}h4{font-size:17px;margin-top:32px}}
+/* 部の扉は前とのあいだを広く取る */
+.part-head{margin-top:96px;padding-top:20px}
+.part-head p{color:var(--muted);font-size:15.5px}
+@media (max-width:640px){.part-head{margin-top:72px}}
+/* 表題まわり: 区切りは薄い線にし、導入文は本文に近い濃さで読めるように */
+header.hero{border-bottom-color:var(--line);padding-bottom:24px;margin-bottom:28px}
+.lead{font-size:15px;color:var(--ink);line-height:1.9}
+/* 本文中のコード（code）は薄い地色で本文と区別する */
+:where(p,li,td,dd,.aside,.mondai,.cond) code{background:var(--sunken);border-radius:3px;padding:.08em .38em;font-size:.92em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.aside code,.kousatsu code,th code,tr:has(>th) code{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+/* 表: 見出しは小さく薄く、値ははっきり。行の文字の高さをそろえる */
+th{color:var(--muted);font-size:12.5px;letter-spacing:.04em;padding-block:8px}
+th,td{vertical-align:baseline}
+td{padding-block:10px}
+/* コード欄: 行間を少し詰めて1行ずつ追いやすく */
+pre{line-height:1.7;padding:16px 18px}
+@media (max-width:640px){pre{padding:14px 14px;font-size:13.5px}}
+/* 演習の一覧: 番号と題名のすき間を詰め、開いた演習の中身との間をあける */
+details.exr>summary{gap:12px;padding-block:16px}
+.exr .body{padding-top:8px;padding-bottom:40px}
+.lbl{margin-top:36px}
+details.ks{margin-top:36px}
+/* 目次: いま読んでいる節を示す */
+nav.toc a{border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+nav.toc a.is-cur{color:var(--ink);border-left-color:var(--accent);font-weight:700}
+nav.toc li.sub a{padding-left:10px}
+/* スマホで縦に積んだ表は、1件ごとの区切りをはっきり */
+@media (max-width:640px){table.stack tr{padding:14px 12px}table.stack td::before{color:var(--muted)}}
+
+/* ===== 用語と説明（Version 23）=====
+   用語は左の欄に太字で置き、説明は右の欄にまとめる（用語集の「ぶら下げ」の組み方）。
+   1語ごとに罫線で区切り、説明の左には縦の線を引いて、どこまでがその用語の説明かを目で追えるようにする。 */
+.tdefs{margin:8px 0 28px;border-top:1px solid var(--line)}
+.tdef{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:0 24px;padding:20px 0 6px;border-bottom:1px solid var(--line)}
+.tdef-h{margin:0;font-size:17px;line-height:1.5;color:var(--accent);padding-top:2px}
+.tdef-h span{display:block;margin-top:2px;font-family:var(--f-body);font-weight:400;font-size:12.5px;letter-spacing:.02em;color:var(--muted)}
+.tdef-d{min-width:0;border-left:2px solid var(--line);padding-left:18px}
+.tdef-d>:last-child{margin-bottom:14px}
+.tdef-d .demo{margin-top:-6px}
+@media (max-width:640px){
+  .tdef{grid-template-columns:minmax(0,1fr);padding-top:16px}
+  .tdef-h{margin-bottom:8px}
+  .tdef-h span{display:inline;margin-left:.6em}
+  .tdef-d{padding-left:12px}
+}
+
+/* ===== 見分けやすさ（Version 24） ===== */
+/* コード例の行番号（解説の「1行目」と対応） */
+pre.lnum{counter-reset:ln;padding-left:12px}
+pre.lnum .ln{counter-increment:ln}
+pre.lnum .ln::before{content:counter(ln);display:inline-block;width:1.6em;margin-right:14px;text-align:right;color:var(--code-dim);opacity:.75;user-select:none;-webkit-user-select:none}
+/* 実行例: 自分で打つ行は濃く、返ってきた行は一段下げる */
+pre.io .io-in{font-weight:700}
+pre.io .io-in .p{font-weight:400}
+pre.io .io-out{display:inline-block;padding-left:2ch;color:var(--code-fg)}
+pre.io .io-out .c{font-weight:400}
+@media (max-width:640px){pre.io .io-out{display:inline;padding-left:0}pre.io .io-out::before{content:"  "}}
+/* 本文で初めて出る用語 */
+strong.def{font-weight:700;color:var(--ink)}
+/* 用語欄の詰めた形（記号や短い説明用） */
+.tdefs.compact .tdef{grid-template-columns:7em minmax(0,1fr);padding:14px 0 2px}
+.tdefs.compact .tdef-h{font-size:15.5px}
+.tdefs.compact .tdef-h code{background:none;padding:0;font-size:16px;color:var(--accent)}
+.tdefs.compact .tdef-d>:last-child{margin-bottom:12px}
+@media (max-width:640px){.tdefs.compact .tdef{grid-template-columns:minmax(0,1fr)}.tdefs.compact .tdef-h br{display:none}}
+/* 提出物の中の小見出し（書くこと・アンケート） */
+.tdef-d .sub-h{font-family:var(--f-head);font-weight:700;font-size:13.5px;color:var(--muted);margin:16px 0 4px;letter-spacing:.04em}
+.tdef-d ul,.tdef-d ol{margin-bottom:8px}
+.tdef-d li{margin-bottom:2px}
+.prog small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.prog b{white-space:nowrap}
+pre.io .io-in .c{font-weight:400}
+@media (max-width:640px){.prog{flex-wrap:wrap;row-gap:6px}.prog>span:first-child{flex-basis:100%}.prog .bar{max-width:none}}
+/* ===== 見出し番号と演算子の表（Version 25） ===== */
+h4 .hn{color:var(--accent);margin-right:.65em;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+table.op td{vertical-align:middle;padding-block:12px}
+table.op td:first-child{width:2.2em;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+table.op td:nth-child(2) code{font-size:16px;font-weight:700;padding:2px 8px;margin-right:6px}
+table.op td small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);font-family:var(--f-body)}
+table.op td:nth-child(3){white-space:nowrap}
+table.op .op-s{display:block;color:var(--muted)}
+@media (max-width:640px){table.op th,table.op td{padding-inline:6px}table.op td:nth-child(2) code{font-size:15px;padding:1px 6px;margin-right:4px}table.op td.mono{font-size:14px}table.op td:first-child{width:1.4em;padding-inline:4px}table.op .op-s{white-space:nowrap;font-size:13px}}
+
+/* 第0回: Mac / Windows の切り替え */
+.os-switch{display:flex;gap:0;margin:8px 0 6px;border-bottom:1px solid var(--ink);font-family:var(--f-head)}
+.os-switch button{font:inherit;font-size:15px;font-weight:700;color:var(--muted);background:none;border:1px solid transparent;border-bottom:0;padding:10px 18px;min-height:44px;cursor:pointer;margin-bottom:-1px;border-radius:3px 3px 0 0}
+.os-switch button[aria-selected="true"]{color:var(--ink);background:var(--bg);border-color:var(--ink);border-bottom:1px solid var(--bg)}
+.os-switch button:hover{color:var(--ink)}
+.os-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.os-panel{scroll-margin-top:16px}
+.os-panel .os-title{display:none;font-family:var(--f-head);font-weight:700;font-size:18px;margin:40px 0 0;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+.os-panel>h4:first-of-type{margin-top:26px}
+html:not(.js) .os-switch{display:none}
+html:not(.js) .os-panel .os-title{display:block}
+pre.out{color:var(--code-fg)}
+.cap{font-family:var(--f-head);font-size:13.5px;color:var(--muted);margin:0 0 4px}
+@media print{.os-switch{display:none!important}.os-panel[hidden]{display:block!important}.os-panel .os-title{display:block}}
+.homebar{font-family:var(--f-head);font-size:1.25em;font-weight:bold;padding:0 0 12px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.homebar a{text-decoration:none}.homebar a:hover{text-decoration:underline}
+@media print{.homebar{display:none!important}}
+</style>
+<div class="wrap">
+<nav class="toc" aria-label="目次">
+  <div class="label">目次</div>
+  <ol>
+    <li><a href="#s-overview">1. 全体の形</a></li>
+    <li><a href="#s-lab">2. 演習室の端末</a></li>
+    <li><a href="#s-pc">3. 手元のパソコンの準備</a></li>
+    <li class="sub"><a href="#s-mac" data-os-link="mac">Mac の場合</a></li>
+    <li class="sub"><a href="#s-win" data-os-link="win">Windows の場合</a></li>
+    <li><a href="#s-config">4. 接続先を登録する</a></li>
+    <li><a href="#s-connect">5. VS Code から sol に入る</a></li>
+    <li><a href="#s-check">6. 動作確認</a></li>
+    <li><a href="#s-daily">7. 毎回の使い方と注意</a></li>
+    <li><a href="#s-trouble">8. うまくいかないとき</a></li>
+    <li><a href="#s-note">9. 備考</a></li>
+    <li><a href="#s-key">10. 補足：パスワード入力をなくす</a></li>
+  </ol>
+</nav>
+
+<main>
+<div class="homebar"><a href="index.html">ホームページへ</a></div>
+<header class="hero">
+  <div class="course">基礎プログラミングおよび演習　はじめに</div>
+  <h1>初期設定<wbr>（VS Code から sol を使う）</h1>
+  <p class="src">参考：情報基盤センター「ITC ユーザーズガイド」（教育系サーバ sol、SSH）、共通教育部 情報部会「計算機の起動と終了」「自宅学習環境の構築（Mac／Windows）」、トラマト「簡単！VSCodeではじめる快適なSSH接続のやり方【電通大生向け】」（note）、教科書 #1・#11。</p>
+  <p class="quick"><a href="#s-pc">パソコンの準備</a>　<a href="#s-connect">VS Code から入る</a></p>
+</header>
+
+<nav class="toc-m" aria-label="目次"><details><summary>目次</summary><ol>
+    <li><a href="#s-overview">1. 全体の形</a></li>
+    <li><a href="#s-lab">2. 演習室の端末</a></li>
+    <li><a href="#s-pc">3. 手元のパソコンの準備</a></li>
+    <li class="sub"><a href="#s-mac" data-os-link="mac">Mac の場合</a></li>
+    <li class="sub"><a href="#s-win" data-os-link="win">Windows の場合</a></li>
+    <li><a href="#s-config">4. 接続先を登録する</a></li>
+    <li><a href="#s-connect">5. VS Code から sol に入る</a></li>
+    <li><a href="#s-check">6. 動作確認</a></li>
+    <li><a href="#s-daily">7. 毎回の使い方と注意</a></li>
+    <li><a href="#s-trouble">8. うまくいかないとき</a></li>
+    <li><a href="#s-note">9. 備考</a></li>
+    <li><a href="#s-key">10. 補足：パスワード入力をなくす</a></li>
+</ol></details></nav>
+
+<p class="lead">第1回の前に一度だけやっておく準備です。手元のパソコンの VS Code から大学のサーバ sol に SSH でつなぎ、ファイルを書くのも、irb で Ruby を動かすのも、gcc で C を翻訳するのも、全部 sol の上で行います。演習室の端末と同じ環境で動かせるので、Ruby や gcc を自分のパソコンに入れる必要はありません。</p>
+<p class="aside">【確認中】の印がある部分は、まだ確かめが済んでいないところです。SSH の鍵を作って登録し、設定ファイルで接続するところまでは、Linux の上に用意した SSH サーバで実際に試しました。sol 本体、Mac と Windows の画面の操作は試せていないので、そこは「（未確認）」と書いています。</p>
+
+<h3 id="s-overview">1. 全体の形</h3>
+<p>VS Code の拡張機能「Remote - SSH」を使うと、VS Code の画面は手元のパソコンに出たまま、開いているフォルダとターミナルが sol の中になります。ファイルは sol のホームフォルダに保存され、ターミナルで打つ <code>irb</code> や <code>gcc</code> も sol で動きます。</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>場所</th><th>入れるもの・あるもの</th></tr></thead>
+<tbody>
+<tr><td>手元のパソコン</td><td>VS Code と拡張機能「Remote - SSH」、SSH の鍵。SSH のコマンドは Mac にも Windows 10／11 にも最初から入っている</td></tr>
+<tr><td>sol（<code>sol.edu.cc.uec.ac.jp</code>）</td><td>Ruby（irb）、gcc、自分のファイル。授業で使うものは最初からそろっている</td></tr>
+</tbody></table></div>
+<p>sol には UEC アカウントとパスワードで入ります。毎回パスワードを打つのが面倒なら、最後の<a href="#s-key">10節（補足）</a>の鍵の設定をすると、パスワードを打たずに入れるようになります。</p>
+<p class="aside">情報基盤センターの「ITC ユーザーズガイド」には、sol へのログインは学内のネットワークからはパスワード、学外（自宅など）からは鍵による認証と書かれています。10節の鍵を登録した状態で、自宅から VS Code で sol に鍵で入れることは確かめました（2026年10月）。自宅からパスワードだけで入れるかは【確認中】なので、自宅で使う前に10節の鍵の設定を学内で済ませておいてください。</p>
+
+<h3 id="s-lab">2. 演習室の端末を使うとき</h3>
+<p>演習室のパソコンには必要なものが最初から入っています。共通教育部の資料「計算機の起動と終了」によると、使い始めは次の流れです。</p>
+<ol>
+  <li>画面が暗いときは、ディスプレイの右側にある本体の電源ボタンを押す。</li>
+  <li>OS の選択画面で、矢印キーで Linux を選んで Enter を押す。30秒そのままにすると Windows が起動してしまう。</li>
+  <li>ユーザ名に UEC アカウント、続けてパスワードを入れてログインする。</li>
+  <li>左のドックの「端末（ターミナル）」を押して端末を開く。</li>
+</ol>
+<p>演習室の端末で VS Code が使えるかは確かめられていません（未確認）。使えない場合は、資料どおり <code>emacs ファイル名 &amp;</code> で Emacs を使います（9節）。</p>
+
+<h3 id="s-pc">3. 手元のパソコンの準備</h3>
+<p>ここだけ Mac と Windows で手順が違います。自分のパソコンの種類を選んでください（最初はこのページを開いたパソコンに合わせて選ばれています）。</p>
+<div class="os-switch" role="tablist" aria-label="パソコンの種類">
+  <button type="button" role="tab" id="tab-mac" aria-controls="s-mac" data-os="mac">Mac の場合</button>
+  <button type="button" role="tab" id="tab-win" aria-controls="s-win" data-os="win">Windows の場合</button>
+</div>
+
+<!-- ============ Mac ============ -->
+<section class="os-panel" id="s-mac" data-os="mac" role="tabpanel" aria-labelledby="tab-mac">
+<p class="os-title">Mac の場合</p>
+<h4><span class="hn">3.1</span>VS Code を入れる</h4>
+<p><code>https://code.visualstudio.com/</code> から Mac 用をダウンロードし、展開してできた「Visual Studio Code」を「アプリケーション」フォルダに移してから開きます。画面を日本語にしたいときは、拡張機能「Japanese Language Pack for Visual Studio Code」を入れて再起動します。</p>
+<h4><span class="hn">3.2</span>拡張機能「Remote - SSH」を入れる</h4>
+<p>左端の拡張機能のアイコン（⇧⌘X）を押し、「Remote - SSH」を検索して、作者が Microsoft のものを入れます。</p>
+<h4><span class="hn">3.3</span>ターミナルを開く</h4>
+<p>コマンドを打つときはターミナルを使います。Finder で「アプリケーション」→「ユーティリティ」→「ターミナル」を開きます。<code>ssh</code> と <code>ssh-keygen</code> は最初から入っているので、入れるものはありません。このページのコマンド例の先頭の <code>%</code> は打ちません（コピーボタンも <code>%</code> を外してコピーします）。</p>
+</section>
+
+<!-- ============ Windows ============ -->
+<section class="os-panel" id="s-win" data-os="win" role="tabpanel" aria-labelledby="tab-win">
+<p class="os-title">Windows の場合</p>
+<h4><span class="hn">3.1</span>VS Code を入れる</h4>
+<p><code>https://code.visualstudio.com/</code> から Windows 用（User Installer）をダウンロードして実行します。画面を日本語にしたいときは、拡張機能「Japanese Language Pack for Visual Studio Code」を入れて再起動します。</p>
+<h4><span class="hn">3.2</span>拡張機能「Remote - SSH」を入れる</h4>
+<p>左端の拡張機能のアイコン（Ctrl＋Shift＋X）を押し、「Remote - SSH」を検索して、作者が Microsoft のものを入れます。</p>
+<h4><span class="hn">3.3</span>PowerShell を開いて SSH を確かめる</h4>
+<p>コマンドを打つときは PowerShell を使います。スタートメニューで「PowerShell」を探して開き、次のように打ちます。</p>
+<pre><span class="p">PS&gt; </span>ssh -V</pre>
+<p><code>OpenSSH_for_Windows_…</code> と版が出れば、SSH は入っています。Windows 10（バージョン 1809 以降）と Windows 11 には最初から入っています。「認識されません」と出たら、「設定」→「システム」→「オプション機能」から「OpenSSH クライアント」を追加します（画面の名前は Windows の版によって違うことがあり、未確認です。見つからないときは「設定」の検索欄に「オプション機能」と入力してください）。このページのコマンド例の先頭の <code>%</code> は、Windows では <code>PS&gt;</code> と読み替えてください。どちらも打ちません。</p>
+<p class="aside">Windows のユーザ名に日本語が入っていると、SSH が「/etc/ssh_config line 1: Missing argument.」などのエラーで動かないことがあると、大学の資料（MobaXterm の場合）に書かれています。同じことが VS Code でも起きるかは確かめていませんが（未確認）、うまくいかないときは英数字だけの名前の Windows ユーザを作って試してください。</p>
+</section>
+
+<h3 id="s-config">4. 接続先を登録する</h3>
+<p>毎回ホスト名とアカウント名を打たなくて済むように、SSH の設定ファイル <code>config</code> に sol を登録します。VS Code の左下の「&gt;&lt;」のような印（リモートウィンドウを開く）を押し、「SSH 構成ファイルを開く」（英語表示では Open SSH Configuration File）を選んで、出てきた候補のうち一番上（Mac は <code>~/.ssh/config</code>、Windows は <code>C:\Users\ユーザ名\.ssh\config</code>）を選びます（項目の名前は未確認）。開いたファイルに次を書いて保存します。</p>
+<pre>Host sol
+  HostName sol.edu.cc.uec.ac.jp
+  User x2510XXX
+  ServerAliveInterval 60</pre>
+<p><code>Host</code> の <code>sol</code> は自分で付ける呼び名で、VS Code の接続先の一覧にこの名前で出ます。<code>User</code> は自分の UEC アカウント名にします。<code>ServerAliveInterval 60</code> は、60秒ごとに接続を確かめて、つながったまま放っておいても切れにくくする指定です。登録したら、ターミナルで <code>ssh sol</code> とだけ打っても入れます。</p>
+
+<h3 id="s-connect">5. VS Code から sol に入る</h3>
+<ol>
+  <li>VS Code の左下の「&gt;&lt;」の印を押し、「ホストに接続する」（Connect to Host）を選ぶ。</li>
+  <li>一覧から <code>sol</code> を選ぶ。新しい窓が開く。</li>
+  <li>接続先の OS を聞かれたら「Linux」を選ぶ。</li>
+  <li>初めてのときは接続先を確かめる質問が出るので「続行」を選ぶ（表示は未確認）。続けてパスワードを聞かれたら、UEC アカウントのパスワードを入れる。</li>
+  <li>初回は VS Code の部品（VS Code Server）が sol のホームフォルダに入るので、しばらく待つ。</li>
+  <li>左下に「SSH: sol」と出たら接続できている。左のエクスプローラーの「フォルダーを開く」で、sol のホームフォルダ（<code>/home…/x2510XXX</code> のような場所）を開く。</li>
+</ol>
+<p>この状態でメニューの「ターミナル」→「新しいターミナル」を選ぶと、画面の下に sol のターミナルが出ます。ここで打つコマンドは全部 sol で動きます。</p>
+<p class="aside">【確認中】sol で VS Code Server が動くには、sol の OS がある程度新しい必要があります（VS Code の案内では glibc 2.28 以上）。sol がこれを満たしているかを確かめているところです。</p>
+
+<h3 id="s-check">6. 動作確認</h3>
+<p>授業のファイルをまとめるフォルダを作っておくと便利です。sol のターミナルで次のように打ち、VS Code の「フォルダーを開く」でそのフォルダを開き直します。</p>
+<pre><span class="p">% </span>mkdir -p ~/kisopro
+<span class="p">% </span>cd ~/kisopro</pre>
+
+<h4><span class="hn">6.1</span>Ruby（第1回の triarea）</h4>
+<p>VS Code の左のエクスプローラーで新しいファイルを作り、名前を <code>sample1.rb</code> にして次の4行を打ち込み、保存します（Mac は ⌘S、Windows は Ctrl＋S）。教科書の最初の例題で、三角形の面積を求めるメソッドです。</p>
+<pre><span class="k">def</span> triarea(w, h)
+  s = (w * h) / <span class="n">2.0</span>
+  <span class="k">return</span> s
+<span class="k">end</span></pre>
+<p>下のターミナルで <code>irb</code> と打って irb を起動し、ファイルを読み込んでから呼び出します。</p>
+<pre><span class="p">% </span>irb
+<span class="p">irb(main):001&gt; </span>load "sample1.rb"
+<span class="o">=&gt; true</span>
+<span class="p">irb(main):002&gt; </span>triarea(8, 5)
+<span class="o">=&gt; 20.0</span>
+<span class="p">irb(main):003&gt; </span>quit</pre>
+<p>上は Ruby 3.3 で実行したときの表示です。irb の行の頭（プロンプト）の形は Ruby の版によって少し違います。<code>=&gt; 20.0</code> が出れば Ruby は動いています。授業では、この「ファイルに書く → 保存 → irb で load → 呼び出す」を毎回繰り返します。</p>
+
+<h4><span class="hn">6.2</span>C（第11回の triarea）</h4>
+<p>同じように <code>triarea.c</code> というファイルを作り、教科書 #11 の最初のプログラムを打ち込んで保存します。</p>
+<pre><span class="c">// triarea --- area of triangle</span>
+#include &lt;stdio.h&gt;
+
+<span class="k">double</span> triarea(<span class="k">double</span> w, <span class="k">double</span> h) {
+  <span class="k">double</span> s;
+  s = (w * h) / <span class="n">2.0</span>;
+  <span class="k">return</span> s;
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+  <span class="k">double</span> w, h, s;
+  printf(<span class="s">"w&gt; "</span>); scanf(<span class="s">"%lf"</span>, &amp;w);
+  printf(<span class="s">"h&gt; "</span>); scanf(<span class="s">"%lf"</span>, &amp;h);
+  s = triarea(w, h);
+  printf(<span class="s">"triarea = %g\n"</span>, s);
+  <span class="k">return</span> <span class="n">0</span>;
+}</pre>
+<p>ターミナルで翻訳（コンパイル）して、できた <code>a.out</code> を動かします。<code>w&gt;</code> と <code>h&gt;</code> のあとに数を打って Enter を押します。</p>
+<pre><span class="p">% </span>gcc triarea.c
+<span class="p">% </span>./a.out
+w&gt; 7
+h&gt; 5
+triarea = 17.5</pre>
+<p><code>gcc</code> のあとに何も出なければ翻訳は成功です。教科書 p.86 の例では出力が <code>17.5</code> だけになっていますが、このプログラムでは前に <code>triarea = </code> が付きます。sqrt など数学の関数を使うときは、演習ガイド #11 にあるとおり <code>gcc ファイル名.c -lm</code> と最後に <code>-lm</code> を付けます。</p>
+
+<h3 id="s-daily">7. 毎回の使い方と注意</h3>
+<p>2回目からは、VS Code を開いて左下の「&gt;&lt;」→「ホストに接続する」→ <code>sol</code> を選ぶだけです。前に開いたフォルダは、VS Code の「最近使用した項目」からも開けます。</p>
+<p>終わったら、メニューの「ファイル」→「リモート接続を閉じる」で接続を切ります。VS Code の Remote - SSH は、接続しているあいだ sol の上で VS Code Server を動かし続けるので、MobaXterm などで入るより sol に重い負担をかけます。note の記事でも、つないだまま放っておかないよう注意されています。sol は授業の全員が使う共用のサーバなので、使い終わったら必ず閉じてください。同じ理由で、sol の側に拡張機能をたくさん入れるのは避けます。</p>
+<p>第5・6回で作る画像（<code>.ppm</code>）は、VS Code ではそのまま表示できません。演習ガイド #05 にあるとおり、sol のターミナルで <code>convert t.ppm t.png</code> として PNG にすれば、VS Code のエクスプローラーで <code>t.png</code> を押すと画像が表示されます。</p>
+<p>sol のファイルを手元に保存したいときは、VS Code のエクスプローラーでファイルを右クリックして「ダウンロード」を選びます。手元のファイルを sol に送るときは、エクスプローラーにドラッグします（未確認）。</p>
+
+<h3 id="s-trouble">8. うまくいかないとき</h3>
+<h4><span class="hn">8.1</span>家からだとパスワードを入れても入れない</h4>
+<p>ITC ユーザーズガイドでは、学外からは鍵による認証になっています。学内で <a href="#s-key">10節</a>の鍵の設定を済ませてから、もう一度試してください。鍵を登録すれば自宅からも入れることは確かめてあります。鍵を設定したのに入れないときは、<code>config</code> の <code>IdentityFile</code> の場所が合っているかを確かめます。</p>
+<h4><span class="hn">8.2</span>irb で load すると LoadError になる</h4>
+<pre class="out">cannot load such file -- sample1.rb (LoadError)</pre>
+<p>irb を起動したフォルダに、そのファイルがありません。irb を <code>quit</code> で抜け、<code>pwd</code>（今いるフォルダ）と <code>ls</code>（中のファイル）で場所を確かめて、<code>cd ~/kisopro</code> で移ってから irb を起動し直します。ファイルをまだ保存していないこともあります。</p>
+<h4><span class="hn">8.3</span>直したのに結果が変わらない</h4>
+<p>ファイルを保存していないか、保存したあとに <code>load</code> し直していません。VS Code のタブの名前の横に丸が出ているのは、保存していない印です。</p>
+
+<h3 id="s-note">9. 備考</h3>
+<h4><span class="hn">9.1</span>大学の資料の方法（MobaXterm、XQuartz、Emacs）</h4>
+<p>大学の資料「自宅学習環境の構築」では、Windows は MobaXterm、Mac は XQuartz とターミナルを使って sol に SSH で入り、Emacs で書く方法が説明されています。どちらも <code>ssh -Y x2510XXX@sol.edu.cc.uec.ac.jp</code> のように打って入ります（資料のホスト名は <code>sol.cc.uec.ac.jp</code>）。<code>-Y</code> は sol の上の画面付きのプログラム（Emacs の窓や画像を見る eog など）を手元に映すための指定で、通信量がかなり増えると資料に注意があります。学外から入るときは、こちらの方法でも10節の鍵が要るはずです。</p>
+<p>Emacs は <code>emacs ファイル名 &amp;</code> で開きます。キー操作の <code>C-x</code> は Ctrl を押しながら x です。</p>
+<div class="tbl"><table>
+<thead><tr><th>キー</th><th>はたらき</th></tr></thead>
+<tbody>
+<tr><td><code>C-x C-s</code></td><td>保存する</td></tr>
+<tr><td><code>C-x C-c</code></td><td>Emacs を終わる</td></tr>
+<tr><td><code>C-g</code></td><td>今の操作をやめる。分からなくなったらまずこれ</td></tr>
+<tr><td><code>C-x C-f</code></td><td>別のファイルを開く</td></tr>
+<tr><td><code>C-k</code> ／ <code>C-y</code></td><td>行末まで消す ／ 消したものを貼り付ける</td></tr>
+<tr><td><code>C-¥</code></td><td>日本語入力の ON／OFF</td></tr>
+</tbody></table></div>
+<h4><span class="hn">9.2</span>自分のパソコンに Ruby と gcc を入れる方法</h4>
+<p>sol につながないときにも試したい場合は、自分のパソコンに入れることもできます。Mac は <code>xcode-select --install</code> で gcc（中身は clang）、Homebrew の <code>brew install ruby</code> で Ruby が入ります。Windows は WSL で Ubuntu を入れ、その中で <code>sudo apt install ruby-full build-essential</code> とします（Ubuntu 24.04 で確認済み）。提出するものは sol や演習室で動かして確かめるのが確実です。</p>
+
+<h3 id="s-key">10. 補足：パスワード入力をなくす（鍵の設定）</h3>
+<p>ここまでの手順では、接続のたびに UEC アカウントのパスワードを聞かれます。鍵を作って sol に登録しておくと、パスワードの代わりに鍵で入れるようになります。鍵は2つで1組のファイルです。秘密鍵（<code>id_ed25519</code>）は手元に置いたまま誰にも渡さず、公開鍵（<code>id_ed25519.pub</code>）を sol に登録します。</p>
+<p class="aside">【確認中】sol への公開鍵の登録は、ITC ユーザーズガイドによると全学の「SSH 公開鍵登録システム」では行われず（2025年5月時点）、自分で sol に置く必要があります。そのためには一度パスワードで sol に入る必要があり、それができるのは学内のネットワークからです。下の 10.2 は、学内（大学の Wi-Fi など）でやる前提で書いています。学内のどのネットワークからならパスワードで入れるかは、確かめているところです。</p>
+
+<h4><span class="hn">10.1</span>鍵を作る</h4>
+<p>Mac はターミナル、Windows は PowerShell で次のように打ちます。</p>
+<pre><span class="p">% </span>ssh-keygen -t ed25519</pre>
+<p>保存場所を聞かれたら、何も打たずに Enter を押します（Mac は <code>~/.ssh/id_ed25519</code>、Windows は <code>C:\Users\ユーザ名\.ssh\id_ed25519</code> にできます）。続けてパスフレーズを2回聞かれます。これは鍵を使うときのパスワードのようなもので、打っても画面には出ません。UEC アカウントのパスワードとは別のものにします。</p>
+
+<h4><span class="hn">10.2</span>公開鍵を sol に置く（学内で）</h4>
+<p>学内のネットワークにつないだ状態で、次の1行を打ちます。<code>x2510XXX</code> は自分の UEC アカウント名に置き換えます。途中で UEC アカウントのパスワードを聞かれます。初めてつなぐときは接続先を確かめる文が出るので、<code>yes</code> と打ちます。</p>
+<p class="cap">Mac（ターミナル）</p>
+<pre><span class="p">% </span>cat ~/.ssh/id_ed25519.pub | ssh x2510XXX@sol.edu.cc.uec.ac.jp "mkdir -p ~/.ssh &amp;&amp; chmod 700 ~/.ssh &amp;&amp; cat &gt;&gt; ~/.ssh/authorized_keys &amp;&amp; chmod 600 ~/.ssh/authorized_keys"</pre>
+<p class="cap">Windows（PowerShell）</p>
+<pre><span class="p">PS&gt; </span>type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh x2510XXX@sol.edu.cc.uec.ac.jp "mkdir -p ~/.ssh &amp;&amp; chmod 700 ~/.ssh &amp;&amp; cat &gt;&gt; ~/.ssh/authorized_keys &amp;&amp; chmod 600 ~/.ssh/authorized_keys"</pre>
+<p>このコマンドは、手元の公開鍵の中身を SSH で sol に送り、sol の <code>~/.ssh/authorized_keys</code> というファイルの最後に書き足します。何も表示されずに終われば成功です。Mac の形は、Linux の上に用意した SSH サーバで試して、登録後に鍵で入れることを確かめました。Windows の形は試せていません（未確認）。</p>
+<p>確かめるには、もう一度 <code>ssh x2510XXX@sol.edu.cc.uec.ac.jp</code> と打ちます。UEC アカウントのパスワードではなく、10.1 で決めたパスフレーズを聞かれれば、鍵で入れています。<code>exit</code> で抜けます。</p>
+
+<h4><span class="hn">10.3</span>接続先の設定に鍵を書き足す</h4>
+<p>4節で作った <code>config</code> の <code>sol</code> の部分に、鍵の場所を書いた1行（<code>IdentityFile</code>）を足して保存します。</p>
+<pre>Host sol
+  HostName sol.edu.cc.uec.ac.jp
+  User x2510XXX
+  IdentityFile ~/.ssh/id_ed25519
+  ServerAliveInterval 60</pre>
+<p>これで、VS Code から <code>sol</code> に接続するとき、UEC アカウントのパスワードの代わりに 10.1 で決めたパスフレーズを聞かれるようになります。10.1 でパスフレーズを空にした（何も打たずに Enter を押した）場合は何も聞かれずに入れますが、そのときは秘密鍵のファイルを人に渡したり見られたりしないよう気をつけてください。</p>
+
+<footer>参考：情報基盤センター「ITC ユーザーズガイド」（教育系サーバ sol、SSH）、共通教育部 情報部会「計算機の起動と終了」（令和4年4月2日）、「コンピュータリテラシー 自宅学習環境の構築（Mac）」「同（Windows）」、トラマト「簡単！VSCodeではじめる快適なSSH接続のやり方【電通大生向け】」（note）、『基礎プログラミングおよび演習』＃1・＃11、FP演習ガイド#05・#11。鍵の作成・登録と config での接続は Ubuntu 24.04 の OpenSSH で、Ruby と C の実行結果は Ruby 3.3・gcc 13.3 で確認。</footer>
+</main>
+</div>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  // コピーボタン: プロンプト（.p）のある pre はプロンプトの付いた行だけ、プロンプトを外してコピーする
+  function textOf(pre){
+    if(!pre.querySelector('.p')) return pre.innerText.replace(/\n$/,'');
+    var out=[], lines=pre.innerHTML.split('\n');
+    lines.forEach(function(h){
+      if(h.indexOf('class="p"')<0) return;
+      var d=document.createElement('div'); d.innerHTML=h;
+      d.querySelectorAll('.p,.c').forEach(function(e){e.remove()});
+      out.push(d.textContent.replace(/\s+$/,''));
+    });
+    return out.join('\n');
+  }
+  document.querySelectorAll('main pre:not(.out)').forEach(function(pre){
+    var w=document.createElement('div'); w.className='codewrap';
+    pre.parentNode.insertBefore(w,pre); w.appendChild(pre);
+    var b=document.createElement('button'); b.type='button'; b.className='copybtn'; b.textContent='コピー';
+    b.addEventListener('click',function(){
+      var t=textOf(pre);
+      function done(){b.textContent='コピーしました';setTimeout(function(){b.textContent='コピー'},1600)}
+      function sel(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='選択しました'}
+      try{navigator.clipboard.writeText(t).then(done,sel)}catch(e){sel()}
+    });
+    w.appendChild(b);
+  });
+  // 表を縦に積む（スマホ）
+  document.querySelectorAll('table.stack').forEach(function(t){
+    var hs=[].map.call(t.querySelectorAll('thead th'),function(th){return th.textContent});
+    t.querySelectorAll('tbody tr').forEach(function(tr){[].forEach.call(tr.children,function(td,i){td.setAttribute('data-th',hs[i]||'')})});
+  });
+  // Mac / Windows の切り替え
+  var KEY='fp00-os', tabs=[].slice.call(document.querySelectorAll('.os-switch [data-os]')), panels=[].slice.call(document.querySelectorAll('.os-panel'));
+  function pick(os,save){
+    tabs.forEach(function(b){var on=b.getAttribute('data-os')===os;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1});
+    panels.forEach(function(p){p.hidden=p.getAttribute('data-os')!==os});
+    if(save){try{localStorage.setItem(KEY,os)}catch(e){}}
+  }
+  var first=null;
+  try{first=localStorage.getItem(KEY)}catch(e){}
+  if(first!=='mac'&&first!=='win'){
+    var ua=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent||'';
+    first=/win/i.test(ua)?'win':'mac';
+  }
+  if(location.hash==='#s-mac')first='mac'; if(location.hash==='#s-win')first='win';
+  pick(first,false);
+  tabs.forEach(function(b,i){
+    b.addEventListener('click',function(){pick(b.getAttribute('data-os'),true)});
+    b.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];pick(n.getAttribute('data-os'),true);n.focus();e.preventDefault()}
+    });
+  });
+  document.querySelectorAll('a[data-os-link]').forEach(function(a){
+    a.addEventListener('click',function(){pick(a.getAttribute('data-os-link'),true)});
+  });
+  window.addEventListener('beforeprint',function(){panels.forEach(function(p){p.hidden=false})});
+  window.addEventListener('afterprint',function(){var s=tabs.filter(function(b){return b.getAttribute('aria-selected')==='true'})[0];if(s)pick(s.getAttribute('data-os'),false)});
+  // PC 目次: 今いる節を太字に
+  var links=[].slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+  function cur(){
+    var best=null;
+    links.forEach(function(a){var el=document.getElementById(a.getAttribute('href').slice(1));if(!el||el.offsetParent===null)return;if(el.getBoundingClientRect().top<120)best=a});
+    links.forEach(function(a){a.classList.toggle('is-cur',a===best)});
+  }
+  addEventListener('scroll',cur,{passive:true}); cur();
+})();
+</script>
+
+</body></html>

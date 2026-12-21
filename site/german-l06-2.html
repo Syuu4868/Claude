@@ -1,0 +1,620 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Lektion 6 Teil 2 人称代名詞と再帰代名詞の補足</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+/* 講義ノート型（基礎プロのノートと同じ）。白地に紺。例文は1語ずつ「語・読み・品詞と格」を縦に並べ、格を下線の色で示す。 */
+:root{
+  --bg:#FFFFFF; --sunken:#F2F4F7; --ink:#1B1F27; --ink2:#2E343E; --muted:#535B67; --line:#D7DBE2;
+  --accent:#23406B; --exbg:#F5F7FA; --exline:#C9D2DE; --vf:#B42318; --c1:#1D4ED8; --c2:#047857; --c3:#B45309; --c4:#7E22CE; --zi:#23406B;
+  --f-head:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16181C; --sunken:#22252B; --ink:#E4E6EA; --ink2:#CDD1D7; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --exbg:#1E2228; --exline:#3A414B; --vf:#F5A097; --c1:#93B4FB; --c2:#6EE7B7; --c3:#FBBF6B; --c4:#D8B4FE; --zi:#9FB8DC; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16181C; --sunken:#22252B; --ink:#E4E6EA; --ink2:#CDD1D7; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --exbg:#1E2228; --exline:#3A414B; --vf:#F5A097; --c1:#93B4FB; --c2:#6EE7B7; --c3:#FBBF6B; --c4:#D8B4FE; --zi:#9FB8DC; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;letter-spacing:.02em;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding-block:32px 80px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:190px minmax(0,1fr);gap:52px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+main{min-width:0;max-width:760px}
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.45;margin:0;font-weight:700;text-wrap:balance}
+p{margin:0 0 16px;text-wrap:pretty}
+a{color:var(--accent)}
+ul,ol{margin:0 0 16px;padding-left:1.4em} li{margin-bottom:4px}
+.small{font-size:13.5px;color:var(--muted)}
+.de{font-family:var(--f-body);letter-spacing:.01em}
+.kana{display:block;font-size:12px;color:var(--muted);line-height:1.5;letter-spacing:.04em}
+.nw{white-space:nowrap}
+
+/* 目次 */
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 28px);align-self:start;font-family:var(--f-head);font-size:13px;line-height:1.6;max-height:calc(100vh - 56px);overflow:auto}
+nav.toc .label{font-weight:700;color:var(--muted);margin-bottom:8px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{color:var(--muted);text-decoration:none;display:block;padding:3px 0 3px 10px;margin-left:-12px;border-left:2px solid transparent}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);text-decoration:underline}
+nav.toc a.part{color:var(--ink);font-weight:700;margin-top:12px}
+nav.toc a.is-cur{color:var(--ink);border-left-color:var(--accent);font-weight:700}
+nav.toc li.sub a{padding-left:22px}
+@media (max-width:860px){nav.toc{display:none}}
+nav.toc-m{display:none}
+@media (max-width:860px){nav.toc-m{display:block;margin:-8px 0 20px;border-bottom:1px solid var(--line);font-family:var(--f-head)}}
+nav.toc-m summary{list-style:none;cursor:pointer;font-size:14.5px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:10px}
+nav.toc-m summary::-webkit-details-marker{display:none}
+nav.toc-m summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+nav.toc-m details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+nav.toc-m ol{list-style:none;margin:0 0 12px;padding:0;font-size:14.5px;line-height:1.5}
+nav.toc-m a{display:block;padding:8px 0;color:var(--muted);text-decoration:none}
+nav.toc-m a.part{font-weight:700;color:var(--ink)}
+nav.toc-m li.sub a{padding-left:1em}
+
+/* 表題 */
+header.hero{padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.hero .course{font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.hero h1{font-size:clamp(25px,4vw,31px);margin-top:4px}
+.hero .src{margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+.hero .quick{margin:8px 0 0;font-family:var(--f-head);font-size:14px}
+.hero .quick a{display:inline-block;padding:8px 0;margin-right:.8em;text-underline-offset:3px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.tbtn{font:inherit;font-family:var(--f-head);font-size:13px;min-height:40px;padding:6px 12px;border-radius:2px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tbtn[aria-pressed="false"]{color:var(--muted);border-style:dashed}
+.tbtn:hover{border-color:var(--accent)}
+.tbtn:focus-visible,.say:focus-visible,summary:focus-visible,.term:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.prog{display:flex;align-items:center;gap:12px;margin:14px 0 0;font-family:var(--f-head);font-size:13px;color:var(--muted);flex-wrap:wrap}
+.prog .bar{flex:1 1 120px;height:6px;background:var(--line);overflow:hidden;max-width:240px}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.prog b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lead{font-size:15px;line-height:1.9}
+
+/* 凡例 */
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin:0 0 18px;padding:10px 14px;background:var(--sunken)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:18px;height:0;border-bottom:2px solid var(--kc)}
+.legend .lz i{border-bottom-style:dashed}
+
+/* 部と節 */
+.part-head{margin-top:88px;padding-top:18px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.part-head:first-of-type{margin-top:40px}
+.part-head h2{font-size:27px}
+.part-head p{margin-top:8px;color:var(--muted);font-size:15px}
+h3{font-size:21px;margin:68px 0 18px;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:16px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h3 .sec{font-size:12px;color:var(--muted);font-weight:400;margin-left:auto}
+h4{font-size:17.5px;margin:38px 0 10px;scroll-margin-top:16px}
+h4 .hn{color:var(--accent);margin-right:.6em}
+.aside{font-size:14.5px;line-height:1.85;color:var(--ink2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 2px 10px 2.6em;text-indent:-2.4em;margin:0 0 20px}
+.aside::before{content:"注";display:inline-block;width:2.4em;text-indent:0;font-family:var(--f-head);font-weight:700;color:var(--accent)}
+.aside p:last-child{margin:0}
+strong.def{font-weight:700}
+
+/* 表 */
+.tbl{overflow-x:auto;margin-bottom:22px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--f-head);font-weight:700;font-size:12.5px;color:var(--muted);white-space:nowrap;border-bottom:1px solid var(--ink);background:var(--sunken)}
+td .small{display:block}
+td .kana{white-space:nowrap}
+table.zut td.arr{color:var(--muted);padding-inline:2px;width:1.5em}
+table.zut td:nth-child(3) .de{font-weight:700}
+
+/* 例文（1語ずつ縦に並べる） */
+/* 例文は枠で囲み、解説の文と区別する */
+.ex{margin:22px 0 24px;padding:16px 18px 14px;background:var(--exbg);border:1px solid var(--exline);border-left:4px solid var(--accent)}
+.ex .ja{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--exline)}
+.exr .body>.sline{padding:16px 18px 14px;background:var(--exbg);border:1px solid var(--exline);border-left:4px solid var(--accent)}
+@media (max-width:640px){.ex,.exr .body>.sline{padding:12px 12px 10px}}
+.sline{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 10px}
+.sent{display:flex;flex-wrap:wrap;gap:10px 13px;align-items:flex-start;min-width:0}
+.w{display:inline-flex;flex-direction:column;align-items:flex-start;min-width:0}
+.w .wd{font-size:17px;line-height:1.45;padding-bottom:2px;border-bottom:2px solid transparent;color:var(--ink)}
+.w .wk{font-size:12px;color:var(--muted);line-height:1.5;margin-top:3px}
+.w .wg{font-size:12px;line-height:1.4;font-family:var(--f-head);font-weight:700;color:var(--muted);white-space:nowrap}
+.w.k1,.r-k1,.legend .l1{--kc:var(--c1)} .w.k2,.r-k2,.legend .l2{--kc:var(--c2)} .w.k3,.r-k3,.legend .l3{--kc:var(--c3)} .w.k4,.r-k4,.legend .l4{--kc:var(--c4)} .w.vf,.r-vf,.legend .lv{--kc:var(--vf)} .w.zi,.r-zi,.legend .lz{--kc:var(--zi)}
+.w[class*=" "] .wd{border-bottom-color:var(--kc)}
+.w[class*=" "] .wg{color:var(--kc)}
+.w.zi .wd{border-bottom-style:dashed}
+.w.vf .wd{color:var(--vf);font-weight:700}
+.w:not([class*=" "]) .wg{font-weight:400}
+.hide-kana .w .wk,.hide-kana .pw .kana,.hide-kana .ex-kana{visibility:hidden}
+.hide-gl .w .wg{visibility:hidden}
+.ja{margin:6px 0 0;color:var(--ink2);font-size:15px}
+.srcn{font-size:12.5px;color:var(--muted);font-style:italic}
+.say{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--exline);background:var(--bg);color:var(--accent);cursor:pointer;padding:0;margin-top:2px}
+.say:hover{border-color:var(--accent)}
+.say svg{width:11px;height:11px}
+/* 指で押す所は 44px 以上（ui-ux-pro-max: touch-target-size） */
+@media (pointer:coarse){.say{width:44px;height:44px}.tbtn{min-height:44px}.hero .quick a{min-height:44px;display:inline-flex;align-items:center}nav.toc-m a{min-height:44px;display:flex;align-items:center}}
+button,summary,.done,.term{touch-action:manipulation}
+
+/* 品詞分解の表 */
+table.pos{font-size:14.5px}
+table.pos .pw{white-space:nowrap}
+table.pos .pw .de{font-weight:700;font-size:16px;color:var(--kc,var(--ink))}
+table.pos tr:not(.r-0) .pw .de{text-decoration:underline 2px var(--kc);text-underline-offset:5px}
+table.pos tr.r-zi .pw .de{text-decoration-style:dashed}
+table.pos .pw .kana{margin-top:6px}
+table.pos .pc span{display:block;line-height:1.55}
+table.pos .pos-c{font-size:12.5px;font-weight:700;color:var(--kc,var(--muted))}
+table.pos tr.r-0 .pos-c{font-weight:400}
+table.pos .pj{font-weight:700;min-width:7em}
+table.pos .pl{min-width:8em}
+table.pos .pn{min-width:12em;color:var(--ink2)}
+@media (max-width:640px){
+  table.stack thead{display:none}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:auto;min-width:0!important}
+  table.stack tr{padding:12px 4px;border-bottom:1px solid var(--line)}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{border:0;padding:1px 0}
+  table.stack td::before{content:attr(data-th);display:block;font-family:var(--f-head);font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+  table.stack td:first-child::before{content:none}
+  table.stack td:empty{display:none}
+  table.pos .pw{white-space:normal}
+  /* 品詞分解はスマホで「見出し｜内容」の2列にして縦の長さを詰める */
+  table.pos tr{padding:12px 2px}
+  table.pos td:not(.pw){display:flex;gap:10px;align-items:baseline;padding:3px 0}
+  table.pos td:not(.pw)::before{flex:0 0 6.5em;margin:0}
+  table.pos td .cv{min-width:0;flex:1 1 auto}
+  table.pos td:empty{display:none!important}
+  table.pos .pw{display:flex;gap:10px;align-items:baseline;margin-bottom:4px}
+  table.pos .pw .kana{margin:0}
+}
+
+/* 演習 */
+details.exr{border-top:1px solid var(--line)}
+details.exr:last-of-type{border-bottom:1px solid var(--line)}
+details.exr>summary{list-style:none;cursor:pointer;padding:14px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:baseline}
+details.exr>summary::-webkit-details-marker{display:none}
+details.exr>summary:hover{background:var(--sunken)}
+details.exr[open]>summary{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.exr .no{font-family:var(--f-head);font-weight:700;font-size:15px;color:var(--accent);white-space:nowrap}
+.exr .tt{font-size:15.5px;line-height:1.6;min-width:0}
+.exr .tt small{display:block;font-size:12.5px;color:var(--muted);font-style:italic}
+.exr.is-done .tt{color:var(--muted)}
+.exr .chev{width:16px;height:16px;color:var(--muted);align-self:center;transition:transform .2s}
+details.exr[open] .chev{transform:rotate(180deg)}
+.done{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-head);font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none;align-self:center}
+.done input{width:15px;height:15px;margin:0;accent-color:var(--accent);cursor:pointer}
+@media (max-width:640px){
+  details.exr>summary{grid-template-columns:minmax(0,1fr) auto auto;gap:2px 10px;padding:10px 4px}
+  .exr .no{grid-column:1;grid-row:1;font-size:13.5px}
+  .exr .tt{grid-column:1;grid-row:2}
+  .exr .done{grid-column:2;grid-row:1/3;padding:10px;margin:-10px}
+  .exr .chev{grid-column:3;grid-row:1/3}
+}
+.exr .body{padding:6px 8px 36px}
+/* 開いた問題の見出しは画面上部に残るので、長い文は1行に縮めて本文を隠さないようにする */
+details.exr[open]>summary .tt .de{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+details.exr[open]>summary .tt small{display:none}
+.lbl{font-family:var(--f-head);font-weight:700;font-size:14.5px;margin:30px 0 12px;padding-left:8px;border-left:3px solid var(--ink);line-height:1.3}
+.wayaku{font-size:16px;font-weight:700}
+.mondai{border:1px solid var(--line);border-left:3px solid var(--ink);padding:14px 18px;margin:10px 0 6px;font-size:15px;line-height:1.95}
+.mondai .mh{font-family:var(--f-head);font-weight:700;font-size:13px;margin-bottom:4px}
+.mondai .mh span{font-weight:400;color:var(--muted);margin-left:8px}
+.mondai p{margin:0 0 8px}.mondai p:last-child{margin:0}
+.mondai p.item{padding-left:1.6em;text-indent:-1.6em}
+.mondai u{color:var(--vf);text-decoration:underline 1.5px var(--vf);text-underline-offset:4px;font-weight:700}
+details.ks{margin:28px 0 0}
+details.ks>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:2px 10px;min-height:44px;padding:4px 0 4px 11px;font-family:var(--f-head);font-weight:700;font-size:14.5px;background:linear-gradient(var(--ink),var(--ink)) left center/3px 1.3em no-repeat}
+details.ks>summary::-webkit-details-marker{display:none}
+details.ks>summary span{font-weight:400;font-size:12.5px;color:var(--muted)}
+details.ks>summary::after{content:"";width:6px;height:6px;margin-left:2px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+details.ks[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+.kousatsu{background:var(--sunken);padding:14px 18px;margin-top:6px}
+details.pz>.tbl{margin-top:8px}
+.kousatsu p:last-child{margin:0}
+.exr-close{display:inline-flex;align-items:center;min-height:44px;margin:16px 0 -12px;padding:0 4px;font-family:var(--f-head);font-size:13.5px;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* 用語 */
+.term{border-bottom:1px dotted var(--muted);cursor:help}
+.gpop{position:absolute;z-index:20;max-width:min(320px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--ink);font-size:13.5px;line-height:1.7;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.gpop b{display:block;font-family:var(--f-head);margin-bottom:2px}
+
+
+/* サイト内リンクと前後のTeil */
+.homebar{font-family:var(--f-head);font-size:15px;font-weight:700;padding:0 0 12px;margin:0 0 20px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.homebar a{text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.homebar a:hover{text-decoration:underline}
+.homebar .sep{color:var(--line)}
+.homebar .soon{color:var(--muted);font-weight:400;font-size:13px}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px}
+.pg{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-family:var(--f-head);font-weight:700;font-size:15px;min-height:44px}
+.pg small{font-weight:400;font-size:13px;color:var(--muted)}
+.pg .dir{font-size:12px;font-weight:400;color:var(--muted)}
+.pg.next{text-align:right;align-items:flex-end}
+a.pg:hover{border-color:var(--accent);background:var(--sunken)}
+.pg.off{color:var(--muted);border-style:dashed}
+.pg.none{border:0}
+@media (max-width:520px){.pager{grid-template-columns:1fr}.pg.next{text-align:left;align-items:flex-start}.pg.none{display:none}}
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="目次">
+  <div class="label">目次</div>
+  <ol>
+    <li><a class="part" href="#lesson">第1部　文法の内容</a></li>
+    <li><a href="#s-pp">1. 人称代名詞の補足説明</a></li>
+    <li class="sub"><a href="#s-pp-1">① da[r]-前置詞</a></li>
+    <li class="sub"><a href="#s-pp-2">② gegenüber の位置</a></li>
+    <li class="sub"><a href="#s-pp-3">③ 人称代名詞の2格</a></li>
+    <li><a href="#s-rf">2. 再帰代名詞の補足説明</a></li>
+    <li class="sub"><a href="#s-rf-1">① 再帰動詞</a></li>
+    <li class="sub"><a href="#s-rf-2">② 前置詞を伴う再帰動詞</a></li>
+    <li class="sub"><a href="#s-rf-3">③ 相互代名詞</a></li>
+    <li class="sub"><a href="#s-rf-4">④ 主語を受けない sich</a></li>
+    <li><a class="part" href="#cmds">第2部　新しく出てきた文法事項</a></li>
+    <li><a class="part" href="#tasks">第3部　Übung</a></li>
+    <li><a href="#s-u1">Übung 1</a></li>
+    <li><a href="#s-u2">Übung 2（1〜10）</a></li>
+  </ol>
+</nav>
+
+<main>
+<nav class="homebar" aria-label="サイト内"><a href="index.html">ホームページへ</a><span class="sep">｜</span><a href="german-matome.html">まとめ</a><span class="sep">｜</span><a href="german-henka.html">変化表</a><span class="sep">｜</span><a href="german-anki.html">暗記</a></nav>
+<header class="hero">
+  <div class="course">ドイツ語　Lektion 6 · Teil 2</div>
+  <h1>人称代名詞と再帰代名詞の補足</h1>
+  <p class="src">教科書 p.24–25。個人用のまとめです。答えや説明に間違いがあるかもしれません。</p>
+  <p class="quick"><a href="#s-rf-2">前置詞を伴う再帰動詞</a><a href="#cmds">新しい文法事項の一覧</a><a href="#s-u1">Übung 1</a><a href="#s-u2">Übung 2</a></p>
+  <div class="tools">
+    <button type="button" class="tbtn" id="kanaBtn" aria-pressed="true">読みを表示中</button>
+    <button type="button" class="tbtn" id="glBtn" aria-pressed="true">品詞・格を表示中</button>
+  </div>
+  <div class="prog"><span>Übung の進み具合</span><span class="bar"><i id="progBar"></i></span><b id="progTxt">0 / 11</b></div>
+</header>
+
+<nav class="toc-m" aria-label="目次"><details><summary>目次</summary><ol>
+    <li><a class="part" href="#lesson">第1部　文法の内容</a></li>
+    <li><a href="#s-pp">1. 人称代名詞の補足説明</a></li>
+    <li class="sub"><a href="#s-pp-1">① da[r]-前置詞</a></li>
+    <li class="sub"><a href="#s-pp-2">② gegenüber の位置</a></li>
+    <li class="sub"><a href="#s-pp-3">③ 人称代名詞の2格</a></li>
+    <li><a href="#s-rf">2. 再帰代名詞の補足説明</a></li>
+    <li class="sub"><a href="#s-rf-1">① 再帰動詞</a></li>
+    <li class="sub"><a href="#s-rf-2">② 前置詞を伴う再帰動詞</a></li>
+    <li class="sub"><a href="#s-rf-3">③ 相互代名詞</a></li>
+    <li class="sub"><a href="#s-rf-4">④ 主語を受けない sich</a></li>
+    <li><a class="part" href="#cmds">第2部　新しく出てきた文法事項</a></li>
+    <li><a class="part" href="#tasks">第3部　Übung</a></li>
+    <li><a href="#s-u1">Übung 1</a></li>
+    <li><a href="#s-u2">Übung 2（1〜10）</a></li>
+</ol></details></nav>
+
+<p class="lead">第1部が教科書の文法の説明、第2部がこのTeilで新しく出てきた文法事項の一覧、第3部が Übung の答えと品詞分解です。例文は1語ずつ（冠詞と名詞はまとめて）、上から「ドイツ語・読み・品詞と格」の順に並べ、格を下線の色で示しています。名詞には性（男性・女性・中性）も書いています。上のボタンで読みや品詞・格の行を隠すと、自分で当てる練習になります。点線の下線の用語は、触れると説明が出ます。</p>
+
+<div class="legend" aria-label="色の意味">
+  <span class="l1"><i></i>1格</span><span class="l2"><i></i>2格</span><span class="l3"><i></i>3格</span><span class="l4"><i></i>4格</span><span class="lv"><i></i>定動詞・命令形</span><span class="lz"><i></i>不定詞・zu不定詞</span>
+</div>
+
+<!-- ===== 第1部 ===== -->
+<section class="part-head" id="lesson">
+  <h2>第1部　文法の内容</h2>
+  <p>Lektion 6 Teil 1 の人称代名詞・再帰代名詞の続きです。教科書の 1 人称代名詞の補足説明、2 再帰代名詞の補足説明 の順に進めます。</p>
+</section>
+
+<h3 id="s-pp">1. 人称代名詞の補足説明 <span class="sec">p.24</span></h3>
+
+<h4 id="s-pp-1"><span class="hn">①</span>物を指す人称代名詞は da[r]-前置詞になる</h4>
+<p>物を指す<span class="term">人称代名詞</span>が前置詞の目的語になるとき、前置詞と融合して <span class="term">da[r]-前置詞</span> になることがあります（L5 Teil 2 の③と同じ形）。このときの da- は人称代名詞を指しています。</p>
+<div class="ex"><div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Erfahrung</span><span class="wk">エアファールング</span><span class="wg">女性・1格・主語</span></span><span class="w vf"><span class="wd">nutzt</span><span class="wk">ヌッツト</span><span class="wg">定動詞</span></span><span class="w"><span class="wd">gar</span><span class="wk">ガール</span><span class="wg">副詞</span></span><span class="w k4"><span class="wd">nichts,</span><span class="wk">ニヒツ</span><span class="wg">4格</span></span><span class="w"><span class="wd">wenn</span><span class="wk">ヴェン</span><span class="wg">従属接続詞</span></span><span class="w k1"><span class="wd">man</span><span class="wk">マン</span><span class="wg">1格・主語</span></span><span class="w k4"><span class="wd">keine Lehren</span><span class="wk">カイネ レーレン</span><span class="wg">女性複数・4格・目的語</span></span><span class="w"><span class="wd">daraus</span><span class="wk">ダラオス</span><span class="wg">da[r]-前置詞（＝aus ihr）</span></span><span class="w vf"><span class="wd">zieht.</span><span class="wk">ツィート</span><span class="wg">定動詞（副文の末）</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Erfahrung nutzt gar nichts, wenn man keine Lehren daraus zieht."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div><p class="ja">経験は、そこから教訓を引き出さなければ、何の役にも立たない。 <span class="srcn">(Friedrich der Große)</span></p></div>
+<p>daraus ＝ aus ihr。ihr（女性3格）は Erfahrung を受けます。「経験から教訓を引き出す」で、Lehren aus et³ ziehen の形です。</p>
+<p class="aside">da[r]-前置詞の da- は、L5 Teil 2 では「後ろの副文（dass …）」を指していました。ここでは「前に出た物」を指しています。Übung 1 c のように、見かけたらどちらかを区別します。</p>
+
+<h4 id="s-pp-2"><span class="hn">②</span>gegenüber は代名詞の後ろに置かれる</h4>
+<p>前置詞 gegenüber（〜に対して、〜の向かいに。3格支配）は、目的語が代名詞のとき、いつも後ろに置かれます（L4 Teil 1・2）。</p>
+<div class="ex"><div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Er</span><span class="wk">エア</span><span class="wg">1格・主語</span></span><span class="w vf"><span class="wd">ist</span><span class="wk">イスト</span><span class="wg">定動詞</span></span><span class="w k3"><span class="wd">ihr gegenüber</span><span class="wk">イーア ゲーゲンユーバー</span><span class="wg">前置詞（後置）</span></span><span class="w"><span class="wd">sehr</span><span class="wk">ゼーア</span><span class="wg">副詞</span></span><span class="w"><span class="wd">tolerant.</span><span class="wk">トレラント</span><span class="wg">形容詞・補語</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Er ist ihr gegenüber sehr tolerant."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div><p class="ja">彼は彼女に対してとても寛大だ。</p></div>
+
+<h4 id="s-pp-3"><span class="hn">③</span>人称代名詞の2格は、慣用表現で必要なときに使う</h4>
+<p>人称代名詞の2格（meiner, seiner など）は、動詞や前置詞が2格を必要とするときに使います。「〜の」という所有の意味ではないことに注意します（所有は mein, sein などの所有冠詞で表す）。</p>
+<div class="ex"><div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Clara</span><span class="wk">クラーラ</span><span class="wg">1格・主語</span></span><span class="w vf"><span class="wd">gedenkt</span><span class="wk">ゲデンクト</span><span class="wg">定動詞</span></span><span class="w k2"><span class="wd">seiner.</span><span class="wk">ザイナー</span><span class="wg">2格・目的語</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Clara gedenkt seiner."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div><p class="ja">クララは彼のことを思い出す。</p></div>
+<div class="ex"><div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Clara</span><span class="wk">クラーラ</span><span class="wg">1格・主語</span></span><span class="w vf"><span class="wd">gedenkt</span><span class="wk">ゲデンクト</span><span class="wg">定動詞</span></span><span class="w k2"><span class="wd">des Mannes.</span><span class="wk">デス マンネス</span><span class="wg">男性・2格・目的語</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Clara gedenkt des Mannes."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div><p class="ja">クララはその男のことを思い出す。</p></div>
+<p>gedenken は2格を目的語にとる動詞（〜を思い出す、しのぶ）です。des Mannes を代名詞にすると seiner になります。</p>
+<div class="ex"><div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Sie</span><span class="wk">ズィー</span><span class="wg">1格・主語</span></span><span class="w vf"><span class="wd">spielt</span><span class="wk">シュピールト</span><span class="wg">定動詞</span></span><span class="w k2"><span class="wd">statt</span><span class="wk">シュタット</span><span class="wg">前置詞</span></span><span class="w k2"><span class="wd">seiner</span><span class="wk">ザイナー</span><span class="wg">2格</span></span><span class="w k4"><span class="wd">Klavier.</span><span class="wk">クラヴィーア</span><span class="wg">中性・4格・目的語</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Sie spielt statt seiner Klavier."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div><p class="ja">彼女は彼の代わりにピアノを弾く。</p></div>
+<div class="ex"><div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Sie</span><span class="wk">ズィー</span><span class="wg">1格・主語</span></span><span class="w vf"><span class="wd">spielt</span><span class="wk">シュピールト</span><span class="wg">定動詞</span></span><span class="w k2"><span class="wd">statt</span><span class="wk">シュタット</span><span class="wg">前置詞</span></span><span class="w k2"><span class="wd">des Mannes</span><span class="wk">デス マンネス</span><span class="wg">男性・2格</span></span><span class="w k4"><span class="wd">Klavier.</span><span class="wk">クラヴィーア</span><span class="wg">中性・4格・目的語</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Sie spielt statt des Mannes Klavier."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div><p class="ja">彼女はその男の代わりにピアノを弾く。</p></div>
+<p>statt は2格支配の前置詞です。seiner は Klavier を修飾しているのではなく、statt の目的語です。</p>
+
+<h3 id="s-rf">2. 再帰代名詞の補足説明 <span class="sec">p.24–25</span></h3>
+
+<h4 id="s-rf-1"><span class="hn">①</span>再帰動詞</h4>
+<p><span class="term">再帰代名詞</span>と決まって組む動詞を<span class="term">再帰動詞</span>といいます。辞書には「再」「再帰」「r.」「refl.」などと書かれています。</p>
+<div class="ex"><div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Die Zeiten</span><span class="wk">ディー ツァイテン</span><span class="wg">女性複数・1格・主語</span></span><span class="w vf"><span class="wd">ändern</span><span class="wk">エンダーン</span><span class="wg">定動詞</span></span><span class="w k4"><span class="wd">sich</span><span class="wk">ズィッヒ</span><span class="wg">4格（再帰）</span></span><span class="w"><span class="wd">und</span><span class="wk">ウント</span><span class="wg">接続詞</span></span><span class="w k1"><span class="wd">wir</span><span class="wk">ヴィーア</span><span class="wg">1格・主語</span></span><span class="w vf"><span class="wd">ändern</span><span class="wk">エンダーン</span><span class="wg">定動詞</span></span><span class="w k4"><span class="wd">uns</span><span class="wk">ウンス</span><span class="wg">4格（再帰）</span></span><span class="w k3"><span class="wd">mit</span><span class="wk">ミット</span><span class="wg">前置詞</span></span><span class="w k3"><span class="wd">ihnen.</span><span class="wk">イーネン</span><span class="wg">3格</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Die Zeiten ändern sich und wir ändern uns mit ihnen."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div><p class="ja">時代は変わり、われわれもそれとともに変わる。 <span class="srcn">(Ovid)</span></p></div>
+<p>sich⁴ ändern で「変わる」。主語が wir なので、再帰代名詞は uns になります。ihnen は die Zeiten を受ける3格です。</p>
+
+<h4 id="s-rf-2"><span class="hn">②</span>前置詞を伴う再帰動詞</h4>
+<p>再帰動詞には、決まった前置詞と組むものがあります。前置詞ごとまとめて覚えます。</p>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>再帰動詞</th><th>意味</th></tr></thead>
+  <tbody>
+    <tr><td><span class="de">sich⁴ an et⁴ erinnern</span><span class="kana">ズィッヒ アン … エアインナーン</span></td><td>〜を思い出す</td></tr>
+    <tr><td><span class="de">sich⁴ auf et⁴ freuen</span><span class="kana">ズィッヒ アオフ … フロイエン</span></td><td>（これから先の事）を楽しみに待つ</td></tr>
+    <tr><td><span class="de">sich⁴ über et⁴ freuen</span><span class="kana">ズィッヒ ユーバー … フロイエン</span></td><td>（すでに起こった事）を喜ぶ</td></tr>
+    <tr><td><span class="de">sich⁴ für et⁴ interessieren</span><span class="kana">ズィッヒ フューア … インテレスィーレン</span></td><td>〜に関心を持つ</td></tr>
+    <tr><td><span class="de">sich⁴ in et³ irren</span><span class="kana">ズィッヒ イン … イレン</span></td><td>〜を間違える</td></tr>
+  </tbody>
+</table></div>
+<div class="ex"><div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Er</span><span class="wk">エア</span><span class="wg">1格・主語</span></span><span class="w vf"><span class="wd">erinnert</span><span class="wk">エアインナート</span><span class="wg">定動詞</span></span><span class="w k4"><span class="wd">sich</span><span class="wk">ズィッヒ</span><span class="wg">4格（再帰）</span></span><span class="w k4"><span class="wd">an</span><span class="wk">アン</span><span class="wg">前置詞</span></span><span class="w k4"><span class="wd">seine Jugend.</span><span class="wk">ザイネ ユーゲント</span><span class="wg">女性・4格</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Er erinnert sich an seine Jugend."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div><p class="ja">彼は自分の青春時代を思い出す。</p></div>
+<div class="ex"><div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Er</span><span class="wk">エア</span><span class="wg">1格・主語</span></span><span class="w vf"><span class="wd">freut</span><span class="wk">フロイト</span><span class="wg">定動詞</span></span><span class="w k4"><span class="wd">sich</span><span class="wk">ズィッヒ</span><span class="wg">4格（再帰）</span></span><span class="w k4"><span class="wd">auf</span><span class="wk">アオフ</span><span class="wg">前置詞</span></span><span class="w k4"><span class="wd">das Konzert.</span><span class="wk">ダス コンツェルト</span><span class="wg">中性・4格</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Er freut sich auf das Konzert."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div><p class="ja">彼はコンサートを楽しみにしている。</p></div>
+<div class="ex"><div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Sie</span><span class="wk">ズィー</span><span class="wg">1格・主語</span></span><span class="w vf"><span class="wd">freut</span><span class="wk">フロイト</span><span class="wg">定動詞</span></span><span class="w k4"><span class="wd">sich</span><span class="wk">ズィッヒ</span><span class="wg">4格（再帰）</span></span><span class="w k4"><span class="wd">über</span><span class="wk">ユーバー</span><span class="wg">前置詞</span></span><span class="w k4"><span class="wd">seinen Erfolg.</span><span class="wk">ザイネン エアフォルク</span><span class="wg">男性・4格</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Sie freut sich über seinen Erfolg."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div><p class="ja">彼女は彼の成功を喜んでいる。</p></div>
+<p>同じ sich freuen でも、auf ならこれからのこと、über なら済んだことです。</p>
+<div class="ex"><div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Er</span><span class="wk">エア</span><span class="wg">1格・主語</span></span><span class="w vf"><span class="wd">interessiert</span><span class="wk">インテレスィーアト</span><span class="wg">定動詞</span></span><span class="w k4"><span class="wd">sich</span><span class="wk">ズィッヒ</span><span class="wg">4格（再帰）</span></span><span class="w k4"><span class="wd">für</span><span class="wk">フューア</span><span class="wg">前置詞</span></span><span class="w k4"><span class="wd">das Lied</span><span class="wk">ダス リート</span><span class="wg">中性・4格</span></span><span class="w k2"><span class="wd">des Vögleins.</span><span class="wk">デス フェークラインス</span><span class="wg">中性・2格</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Er interessiert sich für das Lied des Vögleins."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div><p class="ja">彼は小鳥の歌に関心を持っている。</p></div>
+<div class="ex"><div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Er</span><span class="wk">エア</span><span class="wg">1格・主語</span></span><span class="w vf"><span class="wd">irrt</span><span class="wk">イルト</span><span class="wg">定動詞</span></span><span class="w k4"><span class="wd">sich</span><span class="wk">ズィッヒ</span><span class="wg">4格（再帰）</span></span><span class="w"><span class="wd">immer</span><span class="wk">インマー</span><span class="wg">副詞</span></span><span class="w k3"><span class="wd">in</span><span class="wk">イン</span><span class="wg">前置詞</span></span><span class="w k3"><span class="wd">der Zeit.</span><span class="wk">デア ツァイト</span><span class="wg">女性・3格</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Er irrt sich immer in der Zeit."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div><p class="ja">彼はいつも時間を間違える。</p></div>
+<p>irren だけは前置詞 in の後ろが3格です。</p>
+
+<h4 id="s-rf-3"><span class="hn">③</span>「お互い」を表す sich（相互代名詞）</h4>
+<p>主語が複数のとき、sich は「お互い」の意味にもなります（<span class="term">相互代名詞</span>）。はっきりさせたいときは gegenseitig を付けるか、本来の相互代名詞 einander を使います。</p>
+<div class="ex"><div class="sline"><span class="de sent"><span class="w"><span class="wd">Wenn</span><span class="wk">ヴェン</span><span class="wg">従属接続詞</span></span><span class="w k1"><span class="wd">Wissen</span><span class="wk">ヴィッセン</span><span class="wg">中性・1格・主語</span></span><span class="w"><span class="wd">und</span><span class="wk">ウント</span><span class="wg">接続詞</span></span><span class="w k1"><span class="wd">Gelassenheit</span><span class="wk">ゲラッセンハイト</span><span class="wg">女性・1格・主語</span></span><span class="w k4"><span class="wd">sich</span><span class="wk">ズィッヒ</span><span class="wg">4格（相互）</span></span><span class="w"><span class="wd">gegenseitig</span><span class="wk">ゲーゲンザイティヒ</span><span class="wg">副詞</span></span><span class="w vf"><span class="wd">ergänzen,</span><span class="wk">エアゲンツェン</span><span class="wg">定動詞（副文の末）</span></span><span class="w vf"><span class="wd">entstehen</span><span class="wk">エントシュテーエン</span><span class="wg">定動詞</span></span><span class="w k1"><span class="wd">Harmonie</span><span class="wk">ハルモニー</span><span class="wg">女性・1格・主語</span></span><span class="w"><span class="wd">und</span><span class="wk">ウント</span><span class="wg">接続詞</span></span><span class="w k1"><span class="wd">Ordnung.</span><span class="wk">オルドヌング</span><span class="wg">女性・1格・主語</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Wenn Wissen und Gelassenheit sich gegenseitig ergänzen, entstehen Harmonie und Ordnung."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div><p class="ja">知識と平静さが互いに補い合うとき、調和と秩序が生まれる。 <span class="srcn">(Zhuangzi)</span></p></div>
+<p>副文（Wenn …）が第1位なので、主文の定動詞 entstehen がすぐ後ろ、主語 Harmonie und Ordnung がその後ろです。</p>
+<div class="ex"><div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Liebe</span><span class="wk">リーベ</span><span class="wg">女性・1格・主語</span></span><span class="w"><span class="wd">und</span><span class="wk">ウント</span><span class="wg">接続詞</span></span><span class="w k1"><span class="wd">Freundschaft</span><span class="wk">フロイントシャフト</span><span class="wg">女性・1格・主語</span></span><span class="w vf"><span class="wd">schließen</span><span class="wk">シュリーセン</span><span class="wg">定動詞</span></span><span class="w k4"><span class="wd">einander</span><span class="wk">アイナンダー</span><span class="wg">4格（相互）</span></span><span class="w vf"><span class="wd">aus.</span><span class="wk">アオス</span><span class="wg">前つづり</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Liebe und Freundschaft schließen einander aus."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div><p class="ja">恋と友情は互いに相容れない。 <span class="srcn">(La Bruyère)</span></p></div>
+<p>einander ausschließen で「互いに排除し合う」。ausschließen は分離動詞なので、aus が文末にあります。</p>
+<p>前置詞と組む相互代名詞は、前置詞と einander を1語にします（mit ＋ einander → miteinander）。</p>
+<div class="ex"><div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Lügen</span><span class="wk">リューゲン</span><span class="wg">中性・1格・主語</span></span><span class="w"><span class="wd">und</span><span class="wk">ウント</span><span class="wg">接続詞</span></span><span class="w k1"><span class="wd">Stehlen</span><span class="wk">シュテーレン</span><span class="wg">中性・1格・主語</span></span><span class="w vf"><span class="wd">gehen</span><span class="wk">ゲーエン</span><span class="wg">定動詞</span></span><span class="w"><span class="wd">miteinander.</span><span class="wk">ミットアイナンダー</span><span class="wg">副詞（mit＋einander）</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Lügen und Stehlen gehen miteinander."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div><p class="ja">嘘をつくことと盗むことは連れ立っている。 <span class="srcn">(諺)</span></p></div>
+
+<h4 id="s-rf-4"><span class="hn">④</span>主語を受けない sich</h4>
+<p>sich がいつも文の主語を受けるとは限りません。</p>
+<div class="ex"><div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Die Verantwortung</span><span class="wk">ディー フェアアントヴォルトゥング</span><span class="wg">女性・1格・主語</span></span><span class="w k4"><span class="wd">für</span><span class="wk">フューア</span><span class="wg">前置詞</span></span><span class="w k4"><span class="wd">sich</span><span class="wk">ズィッヒ</span><span class="wg">4格（再帰）</span></span><span class="w"><span class="wd">selbst</span><span class="wk">ゼルプスト</span><span class="wg">副詞</span></span><span class="w vf"><span class="wd">ist</span><span class="wk">イスト</span><span class="wg">定動詞</span></span><span class="w k1"><span class="wd">die Wurzel</span><span class="wk">ディー ヴルツェル</span><span class="wg">女性・1格・補語</span></span><span class="w k2"><span class="wd">jeder Verantwortung.</span><span class="wk">イェーダー フェアアントヴォルトゥング</span><span class="wg">女性・2格</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Die Verantwortung für sich selbst ist die Wurzel jeder Verantwortung."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div><p class="ja">自分自身に対する責任は、あらゆる責任の根である。 <span class="srcn">(Mengzi)</span></p></div>
+<p>この文の主語は die Verantwortung ですが、sich selbst は「責任」自身ではなく、「（人が）自分自身に対して負う」の「自分」です。</p>
+
+<!-- ===== 第2部 ===== -->
+<section class="part-head" id="cmds">
+  <h2>第2部　新しく出てきた文法事項</h2>
+  <p>このTeilで初めて出てきた文法事項です。「見る」で説明している節に移ります。</p>
+</section>
+<div class="tbl"><table class="stack"><thead><tr><th>文法事項</th><th>形・例</th><th>説明</th></tr></thead><tbody><tr><td>da[r]-前置詞（物を指す人称代名詞）</td><td><span class="de">daraus ＝ aus ihr</span></td><td><a href="#s-pp-1">見る</a></td></tr><tr><td>gegenüber は代名詞の後ろ</td><td><span class="de">Er ist ihr gegenüber sehr tolerant.</span></td><td><a href="#s-pp-2">見る</a></td></tr><tr><td>人称代名詞の2格（慣用）</td><td><span class="de">Clara gedenkt seiner. / statt seiner</span></td><td><a href="#s-pp-3">見る</a></td></tr><tr><td>再帰動詞</td><td><span class="de">sich⁴ ändern 変わる</span></td><td><a href="#s-rf-1">見る</a></td></tr><tr><td>前置詞を伴う再帰動詞</td><td><span class="de">sich⁴ an et⁴ erinnern など</span></td><td><a href="#s-rf-2">見る</a></td></tr><tr><td>相互代名詞</td><td><span class="de">sich gegenseitig / einander / miteinander</span></td><td><a href="#s-rf-3">見る</a></td></tr><tr><td>主語を受けない sich</td><td><span class="de">Die Verantwortung für sich selbst …</span></td><td><a href="#s-rf-4">見る</a></td></tr></tbody></table></div>
+<p>前のLektionから引き続き使うもの：不定詞の名詞的用法（Lektion 1）、2格の働き（Lektion 2・3）、前置詞の格支配と um … willen・gegenüber の後置（Lektion 4）、従属接続詞と副文、nicht A, sondern B、da[r]-前置詞（Lektion 5）、人称代名詞・再帰代名詞の格変化（Lektion 6 Teil 1）。</p>
+
+<!-- ===== 第3部 ===== -->
+<section class="part-head" id="tasks">
+  <h2>第3部　Übung</h2>
+  <p>各問を押すと開きます。どの問題も、例文（1語ずつの読みと品詞・格）、和訳、考察の順に載せ、全単語の品詞分解の表は折りたたんであります。終わった問題には「済」の印を付けられます。</p>
+</section>
+
+<h3 id="s-u1">Übung 1 <span class="sec">p.25</span></h3>
+<details class="exr" id="u1">
+<summary><span class="no">Übung 1</span><span class="tt"><span class="de">Das Alter ist nicht trübe, weil darin unsere Freuden, sondern weil unsere Hoffnungen aufhören.</span><small>Jean Paul: Titan</small></span><label class="done"><input type="checkbox" id="done-u1" data-key="de-l06t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題<span>次の文を見て、（　）に日本語を、＿＿にドイツ語を補い、和訳しよう。</span></div><p class="small">赤い下線の部分が答えです。</p><p class="item"><b>a.</b> weil は（<u>従属接続</u>）詞であり、その副文末には（<u>定動</u>）詞が位置するはずである。しかし、最初の weil 文の末に位置するのは Freuden という名詞である。ここには、繰りかえしを避けるための省略がある。Freuden の後には <u>aufhören</u> が省略されている。</p><p class="item"><b>b.</b> 〔nicht A, sondern B〕は英語の〔not A but B〕にあたり、A と B とには同様の要素が入る。… sondern の後には <u>das Alter ist trübe</u> が省略されている。また、sondern weil の後には <u>darin</u> が省略されている。</p><p class="item"><b>c.</b> darin は前置詞の融合形であり、da- が指しているのは <u>das Alter</u> である。</p></div>
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Das Alter</span><span class="wk">ダス アルター</span><span class="wg">中性・1格・主語</span></span><span class="w vf"><span class="wd">ist</span><span class="wk">イスト</span><span class="wg">定動詞</span></span><span class="w"><span class="wd">nicht</span><span class="wk">ニヒト</span><span class="wg">副詞</span></span><span class="w"><span class="wd">trübe,</span><span class="wk">トリューベ</span><span class="wg">形容詞・補語</span></span><span class="w"><span class="wd">weil</span><span class="wk">ヴァイル</span><span class="wg">従属接続詞</span></span><span class="w"><span class="wd">darin</span><span class="wk">ダリン</span><span class="wg">da[r]-前置詞</span></span><span class="w k1"><span class="wd">unsere Freuden,</span><span class="wk">ウンゼレ フロイデン</span><span class="wg">女性複数・1格・主語</span></span><span class="w"><span class="wd">sondern</span><span class="wk">ゾンダーン</span><span class="wg">接続詞</span></span><span class="w"><span class="wd">weil</span><span class="wk">ヴァイル</span><span class="wg">従属接続詞</span></span><span class="w k1"><span class="wd">unsere Hoffnungen</span><span class="wk">ウンゼレ ホフヌンゲン</span><span class="wg">女性複数・1格・主語</span></span><span class="w vf"><span class="wd">aufhören.</span><span class="wk">アオフヘーレン</span><span class="wg">定動詞</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Das Alter ist nicht trübe, weil darin unsere Freuden, sondern weil unsere Hoffnungen aufhören."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">老年が陰鬱なのは、そこで私たちの喜びが終わるからではなく、そこで私たちの希望が終わるからである。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>省略を補うと「Das Alter ist nicht trübe, weil darin unsere Freuden (aufhören), sondern (das Alter ist trübe,) weil (darin) unsere Hoffnungen aufhören.」です。darin の da- は後ろの副文ではなく、前に出た das Alter（物）を指す人称代名詞の代わりで、darin ＝ in ihm です（第1部 1 ①）。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全14語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-k1"><td class="pw"><span class="de">Das</span><span class="kana">ダス</span></td><td class="pc"><div class="cv"><span class="pos-p">定冠詞</span><span class="pos-c">中性1格</span></div></td><td class="pl"><div class="cv"><span class="de">der</span></div></td><td class="pj"><div class="cv">—</div></td><td class="pn"></td></tr><tr class="r-k1"><td class="pw"><span class="de">Alter</span><span class="kana">アルター</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（中性）</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">das Alter（複数 die Alter）</span></div></td><td class="pj"><div class="cv">老年</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">ist</span><span class="kana">イスト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">sein（自動詞）</span></div></td><td class="pj"><div class="cv">〜である</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">nicht</span><span class="kana">ニヒト</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">nicht</span></div></td><td class="pj"><div class="cv">〜ではない</div></td><td class="pn"><div class="cv">nicht A, sondern B の nicht。後ろの weil 文を否定する。</div></td></tr><tr class="r-0"><td class="pw"><span class="de">trübe,</span><span class="kana">トリューベ</span></td><td class="pc"><div class="cv"><span class="pos-p">形容詞</span><span class="pos-c">補語</span></div></td><td class="pl"><div class="cv"><span class="de">trübe（trüb）</span></div></td><td class="pj"><div class="cv">陰鬱な、どんよりした</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">weil</span><span class="kana">ヴァイル</span></td><td class="pc"><div class="cv"><span class="pos-p">従属接続詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">weil</span></div></td><td class="pj"><div class="cv">〜なので</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">darin</span><span class="kana">ダリン</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞（da[r]-前置詞）</span><span class="pos-c">in ＋ 3格の代わり（＝in ihm）</span></div></td><td class="pl"><div class="cv"><span class="de">darin</span></div></td><td class="pj"><div class="cv">その中で</div></td><td class="pn"><div class="cv">da- は das Alter を指す人称代名詞の代わり。</div></td></tr><tr class="r-k1"><td class="pw"><span class="de">unsere</span><span class="kana">ウンゼレ</span></td><td class="pc"><div class="cv"><span class="pos-p">所有冠詞</span><span class="pos-c">複数1格</span></div></td><td class="pl"><div class="cv"><span class="de">unser</span></div></td><td class="pj"><div class="cv">私たちの</div></td><td class="pn"></td></tr><tr class="r-k1"><td class="pw"><span class="de">Freuden,</span><span class="kana">フロイデン</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（女性）</span><span class="pos-c">複数1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">die Freude（複数 die Freuden）</span></div></td><td class="pj"><div class="cv">喜び</div></td><td class="pn"><div class="cv">後ろの aufhören が省略されている。</div></td></tr><tr class="r-0"><td class="pw"><span class="de">sondern</span><span class="kana">ゾンダーン</span></td><td class="pc"><div class="cv"><span class="pos-p">並列接続詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">sondern</span></div></td><td class="pj"><div class="cv">そうではなくて</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">weil</span><span class="kana">ヴァイル</span></td><td class="pc"><div class="cv"><span class="pos-p">従属接続詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">weil</span></div></td><td class="pj"><div class="cv">〜なので</div></td><td class="pn"></td></tr><tr class="r-k1"><td class="pw"><span class="de">unsere</span><span class="kana">ウンゼレ</span></td><td class="pc"><div class="cv"><span class="pos-p">所有冠詞</span><span class="pos-c">複数1格</span></div></td><td class="pl"><div class="cv"><span class="de">unser</span></div></td><td class="pj"><div class="cv">私たちの</div></td><td class="pn"></td></tr><tr class="r-k1"><td class="pw"><span class="de">Hoffnungen</span><span class="kana">ホフヌンゲン</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（女性）</span><span class="pos-c">複数1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">die Hoffnung（複数 die Hoffnungen）</span></div></td><td class="pj"><div class="cv">希望</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">aufhören.</span><span class="kana">アオフヘーレン</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞（分離）</span><span class="pos-c">定動詞（3人称複数・副文で文末）</span></div></td><td class="pl"><div class="cv"><span class="de">auf|hören（自動詞）</span></div></td><td class="pj"><div class="cv">終わる</div></td><td class="pn"><div class="cv">副文なので前つづりと一体。</div></td></tr></tbody></table></div>
+</details>
+</div></details>
+
+<h3 id="s-u2">Übung 2　和訳しよう <span class="sec">p.25</span></h3>
+<details class="exr" id="u2-1">
+<summary><span class="no">Übung 2-1</span><span class="tt"><span class="de">Nicht das Alter ist das Problem, sondern unsere Einstellung dazu.</span><small>Cicero</small></span><label class="done"><input type="checkbox" id="done-u2-1" data-key="de-l06t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w"><span class="wd">Nicht</span><span class="wk">ニヒト</span><span class="wg">副詞</span></span><span class="w k1"><span class="wd">das Alter</span><span class="wk">ダス アルター</span><span class="wg">中性・1格・主語</span></span><span class="w vf"><span class="wd">ist</span><span class="wk">イスト</span><span class="wg">定動詞</span></span><span class="w k1"><span class="wd">das Problem,</span><span class="wk">ダス プロブレーム</span><span class="wg">中性・1格・補語</span></span><span class="w"><span class="wd">sondern</span><span class="wk">ゾンダーン</span><span class="wg">接続詞</span></span><span class="w k1"><span class="wd">unsere Einstellung</span><span class="wk">ウンゼレ アインシュテルング</span><span class="wg">女性・1格・主語</span></span><span class="w"><span class="wd">dazu.</span><span class="wk">ダツー</span><span class="wg">da[r]-前置詞</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Nicht das Alter ist das Problem, sondern unsere Einstellung dazu."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">問題なのは老いではなく、それに対する私たちの態度である。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>nicht A, sondern B の A が das Alter、B が unsere Einstellung dazu で、どちらも主語（1格）です。dazu ＝ zu ihm（＝zu dem Alter）。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全10語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-0"><td class="pw"><span class="de">Nicht</span><span class="kana">ニヒト</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">nicht</span></div></td><td class="pj"><div class="cv">〜ではない</div></td><td class="pn"><div class="cv">nicht A, sondern B。直後の das Alter を否定する。</div></td></tr><tr class="r-k1"><td class="pw"><span class="de">das</span><span class="kana">ダス</span></td><td class="pc"><div class="cv"><span class="pos-p">定冠詞</span><span class="pos-c">中性1格</span></div></td><td class="pl"><div class="cv"><span class="de">der</span></div></td><td class="pj"><div class="cv">—</div></td><td class="pn"></td></tr><tr class="r-k1"><td class="pw"><span class="de">Alter</span><span class="kana">アルター</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（中性）</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">das Alter</span></div></td><td class="pj"><div class="cv">老い</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">ist</span><span class="kana">イスト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">sein（自動詞）</span></div></td><td class="pj"><div class="cv">〜である</div></td><td class="pn"></td></tr><tr class="r-k1"><td class="pw"><span class="de">das</span><span class="kana">ダス</span></td><td class="pc"><div class="cv"><span class="pos-p">定冠詞</span><span class="pos-c">中性1格</span></div></td><td class="pl"><div class="cv"><span class="de">der</span></div></td><td class="pj"><div class="cv">—</div></td><td class="pn"></td></tr><tr class="r-k1"><td class="pw"><span class="de">Problem,</span><span class="kana">プロブレーム</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（中性）</span><span class="pos-c">1格・補語</span></div></td><td class="pl"><div class="cv"><span class="de">das Problem（複数 die Probleme）</span></div></td><td class="pj"><div class="cv">問題</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">sondern</span><span class="kana">ゾンダーン</span></td><td class="pc"><div class="cv"><span class="pos-p">並列接続詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">sondern</span></div></td><td class="pj"><div class="cv">そうではなくて</div></td><td class="pn"></td></tr><tr class="r-k1"><td class="pw"><span class="de">unsere</span><span class="kana">ウンゼレ</span></td><td class="pc"><div class="cv"><span class="pos-p">所有冠詞</span><span class="pos-c">女性1格</span></div></td><td class="pl"><div class="cv"><span class="de">unser</span></div></td><td class="pj"><div class="cv">私たちの</div></td><td class="pn"></td></tr><tr class="r-k1"><td class="pw"><span class="de">Einstellung</span><span class="kana">アインシュテルング</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（女性）</span><span class="pos-c">1格・（もう1つの）主語</span></div></td><td class="pl"><div class="cv"><span class="de">die Einstellung（複数 -en）</span></div></td><td class="pj"><div class="cv">態度、考え方</div></td><td class="pn"><div class="cv">Einstellung zu et³「〜に対する態度」。</div></td></tr><tr class="r-0"><td class="pw"><span class="de">dazu.</span><span class="kana">ダツー</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞（da[r]-前置詞）</span><span class="pos-c">zu ＋ 3格の代わり（＝zu ihm）</span></div></td><td class="pl"><div class="cv"><span class="de">dazu</span></div></td><td class="pj"><div class="cv">それに対する</div></td><td class="pn"><div class="cv">da- は das Alter を指す。</div></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u2-2">
+<summary><span class="no">Übung 2-2</span><span class="tt"><span class="de">Der Mensch liebt endlich die Mittel um ihrer selbst willen und vergisst sie als Mittel.</span><small>Nietzsche</small></span><label class="done"><input type="checkbox" id="done-u2-2" data-key="de-l06t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Der Mensch</span><span class="wk">デア メンシュ</span><span class="wg">男性・1格・主語</span></span><span class="w vf"><span class="wd">liebt</span><span class="wk">リープト</span><span class="wg">定動詞</span></span><span class="w"><span class="wd">endlich</span><span class="wk">エントリヒ</span><span class="wg">副詞</span></span><span class="w k4"><span class="wd">die Mittel</span><span class="wk">ディー ミッテル</span><span class="wg">中性複数・4格・目的語</span></span><span class="w k2"><span class="wd">um</span><span class="wk">ウム</span><span class="wg">前置詞</span></span><span class="w k2"><span class="wd">ihrer</span><span class="wk">イーラー</span><span class="wg">2格</span></span><span class="w"><span class="wd">selbst</span><span class="wk">ゼルプスト</span><span class="wg">副詞</span></span><span class="w k2"><span class="wd">willen</span><span class="wk">ヴィレン</span><span class="wg">前置詞</span></span><span class="w"><span class="wd">und</span><span class="wk">ウント</span><span class="wg">接続詞</span></span><span class="w vf"><span class="wd">vergisst</span><span class="wk">フェアギスト</span><span class="wg">定動詞</span></span><span class="w k4"><span class="wd">sie</span><span class="wk">ズィー</span><span class="wg">4格・目的語</span></span><span class="w"><span class="wd">als</span><span class="wk">アルス</span><span class="wg">接続詞</span></span><span class="w k4"><span class="wd">Mittel.</span><span class="wk">ミッテル</span><span class="wg">中性複数・4格</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Der Mensch liebt endlich die Mittel um ihrer selbst willen und vergisst sie als Mittel."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">人間はついには手段をそれ自体のために愛するようになり、それが手段であることを忘れる。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>um ihrer selbst willen で「それ自体のために」。ihrer は人称代名詞 sie（複数）の2格で、所有の意味ではなく、um … willen が2格を必要とするから使われています（第1部 1 ③）。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全15語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-k1"><td class="pw"><span class="de">Der</span><span class="kana">デア</span></td><td class="pc"><div class="cv"><span class="pos-p">定冠詞</span><span class="pos-c">男性1格</span></div></td><td class="pl"><div class="cv"><span class="de">der</span></div></td><td class="pj"><div class="cv">—</div></td><td class="pn"></td></tr><tr class="r-k1"><td class="pw"><span class="de">Mensch</span><span class="kana">メンシュ</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（男性・弱変化）</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">der Mensch</span></div></td><td class="pj"><div class="cv">人間</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">liebt</span><span class="kana">リープト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">lieben（他動詞）</span></div></td><td class="pj"><div class="cv">愛する</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">endlich</span><span class="kana">エントリヒ</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">endlich</span></div></td><td class="pj"><div class="cv">ついには</div></td><td class="pn"></td></tr><tr class="r-k4"><td class="pw"><span class="de">die</span><span class="kana">ディー</span></td><td class="pc"><div class="cv"><span class="pos-p">定冠詞</span><span class="pos-c">複数4格</span></div></td><td class="pl"><div class="cv"><span class="de">der</span></div></td><td class="pj"><div class="cv">—</div></td><td class="pn"></td></tr><tr class="r-k4"><td class="pw"><span class="de">Mittel</span><span class="kana">ミッテル</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（中性）</span><span class="pos-c">複数4格・liebt の目的語</span></div></td><td class="pl"><div class="cv"><span class="de">das Mittel（複数 die Mittel）</span></div></td><td class="pj"><div class="cv">手段</div></td><td class="pn"><div class="cv">単複同形。</div></td></tr><tr class="r-k2"><td class="pw"><span class="de">um</span><span class="kana">ウム</span></td><td class="pc"><div class="cv"><span class="pos-p">前置詞</span><span class="pos-c">um … willen（2格）</span></div></td><td class="pl"><div class="cv"><span class="de">um … willen</span></div></td><td class="pj"><div class="cv">〜のために</div></td><td class="pn"><div class="cv">2格が間に入る（L4 Teil 2）。</div></td></tr><tr class="r-k2"><td class="pw"><span class="de">ihrer</span><span class="kana">イーラー</span></td><td class="pc"><div class="cv"><span class="pos-p">人称代名詞</span><span class="pos-c">2格（um … willen の目的語）</span></div></td><td class="pl"><div class="cv"><span class="de">sie（複数）</span></div></td><td class="pj"><div class="cv">それら（の）</div></td><td class="pn"><div class="cv">die Mittel を受ける。慣用で必要な2格（第1部 1 ③）。</div></td></tr><tr class="r-0"><td class="pw"><span class="de">selbst</span><span class="kana">ゼルプスト</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">selbst</span></div></td><td class="pj"><div class="cv">自体</div></td><td class="pn"><div class="cv">ihrer を強める。</div></td></tr><tr class="r-k2"><td class="pw"><span class="de">willen</span><span class="kana">ヴィレン</span></td><td class="pc"><div class="cv"><span class="pos-p">前置詞</span><span class="pos-c">um … willen の後半</span></div></td><td class="pl"><div class="cv"><span class="de">um … willen</span></div></td><td class="pj"><div class="cv">—</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">und</span><span class="kana">ウント</span></td><td class="pc"><div class="cv"><span class="pos-p">並列接続詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">und</span></div></td><td class="pj"><div class="cv">そして</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">vergisst</span><span class="kana">フェアギスト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">vergessen（他動詞）</span></div></td><td class="pj"><div class="cv">忘れる</div></td><td class="pn"><div class="cv">e → i の幹母音変化。</div></td></tr><tr class="r-k4"><td class="pw"><span class="de">sie</span><span class="kana">ズィー</span></td><td class="pc"><div class="cv"><span class="pos-p">人称代名詞</span><span class="pos-c">4格・vergisst の目的語</span></div></td><td class="pl"><div class="cv"><span class="de">sie（複数）</span></div></td><td class="pj"><div class="cv">それらを</div></td><td class="pn"><div class="cv">die Mittel を受ける。</div></td></tr><tr class="r-0"><td class="pw"><span class="de">als</span><span class="kana">アルス</span></td><td class="pc"><div class="cv"><span class="pos-p">接続詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">als</span></div></td><td class="pj"><div class="cv">〜として</div></td><td class="pn"></td></tr><tr class="r-k4"><td class="pw"><span class="de">Mittel.</span><span class="kana">ミッテル</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（中性）</span><span class="pos-c">複数4格（sie と同格）</span></div></td><td class="pl"><div class="cv"><span class="de">das Mittel</span></div></td><td class="pj"><div class="cv">手段</div></td><td class="pn"></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u2-3">
+<summary><span class="no">Übung 2-3</span><span class="tt"><span class="de">Zur Lebenskunst gehört, dass man auch sich selbst gegenüber höflich ist.</span><small>Jean Paul</small></span><label class="done"><input type="checkbox" id="done-u2-3" data-key="de-l06t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w k3"><span class="wd">Zur</span><span class="wk">ツーア</span><span class="wg">前置詞（融合形）</span></span><span class="w k3"><span class="wd">Lebenskunst</span><span class="wk">レーベンスクンスト</span><span class="wg">女性・3格</span></span><span class="w vf"><span class="wd">gehört,</span><span class="wk">ゲヘーアト</span><span class="wg">定動詞</span></span><span class="w"><span class="wd">dass</span><span class="wk">ダス</span><span class="wg">従属接続詞</span></span><span class="w k1"><span class="wd">man</span><span class="wk">マン</span><span class="wg">1格・主語</span></span><span class="w"><span class="wd">auch</span><span class="wk">アオホ</span><span class="wg">副詞</span></span><span class="w k3"><span class="wd">sich</span><span class="wk">ズィッヒ</span><span class="wg">3格（再帰）</span></span><span class="w"><span class="wd">selbst</span><span class="wk">ゼルプスト</span><span class="wg">副詞</span></span><span class="w k3"><span class="wd">gegenüber</span><span class="wk">ゲーゲンユーバー</span><span class="wg">前置詞（後置）</span></span><span class="w"><span class="wd">höflich</span><span class="wk">ヘーフリヒ</span><span class="wg">形容詞・補語</span></span><span class="w vf"><span class="wd">ist.</span><span class="wk">イスト</span><span class="wg">定動詞</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Zur Lebenskunst gehört, dass man auch sich selbst gegenüber höflich ist."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">自分自身に対しても礼儀正しくあることが、生きる術の一部である。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>主語は dass 文全体です。gegenüber は代名詞 sich と組むので後ろに置かれています（sich selbst gegenüber）。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全11語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-k3"><td class="pw"><span class="de">Zur</span><span class="kana">ツーア</span></td><td class="pc"><div class="cv"><span class="pos-p">前置詞＋定冠詞</span><span class="pos-c">3格支配（zu der）</span></div></td><td class="pl"><div class="cv"><span class="de">zu</span></div></td><td class="pj"><div class="cv">〜に</div></td><td class="pn"><div class="cv">zu et³ gehören で「〜の一部である」。</div></td></tr><tr class="r-k3"><td class="pw"><span class="de">Lebenskunst</span><span class="kana">レーベンスクンスト</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（女性）</span><span class="pos-c">3格（zur の目的語）</span></div></td><td class="pl"><div class="cv"><span class="de">die Lebenskunst</span></div></td><td class="pj"><div class="cv">生きる術</div></td><td class="pn"><div class="cv">Leben ＋ Kunst の合成語。</div></td></tr><tr class="r-vf"><td class="pw"><span class="de">gehört,</span><span class="kana">ゲヘーアト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">gehören（自動詞）</span></div></td><td class="pj"><div class="cv">属する</div></td><td class="pn"><div class="cv">主語は後ろの dass 文。</div></td></tr><tr class="r-0"><td class="pw"><span class="de">dass</span><span class="kana">ダス</span></td><td class="pc"><div class="cv"><span class="pos-p">従属接続詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">dass</span></div></td><td class="pj"><div class="cv">〜ということ</div></td><td class="pn"><div class="cv">dass 文全体が主語。</div></td></tr><tr class="r-k1"><td class="pw"><span class="de">man</span><span class="kana">マン</span></td><td class="pc"><div class="cv"><span class="pos-p">不定代名詞</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">man</span></div></td><td class="pj"><div class="cv">人が</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">auch</span><span class="kana">アオホ</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">auch</span></div></td><td class="pj"><div class="cv">〜にも</div></td><td class="pn"></td></tr><tr class="r-k3"><td class="pw"><span class="de">sich</span><span class="kana">ズィッヒ</span></td><td class="pc"><div class="cv"><span class="pos-p">再帰代名詞</span><span class="pos-c">3格（gegenüber の目的語）</span></div></td><td class="pl"><div class="cv"><span class="de">sich</span></div></td><td class="pj"><div class="cv">自分</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">selbst</span><span class="kana">ゼルプスト</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">selbst</span></div></td><td class="pj"><div class="cv">自身</div></td><td class="pn"></td></tr><tr class="r-k3"><td class="pw"><span class="de">gegenüber</span><span class="kana">ゲーゲンユーバー</span></td><td class="pc"><div class="cv"><span class="pos-p">前置詞</span><span class="pos-c">3格支配（後置）</span></div></td><td class="pl"><div class="cv"><span class="de">gegenüber</span></div></td><td class="pj"><div class="cv">〜に対して</div></td><td class="pn"><div class="cv">代名詞と組むので必ず後ろに置かれる（第1部 1 ②）。</div></td></tr><tr class="r-0"><td class="pw"><span class="de">höflich</span><span class="kana">ヘーフリヒ</span></td><td class="pc"><div class="cv"><span class="pos-p">形容詞</span><span class="pos-c">補語</span></div></td><td class="pl"><div class="cv"><span class="de">höflich</span></div></td><td class="pj"><div class="cv">礼儀正しい</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">ist.</span><span class="kana">イスト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数・副文で文末）</span></div></td><td class="pl"><div class="cv"><span class="de">sein（自動詞）</span></div></td><td class="pj"><div class="cv">〜である</div></td><td class="pn"></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u2-4">
+<summary><span class="no">Übung 2-4</span><span class="tt"><span class="de">Größe und Demut schließen einander nicht aus.</span><small>Wilhelm Dilthey</small></span><label class="done"><input type="checkbox" id="done-u2-4" data-key="de-l06t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Größe</span><span class="wk">グレーセ</span><span class="wg">女性・1格・主語</span></span><span class="w"><span class="wd">und</span><span class="wk">ウント</span><span class="wg">接続詞</span></span><span class="w k1"><span class="wd">Demut</span><span class="wk">デームート</span><span class="wg">女性・1格・主語</span></span><span class="w vf"><span class="wd">schließen</span><span class="wk">シュリーセン</span><span class="wg">定動詞</span></span><span class="w k4"><span class="wd">einander</span><span class="wk">アイナンダー</span><span class="wg">4格（相互）</span></span><span class="w"><span class="wd">nicht</span><span class="wk">ニヒト</span><span class="wg">副詞</span></span><span class="w vf"><span class="wd">aus.</span><span class="wk">アオス</span><span class="wg">前つづり</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Größe und Demut schließen einander nicht aus."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">偉大さと謙虚さは、互いに相容れないものではない。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>einander ausschließen で「互いに排除し合う、相容れない」。第1部の「Liebe und Freundschaft schließen einander aus.」に nicht が加わった形です。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全7語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-k1"><td class="pw"><span class="de">Größe</span><span class="kana">グレーセ</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（女性）</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">die Größe</span></div></td><td class="pj"><div class="cv">偉大さ</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">und</span><span class="kana">ウント</span></td><td class="pc"><div class="cv"><span class="pos-p">並列接続詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">und</span></div></td><td class="pj"><div class="cv">と</div></td><td class="pn"></td></tr><tr class="r-k1"><td class="pw"><span class="de">Demut</span><span class="kana">デームート</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（女性）</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">die Demut</span></div></td><td class="pj"><div class="cv">謙虚さ</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">schließen</span><span class="kana">シュリーセン</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞（分離）</span><span class="pos-c">定動詞（3人称複数）</span></div></td><td class="pl"><div class="cv"><span class="de">aus|schließen（他動詞）</span></div></td><td class="pj"><div class="cv">締め出す、排除する</div></td><td class="pn"></td></tr><tr class="r-k4"><td class="pw"><span class="de">einander</span><span class="kana">アイナンダー</span></td><td class="pc"><div class="cv"><span class="pos-p">相互代名詞</span><span class="pos-c">4格・schließen の目的語</span></div></td><td class="pl"><div class="cv"><span class="de">einander</span></div></td><td class="pj"><div class="cv">互いを</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">nicht</span><span class="kana">ニヒト</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">nicht</span></div></td><td class="pj"><div class="cv">〜ない</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">aus.</span><span class="kana">アオス</span></td><td class="pc"><div class="cv"><span class="pos-p">分離前つづり</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">aus-</span></div></td><td class="pj"><div class="cv">—</div></td><td class="pn"><div class="cv">schließen と合わせて ausschließen。</div></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u2-5">
+<summary><span class="no">Übung 2-5</span><span class="tt"><span class="de">Wenn zwei Leute sich lieben, bleiben sie jung füreinander.</span><small>Paul Ernst</small></span><label class="done"><input type="checkbox" id="done-u2-5" data-key="de-l06t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w"><span class="wd">Wenn</span><span class="wk">ヴェン</span><span class="wg">従属接続詞</span></span><span class="w k1"><span class="wd">zwei</span><span class="wk">ツヴァイ</span><span class="wg">数詞</span></span><span class="w k1"><span class="wd">Leute</span><span class="wk">ロイテ</span><span class="wg">1格・主語</span></span><span class="w k4"><span class="wd">sich</span><span class="wk">ズィッヒ</span><span class="wg">4格（相互）</span></span><span class="w vf"><span class="wd">lieben,</span><span class="wk">リーベン</span><span class="wg">定動詞</span></span><span class="w vf"><span class="wd">bleiben</span><span class="wk">ブライベン</span><span class="wg">定動詞</span></span><span class="w k1"><span class="wd">sie</span><span class="wk">ズィー</span><span class="wg">1格・主語</span></span><span class="w"><span class="wd">jung</span><span class="wk">ユング</span><span class="wg">形容詞・補語</span></span><span class="w"><span class="wd">füreinander.</span><span class="wk">フューアアイナンダー</span><span class="wg">副詞</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Wenn zwei Leute sich lieben, bleiben sie jung füreinander."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">二人が愛し合っているなら、二人は互いにとって若いままである。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>前半の sich は「自分を」ではなく「お互いを」（相互代名詞）。後半の füreinander は für ＋ einander が1語になった形です。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全9語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-0"><td class="pw"><span class="de">Wenn</span><span class="kana">ヴェン</span></td><td class="pc"><div class="cv"><span class="pos-p">従属接続詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">wenn</span></div></td><td class="pj"><div class="cv">もし〜なら</div></td><td class="pn"></td></tr><tr class="r-k1"><td class="pw"><span class="de">zwei</span><span class="kana">ツヴァイ</span></td><td class="pc"><div class="cv"><span class="pos-p">数詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">zwei</span></div></td><td class="pj"><div class="cv">2人の</div></td><td class="pn"></td></tr><tr class="r-k1"><td class="pw"><span class="de">Leute</span><span class="kana">ロイテ</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（複数のみ）</span><span class="pos-c">複数1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">die Leute</span></div></td><td class="pj"><div class="cv">人々</div></td><td class="pn"></td></tr><tr class="r-k4"><td class="pw"><span class="de">sich</span><span class="kana">ズィッヒ</span></td><td class="pc"><div class="cv"><span class="pos-p">再帰代名詞</span><span class="pos-c">4格・lieben の目的語（相互）</span></div></td><td class="pl"><div class="cv"><span class="de">sich</span></div></td><td class="pj"><div class="cv">互いを</div></td><td class="pn"><div class="cv">「お互い」の sich。</div></td></tr><tr class="r-vf"><td class="pw"><span class="de">lieben,</span><span class="kana">リーベン</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称複数・副文で文末）</span></div></td><td class="pl"><div class="cv"><span class="de">lieben（他動詞）</span></div></td><td class="pj"><div class="cv">愛する</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">bleiben</span><span class="kana">ブライベン</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称複数）</span></div></td><td class="pl"><div class="cv"><span class="de">bleiben（自動詞）</span></div></td><td class="pj"><div class="cv">〜のままである</div></td><td class="pn"><div class="cv">副文が第1位なので第2位。</div></td></tr><tr class="r-k1"><td class="pw"><span class="de">sie</span><span class="kana">ズィー</span></td><td class="pc"><div class="cv"><span class="pos-p">人称代名詞</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">sie（複数）</span></div></td><td class="pj"><div class="cv">彼らは</div></td><td class="pn"><div class="cv">zwei Leute を受ける。</div></td></tr><tr class="r-0"><td class="pw"><span class="de">jung</span><span class="kana">ユング</span></td><td class="pc"><div class="cv"><span class="pos-p">形容詞</span><span class="pos-c">補語</span></div></td><td class="pl"><div class="cv"><span class="de">jung</span></div></td><td class="pj"><div class="cv">若い</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">füreinander.</span><span class="kana">フューアアイナンダー</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞（für ＋ einander）</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">füreinander</span></div></td><td class="pj"><div class="cv">互いにとって</div></td><td class="pn"><div class="cv">前置詞を伴う相互代名詞は1語にする。</div></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u2-6">
+<summary><span class="no">Übung 2-6</span><span class="tt"><span class="de">Ich weiß nicht, ob die Geschichte sich wiederholt: Ich weiß nur, dass die Menschen sich wenig ändern.</span><small>Octavio Paz</small></span><label class="done"><input type="checkbox" id="done-u2-6" data-key="de-l06t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Ich</span><span class="wk">イッヒ</span><span class="wg">1格・主語</span></span><span class="w vf"><span class="wd">weiß</span><span class="wk">ヴァイス</span><span class="wg">定動詞</span></span><span class="w"><span class="wd">nicht,</span><span class="wk">ニヒト</span><span class="wg">副詞</span></span><span class="w"><span class="wd">ob</span><span class="wk">オップ</span><span class="wg">従属接続詞</span></span><span class="w k1"><span class="wd">die Geschichte</span><span class="wk">ディー ゲシヒテ</span><span class="wg">女性・1格・主語</span></span><span class="w k4"><span class="wd">sich</span><span class="wk">ズィッヒ</span><span class="wg">4格（再帰）</span></span><span class="w vf"><span class="wd">wiederholt:</span><span class="wk">ヴィーダーホールト</span><span class="wg">定動詞</span></span><span class="w k1"><span class="wd">Ich</span><span class="wk">イッヒ</span><span class="wg">1格・主語</span></span><span class="w vf"><span class="wd">weiß</span><span class="wk">ヴァイス</span><span class="wg">定動詞</span></span><span class="w"><span class="wd">nur,</span><span class="wk">ヌーア</span><span class="wg">副詞</span></span><span class="w"><span class="wd">dass</span><span class="wk">ダス</span><span class="wg">従属接続詞</span></span><span class="w k1"><span class="wd">die Menschen</span><span class="wk">ディー メンシェン</span><span class="wg">男性複数・1格・主語</span></span><span class="w k4"><span class="wd">sich</span><span class="wk">ズィッヒ</span><span class="wg">4格（再帰）</span></span><span class="w"><span class="wd">wenig</span><span class="wk">ヴェーニヒ</span><span class="wg">副詞</span></span><span class="w vf"><span class="wd">ändern.</span><span class="wk">エンダーン</span><span class="wg">定動詞</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Ich weiß nicht, ob die Geschichte sich wiederholt: Ich weiß nur, dass die Menschen sich wenig ändern."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">歴史が繰り返すのかどうか、私は知らない。私が知っているのは、人間がほとんど変わらないということだけだ。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>sich⁴ wiederholen（繰り返される）と sich⁴ ändern（変わる）はどちらも再帰動詞です。ob 文・dass 文は weiß の目的語で、どちらも定動詞が最後に置かれています。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全17語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-k1"><td class="pw"><span class="de">Ich</span><span class="kana">イッヒ</span></td><td class="pc"><div class="cv"><span class="pos-p">人称代名詞</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">ich</span></div></td><td class="pj"><div class="cv">私は</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">weiß</span><span class="kana">ヴァイス</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（1人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">wissen（他動詞）</span></div></td><td class="pj"><div class="cv">知っている</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">nicht,</span><span class="kana">ニヒト</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">nicht</span></div></td><td class="pj"><div class="cv">〜ない</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">ob</span><span class="kana">オップ</span></td><td class="pc"><div class="cv"><span class="pos-p">従属接続詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">ob</span></div></td><td class="pj"><div class="cv">〜かどうか</div></td><td class="pn"><div class="cv">ob 文が weiß の目的語。</div></td></tr><tr class="r-k1"><td class="pw"><span class="de">die</span><span class="kana">ディー</span></td><td class="pc"><div class="cv"><span class="pos-p">定冠詞</span><span class="pos-c">女性1格</span></div></td><td class="pl"><div class="cv"><span class="de">der</span></div></td><td class="pj"><div class="cv">—</div></td><td class="pn"></td></tr><tr class="r-k1"><td class="pw"><span class="de">Geschichte</span><span class="kana">ゲシヒテ</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（女性）</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">die Geschichte</span></div></td><td class="pj"><div class="cv">歴史</div></td><td class="pn"></td></tr><tr class="r-k4"><td class="pw"><span class="de">sich</span><span class="kana">ズィッヒ</span></td><td class="pc"><div class="cv"><span class="pos-p">再帰代名詞</span><span class="pos-c">4格</span></div></td><td class="pl"><div class="cv"><span class="de">sich</span></div></td><td class="pj"><div class="cv">—</div></td><td class="pn"><div class="cv">sich⁴ wiederholen「繰り返される」。</div></td></tr><tr class="r-vf"><td class="pw"><span class="de">wiederholt:</span><span class="kana">ヴィーダーホールト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞（非分離）</span><span class="pos-c">定動詞（3人称単数・副文で文末）</span></div></td><td class="pl"><div class="cv"><span class="de">wiederholen（他動詞）</span></div></td><td class="pj"><div class="cv">繰り返す</div></td><td class="pn"><div class="cv">ここは非分離（アクセントは -hol-）。</div></td></tr><tr class="r-k1"><td class="pw"><span class="de">Ich</span><span class="kana">イッヒ</span></td><td class="pc"><div class="cv"><span class="pos-p">人称代名詞</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">ich</span></div></td><td class="pj"><div class="cv">私は</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">weiß</span><span class="kana">ヴァイス</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（1人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">wissen（他動詞）</span></div></td><td class="pj"><div class="cv">知っている</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">nur,</span><span class="kana">ヌーア</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">nur</span></div></td><td class="pj"><div class="cv">〜だけ</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">dass</span><span class="kana">ダス</span></td><td class="pc"><div class="cv"><span class="pos-p">従属接続詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">dass</span></div></td><td class="pj"><div class="cv">〜ということ</div></td><td class="pn"><div class="cv">dass 文が weiß の目的語。</div></td></tr><tr class="r-k1"><td class="pw"><span class="de">die</span><span class="kana">ディー</span></td><td class="pc"><div class="cv"><span class="pos-p">定冠詞</span><span class="pos-c">複数1格</span></div></td><td class="pl"><div class="cv"><span class="de">der</span></div></td><td class="pj"><div class="cv">—</div></td><td class="pn"></td></tr><tr class="r-k1"><td class="pw"><span class="de">Menschen</span><span class="kana">メンシェン</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（男性・弱変化）</span><span class="pos-c">複数1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">der Mensch（複数 die Menschen）</span></div></td><td class="pj"><div class="cv">人間</div></td><td class="pn"></td></tr><tr class="r-k4"><td class="pw"><span class="de">sich</span><span class="kana">ズィッヒ</span></td><td class="pc"><div class="cv"><span class="pos-p">再帰代名詞</span><span class="pos-c">4格</span></div></td><td class="pl"><div class="cv"><span class="de">sich</span></div></td><td class="pj"><div class="cv">—</div></td><td class="pn"><div class="cv">sich⁴ ändern「変わる」（第1部 2 ①）。</div></td></tr><tr class="r-0"><td class="pw"><span class="de">wenig</span><span class="kana">ヴェーニヒ</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">wenig</span></div></td><td class="pj"><div class="cv">ほとんど〜ない</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">ändern.</span><span class="kana">エンダーン</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称複数・副文で文末）</span></div></td><td class="pl"><div class="cv"><span class="de">ändern（他動詞）</span></div></td><td class="pj"><div class="cv">変える</div></td><td class="pn"></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u2-7">
+<summary><span class="no">Übung 2-7</span><span class="tt"><span class="de">Tapferkeit sehnt sich nach Gefahr!</span><small>Seneca</small></span><label class="done"><input type="checkbox" id="done-u2-7" data-key="de-l06t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Tapferkeit</span><span class="wk">タプファーカイト</span><span class="wg">女性・1格・主語</span></span><span class="w vf"><span class="wd">sehnt</span><span class="wk">ゼーント</span><span class="wg">定動詞</span></span><span class="w k4"><span class="wd">sich</span><span class="wk">ズィッヒ</span><span class="wg">4格（再帰）</span></span><span class="w k3"><span class="wd">nach</span><span class="wk">ナーハ</span><span class="wg">前置詞</span></span><span class="w k3"><span class="wd">Gefahr!</span><span class="wk">ゲファール</span><span class="wg">女性・3格</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Tapferkeit sehnt sich nach Gefahr!"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">勇気は危険を求めてやまない。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>前置詞を伴う再帰動詞 sich⁴ nach et³ sehnen（〜にあこがれる、〜を切望する）です（第1部 2 ②）。辞書では sehnen の項で引きます。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全5語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-k1"><td class="pw"><span class="de">Tapferkeit</span><span class="kana">タプファーカイト</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（女性）</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">die Tapferkeit</span></div></td><td class="pj"><div class="cv">勇敢さ、勇気</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">sehnt</span><span class="kana">ゼーント</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">sich⁴ sehnen</span></div></td><td class="pj"><div class="cv">（nach et³）〜を切望する</div></td><td class="pn"></td></tr><tr class="r-k4"><td class="pw"><span class="de">sich</span><span class="kana">ズィッヒ</span></td><td class="pc"><div class="cv"><span class="pos-p">再帰代名詞</span><span class="pos-c">4格</span></div></td><td class="pl"><div class="cv"><span class="de">sich</span></div></td><td class="pj"><div class="cv">—</div></td><td class="pn"></td></tr><tr class="r-k3"><td class="pw"><span class="de">nach</span><span class="kana">ナーハ</span></td><td class="pc"><div class="cv"><span class="pos-p">前置詞</span><span class="pos-c">3格支配</span></div></td><td class="pl"><div class="cv"><span class="de">nach</span></div></td><td class="pj"><div class="cv">〜を求めて</div></td><td class="pn"><div class="cv">sich⁴ nach et³ sehnen で「〜を切望する」。</div></td></tr><tr class="r-k3"><td class="pw"><span class="de">Gefahr!</span><span class="kana">ゲファール</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（女性）</span><span class="pos-c">3格（nach の目的語）</span></div></td><td class="pl"><div class="cv"><span class="de">die Gefahr（複数 die Gefahren）</span></div></td><td class="pj"><div class="cv">危険</div></td><td class="pn"></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u2-8">
+<summary><span class="no">Übung 2-8</span><span class="tt"><span class="de">Ein Abschied schmerzt immer, auch wenn man sich schon lange darauf freut.</span><small>Arthur Schnitzler</small></span><label class="done"><input type="checkbox" id="done-u2-8" data-key="de-l06t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Ein Abschied</span><span class="wk">アイン アップシート</span><span class="wg">男性・1格・主語</span></span><span class="w vf"><span class="wd">schmerzt</span><span class="wk">シュメルツト</span><span class="wg">定動詞</span></span><span class="w"><span class="wd">immer,</span><span class="wk">インマー</span><span class="wg">副詞</span></span><span class="w"><span class="wd">auch</span><span class="wk">アオホ</span><span class="wg">副詞</span></span><span class="w"><span class="wd">wenn</span><span class="wk">ヴェン</span><span class="wg">従属接続詞</span></span><span class="w k1"><span class="wd">man</span><span class="wk">マン</span><span class="wg">1格・主語</span></span><span class="w k4"><span class="wd">sich</span><span class="wk">ズィッヒ</span><span class="wg">4格（再帰）</span></span><span class="w"><span class="wd">schon</span><span class="wk">ショーン</span><span class="wg">副詞</span></span><span class="w"><span class="wd">lange</span><span class="wk">ランゲ</span><span class="wg">副詞</span></span><span class="w"><span class="wd">darauf</span><span class="wk">ダラオフ</span><span class="wg">da[r]-前置詞</span></span><span class="w vf"><span class="wd">freut.</span><span class="wk">フロイト</span><span class="wg">定動詞</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Ein Abschied schmerzt immer, auch wenn man sich schon lange darauf freut."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">別れはいつもつらいものだ。たとえずっと前からそれを楽しみにしていたとしても。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>sich⁴ auf et⁴ freuen（〜を楽しみに待つ）の auf et⁴ が darauf になっています。da- は物の der Abschied を指すので、darauf ＝ auf ihn（第1部 1 ①）。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全12語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-k1"><td class="pw"><span class="de">Ein</span><span class="kana">アイン</span></td><td class="pc"><div class="cv"><span class="pos-p">不定冠詞</span><span class="pos-c">男性1格</span></div></td><td class="pl"><div class="cv"><span class="de">ein</span></div></td><td class="pj"><div class="cv">—</div></td><td class="pn"></td></tr><tr class="r-k1"><td class="pw"><span class="de">Abschied</span><span class="kana">アップシート</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（男性）</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">der Abschied（複数 die Abschiede）</span></div></td><td class="pj"><div class="cv">別れ</div></td><td class="pn"></td></tr><tr class="r-vf"><td class="pw"><span class="de">schmerzt</span><span class="kana">シュメルツト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">schmerzen（自動詞）</span></div></td><td class="pj"><div class="cv">痛む、つらい</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">immer,</span><span class="kana">インマー</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">immer</span></div></td><td class="pj"><div class="cv">いつも</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">auch</span><span class="kana">アオホ</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">auch</span></div></td><td class="pj"><div class="cv">（auch wenn で）たとえ〜でも</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">wenn</span><span class="kana">ヴェン</span></td><td class="pc"><div class="cv"><span class="pos-p">従属接続詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">wenn</span></div></td><td class="pj"><div class="cv">〜しても</div></td><td class="pn"></td></tr><tr class="r-k1"><td class="pw"><span class="de">man</span><span class="kana">マン</span></td><td class="pc"><div class="cv"><span class="pos-p">不定代名詞</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">man</span></div></td><td class="pj"><div class="cv">人が</div></td><td class="pn"></td></tr><tr class="r-k4"><td class="pw"><span class="de">sich</span><span class="kana">ズィッヒ</span></td><td class="pc"><div class="cv"><span class="pos-p">再帰代名詞</span><span class="pos-c">4格</span></div></td><td class="pl"><div class="cv"><span class="de">sich</span></div></td><td class="pj"><div class="cv">—</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">schon</span><span class="kana">ショーン</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">schon</span></div></td><td class="pj"><div class="cv">すでに</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">lange</span><span class="kana">ランゲ</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">lange</span></div></td><td class="pj"><div class="cv">長い間</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">darauf</span><span class="kana">ダラオフ</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞（da[r]-前置詞）</span><span class="pos-c">auf ＋ 4格の代わり（＝auf ihn）</span></div></td><td class="pl"><div class="cv"><span class="de">darauf</span></div></td><td class="pj"><div class="cv">それを</div></td><td class="pn"><div class="cv">da- は der Abschied を指す。</div></td></tr><tr class="r-vf"><td class="pw"><span class="de">freut.</span><span class="kana">フロイト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数・副文で文末）</span></div></td><td class="pl"><div class="cv"><span class="de">sich⁴ freuen</span></div></td><td class="pj"><div class="cv">（auf et⁴）〜を楽しみに待つ</div></td><td class="pn"></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u2-9">
+<summary><span class="no">Übung 2-9</span><span class="tt"><span class="de">Sich regen bringt Glück.</span><small>諺</small></span><label class="done"><input type="checkbox" id="done-u2-9" data-key="de-l06t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w k4"><span class="wd">Sich</span><span class="wk">ズィッヒ</span><span class="wg">4格（再帰）</span></span><span class="w zi"><span class="wd">regen</span><span class="wk">レーゲン</span><span class="wg">不定詞・主語</span></span><span class="w vf"><span class="wd">bringt</span><span class="wk">ブリングト</span><span class="wg">定動詞</span></span><span class="w k4"><span class="wd">Glück.</span><span class="wk">グリュック</span><span class="wg">中性・4格・目的語</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Sich regen bringt Glück."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">体を動かせば幸運がやってくる（稼ぐに追いつく貧乏なし）。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>不定詞句「sich regen（体を動かすこと）」が主語です（L1 Teil 2）。この sich は文の主語を受けているのではなく、「（人が）自分を動かす」の「自分」です。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全4語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-k4"><td class="pw"><span class="de">Sich</span><span class="kana">ズィッヒ</span></td><td class="pc"><div class="cv"><span class="pos-p">再帰代名詞</span><span class="pos-c">4格</span></div></td><td class="pl"><div class="cv"><span class="de">sich</span></div></td><td class="pj"><div class="cv">—</div></td><td class="pn"><div class="cv">主語を受けない sich（第1部 2 ④）。</div></td></tr><tr class="r-zi"><td class="pw"><span class="de">regen</span><span class="kana">レーゲン</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">不定詞（名詞的用法・主語）</span></div></td><td class="pl"><div class="cv"><span class="de">sich⁴ regen</span></div></td><td class="pj"><div class="cv">動く、働く</div></td><td class="pn"><div class="cv">Sich regen 全体が主語。</div></td></tr><tr class="r-vf"><td class="pw"><span class="de">bringt</span><span class="kana">ブリングト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">bringen（他動詞）</span></div></td><td class="pj"><div class="cv">もたらす</div></td><td class="pn"></td></tr><tr class="r-k4"><td class="pw"><span class="de">Glück.</span><span class="kana">グリュック</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（中性）</span><span class="pos-c">4格・bringt の目的語</span></div></td><td class="pl"><div class="cv"><span class="de">das Glück</span></div></td><td class="pj"><div class="cv">幸運</div></td><td class="pn"></td></tr></tbody></table></div>
+</details>
+</div></details>
+<details class="exr" id="u2-10">
+<summary><span class="no">Übung 2-10</span><span class="tt"><span class="de">Altern heißt, sich über sich selbst klar werden und sich beschränken.</span><small>Beauvoir</small></span><label class="done"><input type="checkbox" id="done-u2-10" data-key="de-l06t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+
+<div class="lbl">例文</div>
+<div class="sline"><span class="de sent"><span class="w k1"><span class="wd">Altern</span><span class="wk">アルターン</span><span class="wg">中性・1格・主語</span></span><span class="w vf"><span class="wd">heißt,</span><span class="wk">ハイスト</span><span class="wg">定動詞</span></span><span class="w k3"><span class="wd">sich</span><span class="wk">ズィッヒ</span><span class="wg">3格（再帰）</span></span><span class="w k4"><span class="wd">über</span><span class="wk">ユーバー</span><span class="wg">前置詞</span></span><span class="w k4"><span class="wd">sich</span><span class="wk">ズィッヒ</span><span class="wg">4格（再帰）</span></span><span class="w"><span class="wd">selbst</span><span class="wk">ゼルプスト</span><span class="wg">副詞</span></span><span class="w"><span class="wd">klar</span><span class="wk">クラール</span><span class="wg">形容詞・補語</span></span><span class="w zi"><span class="wd">werden</span><span class="wk">ヴェーアデン</span><span class="wg">不定詞</span></span><span class="w"><span class="wd">und</span><span class="wk">ウント</span><span class="wg">接続詞</span></span><span class="w k4"><span class="wd">sich</span><span class="wk">ズィッヒ</span><span class="wg">4格（再帰）</span></span><span class="w zi"><span class="wd">beschränken.</span><span class="wk">ベシュレンケン</span><span class="wg">不定詞</span></span></span><button type="button" class="say" aria-label="読み上げ" data-say="Altern heißt, sich über sich selbst klar werden und sich beschränken."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button></div>
+<div class="lbl">和訳</div>
+<p class="wayaku">年をとるとは、自分自身についてはっきり分かるようになり、自分を限ることである。</p>
+<div class="lbl">考察</div>
+<div class="kousatsu"><p>heißt の補語が「sich über sich selbst klar werden」と「sich beschränken」の2つの不定詞句です。どの sich も文の主語 Altern を受けているのではなく、「（年をとる人が）自分」の意味です（第1部 2 ④）。</p></div>
+<details class="ks pz"><summary>品詞分解<span>全11語。押すと開きます</span></summary>
+<div class="tbl"><table class="pos stack"><thead><tr><th>語</th><th>品詞・格</th><th>辞書の形</th><th>この文での訳</th><th>説明</th></tr></thead><tbody><tr class="r-k1"><td class="pw"><span class="de">Altern</span><span class="kana">アルターン</span></td><td class="pc"><div class="cv"><span class="pos-p">名詞（中性）</span><span class="pos-c">1格・主語</span></div></td><td class="pl"><div class="cv"><span class="de">das Altern</span></div></td><td class="pj"><div class="cv">年をとること</div></td><td class="pn"><div class="cv">動詞 altern を名詞にしたもの。</div></td></tr><tr class="r-vf"><td class="pw"><span class="de">heißt,</span><span class="kana">ハイスト</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">定動詞（3人称単数）</span></div></td><td class="pl"><div class="cv"><span class="de">heißen（自動詞）</span></div></td><td class="pj"><div class="cv">〜を意味する</div></td><td class="pn"></td></tr><tr class="r-k3"><td class="pw"><span class="de">sich</span><span class="kana">ズィッヒ</span></td><td class="pc"><div class="cv"><span class="pos-p">再帰代名詞</span><span class="pos-c">3格</span></div></td><td class="pl"><div class="cv"><span class="de">sich</span></div></td><td class="pj"><div class="cv">—</div></td><td class="pn"><div class="cv">sich³ über et⁴ klar werden「〜がはっきり分かる」。</div></td></tr><tr class="r-k4"><td class="pw"><span class="de">über</span><span class="kana">ユーバー</span></td><td class="pc"><div class="cv"><span class="pos-p">前置詞</span><span class="pos-c">3・4格支配（ここは4格）</span></div></td><td class="pl"><div class="cv"><span class="de">über</span></div></td><td class="pj"><div class="cv">〜について</div></td><td class="pn"></td></tr><tr class="r-k4"><td class="pw"><span class="de">sich</span><span class="kana">ズィッヒ</span></td><td class="pc"><div class="cv"><span class="pos-p">再帰代名詞</span><span class="pos-c">4格（über の目的語）</span></div></td><td class="pl"><div class="cv"><span class="de">sich</span></div></td><td class="pj"><div class="cv">自分</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">selbst</span><span class="kana">ゼルプスト</span></td><td class="pc"><div class="cv"><span class="pos-p">副詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">selbst</span></div></td><td class="pj"><div class="cv">自身</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">klar</span><span class="kana">クラール</span></td><td class="pc"><div class="cv"><span class="pos-p">形容詞</span><span class="pos-c">補語</span></div></td><td class="pl"><div class="cv"><span class="de">klar</span></div></td><td class="pj"><div class="cv">はっきりした</div></td><td class="pn"></td></tr><tr class="r-zi"><td class="pw"><span class="de">werden</span><span class="kana">ヴェーアデン</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞</span><span class="pos-c">不定詞（heißt の補語）</span></div></td><td class="pl"><div class="cv"><span class="de">werden（自動詞）</span></div></td><td class="pj"><div class="cv">〜になる</div></td><td class="pn"></td></tr><tr class="r-0"><td class="pw"><span class="de">und</span><span class="kana">ウント</span></td><td class="pc"><div class="cv"><span class="pos-p">並列接続詞</span><span class="pos-c">—</span></div></td><td class="pl"><div class="cv"><span class="de">und</span></div></td><td class="pj"><div class="cv">そして</div></td><td class="pn"></td></tr><tr class="r-k4"><td class="pw"><span class="de">sich</span><span class="kana">ズィッヒ</span></td><td class="pc"><div class="cv"><span class="pos-p">再帰代名詞</span><span class="pos-c">4格</span></div></td><td class="pl"><div class="cv"><span class="de">sich</span></div></td><td class="pj"><div class="cv">自分を</div></td><td class="pn"></td></tr><tr class="r-zi"><td class="pw"><span class="de">beschränken.</span><span class="kana">ベシュレンケン</span></td><td class="pc"><div class="cv"><span class="pos-p">動詞（非分離）</span><span class="pos-c">不定詞（heißt の補語）</span></div></td><td class="pl"><div class="cv"><span class="de">beschränken（他動詞）</span></div></td><td class="pj"><div class="cv">制限する</div></td><td class="pn"><div class="cv">sich⁴ beschränken「自分を限る、控えめにする」。</div></td></tr></tbody></table></div>
+</details>
+</div></details>
+
+<nav class="pager" aria-label="前後のTeil"><a class="pg prev" href="german-l06-1.html"><span class="dir">前のTeil</span>Lektion 6 Teil 1<small>人称代名詞・再帰代名詞・不定代名詞</small></a><a class="pg next" href="german-l07-1.html"><span class="dir">次のTeil</span>Lektion 7 Teil 1<small>助動詞 werden と話法の助動詞、特殊な es</small></a></nav>
+<footer>ドイツ語 Lektion 6 Teil 2（教科書 p.24–25）のまとめ。個人用のため、答えや説明に間違いがあるかもしれません。</footer>
+</main>
+</div>
+
+
+<script>
+(function(){
+  var root=document.documentElement, KEY='de-l06t2-done';
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+  // 読み・品詞の表示切り替え
+  function toggle(btnId,cls,on,off,store){
+    var b=document.getElementById(btnId); if(!b)return;
+    function apply(hide){document.body.classList.toggle(cls,hide);b.setAttribute('aria-pressed',hide?'false':'true');b.textContent=hide?off:on}
+    apply(get(store)==='1');
+    b.addEventListener('click',function(){var h=!document.body.classList.contains(cls);apply(h);set(store,h?'1':'0')});
+  }
+  toggle('kanaBtn','hide-kana','読みを表示中','読みを隠し中','de-hide-kana');
+  toggle('glBtn','hide-gl','品詞・格を表示中','品詞・格を隠し中','de-hide-gl');
+
+  // 読み上げ（ブラウザのドイツ語音声）
+  var canSay='speechSynthesis' in window;
+  document.querySelectorAll('.say').forEach(function(b){
+    if(!canSay){b.hidden=true;return}
+    b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
+      try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(b.dataset.say);u.lang='de-DE';u.rate=.88;speechSynthesis.speak(u)}catch(err){}});
+  });
+
+  // 済と進み具合
+  var boxes=[].slice.call(document.querySelectorAll('.done input'));
+  var st={};try{st=JSON.parse(get(KEY)||'{}')}catch(e){st={}}
+  function prog(){var n=boxes.filter(function(x){return x.checked}).length;
+    var bar=document.getElementById('progBar'),t=document.getElementById('progTxt');
+    if(bar)bar.style.width=(boxes.length?n/boxes.length*100:0)+'%'; if(t)t.textContent=n+' / '+boxes.length}
+  boxes.forEach(function(x){
+    var ex=x.closest('details.exr');
+    x.checked=!!st[x.id]; if(ex)ex.classList.toggle('is-done',x.checked);
+    x.closest('label').addEventListener('click',function(e){e.stopPropagation()});
+    x.addEventListener('change',function(){st[x.id]=x.checked;set(KEY,JSON.stringify(st));if(ex)ex.classList.toggle('is-done',x.checked);prog()});
+  });
+  prog();
+
+  // 演習の最後に「閉じる」
+  document.querySelectorAll('details.exr>.body').forEach(function(b){
+    var c=document.createElement('button');c.type='button';c.className='exr-close';c.textContent='この問題を閉じる';
+    c.addEventListener('click',function(){var d=b.parentNode;d.open=false;d.scrollIntoView({block:'nearest'})});b.appendChild(c)});
+
+  // スマホで縦に積む表の見出し
+  document.querySelectorAll('table.stack').forEach(function(tb){
+    var hs=[].map.call(tb.querySelectorAll('thead th'),function(h){return h.textContent});
+    tb.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.children,function(td,i){td.setAttribute('data-th',hs[i]||'')})})});
+
+  // リンク先の演習を開く
+  function openHash(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(el&&el.tagName==='DETAILS'){el.open=true}}
+  window.addEventListener('hashchange',openHash);openHash();
+
+  // 用語の説明
+  var G={"定動詞": "主語に合わせて人称変化した動詞。平叙文では文の第2位、副文では文末に置かれる。", "人称代名詞": "ich, du, er, sie, es など。er・sie・es は人だけでなく物（男性・女性・中性名詞）も受ける。", "再帰代名詞": "主語と同じものが目的語になるときの代名詞。3人称と敬称 Sie では sich。", "再帰動詞": "再帰代名詞と決まって組む動詞。辞書には 再 や refl. と書かれている（sich⁴ ändern など）。", "相互代名詞": "「お互い」を表す代名詞。sich（＋gegenseitig）や einander。前置詞と組むと miteinander のように1語になる。", "da[r]-前置詞": "前置詞と da- の融合形（darin, dafür など）。da- が物を指す人称代名詞のことも、後ろの副文を指すこともある。", "従属接続詞": "weil, dass, wenn など。副文を導き、副文の定動詞は最後に置かれる。"}, pop=null;
+  function close(){if(pop){pop.remove();pop=null}}
+  function open(t){close();var k=t.dataset.g||t.textContent;if(!G[k])return;
+    pop=document.createElement('div');pop.className='gpop';pop.setAttribute('role','tooltip');
+    var b=document.createElement('b');b.textContent=k;var s=document.createElement('span');s.textContent=G[k];pop.appendChild(b);pop.appendChild(s);
+    document.body.appendChild(pop);var r=t.getBoundingClientRect();
+    var left=Math.max(8,Math.min(r.left+window.scrollX,window.scrollX+document.documentElement.clientWidth-pop.offsetWidth-8));
+    pop.style.left=left+'px';pop.style.top=(r.bottom+window.scrollY+6)+'px'}
+  document.querySelectorAll('.term').forEach(function(t){
+    t.setAttribute('tabindex','0');
+    t.addEventListener('mouseenter',function(){open(t)});t.addEventListener('mouseleave',close);
+    t.addEventListener('focus',function(){open(t)});t.addEventListener('blur',close);
+    t.addEventListener('click',function(e){e.stopPropagation();open(t)})});
+  document.addEventListener('click',close);
+
+  // 目次: いま読んでいる節
+  var links=[].slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+  var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+  function cur(){var y=window.scrollY+120,idx=0;targets.forEach(function(t,i){if(t&&t.getBoundingClientRect().top+window.scrollY<=y)idx=i});
+    links.forEach(function(a,i){a.classList.toggle('is-cur',i===idx)})}
+  window.addEventListener('scroll',cur,{passive:true});cur();
+})();
+</script>
+
+</body></html>

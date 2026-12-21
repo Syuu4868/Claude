@@ -1,0 +1,240 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>解析学1 第6回ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#f7f8f6; --paper:#ffffff; --fg:#1d2321; --muted:#5c6764; --rule:#d9dfdc;
+  --accent:#1f6f62; --def:#2f5f9e; --fix:#b23a48; --fixbg:#fbeef0; --notebg:#eef4f2;
+  --display:"Zen Old Mincho","Hiragino Mincho ProN",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.85;padding:0 16px}
+main{max-width:46rem;margin:0 auto;padding-block:2rem 4rem}
+header{border-bottom:2px solid var(--fg);padding-bottom:.8rem;margin-bottom:2rem}
+header .meta{color:var(--muted);font-size:.85rem;letter-spacing:.08em}
+h1{font-family:var(--display);font-size:1.9rem;margin:.2rem 0;text-wrap:balance}
+h2{font-family:var(--display);font-size:1.35rem;margin:2.6rem 0 1rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule);text-wrap:balance}
+h3{font-size:1rem;margin:1.6rem 0 .4rem;color:var(--accent);letter-spacing:.04em}
+p{margin:.5rem 0}
+a{color:var(--accent)}
+.toc{font-size:.92rem;margin:0 0 1.5rem}
+.toc ol{margin:.2rem 0}
+.box{background:var(--paper);border-left:4px solid var(--def);padding:.6rem 1rem;margin:.8rem 0;border-radius:2px}
+.box.proc{border-left-color:var(--accent)}
+.box.note{border-left-color:var(--muted);background:var(--notebg)}
+.box .lbl{font-weight:700;font-size:.85rem;color:var(--def);letter-spacing:.05em}
+.box.proc .lbl{color:var(--accent)} .box.note .lbl{color:var(--muted)}
+.eq{overflow-x:auto;overflow-y:hidden;padding:.2rem 0;min-width:0}
+ol,ul{padding-left:1.4rem} li{margin:.35rem 0}
+.ans{border:1.5px solid var(--accent);border-radius:4px;padding:.3rem .8rem;margin:.6rem 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.82rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.3rem;vertical-align:-1px;background:var(--c)}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.9rem}
+.stp{margin:1.2rem 0;padding:.2rem 0 .4rem 1rem;border-left:2px solid var(--rule)}
+.sh{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.fix{background:var(--fixbg);border-left:4px solid var(--fix);padding:.5rem 1rem;margin:.6rem 0;border-radius:2px;font-size:.95rem}
+.fix b{color:var(--fix)}
+mjx-container{color:var(--fg)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>:root{--f-body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;--body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif}</style>
+<style>:root{--r-d:#2f5f9e;--r-db:#eef3fa;--r-t:#2e7d4f;--r-tb:#edf6f0;--r-p:#6b4fa0;--r-pb:#f3effa;--r-n:#b8650f;--r-nb:#fbf3e8;--r-e:#6b7280;--r-eb:#f2f3f4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}}
+:root[data-theme="dark"]{--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}
+.box{border-left-color:var(--r-d)!important;background:var(--r-db)!important}.box .lbl{color:var(--r-d)!important}.box.thm{border-left-color:var(--r-t)!important;background:var(--r-tb)!important}.box.thm .lbl{color:var(--r-t)!important}.box.proc{border-left-color:var(--r-p)!important;background:var(--r-pb)!important}.box.proc .lbl{color:var(--r-p)!important}.box.note{border-left-color:var(--r-n)!important;background:var(--r-nb)!important}.box.note .lbl{color:var(--r-n)!important}.legend span[style*="--r-"]::before{background:var(--c)}</style>
+<main>
+<nav style="font-size:1.25em;font-weight:700;margin:0 0 16px"><a href="index.html" style="text-decoration:none">ホームページへ</a></nav>
+<header>
+  <div class="meta">解析学1 #6　11/17　ノート No.22〜25　教科書 6.2〜6.3 整級数展開</div>
+  <h1>整級数展開と2項展開</h1>
+  <div class="legend"><span style="--c:var(--r-d)">定義</span><span style="--c:var(--r-t)">定理・命題</span><span style="--c:var(--r-p)">手順</span><span style="--c:var(--r-n)">注意・解説</span></div>
+</header>
+
+<nav class="toc"><b>目次</b>
+<ol>
+<li><a href="#review">復習　項別積分・項別微分</a></li>
+<li><a href="#s61">6.1　項別微分の続き（例 \(\log(1+x)\)・問1 \(\mathrm{Tan}^{-1}x\)・問2）</a></li>
+<li><a href="#s62">6.2　整級数展開（テイラー展開・マクローリン展開）</a></li>
+<li><a href="#s63">6.3　2項展開の一般化（2項係数・問3・\(\sqrt{1+x}\)・問4）</a></li>
+<li><a href="#report">レポート　問2・問5</a></li>
+</ol></nav>
+
+<h2 id="review">復習　項別積分・項別微分</h2>
+<p>\(\displaystyle\sum_{n=0}^{\infty} a_n x^n\) の収束半径を \(r > 0\) とします。\(-r < x < r\) のとき、次が成り立ちます（第5回 5.4）。</p>
+<div class="box thm"><div class="lbl">項別積分</div>
+<div class="eq">\[ \int_0^x \Bigl(\sum_{n=0}^{\infty} a_n t^n\Bigr) dt = \sum_{n=0}^{\infty} \int_0^x a_n t^n\,dt = \sum_{n=0}^{\infty} \frac{a_n}{n+1}\,x^{n+1} \]</div></div>
+<div class="box thm"><div class="lbl">項別微分</div>
+<div class="eq">\[ \frac{d}{dx}\Bigl(\sum_{n=0}^{\infty} a_n x^n\Bigr) = \sum_{n=1}^{\infty} \frac{d}{dx}\bigl(a_n x^n\bigr) = \sum_{n=1}^{\infty} n a_n x^{n-1} \]</div></div>
+
+<h2 id="s61">6.1　項別微分の続き</h2>
+<p>等比級数の公式 \(\dfrac{1}{1-x} = \displaystyle\sum_{n=0}^{\infty} x^n\ (|x|<1)\) と項別積分を組み合わせると、いろいろな関数を整級数で表せます。</p>
+
+<h3>例　\(\log(1+x)\) を整級数で表せ（\(|x| < 1\)）</h3>
+<div class="stp">
+<p>\(|x| < 1\) のとき、等比級数の公式で \(x\) を \(-x\) に置きかえると</p>
+<div class="eq">\[ \frac{1}{1+x} = \frac{1}{1-(-x)} = \sum_{n=0}^{\infty} (-x)^n = \sum_{n=0}^{\infty} (-1)^n x^n \qquad (|x|<1) \]</div>
+<p>です。ここで両辺を \(0\) から \(x\) まで積分します。左辺は</p>
+<div class="eq">\[ \int_0^x \frac{dt}{1+t} = \Bigl[\log(1+t)\Bigr]_0^x = \log(1+x) \]</div>
+<p>右辺は項別積分を使って</p>
+<div class="eq">\[ \int_0^x \sum_{n=0}^{\infty} (-1)^n t^n\,dt = \sum_{n=0}^{\infty} \int_0^x (-1)^n t^n\,dt = \sum_{n=0}^{\infty} \frac{(-1)^n}{n+1}\,x^{n+1} \overset{m=n+1}{=} \sum_{m=1}^{\infty} \frac{(-1)^{m-1}}{m}\,x^m \]</div>
+<p>となります。最後は \(m = n+1\) と番号をずらしました（\(n = 0\) のとき \(m = 1\)、\((-1)^n = (-1)^{m-1}\)）。よって</p>
+<div class="ans eq">\[ \log(1+x) = \sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n}\,x^n = x - \frac{x^2}{2} + \frac{x^3}{3} - \cdots \qquad (|x|<1) \]</div>
+</div>
+
+<h3>問1　\(\mathrm{Tan}^{-1}x\)（\(|x| < 1\)）を整級数で表せ</h3>
+<div class="stp">
+<p><b>ヒント</b>　等比級数の公式で \(x\) を \(-x^2\) に置きかえると</p>
+<div class="eq">\[ \frac{1}{1+x^2} = \sum_{n=0}^{\infty} (-x^2)^n = \sum_{n=0}^{\infty} (-1)^n x^{2n} \qquad (|x|<1) \qquad \cdots ① \]</div>
+<p>①の両辺を \(0\) から \(x\) まで積分します。左辺は \(\displaystyle\int_0^x \frac{dt}{1+t^2} = \mathrm{Tan}^{-1}x\) です。右辺は項別積分を使って</p>
+<div class="eq">\[ \int_0^x \sum_{n=0}^{\infty} (-1)^n t^{2n}\,dt = \sum_{n=0}^{\infty} \int_0^x (-1)^n t^{2n}\,dt = \sum_{n=0}^{\infty} \frac{(-1)^n}{2n+1}\,x^{2n+1} \]</div>
+<p>よって</p>
+<div class="ans eq">\[ \mathrm{Tan}^{-1}x = \sum_{n=0}^{\infty} \frac{(-1)^n}{2n+1}\,x^{2n+1} = x - \frac{x^3}{3} + \frac{x^5}{5} - \cdots \qquad (|x|<1) \]</div>
+</div>
+
+<h3>問2（レポート）</h3>
+<div class="box"><div class="lbl">問2</div>
+\(\displaystyle f(x) = \sum_{n=0}^{\infty} a_n x^n\ (|x| < r)\) とする。このとき \(f'(x)\) の収束半径も \(r\) なので（p.157 の問題より）、\(f'(x)\) も \(|x| < r\) で項別微分できる。これを繰り返して
+<div class="eq">\[ f^{(k)}(0) = a_k \cdot k! \]</div>
+を示せ。</div>
+<p>解答は<a href="#report">レポート</a>にまとめました。</p>
+
+<h2 id="s62">6.2　整級数展開</h2>
+<p>6.1で</p>
+<div class="eq">\[ \log(1+x) = \sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n}\,x^n, \qquad \mathrm{Tan}^{-1}x = \sum_{n=0}^{\infty} \frac{(-1)^n}{2n+1}\,x^{2n+1} \]</div>
+<p>となりました。このように、与えられた関数 \(f(x)\) を整級数で表すことを考えます。</p>
+
+<div class="box"><div class="lbl">定義（整級数展開）</div>
+\(f(x)\) が \(x = a\) で<b>整級数展開可能</b>（または<b>解析的</b>）
+<div class="eq">\[ \overset{\text{def}}{\iff}\ f(x) = \sum_{n=0}^{\infty} a_n (x-a)^n \quad (|x-a| < r) \ \text{と表される} \]</div>
+右辺を \(x = a\) における<b>整級数展開</b>といい、<b>テイラー展開</b>ともいう。</div>
+<div class="box note"><div class="lbl">注</div>
+\(a = 0\) のときは<b>マクローリン展開</b>という。以下 \(a = 0\) の場合を考える。<br>
+（ノートでは中心の \(a\) と係数の \(a_n\) に同じ文字を使っています。別のものです。）</div>
+
+<h3>例　\(\log(2+x)\) のマクローリン展開を求めよ</h3>
+<div class="stp">
+<p>\(2\) をくくり出して \(\log(1+t)\) の形にします。</p>
+<div class="eq">\[ \log(2+x) = \log\Bigl[2\Bigl(1+\frac{x}{2}\Bigr)\Bigr] = \log 2 + \log\Bigl(1+\frac{x}{2}\Bigr) \]</div>
+<p>\(t = \dfrac{x}{2}\) とおくと、6.1の例より \(|t| < 1\) のとき</p>
+<div class="eq">\[ \log 2 + \log(1+t) = \log 2 + \sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n}\,t^n \]</div>
+<p>\(t^n = \dfrac{x^n}{2^n}\) を戻して</p>
+<div class="ans eq">\[ \log(2+x) = \log 2 + \sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n \cdot 2^n}\,x^n \qquad \Bigl(\Bigl|\frac{x}{2}\Bigr| < 1,\ \text{つまり}\ |x| < 2\Bigr) \]</div>
+</div>
+
+<h2 id="s63">6.3　2項展開の一般化</h2>
+<div class="box"><div class="lbl">2項展開（2項定理）</div>
+\(m\) を正の整数とする。
+<div class="eq">\[ (a+b)^m = \sum_{n=0}^{m} {}_m\mathrm{C}_n\, a^{m-n} b^n, \qquad {}_m\mathrm{C}_n = \frac{\overbrace{m(m-1)\cdots(m-n+2)(m-n+1)}^{n\ \text{個の積}}}{n!} \ \ (\text{2項係数}) \]</div></div>
+<p>ここで \(a = 1,\ b = x\) とすると</p>
+<div class="eq">\[ (1+x)^m = \sum_{n=0}^{m} {}_m\mathrm{C}_n\, x^n \]</div>
+<p>となります。これを \(m = \alpha \in \mathbb{R}\)（実数）の場合に一般化します。</p>
+
+<div class="box"><div class="lbl">定義（2項係数）</div>
+実数 \(\alpha\) に対して
+<div class="eq">\[ \binom{\alpha}{n} \overset{\text{def}}{=} \begin{cases} 1 & (n = 0) \\[4pt] \dfrac{\alpha(\alpha-1)\cdots(\alpha-n+2)(\alpha-n+1)}{n!} & (n \ge 1) \end{cases} \]</div>
+と定める。これを<b>2項係数</b>という。</div>
+<p>分子は \(\alpha\) から1ずつ減らした \(n\) 個の積で、\({}_m\mathrm{C}_n\) と同じ形です。</p>
+
+<h3>問3</h3>
+<div class="stp"><div class="sh">(1)　\(\dbinom{3/2}{3}\) を求めよ</div>
+<div class="eq">\[ \binom{3/2}{3} = \frac{\frac{3}{2}\left(\frac{3}{2}-1\right)\left(\frac{3}{2}-2\right)}{3!} = \frac{\frac{3}{2}\cdot\frac{1}{2}\cdot\left(-\frac{1}{2}\right)}{6} = \frac{-\frac{3}{8}}{6} \]</div>
+<div class="ans eq">\[ \binom{3/2}{3} = -\frac{1}{16} \]</div>
+</div>
+<div class="stp"><div class="sh">(2)　\(\dbinom{3}{4},\ \dbinom{3}{5}\) を求めよ</div>
+<div class="eq">\[ \binom{3}{4} = \frac{3(3-1)(3-2)(3-3)}{4!} = 0, \qquad \binom{3}{5} = \frac{3(3-1)(3-2)(3-3)(3-4)}{5!} = 0 \]</div>
+<p>どちらも分子に \((3-3) = 0\) が入るので \(0\) です。</p>
+</div>
+<div class="stp"><div class="sh">(3)　\(m \ge 0\) が整数のとき \(\dbinom{m}{n}\) を求めよ</div>
+<p>(2)と同じで、\(n > m\) なら分子に \((m-m) = 0\) が入ります。\(0 \le n \le m\) なら定義は \({}_m\mathrm{C}_n\) と同じ式です。よって</p>
+<div class="ans eq">\[ \binom{m}{n} = \begin{cases} 0 & (n > m) \\ {}_m\mathrm{C}_n & (0 \le n \le m) \end{cases} \]</div>
+</div>
+
+<p>このとき次が成り立ちます。</p>
+<div class="box thm"><div class="lbl">定理（2項展開の一般化）</div>
+\(\alpha \in \mathbb{R}\) とする。このとき
+<div class="eq">\[ (1+x)^{\alpha} = \sum_{n=0}^{\infty} \binom{\alpha}{n} x^n \qquad (|x| < 1) \qquad \cdots (\ast) \]</div>
+が成り立つ。（証明は略。教科書 p.151 参照）</div>
+
+<div class="box note"><div class="lbl">注</div>
+\((\ast)\) は \(\displaystyle (1+x)^m = \sum_{n=0}^{m} {}_m\mathrm{C}_n\, x^n\) の一般化になっている。実際に \((\ast)\) で \(\alpha = m\)（正の整数）とすると
+<div class="eq">\[ (1+x)^{m} = \sum_{n=0}^{\infty} \binom{m}{n} x^n \overset{\text{問3(3)}}{=} \sum_{n=0}^{m} \binom{m}{n} x^n \overset{\text{問3(3)}}{=} \sum_{n=0}^{m} {}_m\mathrm{C}_n\, x^n \]</div>
+1つ目の等号は「\(n > m\) なら \(\binom{m}{n} = 0\)」、2つ目は「\(0 \le n \le m\) なら \(\binom{m}{n} = {}_m\mathrm{C}_n\)」を使っている。</div>
+
+<h3>例　\(\sqrt{1+x}\) のマクローリン展開を求めよ</h3>
+<div class="stp">
+<p>\((\ast)\) で \(\alpha = \dfrac{1}{2}\) とすると</p>
+<div class="eq">\[ \sqrt{1+x} = \sum_{n=0}^{\infty} \binom{1/2}{n} x^n = 1 + \underbrace{\binom{1/2}{1}}_{=\,1/2} x + \sum_{n=2}^{\infty} \binom{1/2}{n} x^n \qquad (|x|<1) \]</div>
+<p>あとは \(n \ge 2\) の \(\dbinom{1/2}{n}\) を計算します。分子・分母に \(2^n\) を掛けて、分数をなくします。</p>
+<div class="eq">\[ \binom{1/2}{n} = \frac{\frac{1}{2}\left(\frac{1}{2}-1\right)\left(\frac{1}{2}-2\right)\cdots\left(\frac{1}{2}-n+1\right)}{n!} = \frac{1\cdot(1-2)(1-4)\cdots\bigl(1-2(n-1)\bigr)}{2^n \cdot n!} \]</div>
+<p>分子の \(1\) 以外の \(n-1\) 個の因数 \(1-2k\ (k = 1, \ldots, n-1)\) はすべて負なので、\(-1\) を \(n-1\) 個くくり出して</p>
+<div class="eq">\[ \binom{1/2}{n} = (-1)^{n-1}\,\frac{(2n-3)(2n-5)\cdots 3\cdot 1}{2^n \cdot n!} \]</div>
+<p>さらに</p>
+<div class="eq">\[ 2^n \cdot n! = 2^n\bigl[n(n-1)(n-2)\cdots 2\cdot 1\bigr] = (2n)(2n-2)(2n-4)\cdots 4\cdot 2 = (2n)!! \]</div>
+<p>です（\(!!\) は1つおきの積で、\((2n-3)!! = (2n-3)(2n-5)\cdots 3\cdot 1\)。\(n = 2\) のときは \(1!! = 1\) とします）。よって</p>
+<div class="eq">\[ \binom{1/2}{n} = (-1)^{n-1}\,\frac{(2n-3)!!}{(2n)!!} \qquad (n \ge 2) \]</div>
+<div class="ans eq">\[ \sqrt{1+x} = 1 + \frac{1}{2}x + \sum_{n=2}^{\infty} (-1)^{n-1}\,\frac{(2n-3)!!}{(2n)!!}\,x^n \qquad (|x|<1) \]</div>
+<p style="color:var(--muted);font-size:.92rem">確認：\(n=2\) の係数は \(-\dfrac{1!!}{4!!} = -\dfrac{1}{8}\)、\(n=3\) は \(\dfrac{3!!}{6!!} = \dfrac{3}{48} = \dfrac{1}{16}\) で、\(\sqrt{1+x} = 1 + \frac{x}{2} - \frac{x^2}{8} + \frac{x^3}{16} - \cdots\) です。</p>
+</div>
+
+<h3>問4　(1) \(\sqrt{1+2x}\)、(2) \(\sqrt{2+x}\) のマクローリン展開を求めよ</h3>
+<div class="stp"><div class="sh">(1)　\(\sqrt{1+2x}\)</div>
+<p>\(t = 2x\) とおくと、上の例より \(|t| < 1\) のとき</p>
+<div class="eq">\[ \sqrt{1+2x} = \sqrt{1+t} = 1 + \frac{1}{2}t + \sum_{n=2}^{\infty} (-1)^{n-1}\,\frac{(2n-3)!!}{(2n)!!}\,t^n \]</div>
+<p>\(t^n = 2^n x^n\) と \((2n)!! = 2^n \cdot n!\) を使うと \(\dfrac{2^n}{(2n)!!} = \dfrac{1}{n!}\) なので</p>
+<div class="ans eq">\[ \sqrt{1+2x} = 1 + x + \sum_{n=2}^{\infty} (-1)^{n-1}\,\frac{(2n-3)!!}{n!}\,x^n \qquad \Bigl(|2x| < 1,\ \text{つまり}\ |x| < \tfrac{1}{2}\Bigr) \]</div>
+</div>
+<div class="stp"><div class="sh">(2)　\(\sqrt{2+x}\)</div>
+<p>\(\sqrt{2}\) をくくり出して、\(t = \dfrac{x}{2}\) とおきます。</p>
+<div class="eq">\[ \sqrt{2+x} = \sqrt{2}\,\sqrt{1+\frac{x}{2}} = \sqrt{2}\,\sqrt{1+t} = \sqrt{2}\Bigl(1 + \frac{1}{2}t + \sum_{n=2}^{\infty} (-1)^{n-1}\,\frac{(2n-3)!!}{(2n)!!}\,t^n\Bigr) \]</div>
+<p>\(t^n = \dfrac{x^n}{2^n}\) を戻し、\((2n)!! \cdot 2^n = 2^n n! \cdot 2^n = 4^n\, n!\) を使うと</p>
+<div class="ans eq">\[ \sqrt{2+x} = \sqrt{2}\Bigl(1 + \frac{1}{4}x + \sum_{n=2}^{\infty} (-1)^{n-1}\,\frac{(2n-3)!!}{4^n\, n!}\,x^n\Bigr) \qquad \Bigl(\Bigl|\frac{x}{2}\Bigr| < 1,\ \text{つまり}\ |x| < 2\Bigr) \]</div>
+</div>
+
+<h2 id="report">レポート　問2・問5</h2>
+
+<div class="stp"><div class="sh">問2</div>
+<p>\(\displaystyle f(x) = \sum_{n=0}^{\infty} a_n x^n\ \ (|x| < r)\) とする。このとき \(f'(x)\) の収束半径も \(r\) なので、\(f'(x)\) も \(|x| < r\) で項別微分できる。これを繰り返して \(f^{(k)}(0) = a_k \cdot k!\) を示せ。</p>
+<p><b>証明）</b></p>
+<div class="eq">\[ f^{(k)}(x) = \sum_{n=k}^{\infty} a_n\,\frac{n!}{(n-k)!}\,x^{n-k} \qquad \cdots ① \]</div>
+<p>を以下、数学的帰納法で示す。</p>
+<p>(i)　\(k = 0\) のとき、\(f(x)\) の定義であるから①は成立。</p>
+<p>(ii)　\(k = l\) で①が成立するとして</p>
+<div class="eq">\[ f^{(l)}(x) = \sum_{n=l}^{\infty} a_n\,\frac{n!}{(n-l)!}\,x^{n-l} \]</div>
+<p>\(|x| < r\) で \(f^{(l)}(x)\) も項別微分できることより（\(n = l\) の項は定数なので微分すると \(0\)）</p>
+<div class="eq">\[ f^{(l+1)}(x) = \sum_{n=l+1}^{\infty} a_n\,\frac{n!}{(n-l)!}\,(n-l)\,x^{n-l-1} = \sum_{n=l+1}^{\infty} a_n\,\frac{n!}{(n-l-1)!}\,x^{n-l-1} \]</div>
+<p>となり、これより \(k = l+1\) でも①は成立する。</p>
+<p>(i)(ii) より、すべての \(k\) で①は成立する。</p>
+<p>ここで \(x = 0\) とすると、\(n = k\) 以外の項はすべて \(0\) となるから</p>
+<div class="ans eq">\[ f^{(k)}(0) = a_k\,\frac{k!}{0!} = a_k \cdot k! \]</div>
+<p>となる。　□</p>
+</div>
+
+<div class="stp"><div class="sh">問5</div>
+<p>\(f(x) = \sqrt{1+2x}\) に対して \(f^{(n)}(0)\) を求めよ。\((n \ge 2)\)</p>
+<p><b>解）</b>　問4(1)より \(|x| < \dfrac{1}{2}\) で</p>
+<div class="eq">\[ f(x) = 1 + x + \sum_{n=2}^{\infty} (-1)^{n-1}\,\frac{(2n-3)!!}{(2n)!!}\,2^n\,x^n \]</div>
+<p>です（\(\dfrac{2^n}{(2n)!!} = \dfrac{2^n}{2^n\,n!} = \dfrac{1}{n!}\) なので、\(\displaystyle f(x) = 1 + x + \sum_{n=2}^{\infty} (-1)^{n-1}\,\frac{(2n-3)!!}{n!}\,x^n\) と整理しても同じです）。問2より（\((2n)!! = 2^n\,n!\)）</p>
+<div class="ans eq">\[ f^{(n)}(0) = (-1)^{n-1}\,\frac{(2n-3)!!}{(2n)!!}\,2^n \cdot n! = (-1)^{n-1}\,(2n-3)!! \]</div>
+<p>確かめ：\(f''(x) = -(1+2x)^{-\frac{3}{2}}\) より \(f''(0) = -1\)、\(f'''(x) = 3(1+2x)^{-\frac{5}{2}}\) より \(f'''(0) = 3\) で一致。</p>
+</div>
+
+<footer>
+レポート：問2・問5（ノート No.23・No.25）。個人用のまとめです。答えや説明に間違いがあるかもしれません。
+</footer>
+</main>
+
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+
+<style>mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.3rem 0}</style>
+<script>(function(){function fit(){document.querySelectorAll('mjx-container:not([display="true"])').forEach(function(m){m.classList.remove("wide");var s=m.firstElementChild,p=m.parentElement;if(s&&p&&p.clientWidth>0&&s.getBoundingClientRect().width>p.clientWidth)m.classList.add("wide");});}function go(){fit();addEventListener("resize",fit);document.addEventListener("toggle",fit,true);}if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(go);else if(document.readyState!=="loading")go();else addEventListener("DOMContentLoaded",go);})();</script>
+</body></html>

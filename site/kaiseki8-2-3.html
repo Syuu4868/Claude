@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解析学 2.3 級数の収束性</title>
+<meta name="claude:search" content="講義ノート第2章2.3「級数の収束性」の解説ページ。n^m の級数が収束する条件の証明と、比較判定法を使った収束・発散の判定例題を答案の書き方つきでまとめた講義ノート。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@600;700&display=swap">
+<style>
+/* VOICE: 講義ノートの清書。IDEA: ルーズリーフの写し。PICTURE: 数式。COLOUR and TYPE: 1章の各節ページと同じ。LAYOUT: 1段組 */
+:root{
+  --bg:#f7f8f6; --paper:#ffffff; --fg:#1d2321; --muted:#5c6764; --rule:#d9dfdc;
+  --accent:#1f6f62; --def:#2f5f9e; --fix:#b23a48; --fixbg:#fbeef0; --notebg:#eef4f2;
+  --display:"Zen Old Mincho","Hiragino Mincho ProN",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --paper:#1b211f; --fg:#e4e9e6; --muted:#9aa6a2; --rule:#2e3734;
+  --accent:#6cc2b1; --def:#86aee6; --fix:#ef8a96; --fixbg:#3a2228; --notebg:#1f2a27; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.85;padding:0 16px;overflow-x:clip}
+main{max-width:46rem;margin:0 auto;padding-block:2rem 4rem}
+header{border-bottom:2px solid var(--fg);padding-bottom:.8rem;margin-bottom:1.5rem}
+header .meta{color:var(--muted);font-size:.85rem;letter-spacing:.08em}
+h1{font-family:var(--display);font-size:1.9rem;margin:.2rem 0;text-wrap:balance}
+h2{font-family:var(--display);font-size:1.3rem;margin:2.4rem 0 .8rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule);text-wrap:balance}
+h3{font-size:1.02rem;margin:1.8rem 0 .4rem;color:var(--accent);letter-spacing:.04em}
+p{margin:.5rem 0}
+.box{background:var(--paper);border-left:4px solid var(--def);padding:.6rem 1rem;margin:.8rem 0;border-radius:2px}
+.box.proc{border-left-color:var(--accent)}
+.box.note{border-left-color:var(--muted);background:var(--notebg)}
+.box .lbl{font-weight:700;font-size:.85rem;color:var(--def);letter-spacing:.05em}
+.box.proc .lbl{color:var(--accent)} .box.note .lbl{color:var(--muted)}
+.eq{overflow-x:auto;overflow-y:hidden;padding:.2rem 0;min-width:0}
+ol,ul{padding-left:1.4rem} li{margin:.35rem 0}
+.ans{border:1.5px solid var(--accent);border-radius:4px;padding:.3rem .8rem;margin:.6rem 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.82rem;color:var(--muted);margin-top:.4rem}
+.legend span::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.3rem;vertical-align:-1px;background:var(--c)}
+.stp{margin:1.1rem 0;padding:.2rem 0 .4rem 1rem;border-left:2px solid var(--rule)}
+.sh{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.tip{color:var(--fix);font-size:.92rem}
+.hw{margin-top:1.2rem;padding:.5rem 1rem;border:1px dashed var(--rule);color:var(--muted);font-size:.92rem}
+.sub{color:var(--muted);font-size:.92rem}
+a{color:var(--accent)}
+mjx-container{color:var(--fg)}
+</style></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>:root{--f-body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;--body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif}</style>
+<style>:root{--r-d:#2f5f9e;--r-db:#eef3fa;--r-t:#2e7d4f;--r-tb:#edf6f0;--r-p:#6b4fa0;--r-pb:#f3effa;--r-n:#b8650f;--r-nb:#fbf3e8;--r-e:#6b7280;--r-eb:#f2f3f4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}}
+:root[data-theme="dark"]{--r-d:#86aee6;--r-db:#1b2533;--r-t:#7cc79a;--r-tb:#1a2a20;--r-p:#b9a3e6;--r-pb:#241f30;--r-n:#e9a55a;--r-nb:#2e2418;--r-e:#a8b0ba;--r-eb:#22262a}
+.box{border-left-color:var(--r-d)!important;background:var(--r-db)!important}.box .lbl{color:var(--r-d)!important}.box.thm{border-left-color:var(--r-t)!important;background:var(--r-tb)!important}.box.thm .lbl{color:var(--r-t)!important}.box.proc{border-left-color:var(--r-p)!important;background:var(--r-pb)!important}.box.proc .lbl{color:var(--r-p)!important}.box.note{border-left-color:var(--r-n)!important;background:var(--r-nb)!important}.box.note .lbl{color:var(--r-n)!important}.legend span[style*="--r-"]::before{background:var(--c)}</style>
+<main>
+<p class="homebar-x" style="font-size:1.25em;font-weight:700;margin:0 0 16px;line-height:1.5"><a href="index.html">ホームページへ</a></p>
+<header>
+  <div class="meta">解析学 第2章　2.3　（#9　12/4（金））</div>
+  <h1>2.3　級数の収束性</h1>
+  <div class="legend"><span style="--c:var(--r-d)">定義</span><span style="--c:var(--r-t)">定理・命題</span><span style="--c:var(--r-p)">手順</span><span style="--c:var(--r-n)">注意・解説</span></div>
+</header>
+<div class="box note"><div class="lbl">概略 2.3.1</div>
+判定の基準となる級数はつぎの2つがある。
+<ol type="A">
+<li>\(r &gt; 0\) とする。命題2.1.4 の等比級数 \(\displaystyle\sum_{n=1}^{\infty} r^n\) を使う。</li>
+<li>\(m \in \mathbb{R}\) とする。命題2.3.2 の \(\displaystyle\sum_{n=1}^{\infty} n^m\) を使う。</li>
+</ol></div>
+
+<div class="box thm"><div class="lbl">命題 2.3.2</div>
+\(m \in \mathbb{R}\) とする。\(\displaystyle\sum_{n=1}^{\infty} n^m\) は \(m &lt; -1\) ならば収束し、\(m \geq -1\) ならば発散する。</div>
+
+<div class="box note"><div class="lbl">解説</div>収束と発散の境目は \(\displaystyle\sum_{n=1}^{\infty} \frac{1}{n}\) であり、\(\displaystyle\sum_{n=1}^{\infty} \frac{1}{n}\) は発散と覚えておく。</div>
+
+<div class="stp"><div class="sh">証明（\(m &lt; -1\) のとき：収束）</div>
+<p>\(m &lt; -1\) なので \(-(m+1) &gt; 0\) である。\(x,\ n\) が \(1 \leq n-1 \leq x \leq n\) のとき、\(x^m \geq n^m\) である（\(m &lt; 0\) なので、\(x^m\) は減少関数）。各 \(N \in \mathbb{N}\) にたいして</p>
+<div class="eq">\[ \begin{aligned}
+\sum_{n=1}^{N} n^m &= \sum_{n=1}^{1} n^m + \sum_{n=2}^{N} n^m\\
+&= 1 + \sum_{n=2}^{N} \int_{n-1}^{n} n^m\,dx\\
+&\leq 1 + \sum_{n=2}^{N} \int_{n-1}^{n} x^m\,dx\\
+&= 1 + \int_{1}^{N} x^m\,dx\\
+&= 1 + \Bigl[\frac{1}{m+1}\,x^{m+1}\Bigr]_{1}^{N}\\
+&= 1 + \frac{N^{m+1}-1}{m+1}\\
+&= \frac{N^{m+1}+m}{m+1}\\
+&= \frac{-m}{-(m+1)} - \frac{N^{m+1}}{-(m+1)}\\
+&\leq \frac{-m}{-(m+1)}
+\end{aligned} \]</div>
+<p>（2行目は、幅1の区間で定数 \(n^m\) を積分すると \(n^m\) になることを使って、和を面積に書きかえています。最後の不等号は \(\dfrac{N^{m+1}}{-(m+1)} &gt; 0\) によります。）</p>
+<p>したがって、\(\displaystyle\sum_{n=1}^{\infty} n^m\) は上に有界である。\(\Bigl\{\displaystyle\sum_{n=1}^{N} n^m\Bigr\}\) は単調増加なので、\(\displaystyle\sum_{n=1}^{\infty} n^m\) は収束する。</p>
+</div>
+<div class="stp"><div class="sh">証明（\(m \geq -1\) のとき：発散）</div>
+<p>\(n \geq 1\) であるので、\(n^m \geq n^{-1}\) である。\(x,\ n\) が \(n \leq x \leq n+1\) のとき、\(\dfrac{1}{n} \geq \dfrac{1}{x}\) である。したがって、</p>
+<div class="eq">\[ \begin{aligned}
+\sum_{n=1}^{N} n^m \geq \sum_{n=1}^{N} n^{-1} &= \sum_{n=1}^{N} \int_{n}^{n+1} \frac{1}{n}\,dx\\
+&\geq \sum_{n=1}^{N} \int_{n}^{n+1} \frac{1}{x}\,dx = \int_{1}^{N+1} \frac{1}{x}\,dx\\
+&= \Bigl[\log|x|\Bigr]_{1}^{N+1} = \log|N+1| \to \infty \quad (N\to\infty)
+\end{aligned} \]</div>
+<p>である。したがって、\(\displaystyle\sum_{n=1}^{\infty} n^m\) は発散する。\(\square\)</p>
+</div>
+
+<h3>例題 2.3.4</h3>
+<p>つぎの級数の収束を判定せよ。</p>
+<div class="eq">\[ (1)\ \sum_{n=1}^{\infty} \frac{3}{2^n} \qquad (2)\ \sum_{n=1}^{\infty} \frac{1}{n(n+1)} \qquad (3)\ \sum_{n=1}^{\infty} \frac{1}{n(2n-5)} \qquad (4)\ \sum_{n=1}^{\infty} \frac{1}{\sqrt[3]{n^2+3n+5}} \]</div>
+
+<div class="stp"><div class="sh">解答 (1)　等比級数の公式</div>
+<p>公比が</p>
+<div class="eq">\[ \Bigl|\frac{1}{2}\Bigr| = \frac{1}{2} &lt; 1 \]</div>
+<p>である。したがって、この級数は収束する。</p>
+<p class="tip">\(|r|\) に代入しただけの式（公式）→ 計算結果 → 1との比較を書く。「この級数は」と主語を書く。</p>
+</div>
+
+<div class="stp"><div class="sh">解答 (2)　命題2.2.4 を使う</div>
+<p class="tip">前提条件を確認する。</p>
+<p>すべての \(n \in \mathbb{N}\) にたいして</p>
+<div class="eq">\[ 0 \leq \frac{1}{n(n+1)} \leq \frac{1}{n^2} \]</div>
+<p>である。\(\displaystyle\sum_{n=1}^{\infty} \frac{1}{n^2}\) は収束する（命題2.3.2 で \(m = -2 &lt; -1\)）。したがって、\(\displaystyle\sum_{n=1}^{\infty} \frac{1}{n(n+1)}\) は収束する。</p>
+</div>
+
+<div class="stp"><div class="sh">解答 (3)　命題2.2.6 を使う</div>
+<p>すべての \(n \geq 3\) にたいして</p>
+<div class="eq">\[ \frac{1}{n(2n-5)} &gt; 0,\qquad \frac{1}{n^2} &gt; 0 \]</div>
+<p>である。</p>
+<div class="eq">\[ \lim_{n\to\infty} \frac{1}{n(2n-5)}\cdot\frac{n^2}{1} = \lim_{n\to\infty} \frac{n}{2n-5} = \frac{1}{2} &gt; 0 \]</div>
+<p>である。\(\displaystyle\sum_{n=1}^{\infty} \frac{1}{n^2}\) は収束する。したがって、\(\displaystyle\sum_{n=1}^{\infty} \frac{1}{n(2n-5)}\) は収束する。</p>
+<p class="tip">極限は、\(\dfrac{a_n}{b_n}\) に代入しただけの式 \(\displaystyle\lim_{n\to\infty} \frac{1}{n(2n-5)}\cdot\frac{n^2}{1}\) から書く。</p>
+<p class="sub">（\(n = 1,\ 2\) では \(2n-5 &lt; 0\) なので、正になる \(n \geq 3\) から考えます。命題2.2.6 は「ある \(N\) から先で正」であればよいので、これで使えます。比べる相手 \(\dfrac{1}{n^2}\) は、分母の次数 \(n \cdot 2n\) から2次と見て選びます。）</p>
+</div>
+
+<div class="stp"><div class="sh">解答 (4)　命題2.2.6 を使う</div>
+<p>すべての \(n \in \mathbb{N}\) にたいして</p>
+<div class="eq">\[ \frac{1}{\sqrt[3]{n^2+3n+5}} &gt; 0,\qquad n^{-\frac{2}{3}} &gt; 0 \]</div>
+<p>である。</p>
+<div class="eq">\[ \lim_{n\to\infty} \frac{1}{\sqrt[3]{n^2+3n+5}}\cdot\frac{1}{n^{-\frac{2}{3}}} = \lim_{n\to\infty} \frac{\sqrt[3]{n^2}}{\sqrt[3]{n^2+3n+5}} = 1 &gt; 0 \]</div>
+<p>である。\(\displaystyle\sum_{n=1}^{\infty} n^{-\frac{2}{3}}\) は発散する（命題2.3.2 で \(m = -\tfrac{2}{3} \geq -1\)）。したがって、\(\displaystyle\sum_{n=1}^{\infty} \frac{1}{\sqrt[3]{n^2+3n+5}}\) は発散する。</p>
+<p class="sub">（分母は \(\sqrt[3]{n^2}\) くらいの大きさなので、比べる相手を \(n^{-\frac{2}{3}}\) にします。）</p>
+</div>
+<div class="hw">例題 2.3.5 をやる。</div>
+</main>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+<style>mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.3rem 0}</style>
+<script>(function(){function fit(){document.querySelectorAll('mjx-container:not([display="true"])').forEach(function(m){m.classList.remove("wide");var s=m.firstElementChild,p=m.parentElement;if(s&&p&&p.clientWidth>0&&s.getBoundingClientRect().width>p.clientWidth)m.classList.add("wide");});}function go(){fit();addEventListener("resize",fit);document.addEventListener("toggle",fit,true);}if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(go);else if(document.readyState!=="loading")go();else addEventListener("DOMContentLoaded",go);})();</script>
+</body></html>
