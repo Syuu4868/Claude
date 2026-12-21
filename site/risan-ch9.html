@@ -1,0 +1,1048 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>離散数学 第9章 写像(1) 写像・単射・全射</title>
+<meta name="claude:search" content="離散数学 第9章 写像 関数 部分写像 定義域 値域 単射 全射 全単射 演習問題">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* 講義ノート型。白地に黒、差し色は紺だけ。読みやすさのための区切り（薄い地色、罫線）は残す。 */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --sunken:#F2F4F7; --ink:#1B1F27; --muted:#535B67; --line:#D7DBE2;
+  --accent:#23406B; --err:#9B2D2D;
+  --code-bg:#F6F7F9; --code-fg:#1B1F27; --code-dim:#646B76; --code-acc:#23406B; --code-str:#3E6B3A; --code-num:#7A4A12; --code-line:#DDE1E7;
+  
+  --f-head:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --f-mono:"BIZ UDGothic","Menlo","Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.95;letter-spacing:.02em;margin:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px;padding-block:32px 80px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:56px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-inline:16px}}
+@media (max-width:640px){body{font-size:16px;line-height:1.9}h3{margin-top:52px}}
+main{min-width:0;max-width:720px}
+
+/* 目次 */
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 28px);align-self:start;font-family:var(--f-head);font-size:13px;line-height:1.6}
+nav.toc .label{font-weight:700;color:var(--muted);margin-bottom:8px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{color:var(--muted);text-decoration:none;display:block;padding:3px 0}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);text-decoration:underline}
+nav.toc .part{color:var(--ink);font-weight:700;margin-top:12px}
+@media (max-width:860px){nav.toc{display:none}}
+/* スマホ用の目次（860px 以下だけ） */
+nav.toc-m{display:none}
+@media (max-width:860px){nav.toc-m{display:block;margin:-8px 0 20px;border-bottom:1px solid var(--line);font-family:var(--f-head)}}
+nav.toc-m summary{list-style:none;cursor:pointer;font-size:14.5px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:10px}
+nav.toc-m summary::-webkit-details-marker{display:none}
+nav.toc-m summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+nav.toc-m details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+nav.toc-m summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.toc-m ol{list-style:none;margin:0 0 12px;padding:0;font-size:14.5px;line-height:1.5}
+nav.toc-m li{margin:0}
+nav.toc-m a{display:block;padding:8px 0;color:var(--ink);text-decoration:none}
+nav.toc-m a.part{font-weight:700;margin-top:6px}
+nav.toc-m a:not(.part){color:var(--muted)}
+nav.toc li.sub,nav.toc-m li.sub{padding-left:1em}
+nav.toc-m a:hover,nav.toc-m a:focus-visible{color:var(--ink);text-decoration:underline}
+
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.45;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:26px}
+@media (max-width:640px){h2{font-size:23px}}
+p{text-wrap:pretty}
+h3{font-size:20px;margin-top:64px;margin-bottom:18px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;scroll-margin-top:16px}
+h3 .sec{font-family:var(--f-head);font-size:12px;color:var(--muted);font-weight:400;margin-left:auto}
+h4{font-size:17px;margin-top:34px;margin-bottom:10px;scroll-margin-top:16px}
+p{margin:0 0 18px}
+ul,ol{margin:0 0 18px;padding-left:1.5em}
+li{margin-bottom:6px}
+a{color:var(--accent)}
+strong{font-weight:700}
+sup{line-height:0}
+code{font-family:var(--f-mono);font-size:.95em}
+.ex{display:inline-block;font-family:var(--f-mono);font-size:11px;font-weight:400;color:var(--muted);border:1px solid var(--muted);border-radius:2px;padding:0 4px;line-height:1.5;vertical-align:2px}
+
+/* 表題 */
+header.hero{padding-bottom:20px;border-bottom:1px solid var(--ink);margin-bottom:24px}
+.hero .course{font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.hero h1{font-size:clamp(24px,4vw,30px);margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
+/* 冒頭の近道（文字リンクだけ） */
+.hero .quick{margin:8px 0 0;font-family:var(--f-head);font-size:14px;line-height:1.6}
+.hero .quick a{display:inline-block;padding:9px 0;margin-right:.6em;text-underline-offset:3px}
+.hero .quick~.toplink{display:none}
+.hero .src{margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+.lead{font-size:14.5px;color:var(--muted)}
+
+/* 部の扉 */
+.part-head{margin-top:64px;padding-top:14px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.part-head p{margin-top:8px}
+
+/* コード */
+pre{font-family:var(--f-mono);font-size:14px;line-height:1.75;letter-spacing:0;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:3px;padding:14px 16px;margin:0 0 20px;overflow-x:auto;tab-size:2}
+pre .c{color:var(--code-dim)} pre .k{color:var(--code-acc)} pre .s{color:var(--code-str)} pre .n{color:var(--code-num)} pre .p{color:var(--code-dim);user-select:none}
+pre .o{color:var(--code-fg)} pre .er{color:var(--code-fg)}
+/* 横にスクロールできるときだけ、右端（左端）に薄い影を出す。端まで送ると消える。 */
+pre,.tbl{background-repeat:no-repeat;background-size:28px 100%,28px 100%,12px 100%,12px 100%;background-position:left center,right center,left center,right center;background-attachment:local,local,scroll,scroll}
+pre{background-image:linear-gradient(to right,var(--code-bg) 40%,transparent),linear-gradient(to left,var(--code-bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 16%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 16%,transparent),transparent)}
+.tbl{background-color:var(--bg);background-image:linear-gradient(to right,var(--bg) 40%,transparent),linear-gradient(to left,var(--bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 14%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 14%,transparent),transparent)}
+/* スマホでは irb の実行例と実行結果だけ折り返して、エラー名や値が画面の外に出ないようにする */
+@media (max-width:640px){pre:has(.p),.try-out{white-space:pre-wrap;overflow-wrap:break-word}}
+/* スマホでは実行例の行末コメントを次の行に回し、字下げして読む */
+@media (max-width:640px){pre:has(.p) .c{display:inline-block;width:100%;box-sizing:border-box;padding-left:2em}}
+
+/* 表 */
+.tbl{overflow-x:auto;margin-bottom:22px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7;letter-spacing:0}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--f-head);font-weight:700;font-size:13px;white-space:nowrap;border-bottom:1px solid var(--ink);background:var(--sunken)}
+td.mono,td code{font-family:var(--f-mono)}
+@media (min-width:641px){td.mono{white-space:nowrap}}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--f-mono);white-space:nowrap}
+.bad{color:var(--err);font-weight:700;text-decoration:underline 1px;text-underline-offset:3px}
+.good{color:inherit}
+td code{white-space:nowrap}
+td:first-child{min-width:4.5em}
+/* スマホでは table.stack を1行ずつ縦に積む（JS が各 td に data-th を入れる） */
+@media (max-width:640px){
+  table.stack thead,table.stack tr:has(>th){display:none}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:auto}
+  table.stack tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{border:0;padding:1px 0;min-width:0}
+  table.stack td::before{content:attr(data-th);display:block;font-family:var(--f-head);font-size:12px;font-weight:400;color:var(--muted);line-height:1.5;margin-top:4px;letter-spacing:.02em}
+  table.stack td:first-child::before{margin-top:0}
+  table.stack td:not([data-th])::before,table.stack td[data-th=""]::before{content:none}
+  table.stack td:first-child:not([data-th]){font-family:var(--f-head);font-weight:700}
+  table.stack td.num{white-space:normal;overflow-wrap:normal}
+}
+
+/* 補足（注意・ヒントを1種類にまとめた控えめな書き方） */
+.aside{font-size:15.5px;line-height:1.85;color:var(--ink);background:var(--sunken);border-left:3px solid var(--accent);padding:12px 16px;margin:0 0 20px}
+.aside ul{margin-bottom:0}
+.small{font-size:14px;color:var(--muted)}
+
+/* 小さな例 */
+.demo{font-family:var(--f-mono);font-size:14px;line-height:1.7;margin:-8px 0 20px;padding-left:14px;white-space:pre;overflow-x:auto;color:var(--ink)}
+
+/* 演習 */
+details.exr{border-top:1px solid var(--line)}
+details.exr:last-of-type,details.exr:has(+h4.exg){border-bottom:1px solid var(--line)}
+details.exr>summary{list-style:none;cursor:pointer;padding:14px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:baseline}
+details.exr>summary::-webkit-details-marker{display:none}
+details.exr>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.exr>summary:hover{background:var(--sunken)}
+.exr .no{font-family:var(--f-head);font-weight:700;font-size:16px;color:var(--accent);white-space:nowrap;min-width:4.2em}
+.exr .tt{font-family:var(--f-head);font-weight:700;font-size:16px;line-height:1.55}
+.exr .tt small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
+.exr .tt{text-wrap:balance}
+.exr .done{align-self:center}
+/* 開いている演習の見出し行は、読み進めても上に残す */
+details.exr[open]>summary{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+details.exr[open]>summary:hover{background:var(--sunken)}
+@media (max-width:640px){
+  details.exr>summary{grid-template-columns:minmax(0,1fr) auto auto;gap:0 10px;padding:10px 4px 12px}
+  .exr .no{grid-column:1;grid-row:1;font-size:13.5px;min-width:0;line-height:1.5}
+  .exr .tt{grid-column:1;grid-row:2}
+  .exr .done{grid-column:2;grid-row:1/3}
+  .exr .chev{grid-column:3;grid-row:1/3}
+}
+/* 大問の見出し（3a・4a・5a・6a の前に1回だけ） */
+h4.exg{font-size:17px;margin:48px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;scroll-margin-top:16px}
+h4.exg span{font-size:12.5px;font-weight:400;color:var(--muted)}
+p.rel{margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+p.rel a{color:var(--muted);text-underline-offset:3px}
+p.rel a:hover,p.rel a:focus-visible{color:var(--ink)}
+@media (pointer:coarse){p.rel a{display:inline-block;padding:12px 0;margin:-12px 0}}
+/* 演習の最後の「閉じる」（JS が入れる） */
+.exr-close{display:inline-flex;align-items:center;min-height:44px;margin:20px 0 -12px;padding:0 4px;font-family:var(--f-head);font-size:13.5px;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.exr-close:hover{color:var(--ink)}
+.exr-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.exr .chev{width:16px;height:16px;transition:transform .2s;color:var(--muted);align-self:center}
+details.exr[open] .chev{transform:rotate(180deg)}
+.exr .body{padding:4px 8px 32px}
+.lbl{font-family:var(--f-head);font-weight:700;font-size:14.5px;margin:30px 0 10px;padding-left:8px;border-left:3px solid var(--ink);line-height:1.3}
+.kaisetsu,.kousatsu{font-size:16px}
+/* 字下げ: 演習の中は「コード例」「解説」などのラベルを左端に置き、その中身を1段下げる */
+:root{--ind:18px}
+@media (max-width:640px){:root{--ind:10px}}
+.exr .body>:is(pre,.codewrap,.pic,.kaisetsu,.tbl,.aside,.try,.demo,ul,ol,p:not(.cond):not(.rel)),
+.exr .body>details.ks>.kousatsu{margin-left:var(--ind)}
+.kaisetsu ul,.kaisetsu ol,.kousatsu ul,.kousatsu ol{padding-left:1.3em}
+.kousatsu{background:var(--sunken);padding:16px 18px}
+/* 考察は畳んでおく（.lbl と同じ格の小見出し。開くと .kousatsu） */
+details.ks{margin:30px 0 0}
+details.ks>summary{list-style:none;cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;min-height:44px;padding:4px 0 4px 11px;font-family:var(--f-head);font-weight:700;font-size:14.5px;line-height:1.3;background:linear-gradient(var(--ink),var(--ink)) left center/3px 1.3em no-repeat}
+details.ks>summary::-webkit-details-marker{display:none}
+details.ks>summary span{font-weight:400;font-size:12.5px;color:var(--muted)}
+details.ks>summary::after{content:"";width:6px;height:6px;margin-left:2px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+details.ks[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+details.ks>summary:hover span{color:var(--ink)}
+details.ks>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.ks>.kousatsu{margin-top:6px}
+.kousatsu p:last-child{margin-bottom:0}
+.kousatsu .tbl{background-color:var(--bg)}
+.kaisetsu h4{font-size:15px}
+.mondai{border:1px solid var(--line);border-left:3px solid var(--ink);padding:14px 18px;margin:8px 0 6px;font-size:15.5px;line-height:1.9}
+.mondai .mh{font-family:var(--f-head);font-weight:700;font-size:13px;margin-bottom:2px}
+.mondai .mh span{font-weight:400;color:var(--muted);margin-left:8px}
+.mondai p{margin:0 0 6px}.mondai p:last-child{margin:0}
+.mondai .stem{font-size:14px}
+/* 小問の文は「a.」をぶら下げて、折り返しても本文の頭がそろうようにする */
+.mondai p.item{padding-left:2.5em;text-indent:-1.5em}
+.mondai .fn{font-size:13px;color:var(--muted)}
+.mondai .mpre{font-family:var(--f-mono);font-size:13px;background:none;border:0;color:var(--ink);padding:4px 0 0 1em;margin:0;white-space:pre;overflow-x:auto}
+.cond{font-size:14px;color:var(--muted);margin:10px 0 0}
+
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.nw{white-space:nowrap}
+/* 用語 */
+.term{border-bottom:1px dotted var(--muted);cursor:help}
+.term:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gpop{position:absolute;z-index:20;max-width:min(320px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--ink);font-size:13.5px;line-height:1.7;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.gpop b{display:block;font-family:var(--f-head);font-size:13.5px;margin-bottom:2px}
+
+/* 済 */
+.done{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-head);font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none}
+.done input{width:14px;height:14px;margin:0;accent-color:var(--accent);cursor:pointer}
+.done:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+details.exr.is-done>summary .tt{color:var(--muted)}
+.prog{display:flex;align-items:center;gap:12px;margin:4px 0 16px;font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.prog .bar{flex:1 1 auto;height:6px;background:var(--line);overflow:hidden;max-width:240px}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.prog b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums}
+
+/* 印刷 */
+@media print{
+  html:root:not([data-theme="none"]){--bg:#fff;--surface:#fff;--sunken:#F2F2F2;--ink:#000;--muted:#333;--line:#BBB;--accent:#23406B;--err:#9B2D2D;--code-bg:#fff;--code-fg:#000;--code-dim:#555;--code-acc:#000;--code-str:#000;--code-num:#000;--code-line:#BBB;--bit-s:#EADCDC;--bit-e:#DCE3EE;--bit-m:#E2EADF;color-scheme:light}
+  body{font-size:10.5pt;line-height:1.7}
+  .wrap{display:block;padding:0;max-width:none}
+  main{max-width:none}
+  #s-rounds,.rounds-wrap,.toplink{display:none!important}
+  nav.toc,nav.toc-m,.hero .quick,.copybtn,.try,.done,.prog,.fx-chips,.gpop,.exr-close,.kbd-hint,.screen-only{display:none!important}
+  pre{white-space:pre-wrap;word-break:break-all}
+  pre,.tbl{background-image:none}
+  .try-out{max-height:none;overflow:visible}
+  /* 1ページ目が白紙にならないよう、大きな塊は途中で分けてよい。行と小さな枠だけ分けない */
+  .mondai,pre,tr{break-inside:avoid}
+  h2,h3,h4,.lbl,.mondai .mh,details.exr>summary,details.ks>summary{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  details.exr>summary .chev{display:none}
+  details.exr[open]>summary{position:static;border-bottom:0}
+  details.ks>summary{min-height:0;padding:0 0 0 8px;margin-bottom:10px;background:none;border-left:3px solid var(--ink)}
+  details.ks>summary span,details.ks>summary::after{display:none}
+  .term{border-bottom:0}
+  #tasks.part-head{break-before:page}
+}
+/* beforeprint が来ない経路でも、印刷では演習と考察の中身を出す（対応ブラウザのみ） */
+@media print{details.exr::details-content,details.ks::details-content{content-visibility:visible}}
+
+/* ===== 見やすさの調整（Version 22。refactoring-ui の考え方: 見出しの段差、余白の段階、ラベルは控えめ、値ははっきり） ===== */
+/* 見出しの段差をはっきりさせる（28 / 21 / 18 / 本文16.5） */
+h2{font-size:28px;letter-spacing:.01em}
+h3{font-size:21px;margin-top:72px;margin-bottom:20px;padding-bottom:8px}
+h4{font-size:18px;margin-top:40px;margin-bottom:8px}
+.kaisetsu h4{font-size:16px;margin-top:28px}
+@media (max-width:640px){h2{font-size:24px}h3{font-size:19.5px;margin-top:56px}h4{font-size:17px;margin-top:32px}}
+/* 部の扉は前とのあいだを広く取る */
+.part-head{margin-top:96px;padding-top:20px}
+.part-head p{color:var(--muted);font-size:15.5px}
+@media (max-width:640px){.part-head{margin-top:72px}}
+/* 表題まわり: 区切りは薄い線にし、導入文は本文に近い濃さで読めるように */
+header.hero{border-bottom-color:var(--line);padding-bottom:24px;margin-bottom:28px}
+.lead{font-size:15px;color:var(--ink);line-height:1.9}
+/* 本文中のコード（code）は薄い地色で本文と区別する */
+:where(p,li,td,dd,.aside,.mondai,.cond) code{background:var(--sunken);border-radius:3px;padding:.08em .38em;font-size:.92em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.aside code,.kousatsu code,th code,tr:has(>th) code{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+/* 表: 見出しは小さく薄く、値ははっきり。行の文字の高さをそろえる */
+th{color:var(--muted);font-size:12.5px;letter-spacing:.04em;padding-block:8px}
+th,td{vertical-align:baseline}
+td{padding-block:10px}
+/* コード欄: 行間を少し詰めて1行ずつ追いやすく */
+pre{line-height:1.7;padding:16px 18px}
+@media (max-width:640px){pre{padding:14px 14px;font-size:13.5px}}
+/* 演習の一覧: 番号と題名のすき間を詰め、開いた演習の中身との間をあける */
+details.exr>summary{gap:12px;padding-block:16px}
+.exr .body{padding-top:8px;padding-bottom:40px}
+.lbl{margin-top:36px}
+details.ks{margin-top:36px}
+/* 目次: いま読んでいる節を示す */
+nav.toc a{border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+nav.toc a.is-cur{color:var(--ink);border-left-color:var(--accent);font-weight:700}
+nav.toc li.sub a{padding-left:10px}
+/* スマホで縦に積んだ表は、1件ごとの区切りをはっきり */
+@media (max-width:640px){table.stack tr{padding:14px 12px}table.stack td::before{color:var(--muted)}}
+
+/* ===== 用語と説明（Version 23）=====
+   用語は左の欄に太字で置き、説明は右の欄にまとめる（用語集の「ぶら下げ」の組み方）。
+   1語ごとに罫線で区切り、説明の左には縦の線を引いて、どこまでがその用語の説明かを目で追えるようにする。 */
+.tdefs{margin:8px 0 28px;border-top:1px solid var(--line)}
+.tdef{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:0 24px;padding:20px 0 6px;border-bottom:1px solid var(--line)}
+.tdef-h{margin:0;font-size:17px;line-height:1.5;color:var(--accent);padding-top:2px}
+.tdef-h span{display:block;margin-top:2px;font-family:var(--f-body);font-weight:400;font-size:12.5px;letter-spacing:.02em;color:var(--muted)}
+.tdef-d{min-width:0;border-left:2px solid var(--line);padding-left:18px}
+.tdef-d>:last-child{margin-bottom:14px}
+.tdef-d .demo{margin-top:-6px}
+@media (max-width:640px){
+  .tdef{grid-template-columns:minmax(0,1fr);padding-top:16px}
+  .tdef-h{margin-bottom:8px}
+  .tdef-h span{display:inline;margin-left:.6em}
+  .tdef-d{padding-left:12px}
+}
+
+/* ===== 見分けやすさ（Version 24） ===== */
+/* コード例の行番号（解説の「1行目」と対応） */
+pre.lnum{counter-reset:ln;padding-left:12px}
+pre.lnum .ln{counter-increment:ln}
+pre.lnum .ln::before{content:counter(ln);display:inline-block;width:1.6em;margin-right:14px;text-align:right;color:var(--code-dim);opacity:.75;user-select:none;-webkit-user-select:none}
+/* 実行例: 自分で打つ行は濃く、返ってきた行は一段下げる */
+pre.io .io-in{font-weight:700}
+pre.io .io-in .p{font-weight:400}
+pre.io .io-out{display:inline-block;padding-left:2ch;color:var(--code-fg)}
+pre.io .io-out .c{font-weight:400}
+@media (max-width:640px){pre.io .io-out{display:inline;padding-left:0}pre.io .io-out::before{content:"  "}}
+/* 本文で初めて出る用語 */
+strong.def{font-weight:700;color:var(--ink)}
+/* 用語欄の詰めた形（記号や短い説明用） */
+.tdefs.compact .tdef{grid-template-columns:7em minmax(0,1fr);padding:14px 0 2px}
+.tdefs.compact .tdef-h{font-size:15.5px}
+.tdefs.compact .tdef-h code{background:none;padding:0;font-size:16px;color:var(--accent)}
+.tdefs.compact .tdef-d>:last-child{margin-bottom:12px}
+@media (max-width:640px){.tdefs.compact .tdef{grid-template-columns:minmax(0,1fr)}.tdefs.compact .tdef-h br{display:none}}
+/* 提出物の中の小見出し（書くこと・アンケート） */
+.tdef-d .sub-h{font-family:var(--f-head);font-weight:700;font-size:13.5px;color:var(--muted);margin:16px 0 4px;letter-spacing:.04em}
+.tdef-d ul,.tdef-d ol{margin-bottom:8px}
+.tdef-d li{margin-bottom:2px}
+.prog small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.prog b{white-space:nowrap}
+pre.io .io-in .c{font-weight:400}
+@media (max-width:640px){.prog{flex-wrap:wrap;row-gap:6px}.prog>span:first-child{flex-basis:100%}.prog .bar{max-width:none}}
+/* ===== 見出し番号と演算子の表（Version 25） ===== */
+h4 .hn{color:var(--accent);margin-right:.65em;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+table.op td{vertical-align:middle;padding-block:12px}
+table.op td:first-child{width:2.2em;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+table.op td:nth-child(2) code{font-size:16px;font-weight:700;padding:2px 8px;margin-right:6px}
+table.op td small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);font-family:var(--f-body)}
+table.op td:nth-child(3){white-space:nowrap}
+table.op .op-s{display:block;color:var(--muted)}
+@media (max-width:640px){table.op th,table.op td{padding-inline:6px}table.op td:nth-child(2) code{font-size:15px;padding:1px 6px;margin-right:4px}table.op td.mono{font-size:14px}table.op td:first-child{width:1.4em;padding-inline:4px}table.op .op-s{white-space:nowrap;font-size:13px}}
+.exr .body>:is(.codewrap,.pic){margin-left:var(--ind)}
+
+/* ===== 離散数学ノートで追加 ===== */
+:root{--def:#23406B;--thm:#8A2E2E;--exm:#2F5D3A;--note:#7A5212;--def-bg:#EEF2F8;--thm-bg:#F8EFEE;--exm-bg:#EEF4EF;--note-bg:#F7F2E8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--def:#9FB8DC;--thm:#E3A3A3;--exm:#A6CFAE;--note:#E2BE8C;--def-bg:#1E2530;--thm-bg:#2A1F1F;--exm-bg:#1D2820;--note-bg:#29241B}}
+:root[data-theme="dark"]{--def:#9FB8DC;--thm:#E3A3A3;--exm:#A6CFAE;--note:#E2BE8C;--def-bg:#1E2530;--thm-bg:#2A1F1F;--exm-bg:#1D2820;--note-bg:#29241B}
+.wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+@media (max-width:860px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+/* 定義・定理・例題・注意の枠（教科書の色分けにそろえる） */
+.box{border-left:3px solid var(--k);background:var(--kb);padding:12px 16px;margin:0 0 20px}
+.box>:last-child{margin-bottom:0}
+.box .bh{font-family:var(--f-head);font-weight:700;color:var(--k);margin-right:.6em}
+.box.def{--k:var(--def);--kb:var(--def-bg)}
+.box.thm{--k:var(--thm);--kb:var(--thm-bg)}
+.box.exm{--k:var(--exm);--kb:var(--exm-bg)}
+.box.note{--k:var(--note);--kb:var(--note-bg)}
+.ans{margin:0 0 20px}
+.ans .ah{font-family:var(--f-head);font-weight:700;margin-right:.6em}
+.proof{margin:0 0 20px}
+.proof .ph{font-family:var(--f-head);font-weight:700;margin-right:.6em}
+.qed{float:right;margin-left:1em}
+.goal{margin:0 0 20px;padding:12px 16px;border:1px solid var(--line)}
+.goal .gh{font-family:var(--f-head);font-weight:700;font-size:14px;color:var(--muted);margin-bottom:4px}
+.goal ol{margin:0}
+/* 数式 */
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+mjx-container[display="true"]{margin:8px 0 18px!important;padding:2px 0}
+.mondai mjx-container[display="true"]{margin:4px 0 8px!important}
+/* 図 */
+figure.fig{margin:4px 0 22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end}
+figure.fig svg{flex:none;max-width:100%;height:auto}
+figure.fig figcaption{flex:1 1 220px;min-width:0;font-size:14px;color:var(--muted);line-height:1.7}
+.fig .stroke{stroke:var(--ink)}
+.fig .fillc{fill:var(--def-bg)}
+.fig text{fill:var(--ink);font-family:"Times New Roman",serif;font-style:italic;font-size:15px}
+/* ホームページへ */
+.homebar{font-family:var(--f-head);font-size:1.25em;font-weight:bold;padding:0 0 12px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.homebar a{text-decoration:none}.homebar a:hover{text-decoration:underline}
+/* 解答・解説ラベルの中の段落 */
+.exr .body>.ansbox{margin-left:var(--ind)}
+.ansbox{font-size:16px}
+.ansbox p:last-child{margin-bottom:0}
+@media (max-width:640px),(pointer:coarse){.done{padding:12px 10px;margin:-12px -10px}.done input{width:18px;height:18px}}
+@media print{.homebar{display:none!important}.box{break-inside:avoid}}
+/* 第2章以降：ベン図の塗り */
+.fig .shd{fill:var(--def);fill-opacity:.3}
+.fig .lab{font-size:13px}
+.fig .rm{font-style:normal;font-family:inherit;font-size:13px}
+.figrow{display:flex;flex-wrap:wrap;gap:10px 18px;margin:4px 0 6px}
+.figrow>div{text-align:center;font-size:14px;color:var(--muted)}
+.tbl table.tt{width:auto;min-width:0}.tbl table.tt th,.tbl table.tt td{text-align:center;padding-left:14px;padding-right:14px}
+.tttwo{display:flex;flex-wrap:wrap;gap:0 28px}.tttwo>.tbl{flex:0 1 auto}
+.fig .fillink{fill:var(--ink)}
+
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false,ignoreHtmlClass:'nomath'}};
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<div class="wrap">
+<nav class="toc" aria-label="目次">
+  <div class="label">目次</div>
+  <ol>
+    <li><a class="part" href="#lesson">第1部　授業内容</a></li>
+    <li><a href="#s-goal">0. この章の目標</a></li>
+    <li><a href="#s9-1">9.1 集合の間の関係から要素の間の関係へ</a></li>
+    <li><a href="#s9-2">9.2 関数と写像</a></li>
+    <li><a href="#s9-3">9.3 定義域と値域</a></li>
+    <li><a href="#s9-4">9.4 単射</a></li>
+    <li><a href="#s9-5">9.5 全射</a></li>
+    <li><a href="#s9-6">9.6 全単射</a></li>
+    <li><a href="#s-sum">この章のまとめ</a></li>
+    <li><a class="part" href="#terms">第2部　記号と用語</a></li>
+    <li><a href="#s-t-sym">1. 第9章の記号</a></li>
+    <li><a href="#s-t-new">2. 第9章の用語</a></li>
+    <li><a class="part" href="#tasks">第3部　演習問題</a></li>
+    <li class="sub"><a href="#ex-g1">問題 9.1</a></li>
+    <li class="sub"><a href="#ex-g2">問題 9.2</a></li>
+    <li class="sub"><a href="#ex-g3">問題 9.3</a></li>
+    <li class="sub"><a href="#ex-g4">問題 9.4</a></li>
+    <li class="sub"><a href="#ex-g5">問題 9.5</a></li>
+  </ol>
+</nav>
+
+<main>
+<p class="homebar-x" style="font-size:1.25em;font-weight:700;margin:0 0 16px;line-height:1.5"><a href="index.html">ホームページへ</a></p>
+<header class="hero">
+  <div class="course">離散数学　第9章</div>
+  <h1>写像（関数）(1)：写像・単射・全射</h1>
+  <p class="src">教科書：第9章 p.66–72、解答 p.108。</p>
+  <p class="quick"><a href="#terms">記号と用語</a>　<a href="#tasks">演習問題</a></p>
+</header>
+
+<nav class="toc-m" aria-label="目次"><details><summary>目次</summary><ol>
+    <li><a class="part" href="#lesson">第1部　授業内容</a></li>
+    <li><a href="#s-goal">0. この章の目標</a></li>
+    <li><a href="#s9-1">9.1 集合の間の関係から要素の間の関係へ</a></li>
+    <li><a href="#s9-2">9.2 関数と写像</a></li>
+    <li><a href="#s9-3">9.3 定義域と値域</a></li>
+    <li><a href="#s9-4">9.4 単射</a></li>
+    <li><a href="#s9-5">9.5 全射</a></li>
+    <li><a href="#s9-6">9.6 全単射</a></li>
+    <li><a href="#s-sum">この章のまとめ</a></li>
+    <li><a class="part" href="#terms">第2部　記号と用語</a></li>
+    <li><a href="#s-t-sym">1. 第9章の記号</a></li>
+    <li><a href="#s-t-new">2. 第9章の用語</a></li>
+    <li><a class="part" href="#tasks">第3部　演習問題</a></li>
+    <li class="sub"><a href="#ex-g1">問題 9.1</a></li>
+    <li class="sub"><a href="#ex-g2">問題 9.2</a></li>
+    <li class="sub"><a href="#ex-g3">問題 9.3</a></li>
+    <li class="sub"><a href="#ex-g4">問題 9.4</a></li>
+    <li class="sub"><a href="#ex-g5">問題 9.5</a></li>
+</ol></details></nav>
+
+<p class="lead">第1部は教科書の本文を節ごとにまとめたもの、第2部はこの章で初めて出てきた用語と記号の一覧、第3部は章末の演習問題の解答と解説です。<span class="screen-only">点線の下線が付いた用語は、触れると説明が出ます。演習問題は1問ずつ開閉でき、「済」に印を付けると進み具合が記録されます（このブラウザの中だけ）。</span></p>
+
+<!-- ======================= 第1部 ======================= -->
+<section class="part-head" id="lesson">
+  <h2>第1部　授業内容</h2>
+  <p>教科書 9.1〜9.6 の順に進めます。第6章で直積の部分集合として定義した「関係」のうち、特に重要な写像（関数）を扱います。写像であるかどうか、単射・全射・全単射であるかどうかを、定義に戻って証明できるようにする章です。</p>
+</section>
+
+<h3 id="s-goal">0. この章の目標 <span class="sec">p.66</span></h3>
+<div class="goal"><div class="gh">教科書が挙げる目標</div><ol>
+  <li>関係の特別な場合として、写像（関数）と部分写像を理解する。</li>
+  <li>定義域・値域を量化子を用いて表せる。</li>
+  <li>単射・全射・全単射を定義し、それぞれであること／でないことを証明できる。</li>
+</ol></div>
+
+<h3 id="s9-1">9.1 集合の間の関係から要素の間の関係へ <span class="sec">p.66</span></h3>
+<p>これまで、述語、集合、直積集合、冪集合、集合系と、主に「集合と集合の関係」を学んできました。これからは<strong>集合の要素どうしの関係</strong>を学びます。第6章で定義したように、二つの集合 \(U, V\) の直積 \(U \times V\) の部分集合 \(R\) を \(U\) から \(V\) への<strong>関係</strong>といい、\((a, b) \in R\) のとき \(aRb\) と書くのでした。</p>
+<p>本章では、関係の中でも特に重要な特殊な場合である<strong>写像</strong>を学び、第11章で関係一般へと広げていきます。写像のひとつに<strong>関数</strong>があります。写像と関数を同じ意味で使う人もいれば、「数」に関する写像だけを関数と呼ぶ人もいます。</p>
+<div class="box exm"><p><span class="bh">例（身の回りの関数）</span></p>
+<ul>
+  <li>数学の関数 \(f(x)\)。</li>
+  <li>プログラムの関数。たとえば第8章の <code>fact(n)</code> は、整数 \(n\) に対して \(n!\) を一つ返す。</li>
+  <li>表計算ソフト（Excel など）の関数。</li>
+  <li>確率変数。コインの表が出れば \(x = 1\)、裏が出れば \(x = 0\) という確率変数は、「コインの出方」から \(\{0, 1\}\) への関数である。一般に確率変数は、確率空間 \((\Omega, \mathcal{A}, P)\) の標本空間 \(\Omega\) から実数 \(\mathbb{R}\) への関数 \(X : \Omega \to \mathbb{R}\) として定義される。</li>
+</ul></div>
+<p>どの例にも共通するのは、「入力を 1 つ決めると、出力が 1 つに決まる」ことです。Excel の SUM なら、セル範囲を決めると合計が 1 つ決まります。入力が数でなくてもかまわない（コインの出方など）点が、高校までの関数より広いところです。</p>
+
+<h3 id="s9-2">9.2 関数と写像 <span class="sec">p.67–68</span></h3>
+<div class="box def"><p><span class="bh">定義 9.1（関数）</span>変数 \(x, y\) について、\(x\) の値（数値以外でもよい）が決まると \(y\) の値がただ一つ決まるとき、\(y\) は \(x\) の<strong>関数</strong>であるといい、\(y = f(x)\) と書く。変数 \(x\) の変域を<strong>定義域</strong>、関数値 \(y\) のとりうる値の範囲を<strong>値域</strong>という。</p></div>
+<div class="box def"><p><span class="bh">定義 9.2（写像と部分写像）</span></p>
+<ul>
+  <li>集合 \(U\) の<strong>各要素に、それぞれ集合 \(V\) の要素がただ一つ</strong>対応している関係を、\(U\) から \(V\) への<strong>写像</strong>という。</li>
+  <li>\(U\) の要素の中に、対応する \(V\) の要素が<strong>存在しないもの</strong>があってもよいとした関係を、\(U\) から \(V\) への<strong>部分写像</strong>という。ただし、一つの要素に \(V\) の要素が二つ以上対応することは許さない。</li>
+</ul>
+<p>\(f\) が \(U\) から \(V\) への（部分）写像であることを \(f : U \to V\) と書き、\(U\) を \(f\) の<strong>始域</strong>、\(V\) を \(f\) の<strong>終域</strong>という。</p></div>
+<div class="box note"><p><span class="bh">注意</span>講義スライドでは \(f : U \mapsto V\) と書いているが、本書では一般的な記法 \(f : U \to V\) を用い、要素の対応を \(x \mapsto f(x)\) で表す。</p></div>
+<figure class="fig" style="display:block">
+<div class="figrow">
+<div><svg width="200" height="160" viewBox="0 0 200 160" role="img" aria-label="写像の例"><defs><marker id="m1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="fillink"/></marker></defs><ellipse cx="44" cy="80.0" rx="30" ry="77.0" fill="none" class="stroke" stroke-width="1.1"/><ellipse cx="156" cy="80.0" rx="30" ry="77.0" fill="none" class="stroke" stroke-width="1.1"/><text x="44" y="29.0" text-anchor="middle">a</text><text x="44" y="57.0" text-anchor="middle">b</text><text x="44" y="85.0" text-anchor="middle">c</text><text x="44" y="113.0" text-anchor="middle">d</text><text x="44" y="141.0" text-anchor="middle">e</text><text x="156" y="29.0" text-anchor="middle">C</text><text x="156" y="57.0" text-anchor="middle">B</text><text x="156" y="85.0" text-anchor="middle">A</text><text x="156" y="113.0" text-anchor="middle">E</text><text x="156" y="141.0" text-anchor="middle">D</text><line x1="57" y1="24.0" x2="142" y2="24.0" class="stroke" stroke-width="1.1" marker-end="url(#m1a)"/><line x1="57" y1="52.0" x2="142" y2="52.0" class="stroke" stroke-width="1.1" marker-end="url(#m1a)"/><line x1="57" y1="80.0" x2="142" y2="80.0" class="stroke" stroke-width="1.1" marker-end="url(#m1a)"/><line x1="57" y1="108.0" x2="142" y2="108.0" class="stroke" stroke-width="1.1" marker-end="url(#m1a)"/><line x1="57" y1="136.0" x2="142" y2="52.0" class="stroke" stroke-width="1.1" marker-end="url(#m1a)"/></svg><br>写像</div>
+<div><svg width="200" height="160" viewBox="0 0 200 160" role="img" aria-label="部分写像の例"><defs><marker id="m2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="fillink"/></marker></defs><ellipse cx="44" cy="80.0" rx="30" ry="77.0" fill="none" class="stroke" stroke-width="1.1"/><ellipse cx="156" cy="80.0" rx="30" ry="77.0" fill="none" class="stroke" stroke-width="1.1"/><text x="44" y="29.0" text-anchor="middle">b<tspan baseline-shift="sub" font-size="10">1</tspan></text><text x="44" y="57.0" text-anchor="middle">b<tspan baseline-shift="sub" font-size="10">2</tspan></text><text x="44" y="85.0" text-anchor="middle">a</text><text x="44" y="113.0" text-anchor="middle">d</text><text x="44" y="141.0" text-anchor="middle">e</text><text x="156" y="29.0" text-anchor="middle">C</text><text x="156" y="57.0" text-anchor="middle">B</text><text x="156" y="85.0" text-anchor="middle">F</text><text x="156" y="113.0" text-anchor="middle">E</text><text x="156" y="141.0" text-anchor="middle">D</text><line x1="57" y1="24.0" x2="142" y2="24.0" class="stroke" stroke-width="1.1" marker-end="url(#m2a)"/><line x1="57" y1="52.0" x2="142" y2="52.0" class="stroke" stroke-width="1.1" marker-end="url(#m2a)"/><line x1="57" y1="108.0" x2="142" y2="108.0" class="stroke" stroke-width="1.1" marker-end="url(#m2a)"/><line x1="57" y1="136.0" x2="142" y2="136.0" class="stroke" stroke-width="1.1" marker-end="url(#m2a)"/></svg><br>部分写像（a に対応する要素がない）</div>
+<div><svg width="200" height="160" viewBox="0 0 200 160" role="img" aria-label="部分写像でない例"><defs><marker id="m3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="fillink"/></marker></defs><ellipse cx="44" cy="80.0" rx="30" ry="77.0" fill="none" class="stroke" stroke-width="1.1"/><ellipse cx="156" cy="80.0" rx="30" ry="77.0" fill="none" class="stroke" stroke-width="1.1"/><text x="44" y="29.0" text-anchor="middle">b<tspan baseline-shift="sub" font-size="10">1</tspan></text><text x="44" y="57.0" text-anchor="middle">b<tspan baseline-shift="sub" font-size="10">2</tspan></text><text x="44" y="85.0" text-anchor="middle">a</text><text x="44" y="113.0" text-anchor="middle">d</text><text x="44" y="141.0" text-anchor="middle">e</text><text x="156" y="29.0" text-anchor="middle">C</text><text x="156" y="57.0" text-anchor="middle">B</text><text x="156" y="85.0" text-anchor="middle">F</text><text x="156" y="113.0" text-anchor="middle">E</text><text x="156" y="141.0" text-anchor="middle">D</text><line x1="57" y1="24.0" x2="142" y2="24.0" class="stroke" stroke-width="1.1" marker-end="url(#m3a)"/><line x1="57" y1="52.0" x2="142" y2="52.0" class="stroke" stroke-width="1.1" marker-end="url(#m3a)"/><line x1="57" y1="80.0" x2="142" y2="80.0" class="stroke" stroke-width="1.1" marker-end="url(#m3a)"/><line x1="57" y1="80.0" x2="142" y2="108.0" class="stroke" stroke-width="1.1" marker-end="url(#m3a)"/><line x1="57" y1="136.0" x2="142" y2="136.0" class="stroke" stroke-width="1.1" marker-end="url(#m3a)"/></svg><br>部分写像でない（a に 2 つの要素が対応）</div>
+</div>
+<figcaption>図 9.1：左から、写像、部分写像、部分写像でない</figcaption>
+</figure>
+
+<p>写像の条件は「\(U\) の各要素から矢印がちょうど 1 本出ている」と言いかえられます。矢印が出ていない要素があってもよいのが部分写像、2 本以上出ている要素があれば部分写像ですらありません。一方、\(V\) の側は何本矢印が入ってきてもよく、入ってこない要素があってもかまいません（左の図の D、B）。条件がかかるのは始域の側だけです。</p>
+<div class="box exm"><p><span class="bh">例題 9.3</span>次の \(f\) は（部分）写像か。</p>
+<p>(1) \(f\)：クラスの氏名の集合 → 出席（学籍）番号の集合</p>
+<p>(2) \(f\)：住所の集合 → 電話番号の集合</p>
+<p>(3) \(f\)：住所の集合 → 郵便番号の集合</p>
+<p>(4) \(f\)：自動販売機の入金額の集合 → 飲み物の集合</p>
+<p>(5) \(f\)：JR 山手線の駅区間の集合 → 大人の乗車運賃の集合</p></div>
+<div class="ans"><p><span class="ah">解答</span>(1) 写像。(2) 写像でない（一つの住所に複数の電話番号がありうる）。(3) 写像。(4) 写像でない（同じ金額で買える飲み物が複数ある）。(5) 写像。</p></div>
+<p>判定の基準は「入力 1 つに対して出力がただ 1 つに決まるか」です。(1) は各人に番号が 1 つ、(3) は各住所に郵便番号が 1 つ、(5) は各区間に運賃が 1 つ決まります。(2)(4) は出力が 1 つに決まらない入力があるので写像ではありません。逆向き（郵便番号 → 住所）は写像にならない、という点も比べておくとよいでしょう。</p>
+<p><strong>写像の書き方</strong>　\(U = \{a, b, c, d\}\)、\(V = \{A, B, C, D\}\) として、小文字を大文字に対応させる写像は</p>
+\[f : U \to V;\ a \mapsto A,\ b \mapsto B,\ c \mapsto C,\ d \mapsto D\]
+<p>または</p>
+\[f : U \to V;\ f(a) = A,\ f(b) = B,\ f(c) = C,\ f(d) = D\]
+<p>と書きます。\(U, V\) が無限集合（あるいは要素が多い）場合は、\(f : \mathbb{N} \to \mathbb{N};\ x \mapsto x\) や \(f : \mathbb{N} \to \mathbb{N};\ f(x) = x\) のように規則で書きます。</p>
+<p>矢印の使い分けに注意しましょう。\(\to\) は集合から集合へ（\(U \to V\)）、\(\mapsto\) は要素から要素へ（\(a \mapsto A\)）です。</p>
+<div class="box exm"><p><span class="bh">例題 9.4</span>\(\mathbb{R}^{+} = \{\, x \in \mathbb{R} \mid x \gt 0 \,\}\) とする。\(f : \mathbb{R}^{+} \to \mathbb{R};\ x \mapsto \pm\sqrt{x}\) は写像でないことを証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>定義に戻る。写像とは「\(U\) の各要素に、それぞれ \(V\) の要素がただ一つ対応している関係」であった。これは全称命題なので、その否定を示すには反例を一つ挙げればよい。\(x = 1\) とすると \(f(1) = \pm 1\) となり、1 と \(-1\) の二つの要素が対応している。したがって \(f\) は写像ではない。<span class="qed">■</span></p></div>
+<div class="box exm"><p><span class="bh">例題 9.5</span>\(f : \mathbb{R} \to \mathbb{R};\ x \mapsto x^2\) は写像であることを証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>\(x \in \mathbb{R}\) とする。このとき \(f(x) = x^2\) は実数としてただ一つに定まる。したがって \(\mathbb{R}\) の各要素にただ一つの実数が対応しているので、\(f\) は写像である。<span class="qed">■</span></p></div>
+<p>例題 9.4 は「\(\forall x\)（ただ一つ対応）」の否定なので反例を 1 つ、例題 9.5 は全称命題なので「\(x \in \mathbb{R}\) とする」から、と第7章の手順どおりです。\(x^2\) は異なる \(x\) が同じ値に行きます（\(1^2 = (-1)^2\)）が、それは写像であることを妨げません。</p>
+<div class="box exm"><p><span class="bh">例題 9.6</span>\(U = \{1, 2, 3\}\)、\(V = \{a, b, c, d\}\) とする。次の \(f \subseteq U \times V\) は部分写像か。部分写像なら写像か。</p>
+<p>(1) \(\{(2, c), (3, c)\}\)　(2) \(\{(2, b), (3, a), (1, a)\}\)　(3) \(\{(3, b), (2, a), (3, c)\}\)　(4) \(\{(1, b), (3, a), (2, c)\}\)</p></div>
+<div class="ans"><p><span class="ah">解答</span>(1) 部分写像だが写像でない（1 の行き先がない）。(2) 写像。(3) 部分写像でない（3 に \(b\) と \(c\) が対応）。(4) 写像。</p></div>
+<p>順序対の 1 番目の成分（\(U\) の要素）に注目し、1, 2, 3 がそれぞれ何回現れるかを数えます。全部ちょうど 1 回なら写像、0 回のものがあり 2 回以上のものがなければ部分写像、2 回以上のものがあれば部分写像でもありません。(1) では 2 番目の成分がどちらも \(c\) ですが、これは問題ありません。</p>
+
+<h3 id="s9-3">9.3 定義域と値域 <span class="sec">p.68–69</span></h3>
+<div class="box def"><p><span class="bh">定義 9.7（定義域・未定義域・値域）</span>部分写像 \(f : U \to V\) について、</p>
+<ul>
+  <li>\(U\) の要素のうち、\(f\) による値が存在する要素を集めた集合を<strong>定義域</strong>といい、\(\mathrm{dom}(f)\) と書く。\(U - \mathrm{dom}(f)\) を<strong>未定義域</strong>という。</li>
+  <li>\(V\) の要素のうち、ある \(U\) の要素の \(f\) による値になっている要素を集めた集合を<strong>値域</strong>といい、\(\mathrm{ran}(f)\) と書く。</li>
+</ul>
+<p>量化子を用いると、</p>
+\[\mathrm{dom}(f) = \{\, x \in U \mid \exists y \in V,\ f(x) = y \,\},\]
+\[\mathrm{ran}(f) = \{\, y \in V \mid \exists x \in U,\ f(x) = y \,\}.\]</div>
+<p>写像であることは、\(\mathrm{dom}(f) = U\)（未定義域が \(\emptyset\)）であることにほかなりません。</p>
+<div class="box exm"><p><span class="bh">例</span>図 9.1 の左の写像では \(\mathrm{dom}(f) = \{a, b, c, d, e\} = U\)、\(\mathrm{ran}(f) = \{A, B, C, E\} \ne V\)、未定義域は \(\emptyset\)。中央の部分写像では \(\mathrm{dom}(f) = \{b_1, b_2, d, e\} \ne U\)、\(\mathrm{ran}(f) = \{B, C, D, E\}\)、未定義域は \(\{a\}\)。</p></div>
+<p>図で言えば、定義域は「矢印が出ている始域の要素」、値域は「矢印が入っている終域の要素」です。終域 \(V\) と値域 \(\mathrm{ran}(f)\) は別物で、値域は終域の部分集合です。たとえば \(f : \mathbb{R} \to \mathbb{R};\ x \mapsto x^2\) の終域は \(\mathbb{R}\)、値域は \(\{\, y \mid y \ge 0 \,\}\) です。</p>
+<div class="box def"><p><span class="bh">定義 9.8（写像の相等）</span>二つの部分写像 \(f : A \to B\)、\(g : C \to D\) が<strong>等しい</strong>とは、(1) \(A = C\)（始域が等しい）、(2) \(B = D\)（終域が等しい）、(3) \(\forall u \in A,\ f(u) = g(u)\)（値が等しい）が成り立つことをいう。</p></div>
+<p>式が同じでも、始域や終域が違えば別の写像です。たとえば \(f : \mathbb{R} \to \mathbb{R};\ x \mapsto x^2\) と \(g : \mathbb{N} \to \mathbb{N};\ x \mapsto x^2\) は等しくありません。この区別は、次の単射・全射の判定で効いてきます。</p>
+<div class="box def"><p><span class="bh">定義 9.9（恒等写像）</span>\(f(x) = x\) となる写像 \(f : U \to U\) を<strong>恒等写像</strong>といい、\(\mathrm{id}_U\) と書く。</p></div>
+
+<h3 id="s9-4">9.4 単射 <span class="sec">p.69</span></h3>
+<div class="box def"><p><span class="bh">定義 9.10（単射）</span>写像 \(f : U \to V\) が</p>
+\[\forall x_1, x_2 \in U,\ x_1 \ne x_2 \rightarrow f(x_1) \ne f(x_2)\]
+<p>を満たすとき、\(f\) は \(U\) から \(V\) への<strong>単射</strong>であるという。（\(f\) は部分写像ではなく写像であることに注意。）</p></div>
+<p>異なる要素は異なる値に写る、つまり「行き先がぶつからない」写像です。値域は終域全体でなくてもかまいません。</p>
+<div class="box thm"><p><span class="bh">定理 9.11</span>写像 \(f : U \to V\) が単射であることと、次は同値である。</p>
+\[\forall x_1, x_2 \in U,\ f(x_1) = f(x_2) \rightarrow x_1 = x_2\]</div>
+<div class="proof"><p><span class="ph">証明</span>単射の定義の含意 \(x_1 \ne x_2 \rightarrow f(x_1) \ne f(x_2)\) の対偶をとったものである（定理 3.19）。<span class="qed">■</span></p></div>
+<p>単射であることを証明するときは、定理 9.11 の形を使うのが便利です。「\(\ne\)」から出発するより、「\(=\)」という等式から出発して式変形するほうが扱いやすいからです。</p>
+<div class="box exm"><p><span class="bh">例題 9.12</span>\(U = \{1, 2, 3\}\)、\(V = \{a, b, c, d\}\) とする。次の \(f\) は単射か。</p>
+<p>(1) \(\{(2, c), (3, d)\}\)　(2) \(\{(2, b), (3, a), (1, a)\}\)　(3) \(\{(3, b), (2, a), (3, c)\}\)　(4) \(\{(1, b), (3, a), (2, c)\}\)</p></div>
+<div class="ans"><p><span class="ah">解答</span>(1) 単射でない（そもそも写像でない）。(2) 単射でない（写像だが 3 と 1 が同じ値 \(a\) に写る）。(3) 単射でない（そもそも写像でない）。(4) 単射である。</p></div>
+<p>単射・全射は「写像」に対して定義されているので、まず写像かどうかを確かめます。写像であれば、次に 2 番目の成分（行き先）に重複がないかを見ます。(4) は行き先 \(b, a, c\) がすべて異なります。</p>
+<div class="box exm"><p><span class="bh">例題 9.13</span>\(f : \mathbb{R} \to \mathbb{R};\ x \mapsto 3x + 4\) が単射であることを証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>定理 9.11 を用いる。\(x_1, x_2 \in \mathbb{R}\) が \(f(x_1) = f(x_2)\) を満たすと仮定する。\(3x_1 + 4 = 3x_2 + 4\) より \(x_1 = x_2\)。したがって \(f\) は単射である。<span class="qed">■</span></p></div>
+<div class="box exm"><p><span class="bh">例題 9.14</span>\(f : \mathbb{R} \to \mathbb{R};\ x \mapsto x^2\) は単射でないことを証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>単射の定義は含意型の全称命題 \(\forall x_1, x_2\,[x_1 \ne x_2 \rightarrow f(x_1) \ne f(x_2)]\) なので、その否定 \(\exists x_1, x_2\,[x_1 \ne x_2 \wedge f(x_1) = f(x_2)]\) を示せばよい（第7章）。異なる二つの実数 \(x_1 = 1\)、\(x_2 = -1\) について \(f(x_1) = f(x_2) = 1\) である。したがって \(f\) は単射でない。<span class="qed">■</span></p></div>
+<p>同じ \(x^2\) でも、始域を \(\{\, x \in \mathbb{R} \mid x \ge 0 \,\}\) に制限すれば単射になります。単射かどうかは式だけでなく始域にもよる、というのが定義 9.8 で写像の相等に始域を含めた理由です。</p>
+
+<h3 id="s9-5">9.5 全射 <span class="sec">p.70</span></h3>
+<div class="box def"><p><span class="bh">定義 9.15（全射）</span>写像 \(f : U \to V\) が \(\mathrm{ran}(f) = V\) を満たすとき、すなわち「\(V\) のすべての要素が、ある \(U\) の要素の像になっている」とき、\(f\) を<strong>全射</strong>（上への写像）という。量化子で書けば</p>
+\[\forall y \in V,\ \exists x \in U,\ f(x) = y.\]
+<p>（\(f\) は部分写像ではなく写像であることに注意。）</p></div>
+<p>\(\exists x\) の \(x\) は一つとは限りません。全射では「終域にもれがない」が、行き先がぶつかってもかまいません。</p>
+<div class="box exm"><p><span class="bh">例題 9.16</span>\(U = \{1, 2, 3, 4\}\)、\(V = \{a, b, c\}\) とする。次の \(f\) は全射か。</p>
+<p>(1) \(\{(2, c), (3, d)\}\)　(2) \(\{(1, b), (1, a), (2, c)\}\)　(3) \(\{(3, b), (2, a), (1, c)\}\)　(4) \(\{(2, b), (3, a), (1, a), (4, c)\}\)</p></div>
+<div class="ans"><p><span class="ah">解答</span>(1)–(3) はそもそも写像でないので全射でない（(1) は \(d \notin V\)、(3) は 4 の行き先がない）。(4) は全射である。</p></div>
+<p>(2) は 1 に \(b\) と \(a\) の 2 つが対応しているので写像ではありません。(4) は 3 と 1 が同じ \(a\) に行くので単射ではありませんが、\(a, b, c\) のすべてに矢印が入っているので全射です。</p>
+<div class="box exm"><p><span class="bh">例題 9.17</span>\(f : \mathbb{R} \to \mathbb{R};\ x \mapsto 2x + 1\) が全射であることを証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>定義 \(\forall y \in \mathbb{R}\, \exists x \in \mathbb{R}\, f(x) = y\) を示す。全称命題なので、まず \(y \in \mathbb{R}\) とする。次に存在命題として、\(f(x) = y\) となる \(x\) を見つける。\(x = \frac{y-1}{2}\) とすると \(x \in \mathbb{R}\) であり、</p>
+\[f(x) = 2 \cdot \frac{y-1}{2} + 1 = y.\]
+<p>したがって \(f\) は全射である。<span class="qed">■</span></p></div>
+<p>\(x = \frac{y-1}{2}\) は、\(2x + 1 = y\) を \(x\) について解いて見つけたものです（下書きでの計算）。証明には「見つけた \(x\) が始域に入り、\(f(x) = y\) を満たす」ことだけを書けばよい、というのは第7章の存在命題の手順と同じです。\(\forall y\, \exists x\) の形なので、\(x\) を \(y\) の式で選んでかまいません。</p>
+<div class="box exm"><p><span class="bh">例題 9.18</span>\(f : \mathbb{R} \to \mathbb{R};\ x \mapsto x^2\) は全射でないことを証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>全射の否定は \(\exists y \in V\, \forall x \in U\, f(x) \ne y\) である。\(y = -1\) とする。任意の \(x \in \mathbb{R}\) について \(f(x) = x^2 \ge 0\) なので \(f(x) \ne -1\)。よって \(f\) は全射でない。<span class="qed">■</span></p></div>
+<p>終域を \(\{\, y \in \mathbb{R} \mid y \ge 0 \,\}\) にすれば全射になります。全射かどうかは終域にもよります。</p>
+
+<h3 id="s9-6">9.6 全単射 <span class="sec">p.70–71</span></h3>
+<div class="box def"><p><span class="bh">定義 9.19（全単射）</span>写像 \(f : U \to V\) が単射かつ全射であるとき、\(f\) を \(U\) から \(V\) への<strong>全単射</strong>という。</p></div>
+<p>全単射では、\(U\) の要素と \(V\) の要素がもれなく 1 対 1 に対応しています。</p>
+<figure class="fig" style="display:block">
+<div class="figrow">
+<div><svg width="200" height="160" viewBox="0 0 200 160" role="img" aria-label="単射で全射でない例"><defs><marker id="m4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="fillink"/></marker></defs><ellipse cx="44" cy="80.0" rx="30" ry="77.0" fill="none" class="stroke" stroke-width="1.1"/><ellipse cx="156" cy="80.0" rx="30" ry="77.0" fill="none" class="stroke" stroke-width="1.1"/><text x="44" y="43.0" text-anchor="middle">a</text><text x="44" y="71.0" text-anchor="middle">b</text><text x="44" y="99.0" text-anchor="middle">c</text><text x="44" y="127.0" text-anchor="middle">d</text><text x="156" y="29.0" text-anchor="middle">A</text><text x="156" y="57.0" text-anchor="middle">B</text><text x="156" y="85.0" text-anchor="middle">C</text><text x="156" y="113.0" text-anchor="middle">D</text><text x="156" y="141.0" text-anchor="middle">E</text><line x1="57" y1="38.0" x2="142" y2="80.0" class="stroke" stroke-width="1.1" marker-end="url(#m4a)"/><line x1="57" y1="66.0" x2="142" y2="52.0" class="stroke" stroke-width="1.1" marker-end="url(#m4a)"/><line x1="57" y1="94.0" x2="142" y2="24.0" class="stroke" stroke-width="1.1" marker-end="url(#m4a)"/><line x1="57" y1="122.0" x2="142" y2="136.0" class="stroke" stroke-width="1.1" marker-end="url(#m4a)"/></svg><br>単射（全射でない）</div>
+<div><svg width="200" height="160" viewBox="0 0 200 160" role="img" aria-label="全射で単射でない例"><defs><marker id="m5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="fillink"/></marker></defs><ellipse cx="44" cy="80.0" rx="30" ry="77.0" fill="none" class="stroke" stroke-width="1.1"/><ellipse cx="156" cy="80.0" rx="30" ry="77.0" fill="none" class="stroke" stroke-width="1.1"/><text x="44" y="29.0" text-anchor="middle">a</text><text x="44" y="57.0" text-anchor="middle">b</text><text x="44" y="85.0" text-anchor="middle">c</text><text x="44" y="113.0" text-anchor="middle">d</text><text x="44" y="141.0" text-anchor="middle">e</text><text x="156" y="43.0" text-anchor="middle">A</text><text x="156" y="71.0" text-anchor="middle">B</text><text x="156" y="99.0" text-anchor="middle">C</text><text x="156" y="127.0" text-anchor="middle">E</text><line x1="57" y1="24.0" x2="142" y2="94.0" class="stroke" stroke-width="1.1" marker-end="url(#m5a)"/><line x1="57" y1="52.0" x2="142" y2="66.0" class="stroke" stroke-width="1.1" marker-end="url(#m5a)"/><line x1="57" y1="80.0" x2="142" y2="38.0" class="stroke" stroke-width="1.1" marker-end="url(#m5a)"/><line x1="57" y1="108.0" x2="142" y2="122.0" class="stroke" stroke-width="1.1" marker-end="url(#m5a)"/><line x1="57" y1="136.0" x2="142" y2="66.0" class="stroke" stroke-width="1.1" marker-end="url(#m5a)"/></svg><br>全射（単射でない）</div>
+<div><svg width="200" height="160" viewBox="0 0 200 160" role="img" aria-label="全単射の例"><defs><marker id="m6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="fillink"/></marker></defs><ellipse cx="44" cy="80.0" rx="30" ry="77.0" fill="none" class="stroke" stroke-width="1.1"/><ellipse cx="156" cy="80.0" rx="30" ry="77.0" fill="none" class="stroke" stroke-width="1.1"/><text x="44" y="29.0" text-anchor="middle">a</text><text x="44" y="57.0" text-anchor="middle">b</text><text x="44" y="85.0" text-anchor="middle">c</text><text x="44" y="113.0" text-anchor="middle">d</text><text x="44" y="141.0" text-anchor="middle">e</text><text x="156" y="29.0" text-anchor="middle">A</text><text x="156" y="57.0" text-anchor="middle">B</text><text x="156" y="85.0" text-anchor="middle">C</text><text x="156" y="113.0" text-anchor="middle">D</text><text x="156" y="141.0" text-anchor="middle">E</text><line x1="57" y1="24.0" x2="142" y2="80.0" class="stroke" stroke-width="1.1" marker-end="url(#m6a)"/><line x1="57" y1="52.0" x2="142" y2="52.0" class="stroke" stroke-width="1.1" marker-end="url(#m6a)"/><line x1="57" y1="80.0" x2="142" y2="24.0" class="stroke" stroke-width="1.1" marker-end="url(#m6a)"/><line x1="57" y1="108.0" x2="142" y2="136.0" class="stroke" stroke-width="1.1" marker-end="url(#m6a)"/><line x1="57" y1="136.0" x2="142" y2="108.0" class="stroke" stroke-width="1.1" marker-end="url(#m6a)"/></svg><br>全単射</div>
+</div>
+<figcaption>図 9.2：左から、単射（全射でない）、全射（単射でない）、全単射</figcaption>
+</figure>
+
+<p>終域の側から見ると、単射は「矢印が 2 本以上入る要素がない」、全射は「矢印が入らない要素がない」、全単射は「どの要素にもちょうど 1 本入る」です。始域の側の「ちょうど 1 本出る」（写像の条件）と合わせて、全単射では両側とも「ちょうど 1 本」になります。有限集合なら、単射では \(n(U) \le n(V)\)、全射では \(n(U) \ge n(V)\)、全単射では \(n(U) = n(V)\) です。</p>
+<div class="box note"><p><span class="bh">包含関係</span>写像の種類の間には次の包含関係がある。</p>
+<p style="text-align:center">全単射 \(\subseteq\) 単射（あるいは全射）\(\subseteq\) 写像 \(\subseteq\) 部分写像 \(\subseteq\) 関係</p></div>
+<div class="box exm"><p><span class="bh">例題 9.20</span>\(U = \{1, 2, 3, 4\}\)、\(V = \{a, b, c, d\}\) とする。次の \(f\) は全単射か。</p>
+<p>(1) \(\{(2, c), (3, d)\}\)　(2) \(\{(1, b), (2, a), (3, c)\}\)　(3) \(\{(3, b), (2, a), (1, c), (3, d)\}\)　(4) \(\{(2, b), (3, a), (1, d), (4, c)\}\)</p></div>
+<div class="ans"><p><span class="ah">解答</span>(1)–(3) はそもそも写像でない。(4) は全単射である。</p></div>
+<p>(1)(2) は 4（(1) は 1 も）の行き先がなく、(3) は 3 に \(b\) と \(d\) が対応しているので写像ではありません。(4) は 1〜4 がそれぞれ \(d, b, a, c\) に行き、行き先がすべて異なり、\(V\) の 4 つを覆っています。</p>
+<div class="box exm"><p><span class="bh">例題 9.21</span>\(f : \mathbb{R} \to \mathbb{R};\ x \mapsto x^5 + 1\) が全単射であることを証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>単射と全射をそれぞれ示す。</p>
+<p>（単射）\(x_1, x_2 \in \mathbb{R}\) が \(f(x_1) = f(x_2)\) を満たすと仮定する。\(x_1^5 + 1 = x_2^5 + 1\) より \(x_1^5 = x_2^5\)。実数の 5 乗根はただ一つなので \(x_1 = x_2\)。</p>
+<p>（全射）\(y \in \mathbb{R}\) とする。\(x = \sqrt[5]{y - 1} \in \mathbb{R}\) とすると \(f(x) = (y - 1) + 1 = y\)。</p>
+<p>以上より \(f\) は単射かつ全射なので全単射である。<span class="qed">■</span></p></div>
+<p>奇数乗根は負の数にも実数の範囲でただ一つ存在する（たとえば \(\sqrt[5]{-32} = -2\)）ので、\(y - 1\) が負でも \(x\) がとれます。これが偶数乗の \(x^4\)（次の例題）との違いです。</p>
+<div class="box exm"><p><span class="bh">例題 9.22</span>\(f : \mathbb{R} \to \mathbb{R};\ x \mapsto x^4\) は全単射でないことを証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>全単射でないことを示すには、単射でないか全射でないかのどちらかを示せば十分である（この \(f\) は実際にはどちらでもない）。\(x_1 = -1\)、\(x_2 = 1\) は異なるが \(f(x_1) = f(x_2) = 1\) なので、\(f\) は単射でない。したがって全単射でない。（\(y = -1\) に対して \(f(x) = -1\) となる実数 \(x\) は存在しないので、全射でもない。）<span class="qed">■</span></p></div>
+<p>全単射は「単射 \(\wedge\) 全射」なので、その否定はド・モルガンの法則で「単射でない \(\vee\) 全射でない」です。どちらか一方を示せば十分です。</p>
+
+<h3 id="s-sum">この章のまとめ <span class="sec">p.71</span></h3>
+<p>教科書の章末のまとめをそのまま載せます。</p>
+<ul>
+  <li>写像：\(U\) の各要素に \(V\) の要素がただ一つ対応する。部分写像は対応先がない要素を許す。</li>
+  <li>\(\mathrm{dom}(f) = \{\, x \mid \exists y,\ f(x) = y \,\}\)、\(\mathrm{ran}(f) = \{\, y \mid \exists x,\ f(x) = y \,\}\)。</li>
+  <li>単射：\(f(x_1) = f(x_2) \rightarrow x_1 = x_2\)。否定は「異なる \(x_1, x_2\) で値が等しい」例を示す。</li>
+  <li>全射：\(\forall y\, \exists x\, f(x) = y\)。証明は「\(y\) をとり、\(x\) を \(y\) の式で見つける」。</li>
+  <li>全単射：単射かつ全射。</li>
+</ul>
+
+<!-- ======================= 第2部 ======================= -->
+<section class="part-head" id="terms">
+  <h2>第2部　新しく出てきた記号と用語</h2>
+  <p>第9章で初めて出てきた記号と用語です。「節」の列から、説明している場所に戻れます。</p>
+</section>
+<h3 id="s-t-sym">1. 第9章の記号</h3>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>用語・記号</th><th>意味</th><th>節</th></tr></thead>
+  <tbody>
+    <tr><td>\(f : U \to V\)</td><td>\(f\) は \(U\) から \(V\) への（部分）写像</td><td><a href="#s9-2">9.2</a></td></tr>
+    <tr><td>\(x \mapsto f(x)\)</td><td>要素 \(x\) を \(f(x)\) に対応させる</td><td><a href="#s9-2">9.2</a></td></tr>
+    <tr><td>\(\mathrm{dom}(f)\)</td><td>\(f\) の定義域 \(\{\, x \in U \mid \exists y \in V,\ f(x) = y \,\}\)</td><td><a href="#s9-3">9.3</a></td></tr>
+    <tr><td>\(\mathrm{ran}(f)\)</td><td>\(f\) の値域 \(\{\, y \in V \mid \exists x \in U,\ f(x) = y \,\}\)</td><td><a href="#s9-3">9.3</a></td></tr>
+    <tr><td>\(U - \mathrm{dom}(f)\)</td><td>未定義域</td><td><a href="#s9-3">9.3</a></td></tr>
+    <tr><td>\(\mathrm{id}_U\)</td><td>\(U\) 上の恒等写像 \(f(x) = x\)</td><td><a href="#s9-3">9.3</a></td></tr>
+    <tr><td>\(\Omega\)、\((\Omega, \mathcal{A}, P)\)</td><td>標本空間、確率空間（確率変数の例）</td><td><a href="#s9-1">9.1</a></td></tr>
+  </tbody>
+</table></div>
+<h3 id="s-t-new">2. 第9章の用語</h3>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>用語・記号</th><th>意味</th><th>節</th></tr></thead>
+  <tbody>
+    <tr><td>関数</td><td>\(x\) の値が決まると \(y\) の値がただ一つ決まるとき、\(y\) は \(x\) の関数（定義 9.1）</td><td><a href="#s9-2">9.2</a></td></tr>
+    <tr><td>写像</td><td>\(U\) の各要素に \(V\) の要素がただ一つ対応している関係（定義 9.2）</td><td><a href="#s9-2">9.2</a></td></tr>
+    <tr><td>部分写像</td><td>対応先がない要素を許した写像。2 つ以上対応する要素は許さない（定義 9.2）</td><td><a href="#s9-2">9.2</a></td></tr>
+    <tr><td>始域・終域</td><td>\(f : U \to V\) の \(U\) と \(V\)</td><td><a href="#s9-2">9.2</a></td></tr>
+    <tr><td>定義域・未定義域・値域</td><td>値が存在する始域の要素の集合／その残り／値になっている終域の要素の集合（定義 9.7）</td><td><a href="#s9-3">9.3</a></td></tr>
+    <tr><td>写像の相等</td><td>始域・終域・すべての値が等しいこと（定義 9.8）</td><td><a href="#s9-3">9.3</a></td></tr>
+    <tr><td>恒等写像</td><td>\(f(x) = x\) となる写像 \(U \to U\)（定義 9.9）</td><td><a href="#s9-3">9.3</a></td></tr>
+    <tr><td>単射</td><td>\(x_1 \ne x_2 \rightarrow f(x_1) \ne f(x_2)\) を満たす写像（定義 9.10）</td><td><a href="#s9-4">9.4</a></td></tr>
+    <tr><td>全射（上への写像）</td><td>\(\mathrm{ran}(f) = V\) を満たす写像（定義 9.15）</td><td><a href="#s9-5">9.5</a></td></tr>
+    <tr><td>全単射</td><td>単射かつ全射である写像（定義 9.19）</td><td><a href="#s9-6">9.6</a></td></tr>
+    <tr><td>確率変数</td><td>標本空間 \(\Omega\) から \(\mathbb{R}\) への関数</td><td><a href="#s9-1">9.1</a></td></tr>
+  </tbody>
+</table></div>
+
+<!-- ======================= 第3部 ======================= -->
+<section class="part-head" id="tasks">
+  <h2>第3部　演習問題</h2>
+  <p>教科書 p.72 の演習問題です。小問ごとに、問題文、解答（教科書の付録A p.108 にもとづく）、解説、補足を載せました。</p>
+</section>
+<div class="prog" id="prog"><span>取り組んだ問題</span><span class="bar"><i></i></span><b>0 / 0</b></div>
+
+<h4 class="exg" id="ex-g1">問題 9.1 <span>写像の種類の判定（p.72）</span></h4>
+<details class="exr" id="ex-9-1-1">
+<summary><span class="no">9.1 (1)</span><span class="tt">\(\{(1, 2), (2, 3), (3, 4), (4, 1)\}\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 9.1 (1)<span>p.72</span></div>
+<p>\(U = V = \{1, 2, 3, 4\}\) とする。次の \(f \subseteq U \times V\) は、部分写像、写像、単射、全射、全単射、恒等写像のどれであるか（複数回答可）。</p><p>(1) \(\{(1, 2), (2, 3), (3, 4), (4, 1)\}\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>部分写像、写像、単射、全射、全単射。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>1〜4 がそれぞれ 1 回ずつ現れるので写像です。行き先 2, 3, 4, 1 はすべて異なり（単射）、\(V\) の 4 つを覆っている（全射）ので全単射です。\(f(1) = 2 \ne 1\) なので恒等写像ではありません。写像は部分写像の特別な場合なので、「部分写像」も答えに含めます。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-9-1-2">
+<summary><span class="no">9.1 (2)</span><span class="tt">\(\{(2, 1), (3, 2)\}\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 9.1 (2)<span>p.72</span></div>
+<p>\(U = V = \{1, 2, 3, 4\}\) とする。次の \(f \subseteq U \times V\) は、部分写像、写像、単射、全射、全単射、恒等写像のどれであるか（複数回答可）。</p><p>(2) \(\{(2, 1), (3, 2)\}\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>部分写像のみ（1, 4 の行き先がないので写像でない）。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>2 つ以上対応する要素はないので部分写像ですが、1 と 4 から矢印が出ていないので写像ではありません。単射・全射は写像に対して定義されるので、それらにも当てはまりません。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-9-1-3">
+<summary><span class="no">9.1 (3)</span><span class="tt">\(\{(1, 1), (2, 2), (3, 3), (4, 4)\}\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 9.1 (3)<span>p.72</span></div>
+<p>\(U = V = \{1, 2, 3, 4\}\) とする。次の \(f \subseteq U \times V\) は、部分写像、写像、単射、全射、全単射、恒等写像のどれであるか（複数回答可）。</p><p>(3) \(\{(1, 1), (2, 2), (3, 3), (4, 4)\}\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>部分写像、写像、単射、全射、全単射、恒等写像。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>すべての要素が自分自身に対応しているので恒等写像 \(\mathrm{id}_U\) です。恒等写像は全単射です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-9-1-4">
+<summary><span class="no">9.1 (4)</span><span class="tt">\(\{(2, 1), (3, 2), (2, 4)\}\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 9.1 (4)<span>p.72</span></div>
+<p>\(U = V = \{1, 2, 3, 4\}\) とする。次の \(f \subseteq U \times V\) は、部分写像、写像、単射、全射、全単射、恒等写像のどれであるか（複数回答可）。</p><p>(4) \(\{(2, 1), (3, 2), (2, 4)\}\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>どれでもない（2 に 1 と 4 の二つが対応しているので、部分写像ですらない）。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>2 が 2 回現れ、行き先が 1 と 4 で異なるので、部分写像の条件「2 つ以上対応してはいけない」に反します。部分写像でなければ、その特別な場合である写像・単射・全射などにも当てはまりません（包含関係）。</p>
+</div>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g2">問題 9.2 <span>単射・全射の具体例（p.72）</span></h4>
+<details class="exr" id="ex-9-2-1">
+<summary><span class="no">9.2 (1)</span><span class="tt">\(f : \mathbb{R} \to \mathbb{N}\) で、単射であるが全射でないもの</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 9.2 (1)<span>p.72</span></div>
+<p>次のような写像の具体例を示せ。存在しない場合はその理由を述べよ。</p><p>(1) \(f : \mathbb{R} \to \mathbb{N}\) で、単射であるが全射でないもの。</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>存在しない。実数全体 \(\mathbb{R}\) は自然数全体 \(\mathbb{N}\) よりも真に「多い」（\(\mathbb{R}\) の要素を自然数で番号づけして並べ尽くすことはできない）ことが、カントールの対角線論法によって知られている。\(\mathbb{R} \to \mathbb{N}\) の単射があれば、あるいは \(\mathbb{N} \to \mathbb{R}\) の全射があれば、実数を自然数で番号づけできてしまうので矛盾する。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>単射 \(f : \mathbb{R} \to \mathbb{N}\) があると、異なる実数に異なる自然数が割り当てられます。すると、割り当てられた自然数の小さい順に実数を並べることで、実数全体に番号をつけられてしまいます。これはカントールの結果に反するので、単射そのものが存在しません（「全射でない」以前の問題です）。</p>
+</div>
+<details class="ks"><summary>補足 <span>対角線論法のあらすじ</span></summary><div class="kousatsu">
+<p>0 と 1 の間の実数がすべて \(r_1, r_2, r_3, \dots\) と番号づけできたとします。\(r_n\) の小数第 \(n\) 位の数字と違う数字を第 \(n\) 位に持つ実数 \(r\) を作ると、\(r\) はどの \(r_n\) とも第 \(n\) 位で異なるので、リストに入っていません。これは「すべて番号づけできた」に矛盾します。この「表の対角線を書きかえる」議論が対角線論法です。</p>
+</div></details>
+</div>
+</details>
+<details class="exr" id="ex-9-2-2">
+<summary><span class="no">9.2 (2)</span><span class="tt">\(f : \mathbb{R} \to \mathbb{N}\) で、全射であるが単射でないもの</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 9.2 (2)<span>p.72</span></div>
+<p>次のような写像の具体例を示せ。存在しない場合はその理由を述べよ。</p><p>(2) \(f : \mathbb{R} \to \mathbb{N}\) で、全射であるが単射でないもの。</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>例：\(f(x) = \lfloor |x| \rfloor\)（\(|x|\) を超えない最大の整数）。各 \(n \in \mathbb{N}\) について \(f(n) = n\) なので全射、\(f(0) = f(0.5) = 0\) なので単射でない。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>実数を自然数に写すには、絶対値をとって負の数をなくし、小数部分を切り捨てます。\(\lfloor\ \rfloor\) は床関数（ガウス記号）です。自然数 \(n\) 自身が \(n\) に写るので全射で、区間 \([n, n+1)\) の実数がすべて \(n\) に写るので単射ではありません。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-9-2-3">
+<summary><span class="no">9.2 (3)</span><span class="tt">\(f : \mathbb{N} \to \mathbb{R}\) で、単射であるが全射でないもの</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 9.2 (3)<span>p.72</span></div>
+<p>次のような写像の具体例を示せ。存在しない場合はその理由を述べよ。</p><p>(3) \(f : \mathbb{N} \to \mathbb{R}\) で、単射であるが全射でないもの。</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>例：\(f(n) = n\)。異なる自然数は異なる実数に写るので単射、0.5 に写る自然数はないので全射でない。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>自然数をそのまま実数とみなす写像（包含写像）です。全射でないことは、全射の否定 \(\exists y\, \forall x\, f(x) \ne y\) の \(y\) として 0.5 を挙げれば示せます。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-9-2-4">
+<summary><span class="no">9.2 (4)</span><span class="tt">\(f : \mathbb{N} \to \mathbb{R}\) で、全射であるが単射でないもの</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 9.2 (4)<span>p.72</span></div>
+<p>次のような写像の具体例を示せ。存在しない場合はその理由を述べよ。</p><p>(4) \(f : \mathbb{N} \to \mathbb{R}\) で、全射であるが単射でないもの。</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>存在しない。実数全体 \(\mathbb{R}\) は自然数全体 \(\mathbb{N}\) よりも真に「多い」（\(\mathbb{R}\) の要素を自然数で番号づけして並べ尽くすことはできない）ことが、カントールの対角線論法によって知られている。\(\mathbb{R} \to \mathbb{N}\) の単射があれば、あるいは \(\mathbb{N} \to \mathbb{R}\) の全射があれば、実数を自然数で番号づけできてしまうので矛盾する。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>全射 \(f : \mathbb{N} \to \mathbb{R}\) があると、すべての実数 \(y\) に「\(f(n) = y\) となる \(n\)」があるので、\(f(0), f(1), f(2), \dots\) と並べれば実数がすべて（重複を許して）並びます。これも実数を自然数で番号づけしたことになり、矛盾します。(1) と同じ理由で存在しません。</p>
+</div>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g3">問題 9.3 <span>全射の証明（p.72）</span></h4>
+<details class="exr" id="ex-9-3">
+<summary><span class="no">9.3</span><span class="tt">\(f(x) = x^2(2x - 3)\) は全射</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 9.3<span>p.72</span></div>
+<p>\(f : \mathbb{R} \to \mathbb{R};\ f(x) = x^2(2x - 3)\) は全射であることを証明せよ。</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><div class="proof"><p><span class="ph">証明</span>\(y \in \mathbb{R}\) とする。\(f(x) = 2x^3 - 3x^2\) は連続関数で、\(x \to \infty\) で \(+\infty\)、\(x \to -\infty\) で \(-\infty\) に発散する。よって \(f(a) \lt y \lt f(b)\) となる \(a \lt b\) がとれ、中間値の定理より \(f(x) = y\) となる \(x \in (a, b)\) が存在する。したがって \(f\) は全射である。<span class="qed">■</span></p></div></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>3 次方程式 \(2x^3 - 3x^2 = y\) を \(x\) について解く式は複雑なので、例題 9.17 のように \(x\) を \(y\) の式で書くことはしません。代わりに、存在だけを保証する中間値の定理を使います。</p><p>中間値の定理は「連続関数 \(f\) について \(f(a) \lt y \lt f(b)\) なら、\(a\) と \(b\) の間に \(f(x) = y\) となる \(x\) がある」という定理です。3 次関数は両側に限りなく大きく、限りなく小さくなるので、どんな \(y\) に対しても \(f(a) \lt y\) となる \(a\) と、\(y \lt f(b)\) となる \(b\) がとれます。</p>
+</div>
+<details class="ks"><summary>補足 <span>単射ではない</span></summary><div class="kousatsu">
+<p>この \(f\) は全射ですが単射ではありません。\(f(0) = 0\)、\(f(\frac{3}{2}) = \frac{9}{4} \cdot 0 = 0\) なので、異なる 2 点で値が等しくなります。グラフが山と谷をもつ 3 次関数だからです。</p>
+</div></details>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g4">問題 9.4 <span>単射の証明（p.72）</span></h4>
+<details class="exr" id="ex-9-4">
+<summary><span class="no">9.4</span><span class="tt">\(f(x) = x^3\) は単射</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 9.4<span>p.72</span></div>
+<p>\(f : \mathbb{R} \to \mathbb{R};\ f(x) = x^3\) は単射であることを証明せよ。</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><div class="proof"><p><span class="ph">証明</span>\(x_1, x_2 \in \mathbb{R}\) が \(x_1^3 = x_2^3\) を満たすと仮定する。\(0 = x_1^3 - x_2^3 = (x_1 - x_2)(x_1^2 + x_1x_2 + x_2^2)\) であり、\(x_1^2 + x_1x_2 + x_2^2 = \bigl(x_1 + \frac{x_2}{2}\bigr)^2 + \frac{3}{4}x_2^2\) は \(x_1 = x_2 = 0\) のときに限り 0 になる。いずれの場合も \(x_1 = x_2\)。よって \(f\) は単射である。<span class="qed">■</span></p></div></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>定理 9.11 の形で、\(f(x_1) = f(x_2)\) から \(x_1 = x_2\) を導きます。\(a^3 - b^3 = (a - b)(a^2 + ab + b^2)\) で因数分解すると、積が 0 なので「\(x_1 - x_2 = 0\)」または「\(x_1^2 + x_1x_2 + x_2^2 = 0\)」です。</p><p>後者は平方完成すると \(\bigl(x_1 + \frac{x_2}{2}\bigr)^2 + \frac{3}{4}x_2^2\) で、2 つの 0 以上の項の和なので、0 になるのは両方 0、つまり \(x_2 = 0\) かつ \(x_1 = 0\) のときだけです。このときも \(x_1 = x_2\) なので、どちらの場合でも結論が出ます。</p>
+</div>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g5">問題 9.5 <span>場合分けで定義された写像（p.72）</span></h4>
+<details class="exr" id="ex-9-5">
+<summary><span class="no">9.5</span><span class="tt">単射かどうか、全射かどうか</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 9.5<span>p.72</span></div>
+<p>\(a \in \mathbb{R}\) とする。\(f : \mathbb{R} \to \mathbb{R};\ f(x) = \begin{cases} x & (x \le 0)\\ x + a & (x \gt 0)\end{cases}\) が単射かどうか、全射かどうかを判定し、それぞれ証明せよ。</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(x \le 0\) の部分の値域は \((-\infty, 0]\)、\(x \gt 0\) の部分の値域は \((a, \infty)\) である。</p>
+<p><strong>単射</strong>：\(a \ge 0\) のとき単射、\(a \lt 0\) のとき単射でない。\(a \ge 0\) のとき、二つの部分の値域は共通部分をもたず、それぞれの部分では \(f\) は単射なので \(f\) は単射。\(a \lt 0\) のとき、\(x_1 = a/2 \lt 0\)、\(x_2 = -a/2 \gt 0\) とすると \(f(x_1) = a/2 = f(x_2)\)。</p>
+<p><strong>全射</strong>：\(a \le 0\) のとき全射、\(a \gt 0\) のとき全射でない。\(a \le 0\) のとき、\(y \le 0\) なら \(x = y\)、\(y \gt 0\) なら \(x = y - a \gt 0\) が \(f(x) = y\) を満たす。\(a \gt 0\) のとき、\(y = a/2\) に対して \(f(x) = y\) となる \(x\) はない（\(x \le 0\) なら \(f(x) \le 0\)、\(x \gt 0\) なら \(f(x) \gt a\)）。</p>
+<p>したがって全単射になるのは \(a = 0\) のときだけである。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>グラフで考えると見通しがよい問題です。\(x \le 0\) では直線 \(y = x\)（値は 0 以下）、\(x \gt 0\) では \(y = x\) を \(a\) だけ上下にずらした直線（値は \(a\) より大きい）です。</p><p>\(a \gt 0\) なら右側が上にずれ、0 と \(a\) の間にすき間ができます。そのすき間の値（\(a/2\) など）には何も写らないので全射でなくなります。\(a \lt 0\) なら右側が下にずれ、\((a, 0]\) の範囲で左右の値が重なるので単射でなくなります。\(a = 0\) ならすき間も重なりもなく、ただの \(y = x\) です。</p><p>単射の証明で「それぞれの部分では単射」かつ「値域が重ならない」から全体で単射、と言っているのは、異なる 2 点が同じ側にあれば各部分の単射性から、反対側にあれば値域が違うことから、値が異なるからです。</p>
+</div>
+</div>
+</details>
+
+<footer>教科書「離散数学 命題・集合・論理から証明へ」（講義資料「離散数学」植野真臣 にもとづく教科書版）第9章と付録Aにもとづいて作成。図は教科書の図をもとに描き直したもの。</footer>
+</main>
+
+</div>
+<script>
+(function(){
+"use strict";
+var main=document.querySelector('main');
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+var GLOSS={
+"部分写像": "対応先がない要素を許した写像。ただし 2 つ以上対応する要素は許さない。",
+"始域": "写像 f : U → V の U。",
+"終域": "写像 f : U → V の V。値域とは限らない。",
+"定義域": "始域の要素のうち、f による値が存在するものの集合 dom(f)。",
+"値域": "終域の要素のうち、ある要素の値になっているものの集合 ran(f)。",
+"未定義域": "始域から定義域を除いた部分 U − dom(f)。",
+"恒等写像": "f(x) = x となる写像。id_U と書く。",
+"単射": "異なる要素を異なる値に写す写像。",
+"全射": "終域のすべての要素が、ある要素の値になっている写像。",
+"全単射": "単射かつ全射である写像。",
+"対偶": "「p ならば q」に対する「¬q ならば ¬p」。もとの命題と同値。",
+"中間値の定理": "連続関数 f について f(a) < y < f(b) なら、a と b の間に f(x) = y となる x がある。",
+"対角線論法": "番号づけされたリストの対角線を書きかえて、リストにない要素を作る議論。"
+};
+(function(){
+  var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
+  var re=new RegExp(keys.join('|'),'g');
+  var SKIP={'MJX-CONTAINER':1,PRE:1,CODE:1,H1:1,H2:1,H3:1,H4:1,SUMMARY:1,BUTTON:1,LABEL:1,TEXTAREA:1,A:1,NAV:1,FOOTER:1,TH:1,SCRIPT:1,STYLE:1,DT:1,DD:1};
+  var SKIPCLS=['bh','ah','ph','rounds-wrap','rv','mondai','term','fx','jump','tag','lbl','badge','nm','en','try','hero','codewrap','sec','k','h'];
+  var scope='top',used={},items=[];
+  function exrScope(d){var no=d.querySelector('.no');return 'det:'+(d.id||(no?no.textContent:'')||Math.random());}
+  var w=document.createTreeWalker(main,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    if(n.nodeType===1){
+      if(n.tagName==='H3'){scope='h3:'+(n.id||Math.random());return NodeFilter.FILTER_REJECT;}
+      /* 約束10: scope を切り替えるのは演習（details.exr）だけ。考察の details.ks などには .no がない */
+      if(n.tagName==='DETAILS'&&n.classList.contains('exr'))scope=exrScope(n);
+      if(SKIP[n.tagName])return NodeFilter.FILTER_REJECT;
+      for(var i=0;i<SKIPCLS.length;i++)if(n.classList.contains(SKIPCLS[i]))return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_SKIP;
+    }
+    var d=n.parentElement&&n.parentElement.closest('details.exr');
+    items.push({node:n,scope:d?exrScope(d):scope});
+    return NodeFilter.FILTER_ACCEPT;
+  }});
+  while(w.nextNode()){}
+  items.forEach(function(it){
+    var t=it.node.nodeValue;if(!re.test(t)){re.lastIndex=0;return;}re.lastIndex=0;
+    var u=used[it.scope]||(used[it.scope]={}),frag=document.createDocumentFragment(),last=0,m,any=false;
+    while((m=re.exec(t))){
+      if(u[m[0]])continue;u[m[0]]=1;any=true;
+      frag.appendChild(document.createTextNode(t.slice(last,m.index)));
+      var s=el('span','term',m[0]);s.tabIndex=0;s.setAttribute('data-term',m[0]);s.setAttribute('role','button');s.setAttribute('aria-label',m[0]+'（用語の説明を表示）');
+      frag.appendChild(s);last=m.index+m[0].length;
+    }
+    if(!any)return;
+    frag.appendChild(document.createTextNode(t.slice(last)));
+    it.node.parentNode.replaceChild(frag,it.node);
+  });
+  var pop=el('div','gpop');pop.hidden=true;pop.setAttribute('role','tooltip');pop.id='gpop';document.body.appendChild(pop);
+  var cur=null;
+  var hideTimer=0;
+  function showT(t){
+    clearTimeout(hideTimer);
+    if(cur&&cur!==t)hideT();
+    cur=t;t.setAttribute('aria-expanded','true');var k=t.getAttribute('data-term');
+    pop.innerHTML='';pop.append(el('b',null,k),document.createTextNode(GLOSS[k]));pop.hidden=false;
+    t.setAttribute('aria-describedby','gpop');
+    var r=t.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+    var left=Math.min(Math.max(16,r.left+window.scrollX),window.scrollX+document.documentElement.clientWidth-pw-16);
+    var top=r.bottom+window.scrollY+6;
+    if(r.bottom+ph+12>window.innerHeight&&r.top>ph+12)top=r.top+window.scrollY-ph-6;
+    pop.style.left=left+'px';pop.style.top=top+'px';
+  }
+  function hideT(){clearTimeout(hideTimer);if(cur){cur.removeAttribute('aria-describedby');cur.setAttribute('aria-expanded','false');}cur=null;pop.hidden=true;}
+  function isOpen(t){return cur===t&&!pop.hidden;}
+  function termOf(e){return e.target&&e.target.closest?e.target.closest('.term'):null;}
+  main.querySelectorAll('.term').forEach(function(t){t.setAttribute('aria-expanded','false');});
+  /* マウスは乗せると出て、外すと消える。タッチやペンでは hover 系に反応せず、タップ（click）で開閉する */
+  var down=null; // 直前の pointerdown: {t: 押した用語, type: pointerType, was: 押す前に開いていたか}
+  document.addEventListener('pointerdown',function(e){var t=termOf(e);down=t?{t:t,type:e.pointerType,was:isOpen(t),at:Date.now()}:null;},true);
+  main.addEventListener('pointerover',function(e){if(e.pointerType!=='mouse')return;var t=termOf(e);if(t){if(isOpen(t))clearTimeout(hideTimer);else showT(t);}});
+  pop.addEventListener('pointerover',function(e){if(e.pointerType==='mouse')clearTimeout(hideTimer);});
+  function leave(e){
+    if(e.pointerType!=='mouse'||!cur)return;
+    var to=e.relatedTarget;
+    if(to&&(pop.contains(to)||cur.contains(to)))return; // 用語から説明の上へ、またはその逆へ動かしたときは消さない
+    if(cur===document.activeElement)return; // キーボードで開いているときは残す
+    clearTimeout(hideTimer);hideTimer=setTimeout(hideT,250); // 用語と説明のあいだのすき間を通るあいだは待つ
+  }
+  main.addEventListener('pointerout',function(e){if(termOf(e))leave(e);});
+  pop.addEventListener('pointerout',function(e){if(!pop.contains(e.relatedTarget))leave(e);});
+  main.addEventListener('focusin',function(e){
+    var t=e.target;if(!t.classList||!t.classList.contains('term'))return;
+    if(down&&down.t===t&&Date.now()-down.at<1500)return; // 押したことによる focus は click 側で扱う（二重に開閉しないように）
+    showT(t);
+  });
+  main.addEventListener('focusout',function(e){if(e.target.classList&&e.target.classList.contains('term')&&!pop.contains(e.relatedTarget))hideT();});
+  main.addEventListener('click',function(e){
+    var t=termOf(e);if(!t)return;
+    var d=down;down=null;
+    if(d&&d.t===t&&d.type!=='mouse'){if(d.was)hideT();else showT(t);} // タッチ・ペン: 押す前の状態で開閉を切り替える
+    else showT(t); // マウス: 乗せた時点で開いているので、押しても閉じない
+  });
+  main.addEventListener('keydown',function(e){
+    var t=termOf(e);if(!t||e.target!==t)return;
+    if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();if(isOpen(t))hideT();else showT(t);}
+  });
+  document.addEventListener('click',function(e){if(!termOf(e)&&!pop.contains(e.target))hideT();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hideT();});
+  window.addEventListener('resize',hideT);
+})();
+
+/* ---------- 5. 取り組み済みの印 ---------- */
+(function(){
+  var KEY='dm09-done',done={};
+  try{done=JSON.parse(store(KEY)||'{}')||{};}catch(e){done={};}
+  var all=[].slice.call(document.querySelectorAll('details.exr'));
+  var prog=document.getElementById('prog');
+  function update(){
+    var n=all.filter(function(d){return d.classList.contains('is-done');}).length;
+    if(prog){prog.querySelector('b').textContent=n+' / '+all.length;prog.querySelector('.bar i').style.width=(100*n/all.length)+'%';}
+  }
+  all.forEach(function(d){
+    var id=d.querySelector('.no').textContent.trim();
+    var lab=el('label','done'),cb=el('input');cb.type='checkbox';cb.id='done-'+id;
+    cb.setAttribute('aria-label',id+' に取り組んだ');
+    lab.append(cb,el('span',null,'済'));
+    var chev=d.querySelector('summary .chev');chev.parentNode.insertBefore(lab,chev);
+    if(done[id]){cb.checked=true;d.classList.add('is-done');}
+    lab.addEventListener('click',function(e){e.stopPropagation();});
+    cb.addEventListener('change',function(){
+      d.classList.toggle('is-done',cb.checked);
+      if(cb.checked)done[id]=1;else delete done[id];
+      store(KEY,JSON.stringify(done));update();
+    });
+  });
+  update();
+})();
+
+/* ---------- 6. 印刷のときは演習と考察を全部開く（印刷後は元に戻す。元から開いていたものは開いたまま） ---------- */
+(function(){
+  var opened=[];
+  window.addEventListener('beforeprint',function(){
+    opened=[];
+    document.querySelectorAll('details.exr, details.ks').forEach(function(d){if(!d.open){d.open=true;opened.push(d);}});
+  });
+  window.addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false;});opened=[];});
+})();
+
+/* ---------- 7. スマホで縦に積む表: 各 td に列名（data-th）を入れる（約束4） ---------- */
+document.querySelectorAll('table.stack').forEach(function(tb){
+  var hr=tb.querySelector('thead tr')||tb.querySelector('tr');if(!hr)return;
+  var names=[];
+  [].forEach.call(hr.children,function(c){var n=+(c.getAttribute('colspan')||1);for(var k=0;k<n;k++)names.push(c.textContent.replace(/\s+/g,' ').trim());});
+  tb.querySelectorAll('tr').forEach(function(tr){
+    if(tr===hr)return;
+    var col=0;
+    [].forEach.call(tr.children,function(c){
+      if(c.tagName==='TD'&&!c.hasAttribute('data-th')&&names[col])c.setAttribute('data-th',names[col]);
+      col+=+(c.getAttribute('colspan')||1);
+    });
+  });
+});
+
+/* ---------- 8. 各演習の末尾に「この問題を閉じる」（約束8） ---------- */
+var REDUCE=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+document.querySelectorAll('details.exr').forEach(function(d){
+  var sum=d.querySelector('summary');
+  var b=el('button','exr-close','この問題を閉じる');b.type='button';
+  var no=d.querySelector('.no');if(no)b.setAttribute('aria-label',no.textContent.trim()+' を閉じる');
+  b.addEventListener('click',function(){
+    d.open=false;
+    if(!sum)return;
+    var r=sum.getBoundingClientRect();
+    if(r.top<0||r.top>window.innerHeight)sum.scrollIntoView({block:'start',behavior:REDUCE?'auto':'smooth'});
+    try{sum.focus({preventScroll:true});}catch(e){sum.focus();}
+  });
+  (d.querySelector(':scope > .body')||d).appendChild(b);
+});
+
+/* ---------- 9. URL の #ex-… で演習を開く（約束2）。大問の見出し（#ex-g3 など）は何もしない ---------- */
+(function(){
+  function openFromHash(scroll){
+    var h=location.hash;if(!/^#ex-/.test(h))return;
+    var id;try{id=decodeURIComponent(h.slice(1));}catch(e){id=h.slice(1);}
+    var d=document.getElementById(id);
+    if(!d||!d.matches('details.exr'))return;
+    d.open=true;
+    if(scroll)requestAnimationFrame(function(){d.scrollIntoView({block:'start'});});
+  }
+  openFromHash(true);
+  window.addEventListener('hashchange',function(){openFromHash(true);});
+  /* 同じ # のリンクをもう一度押したときは hashchange が来ないので、ここでも開く */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#ex-"]');
+    if(!a||a.getAttribute('href')!==location.hash)return;
+    var d=document.getElementById(a.getAttribute('href').slice(1));
+    if(d&&d.matches('details.exr'))d.open=true;
+  });
+})();
+})();
+
+/* 目次で、いま読んでいる節に印を付ける */
+(function(){
+  var toc=document.querySelector('nav.toc');if(!toc||!('IntersectionObserver' in window))return;
+  var links={};toc.querySelectorAll('a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var heads=[].slice.call(document.querySelectorAll('h3[id],h4.exg[id],.part-head[id],details.exr[id]')).filter(function(h){return links[h.id];});
+  var cur=null;
+  function pick(){
+    var y=window.innerHeight*0.25,best=null;
+    heads.forEach(function(h){if(h.getBoundingClientRect().top<=y)best=h;});
+    var a=best?links[best.id]:null;if(a===cur)return;
+    if(cur)cur.classList.remove('is-cur'),cur.removeAttribute('aria-current');
+    cur=a;if(cur){cur.classList.add('is-cur');cur.setAttribute('aria-current','location');}
+  }
+  var io=new IntersectionObserver(pick,{rootMargin:'0px 0px -60% 0px'});heads.forEach(function(h){io.observe(h);});
+  window.addEventListener('scroll',function(){window.requestAnimationFrame(pick);},{passive:true});pick();
+})();
+
+</script>
+</body></html>

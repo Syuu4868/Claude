@@ -1,0 +1,977 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>離散数学 期末テスト用まとめ（第1〜13章）</title>
+<meta name="claude:search" content="離散数学 期末テスト まとめ 記号一覧 証明の型 間違えやすい点 解き方">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* 講義ノート型。白地に黒、差し色は紺だけ。読みやすさのための区切り（薄い地色、罫線）は残す。 */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --sunken:#F2F4F7; --ink:#1B1F27; --muted:#535B67; --line:#D7DBE2;
+  --accent:#23406B; --err:#9B2D2D;
+  --code-bg:#F6F7F9; --code-fg:#1B1F27; --code-dim:#646B76; --code-acc:#23406B; --code-str:#3E6B3A; --code-num:#7A4A12; --code-line:#DDE1E7;
+  
+  --f-head:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --f-mono:"BIZ UDGothic","Menlo","Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.95;letter-spacing:.02em;margin:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px;padding-block:32px 80px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:56px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-inline:16px}}
+@media (max-width:640px){body{font-size:16px;line-height:1.9}h3{margin-top:52px}}
+main{min-width:0;max-width:720px}
+
+/* 目次 */
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 28px);align-self:start;font-family:var(--f-head);font-size:13px;line-height:1.6}
+nav.toc .label{font-weight:700;color:var(--muted);margin-bottom:8px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{color:var(--muted);text-decoration:none;display:block;padding:3px 0}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);text-decoration:underline}
+nav.toc .part{color:var(--ink);font-weight:700;margin-top:12px}
+@media (max-width:860px){nav.toc{display:none}}
+/* スマホ用の目次（860px 以下だけ） */
+nav.toc-m{display:none}
+@media (max-width:860px){nav.toc-m{display:block;margin:-8px 0 20px;border-bottom:1px solid var(--line);font-family:var(--f-head)}}
+nav.toc-m summary{list-style:none;cursor:pointer;font-size:14.5px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:10px}
+nav.toc-m summary::-webkit-details-marker{display:none}
+nav.toc-m summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+nav.toc-m details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+nav.toc-m summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.toc-m ol{list-style:none;margin:0 0 12px;padding:0;font-size:14.5px;line-height:1.5}
+nav.toc-m li{margin:0}
+nav.toc-m a{display:block;padding:8px 0;color:var(--ink);text-decoration:none}
+nav.toc-m a.part{font-weight:700;margin-top:6px}
+nav.toc-m a:not(.part){color:var(--muted)}
+nav.toc li.sub,nav.toc-m li.sub{padding-left:1em}
+nav.toc-m a:hover,nav.toc-m a:focus-visible{color:var(--ink);text-decoration:underline}
+
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.45;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:26px}
+@media (max-width:640px){h2{font-size:23px}}
+p{text-wrap:pretty}
+h3{font-size:20px;margin-top:64px;margin-bottom:18px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;scroll-margin-top:16px}
+h3 .sec{font-family:var(--f-head);font-size:12px;color:var(--muted);font-weight:400;margin-left:auto}
+h4{font-size:17px;margin-top:34px;margin-bottom:10px;scroll-margin-top:16px}
+p{margin:0 0 18px}
+ul,ol{margin:0 0 18px;padding-left:1.5em}
+li{margin-bottom:6px}
+a{color:var(--accent)}
+strong{font-weight:700}
+sup{line-height:0}
+code{font-family:var(--f-mono);font-size:.95em}
+.ex{display:inline-block;font-family:var(--f-mono);font-size:11px;font-weight:400;color:var(--muted);border:1px solid var(--muted);border-radius:2px;padding:0 4px;line-height:1.5;vertical-align:2px}
+
+/* 表題 */
+header.hero{padding-bottom:20px;border-bottom:1px solid var(--ink);margin-bottom:24px}
+.hero .course{font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.hero h1{font-size:clamp(24px,4vw,30px);margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
+/* 冒頭の近道（文字リンクだけ） */
+.hero .quick{margin:8px 0 0;font-family:var(--f-head);font-size:14px;line-height:1.6}
+.hero .quick a{display:inline-block;padding:9px 0;margin-right:.6em;text-underline-offset:3px}
+.hero .quick~.toplink{display:none}
+.hero .src{margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+.lead{font-size:14.5px;color:var(--muted)}
+
+/* 部の扉 */
+.part-head{margin-top:64px;padding-top:14px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.part-head p{margin-top:8px}
+
+/* コード */
+pre{font-family:var(--f-mono);font-size:14px;line-height:1.75;letter-spacing:0;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:3px;padding:14px 16px;margin:0 0 20px;overflow-x:auto;tab-size:2}
+pre .c{color:var(--code-dim)} pre .k{color:var(--code-acc)} pre .s{color:var(--code-str)} pre .n{color:var(--code-num)} pre .p{color:var(--code-dim);user-select:none}
+pre .o{color:var(--code-fg)} pre .er{color:var(--code-fg)}
+/* 横にスクロールできるときだけ、右端（左端）に薄い影を出す。端まで送ると消える。 */
+pre,.tbl{background-repeat:no-repeat;background-size:28px 100%,28px 100%,12px 100%,12px 100%;background-position:left center,right center,left center,right center;background-attachment:local,local,scroll,scroll}
+pre{background-image:linear-gradient(to right,var(--code-bg) 40%,transparent),linear-gradient(to left,var(--code-bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 16%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 16%,transparent),transparent)}
+.tbl{background-color:var(--bg);background-image:linear-gradient(to right,var(--bg) 40%,transparent),linear-gradient(to left,var(--bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 14%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 14%,transparent),transparent)}
+/* スマホでは irb の実行例と実行結果だけ折り返して、エラー名や値が画面の外に出ないようにする */
+@media (max-width:640px){pre:has(.p),.try-out{white-space:pre-wrap;overflow-wrap:break-word}}
+/* スマホでは実行例の行末コメントを次の行に回し、字下げして読む */
+@media (max-width:640px){pre:has(.p) .c{display:inline-block;width:100%;box-sizing:border-box;padding-left:2em}}
+
+/* 表 */
+.tbl{overflow-x:auto;margin-bottom:22px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7;letter-spacing:0}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--f-head);font-weight:700;font-size:13px;white-space:nowrap;border-bottom:1px solid var(--ink);background:var(--sunken)}
+td.mono,td code{font-family:var(--f-mono)}
+@media (min-width:641px){td.mono{white-space:nowrap}}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--f-mono);white-space:nowrap}
+.bad{color:var(--err);font-weight:700;text-decoration:underline 1px;text-underline-offset:3px}
+.good{color:inherit}
+td code{white-space:nowrap}
+td:first-child{min-width:4.5em}
+/* スマホでは table.stack を1行ずつ縦に積む（JS が各 td に data-th を入れる） */
+@media (max-width:640px){
+  table.stack thead,table.stack tr:has(>th){display:none}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:auto}
+  table.stack tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{border:0;padding:1px 0;min-width:0}
+  table.stack td::before{content:attr(data-th);display:block;font-family:var(--f-head);font-size:12px;font-weight:400;color:var(--muted);line-height:1.5;margin-top:4px;letter-spacing:.02em}
+  table.stack td:first-child::before{margin-top:0}
+  table.stack td:not([data-th])::before,table.stack td[data-th=""]::before{content:none}
+  table.stack td:first-child:not([data-th]){font-family:var(--f-head);font-weight:700}
+  table.stack td.num{white-space:normal;overflow-wrap:normal}
+}
+
+/* 補足（注意・ヒントを1種類にまとめた控えめな書き方） */
+.aside{font-size:15.5px;line-height:1.85;color:var(--ink);background:var(--sunken);border-left:3px solid var(--accent);padding:12px 16px;margin:0 0 20px}
+.aside ul{margin-bottom:0}
+.small{font-size:14px;color:var(--muted)}
+
+/* 小さな例 */
+.demo{font-family:var(--f-mono);font-size:14px;line-height:1.7;margin:-8px 0 20px;padding-left:14px;white-space:pre;overflow-x:auto;color:var(--ink)}
+
+/* 演習 */
+details.exr{border-top:1px solid var(--line)}
+details.exr:last-of-type,details.exr:has(+h4.exg){border-bottom:1px solid var(--line)}
+details.exr>summary{list-style:none;cursor:pointer;padding:14px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:baseline}
+details.exr>summary::-webkit-details-marker{display:none}
+details.exr>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.exr>summary:hover{background:var(--sunken)}
+.exr .no{font-family:var(--f-head);font-weight:700;font-size:16px;color:var(--accent);white-space:nowrap;min-width:4.2em}
+.exr .tt{font-family:var(--f-head);font-weight:700;font-size:16px;line-height:1.55}
+.exr .tt small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
+.exr .tt{text-wrap:balance}
+.exr .done{align-self:center}
+/* 開いている演習の見出し行は、読み進めても上に残す */
+details.exr[open]>summary{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+details.exr[open]>summary:hover{background:var(--sunken)}
+@media (max-width:640px){
+  details.exr>summary{grid-template-columns:minmax(0,1fr) auto auto;gap:0 10px;padding:10px 4px 12px}
+  .exr .no{grid-column:1;grid-row:1;font-size:13.5px;min-width:0;line-height:1.5}
+  .exr .tt{grid-column:1;grid-row:2}
+  .exr .done{grid-column:2;grid-row:1/3}
+  .exr .chev{grid-column:3;grid-row:1/3}
+}
+/* 大問の見出し（3a・4a・5a・6a の前に1回だけ） */
+h4.exg{font-size:17px;margin:48px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;scroll-margin-top:16px}
+h4.exg span{font-size:12.5px;font-weight:400;color:var(--muted)}
+p.rel{margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+p.rel a{color:var(--muted);text-underline-offset:3px}
+p.rel a:hover,p.rel a:focus-visible{color:var(--ink)}
+@media (pointer:coarse){p.rel a{display:inline-block;padding:12px 0;margin:-12px 0}}
+/* 演習の最後の「閉じる」（JS が入れる） */
+.exr-close{display:inline-flex;align-items:center;min-height:44px;margin:20px 0 -12px;padding:0 4px;font-family:var(--f-head);font-size:13.5px;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.exr-close:hover{color:var(--ink)}
+.exr-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.exr .chev{width:16px;height:16px;transition:transform .2s;color:var(--muted);align-self:center}
+details.exr[open] .chev{transform:rotate(180deg)}
+.exr .body{padding:4px 8px 32px}
+.lbl{font-family:var(--f-head);font-weight:700;font-size:14.5px;margin:30px 0 10px;padding-left:8px;border-left:3px solid var(--ink);line-height:1.3}
+.kaisetsu,.kousatsu{font-size:16px}
+/* 字下げ: 演習の中は「コード例」「解説」などのラベルを左端に置き、その中身を1段下げる */
+:root{--ind:18px}
+@media (max-width:640px){:root{--ind:10px}}
+.exr .body>:is(pre,.codewrap,.pic,.kaisetsu,.tbl,.aside,.try,.demo,ul,ol,p:not(.cond):not(.rel)),
+.exr .body>details.ks>.kousatsu{margin-left:var(--ind)}
+.kaisetsu ul,.kaisetsu ol,.kousatsu ul,.kousatsu ol{padding-left:1.3em}
+.kousatsu{background:var(--sunken);padding:16px 18px}
+/* 考察は畳んでおく（.lbl と同じ格の小見出し。開くと .kousatsu） */
+details.ks{margin:30px 0 0}
+details.ks>summary{list-style:none;cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;min-height:44px;padding:4px 0 4px 11px;font-family:var(--f-head);font-weight:700;font-size:14.5px;line-height:1.3;background:linear-gradient(var(--ink),var(--ink)) left center/3px 1.3em no-repeat}
+details.ks>summary::-webkit-details-marker{display:none}
+details.ks>summary span{font-weight:400;font-size:12.5px;color:var(--muted)}
+details.ks>summary::after{content:"";width:6px;height:6px;margin-left:2px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+details.ks[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+details.ks>summary:hover span{color:var(--ink)}
+details.ks>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.ks>.kousatsu{margin-top:6px}
+.kousatsu p:last-child{margin-bottom:0}
+.kousatsu .tbl{background-color:var(--bg)}
+.kaisetsu h4{font-size:15px}
+.mondai{border:1px solid var(--line);border-left:3px solid var(--ink);padding:14px 18px;margin:8px 0 6px;font-size:15.5px;line-height:1.9}
+.mondai .mh{font-family:var(--f-head);font-weight:700;font-size:13px;margin-bottom:2px}
+.mondai .mh span{font-weight:400;color:var(--muted);margin-left:8px}
+.mondai p{margin:0 0 6px}.mondai p:last-child{margin:0}
+.mondai .stem{font-size:14px}
+/* 小問の文は「a.」をぶら下げて、折り返しても本文の頭がそろうようにする */
+.mondai p.item{padding-left:2.5em;text-indent:-1.5em}
+.mondai .fn{font-size:13px;color:var(--muted)}
+.mondai .mpre{font-family:var(--f-mono);font-size:13px;background:none;border:0;color:var(--ink);padding:4px 0 0 1em;margin:0;white-space:pre;overflow-x:auto}
+.cond{font-size:14px;color:var(--muted);margin:10px 0 0}
+
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.nw{white-space:nowrap}
+/* 用語 */
+.term{border-bottom:1px dotted var(--muted);cursor:help}
+.term:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gpop{position:absolute;z-index:20;max-width:min(320px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--ink);font-size:13.5px;line-height:1.7;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.gpop b{display:block;font-family:var(--f-head);font-size:13.5px;margin-bottom:2px}
+
+/* 済 */
+.done{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-head);font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none}
+.done input{width:14px;height:14px;margin:0;accent-color:var(--accent);cursor:pointer}
+.done:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+details.exr.is-done>summary .tt{color:var(--muted)}
+.prog{display:flex;align-items:center;gap:12px;margin:4px 0 16px;font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.prog .bar{flex:1 1 auto;height:6px;background:var(--line);overflow:hidden;max-width:240px}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.prog b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums}
+
+/* 印刷 */
+@media print{
+  html:root:not([data-theme="none"]){--bg:#fff;--surface:#fff;--sunken:#F2F2F2;--ink:#000;--muted:#333;--line:#BBB;--accent:#23406B;--err:#9B2D2D;--code-bg:#fff;--code-fg:#000;--code-dim:#555;--code-acc:#000;--code-str:#000;--code-num:#000;--code-line:#BBB;--bit-s:#EADCDC;--bit-e:#DCE3EE;--bit-m:#E2EADF;color-scheme:light}
+  body{font-size:10.5pt;line-height:1.7}
+  .wrap{display:block;padding:0;max-width:none}
+  main{max-width:none}
+  #s-rounds,.rounds-wrap,.toplink{display:none!important}
+  nav.toc,nav.toc-m,.hero .quick,.copybtn,.try,.done,.prog,.fx-chips,.gpop,.exr-close,.kbd-hint,.screen-only{display:none!important}
+  pre{white-space:pre-wrap;word-break:break-all}
+  pre,.tbl{background-image:none}
+  .try-out{max-height:none;overflow:visible}
+  /* 1ページ目が白紙にならないよう、大きな塊は途中で分けてよい。行と小さな枠だけ分けない */
+  .mondai,pre,tr{break-inside:avoid}
+  h2,h3,h4,.lbl,.mondai .mh,details.exr>summary,details.ks>summary{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  details.exr>summary .chev{display:none}
+  details.exr[open]>summary{position:static;border-bottom:0}
+  details.ks>summary{min-height:0;padding:0 0 0 8px;margin-bottom:10px;background:none;border-left:3px solid var(--ink)}
+  details.ks>summary span,details.ks>summary::after{display:none}
+  .term{border-bottom:0}
+  #tasks.part-head{break-before:page}
+}
+/* beforeprint が来ない経路でも、印刷では演習と考察の中身を出す（対応ブラウザのみ） */
+@media print{details.exr::details-content,details.ks::details-content{content-visibility:visible}}
+
+/* ===== 見やすさの調整（Version 22。refactoring-ui の考え方: 見出しの段差、余白の段階、ラベルは控えめ、値ははっきり） ===== */
+/* 見出しの段差をはっきりさせる（28 / 21 / 18 / 本文16.5） */
+h2{font-size:28px;letter-spacing:.01em}
+h3{font-size:21px;margin-top:72px;margin-bottom:20px;padding-bottom:8px}
+h4{font-size:18px;margin-top:40px;margin-bottom:8px}
+.kaisetsu h4{font-size:16px;margin-top:28px}
+@media (max-width:640px){h2{font-size:24px}h3{font-size:19.5px;margin-top:56px}h4{font-size:17px;margin-top:32px}}
+/* 部の扉は前とのあいだを広く取る */
+.part-head{margin-top:96px;padding-top:20px}
+.part-head p{color:var(--muted);font-size:15.5px}
+@media (max-width:640px){.part-head{margin-top:72px}}
+/* 表題まわり: 区切りは薄い線にし、導入文は本文に近い濃さで読めるように */
+header.hero{border-bottom-color:var(--line);padding-bottom:24px;margin-bottom:28px}
+.lead{font-size:15px;color:var(--ink);line-height:1.9}
+/* 本文中のコード（code）は薄い地色で本文と区別する */
+:where(p,li,td,dd,.aside,.mondai,.cond) code{background:var(--sunken);border-radius:3px;padding:.08em .38em;font-size:.92em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.aside code,.kousatsu code,th code,tr:has(>th) code{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+/* 表: 見出しは小さく薄く、値ははっきり。行の文字の高さをそろえる */
+th{color:var(--muted);font-size:12.5px;letter-spacing:.04em;padding-block:8px}
+th,td{vertical-align:baseline}
+td{padding-block:10px}
+/* コード欄: 行間を少し詰めて1行ずつ追いやすく */
+pre{line-height:1.7;padding:16px 18px}
+@media (max-width:640px){pre{padding:14px 14px;font-size:13.5px}}
+/* 演習の一覧: 番号と題名のすき間を詰め、開いた演習の中身との間をあける */
+details.exr>summary{gap:12px;padding-block:16px}
+.exr .body{padding-top:8px;padding-bottom:40px}
+.lbl{margin-top:36px}
+details.ks{margin-top:36px}
+/* 目次: いま読んでいる節を示す */
+nav.toc a{border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+nav.toc a.is-cur{color:var(--ink);border-left-color:var(--accent);font-weight:700}
+nav.toc li.sub a{padding-left:10px}
+/* スマホで縦に積んだ表は、1件ごとの区切りをはっきり */
+@media (max-width:640px){table.stack tr{padding:14px 12px}table.stack td::before{color:var(--muted)}}
+
+/* ===== 用語と説明（Version 23）=====
+   用語は左の欄に太字で置き、説明は右の欄にまとめる（用語集の「ぶら下げ」の組み方）。
+   1語ごとに罫線で区切り、説明の左には縦の線を引いて、どこまでがその用語の説明かを目で追えるようにする。 */
+.tdefs{margin:8px 0 28px;border-top:1px solid var(--line)}
+.tdef{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:0 24px;padding:20px 0 6px;border-bottom:1px solid var(--line)}
+.tdef-h{margin:0;font-size:17px;line-height:1.5;color:var(--accent);padding-top:2px}
+.tdef-h span{display:block;margin-top:2px;font-family:var(--f-body);font-weight:400;font-size:12.5px;letter-spacing:.02em;color:var(--muted)}
+.tdef-d{min-width:0;border-left:2px solid var(--line);padding-left:18px}
+.tdef-d>:last-child{margin-bottom:14px}
+.tdef-d .demo{margin-top:-6px}
+@media (max-width:640px){
+  .tdef{grid-template-columns:minmax(0,1fr);padding-top:16px}
+  .tdef-h{margin-bottom:8px}
+  .tdef-h span{display:inline;margin-left:.6em}
+  .tdef-d{padding-left:12px}
+}
+
+/* ===== 見分けやすさ（Version 24） ===== */
+/* コード例の行番号（解説の「1行目」と対応） */
+pre.lnum{counter-reset:ln;padding-left:12px}
+pre.lnum .ln{counter-increment:ln}
+pre.lnum .ln::before{content:counter(ln);display:inline-block;width:1.6em;margin-right:14px;text-align:right;color:var(--code-dim);opacity:.75;user-select:none;-webkit-user-select:none}
+/* 実行例: 自分で打つ行は濃く、返ってきた行は一段下げる */
+pre.io .io-in{font-weight:700}
+pre.io .io-in .p{font-weight:400}
+pre.io .io-out{display:inline-block;padding-left:2ch;color:var(--code-fg)}
+pre.io .io-out .c{font-weight:400}
+@media (max-width:640px){pre.io .io-out{display:inline;padding-left:0}pre.io .io-out::before{content:"  "}}
+/* 本文で初めて出る用語 */
+strong.def{font-weight:700;color:var(--ink)}
+/* 用語欄の詰めた形（記号や短い説明用） */
+.tdefs.compact .tdef{grid-template-columns:7em minmax(0,1fr);padding:14px 0 2px}
+.tdefs.compact .tdef-h{font-size:15.5px}
+.tdefs.compact .tdef-h code{background:none;padding:0;font-size:16px;color:var(--accent)}
+.tdefs.compact .tdef-d>:last-child{margin-bottom:12px}
+@media (max-width:640px){.tdefs.compact .tdef{grid-template-columns:minmax(0,1fr)}.tdefs.compact .tdef-h br{display:none}}
+/* 提出物の中の小見出し（書くこと・アンケート） */
+.tdef-d .sub-h{font-family:var(--f-head);font-weight:700;font-size:13.5px;color:var(--muted);margin:16px 0 4px;letter-spacing:.04em}
+.tdef-d ul,.tdef-d ol{margin-bottom:8px}
+.tdef-d li{margin-bottom:2px}
+.prog small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.prog b{white-space:nowrap}
+pre.io .io-in .c{font-weight:400}
+@media (max-width:640px){.prog{flex-wrap:wrap;row-gap:6px}.prog>span:first-child{flex-basis:100%}.prog .bar{max-width:none}}
+/* ===== 見出し番号と演算子の表（Version 25） ===== */
+h4 .hn{color:var(--accent);margin-right:.65em;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+table.op td{vertical-align:middle;padding-block:12px}
+table.op td:first-child{width:2.2em;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+table.op td:nth-child(2) code{font-size:16px;font-weight:700;padding:2px 8px;margin-right:6px}
+table.op td small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);font-family:var(--f-body)}
+table.op td:nth-child(3){white-space:nowrap}
+table.op .op-s{display:block;color:var(--muted)}
+@media (max-width:640px){table.op th,table.op td{padding-inline:6px}table.op td:nth-child(2) code{font-size:15px;padding:1px 6px;margin-right:4px}table.op td.mono{font-size:14px}table.op td:first-child{width:1.4em;padding-inline:4px}table.op .op-s{white-space:nowrap;font-size:13px}}
+.exr .body>:is(.codewrap,.pic){margin-left:var(--ind)}
+
+/* ===== 離散数学ノートで追加 ===== */
+:root{--def:#23406B;--thm:#8A2E2E;--exm:#2F5D3A;--note:#7A5212;--def-bg:#EEF2F8;--thm-bg:#F8EFEE;--exm-bg:#EEF4EF;--note-bg:#F7F2E8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--def:#9FB8DC;--thm:#E3A3A3;--exm:#A6CFAE;--note:#E2BE8C;--def-bg:#1E2530;--thm-bg:#2A1F1F;--exm-bg:#1D2820;--note-bg:#29241B}}
+:root[data-theme="dark"]{--def:#9FB8DC;--thm:#E3A3A3;--exm:#A6CFAE;--note:#E2BE8C;--def-bg:#1E2530;--thm-bg:#2A1F1F;--exm-bg:#1D2820;--note-bg:#29241B}
+.wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+@media (max-width:860px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+/* 定義・定理・例題・注意の枠（教科書の色分けにそろえる） */
+.box{border-left:3px solid var(--k);background:var(--kb);padding:12px 16px;margin:0 0 20px}
+.box>:last-child{margin-bottom:0}
+.box .bh{font-family:var(--f-head);font-weight:700;color:var(--k);margin-right:.6em}
+.box.def{--k:var(--def);--kb:var(--def-bg)}
+.box.thm{--k:var(--thm);--kb:var(--thm-bg)}
+.box.exm{--k:var(--exm);--kb:var(--exm-bg)}
+.box.note{--k:var(--note);--kb:var(--note-bg)}
+.ans{margin:0 0 20px}
+.ans .ah{font-family:var(--f-head);font-weight:700;margin-right:.6em}
+.proof{margin:0 0 20px}
+.proof .ph{font-family:var(--f-head);font-weight:700;margin-right:.6em}
+.qed{float:right;margin-left:1em}
+.goal{margin:0 0 20px;padding:12px 16px;border:1px solid var(--line)}
+.goal .gh{font-family:var(--f-head);font-weight:700;font-size:14px;color:var(--muted);margin-bottom:4px}
+.goal ol{margin:0}
+/* 数式 */
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+mjx-container[display="true"]{margin:8px 0 18px!important;padding:2px 0}
+.mondai mjx-container[display="true"]{margin:4px 0 8px!important}
+/* 図 */
+figure.fig{margin:4px 0 22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end}
+figure.fig svg{flex:none;max-width:100%;height:auto}
+figure.fig figcaption{flex:1 1 220px;min-width:0;font-size:14px;color:var(--muted);line-height:1.7}
+.fig .stroke{stroke:var(--ink)}
+.fig .fillc{fill:var(--def-bg)}
+.fig text{fill:var(--ink);font-family:"Times New Roman",serif;font-style:italic;font-size:15px}
+/* ホームページへ */
+.homebar{font-family:var(--f-head);font-size:1.25em;font-weight:bold;padding:0 0 12px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.homebar a{text-decoration:none}.homebar a:hover{text-decoration:underline}
+/* 解答・解説ラベルの中の段落 */
+.exr .body>.ansbox{margin-left:var(--ind)}
+.ansbox{font-size:16px}
+.ansbox p:last-child{margin-bottom:0}
+@media (max-width:640px),(pointer:coarse){.done{padding:12px 10px;margin:-12px -10px}.done input{width:18px;height:18px}}
+@media print{.homebar{display:none!important}.box{break-inside:avoid}}
+/* 第2章以降：ベン図の塗り */
+.fig .shd{fill:var(--def);fill-opacity:.3}
+.fig .lab{font-size:13px}
+.fig .rm{font-style:normal;font-family:inherit;font-size:13px}
+.figrow{display:flex;flex-wrap:wrap;gap:10px 18px;margin:4px 0 6px}
+.figrow>div{text-align:center;font-size:14px;color:var(--muted)}
+.tbl table.tt{width:auto;min-width:0}.tbl table.tt th,.tbl table.tt td{text-align:center;padding-left:14px;padding-right:14px}
+.tttwo{display:flex;flex-wrap:wrap;gap:0 28px}.tttwo>.tbl{flex:0 1 auto}
+.fig .fillink{fill:var(--ink)}
+.fig .nodebg{fill:var(--bg)}
+
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false,ignoreHtmlClass:'nomath'}};
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<div class="wrap">
+<nav class="toc" aria-label="目次">
+  <div class="label">目次</div>
+  <ol>
+    <li><a class="part" href="#p1">第1部　章ごとの要点</a></li>
+    <li><a href="#s-a">第1〜5章 命題・集合・論理</a></li>
+    <li><a href="#s-b">第6〜8章 直積・証明法・帰納法</a></li>
+    <li><a href="#s-c">第9〜13章 写像・関係・順序</a></li>
+    <li><a class="part" href="#p2">第2部　記号一覧</a></li>
+    <li><a href="#s-sym1">論理と量化子</a></li>
+    <li><a href="#s-sym2">集合</a></li>
+    <li><a href="#s-sym3">写像・関係・グラフ・順序</a></li>
+    <li><a class="part" href="#p3">第3部　証明の型</a></li>
+    <li><a href="#s-pf1">論理の型</a></li>
+    <li><a href="#s-pf2">集合の型</a></li>
+    <li><a href="#s-pf3">写像・関係の型</a></li>
+    <li><a class="part" href="#p4">第4部　間違えやすい点</a></li>
+    <li><a class="part" href="#p5">第5部　演習問題の解き方早見表</a></li>
+  </ol>
+</nav>
+
+<main>
+<p class="homebar-x" style="font-size:1.25em;font-weight:700;margin:0 0 16px;line-height:1.5"><a href="index.html">ホームページへ</a></p>
+<header class="hero">
+  <div class="course">離散数学　期末テスト用</div>
+  <h1>第1〜13章のまとめ</h1>
+  <p class="src">教科書「離散数学 命題・集合・論理から証明へ」第1〜13章と付録A。</p>
+</header>
+
+<nav class="toc-m" aria-label="目次"><details><summary>目次</summary><ol>
+    <li><a class="part" href="#p1">第1部　章ごとの要点</a></li>
+    <li><a href="#s-a">第1〜5章 命題・集合・論理</a></li>
+    <li><a href="#s-b">第6〜8章 直積・証明法・帰納法</a></li>
+    <li><a href="#s-c">第9〜13章 写像・関係・順序</a></li>
+    <li><a class="part" href="#p2">第2部　記号一覧</a></li>
+    <li><a href="#s-sym1">論理と量化子</a></li>
+    <li><a href="#s-sym2">集合</a></li>
+    <li><a href="#s-sym3">写像・関係・グラフ・順序</a></li>
+    <li><a class="part" href="#p3">第3部　証明の型</a></li>
+    <li><a href="#s-pf1">論理の型</a></li>
+    <li><a href="#s-pf2">集合の型</a></li>
+    <li><a href="#s-pf3">写像・関係の型</a></li>
+    <li><a class="part" href="#p4">第4部　間違えやすい点</a></li>
+    <li><a class="part" href="#p5">第5部　演習問題の解き方早見表</a></li>
+</ol></details></nav>
+
+<p class="lead">第1〜13章の内容を、試験前に見直しやすい形にまとめたページです。第1部は章ごとの要点と各章ノートへのリンク、第2部は記号の一覧、第3部は証明の書き方の型、第4部は間違えやすい点、第5部は演習問題のタイプ別の解き方です。くわしい説明や例題は、各章のノートを開いて確かめてください。<span class="screen-only">点線の下線が付いた用語は、触れると説明が出ます。</span></p>
+
+<section class="part-head" id="p1">
+  <h2>第1部　章ごとの要点</h2>
+  <p>各章の「この章のまとめ」をもとに、試験で使う形に要点を並べました。章の見出しは各章のノートへのリンクです。</p>
+</section>
+<h3 id="s-a">第1〜5章　命題・集合・論理</h3>
+<h4><a href="risan-ch1.html">第1章　命題と証明</a></h4>
+<ul>
+  <li>命題は真か偽かを判断できる記述。「かもしれない」「かしこい」のように真偽が決まらないものは命題でない。</li>
+  <li>証明は公理から命題を導く論理的推論の連鎖。公理は証明なしに認める出発点、定理・補題・系は証明された命題。</li>
+  <li>「すべての〜について成り立つ」を否定するには、反例を一つ示せばよい。</li>
+</ul>
+<h4><a href="risan-ch2.html">第2章　集合の基礎と全称記号・存在記号</a></h4>
+<ul>
+  <li>集合は外延的記法（列挙）と内包的記法（条件）で表す。\(\mathbb{N}\) は 0 を含む。</li>
+  <li>\(\forall\) は「すべての」、\(\exists\) は「存在する」。</li>
+  <li>\(A \subseteq B \iff \forall x\,[x \in A \to x \in B]\)。\(A = B\) は \(A \subseteq B\) と \(B \subseteq A\) の両方で示す。</li>
+  <li>ド・モルガンの法則 \(\overline{A \cup B} = \overline{A} \cap \overline{B}\)、\(\overline{A \cap B} = \overline{A} \cup \overline{B}\)。</li>
+  <li>\(n(A \cup B) = n(A) + n(B) - n(A \cap B)\)。</li>
+</ul>
+<h4><a href="risan-ch3.html">第3章　命題論理</a></h4>
+<ul>
+  <li>\(\land, \lor, \neg\) は真理値表で定義。真理値表が一致すれば論理同値 \(\equiv\)。</li>
+  <li>\(p \to q \equiv \neg p \lor q\)。偽になるのは「\(p\) が真で \(q\) が偽」のときだけ。</li>
+  <li>\(p \to q\) が真のとき、\(p\) は \(q\) の十分条件、\(q\) は \(p\) の必要条件。</li>
+  <li>命題とその対偶は論理同値。逆・裏は一般には同値でない。</li>
+</ul>
+<h4><a href="risan-ch4.html">第4章　述語論理</a></h4>
+<ul>
+  <li>述語 \(P(x)\) には真理集合 \(\{\, x \mid P(x) \,\}\) が対応し、\(\land, \lor, \neg\) は \(\cap, \cup\)、補集合に対応する。</li>
+  <li>\(\neg\forall x\, P(x) \equiv \exists x\, \neg P(x)\)、\(\neg\exists x\, P(x) \equiv \forall x\, \neg P(x)\)。</li>
+  <li>「\(P(x)\) ならば \(Q(x)\)」は \(\forall x\,[P(x) \to Q(x)]\)。否定は \(\exists x\,[P(x) \land \neg Q(x)]\)（反例）。</li>
+  <li>\(P(x)\) を満たす要素がなければ、\(\forall x\,[P(x) \to Q(x)]\) は空ゆえに真。</li>
+</ul>
+<h4><a href="risan-ch5.html">第5章　述語と集合</a></h4>
+<ul>
+  <li>否定は定義に戻って計算する。\(A \not\subseteq B \iff \exists x\,[x \in A \land x \notin B]\)。</li>
+  <li>空ゆえに真から、\(\emptyset\) はすべての集合の部分集合。</li>
+  <li>集合の等式は、述語に書き換えて命題論理の法則で証明できる。恒等式には「すべての \(x\) について」が隠れている。</li>
+  <li>\(\{\, F(t) \mid t \in U \,\} = \{\, x \mid \exists t \in U\,[x = F(t)] \,\}\)。</li>
+</ul>
+<h3 id="s-b">第6〜8章　直積・証明法・帰納法</h3>
+<h4><a href="risan-ch6.html">第6章　直積と冪集合</a></h4>
+<ul>
+  <li>順序対 \((x, y)\) は順序を区別する。直積 \(U \times V = \{\, (x, y) \mid x \in U,\ y \in V \,\}\)。</li>
+  <li>冪集合 \(2^U\) は部分集合全体の集合で、\(n(2^A) = 2^{n(A)}\)。</li>
+  <li>集合系の共通部分は \(\forall i\)、和集合は \(\exists i\) に対応する。</li>
+  <li>ラッセルのパラドックス：自分自身を要素としない集合全体の集合は存在しない。</li>
+</ul>
+<h4><a href="risan-ch7.html">第7章　様々な証明法</a></h4>
+<ul>
+  <li>全称命題、存在命題、背理法、含意型、場合分け、含意の否定（反例）、対偶、包含関係の証明の型（第3部）。</li>
+  <li>量化子の入れ子は先頭から順に処理する。\(\forall x\, \exists y\) と \(\exists y\, \forall x\) は意味が違う。</li>
+</ul>
+<h4><a href="risan-ch8.html">第8章　再帰的定義と数学的帰納法</a></h4>
+<ul>
+  <li>数学的帰納法：\(P(1)\) と \(\forall k\,[P(k) \to P(k+1)]\) から \(\forall n\, P(n)\)。</li>
+  <li>再帰的定義は初期値と、自分自身を使った規則で定める（階乗、総和、フィボナッチ数列）。</li>
+  <li>再帰的計算はプログラムの再帰呼び出し（ユークリッドの互除法、ハノイの塔）。</li>
+</ul>
+<h3 id="s-c">第9〜13章　写像・関係・順序</h3>
+<h4><a href="risan-ch9.html">第9章　写像・単射・全射</a></h4>
+<ul>
+  <li>写像：\(U\) の各要素に \(V\) の要素がただ一つ対応する。部分写像は対応先がない要素を許す。</li>
+  <li>単射：\(f(x_1) = f(x_2) \to x_1 = x_2\)。全射：\(\forall y\, \exists x\, f(x) = y\)。全単射は両方。</li>
+</ul>
+<h4><a href="risan-ch10.html">第10章　像・逆像・合成・逆写像</a></h4>
+<ul>
+  <li>像 \(f(A) = \{\, f(x) \mid x \in A \,\}\)、逆像 \(f^{-1}(B) = \{\, x \mid f(x) \in B \,\}\)。</li>
+  <li>\(A \subseteq f^{-1}(f(A))\)、\(f(f^{-1}(B)) \subseteq B\)（等号は一般に成り立たない）。</li>
+  <li>合成 \((g \circ f)(x) = g(f(x))\)。結合法則は成り立つが交換法則は一般に成り立たない。</li>
+  <li>全単射には逆写像 \(f^{-1}\) があり、\(f^{-1} \circ f = \mathrm{id}_U\)、\(f \circ f^{-1} = \mathrm{id}_V\)。</li>
+</ul>
+<h4><a href="risan-ch11.html">第11章　写像と関係：関係行列とグラフ</a></h4>
+<ul>
+  <li>関係は直積の部分集合で、写像はその特別な場合。関係は関係行列で表せ、有限集合上の関係は有向グラフと同じ。</li>
+  <li>握手補題：次数の総和は辺の数の 2 倍。\(N\) 頂点の連結グラフが木 \(\iff\) 辺が \(N - 1\) 本。</li>
+  <li>2 部グラフ：頂点を 2 組に分け、組の間にだけ辺がある。</li>
+  <li>オイラーグラフ \(\iff\) 全頂点の次数が偶数。準オイラーグラフ \(\iff\) 奇頂点が 0 個か 2 個。</li>
+</ul>
+<h4><a href="risan-ch12.html">第12章　同値関係</a></h4>
+<ul>
+  <li>\(m \equiv n \pmod p \iff m - n\) が \(p\) の倍数。剰余類 \([n]_p\) は \(n\) と合同な整数全体。</li>
+  <li>同値関係：反射律・対称律・推移律を満たす関係。</li>
+  <li>同値類 \([a]_R = \{\, x \mid aRx \,\}\)、商集合 \(U/R = \{\, [a]_R \mid a \in U \,\}\)。同値関係 \(\iff\) 分割。</li>
+</ul>
+<h4><a href="risan-ch13.html">第13章　順序集合</a></h4>
+<ul>
+  <li>半順序：反射律・反対称律・推移律。全順序：さらに任意の 2 要素が比較可能。</li>
+  <li>同値関係との違いは、対称律の代わりに反対称律を課すこと。</li>
+  <li>ハッセ図は直後の関係（\(u \lessdot v\)）だけを下から上への線で描いた図。</li>
+  <li>最大元（すべて以上）と極大元（それより大きいものがない）は異なる。上界の最小元が上限、下界の最大元が下限。</li>
+</ul>
+
+<section class="part-head" id="p2">
+  <h2>第2部　記号一覧</h2>
+  <p>第1〜13章で出てきた記号を、分野ごとに並べました。「初出」は最初に出てきた章のノートへのリンクです。</p>
+</section>
+<h3 id="s-sym1">論理と量化子</h3>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>記号</th><th>意味</th><th>初出</th></tr></thead>
+  <tbody>
+    <tr><td>\(\land,\ \lor,\ \neg\)</td><td>かつ、または、でない</td><td><a href="risan-ch3.html">第3章</a></td></tr>
+    <tr><td>\(p \to q\)</td><td>\(p\) ならば \(q\)（含意）</td><td><a href="risan-ch3.html">第3章</a></td></tr>
+    <tr><td>\(p \leftrightarrow q\)、\(\iff\)</td><td>同値（必要十分）</td><td><a href="risan-ch3.html">第3章</a></td></tr>
+    <tr><td>\(\equiv\)</td><td>論理同値（真理値表が一致）。第12章では合同</td><td><a href="risan-ch3.html">第3章</a></td></tr>
+    <tr><td>\(\forall x\)、\(\exists x\)</td><td>すべての \(x\) について、ある \(x\) が存在して</td><td><a href="risan-ch2.html">第2章</a></td></tr>
+    <tr><td>\(\exists!\,x\)</td><td>ただ一つの \(x\) が存在して</td><td><a href="risan-ch1.html">第1章</a></td></tr>
+    <tr><td>\(P(x)\)</td><td>述語（\(x\) を代入すると命題になる）</td><td><a href="risan-ch4.html">第4章</a></td></tr>
+    <tr><td>■</td><td>証明終わり</td><td><a href="risan-ch1.html">第1章</a></td></tr>
+  </tbody>
+</table></div>
+<h3 id="s-sym2">集合</h3>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>記号</th><th>意味</th><th>初出</th></tr></thead>
+  <tbody>
+    <tr><td>\(\mathbb{N},\ \mathbb{N}^{+},\ \mathbb{Z},\ \mathbb{Q},\ \mathbb{R},\ \mathbb{C}\)</td><td>自然数（0 を含む）、正の整数、整数、有理数、実数、複素数</td><td><a href="risan-ch2.html">第2章</a></td></tr>
+    <tr><td>\(x \in A\)、\(x \notin A\)</td><td>\(x\) は \(A\) の要素である／でない</td><td><a href="risan-ch2.html">第2章</a></td></tr>
+    <tr><td>\(\{\, x \mid P(x) \,\}\)</td><td>内包的記法（条件を満たす \(x\) 全体）</td><td><a href="risan-ch2.html">第2章</a></td></tr>
+    <tr><td>\(\{\, F(t) \mid t \in U \,\}\)</td><td>もう一つの内包的記法（\(F(t)\) の形の要素全体）</td><td><a href="risan-ch5.html">第5章</a></td></tr>
+    <tr><td>\(\emptyset\)</td><td>空集合</td><td><a href="risan-ch2.html">第2章</a></td></tr>
+    <tr><td>\(A \subseteq B\)、\(A \subsetneq B\)</td><td>部分集合、真部分集合</td><td><a href="risan-ch2.html">第2章</a></td></tr>
+    <tr><td>\(A \cup B,\ A \cap B,\ \overline{A},\ A - B\)</td><td>和集合、共通部分、補集合、差集合</td><td><a href="risan-ch2.html">第2章</a></td></tr>
+    <tr><td>\(n(A)\)、\(|A|\)</td><td>要素の個数</td><td><a href="risan-ch2.html">第2章</a></td></tr>
+    <tr><td>\((x, y)\)、\(U \times V\)、\(U^2\)</td><td>順序対、直積、\(U \times U\)</td><td><a href="risan-ch6.html">第6章</a></td></tr>
+    <tr><td>\(2^U\)</td><td>冪集合（\(U\) の部分集合全体）</td><td><a href="risan-ch6.html">第6章</a></td></tr>
+    <tr><td>\(\bigcup_i A_i\)、\(\bigcap_i A_i\)</td><td>集合系の和集合、共通部分</td><td><a href="risan-ch5.html">第5章</a></td></tr>
+  </tbody>
+</table></div>
+<h3 id="s-sym3">写像・関係・グラフ・順序</h3>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>記号</th><th>意味</th><th>初出</th></tr></thead>
+  <tbody>
+    <tr><td>\(f : U \to V\)、\(x \mapsto f(x)\)</td><td>\(U\) から \(V\) への写像、要素の対応</td><td><a href="risan-ch9.html">第9章</a></td></tr>
+    <tr><td>\(\mathrm{dom}(f)\)、\(\mathrm{ran}(f)\)</td><td>定義域、値域</td><td><a href="risan-ch9.html">第9章</a></td></tr>
+    <tr><td>\(f(A)\)、\(f^{-1}(B)\)</td><td>像、逆像</td><td><a href="risan-ch10.html">第10章</a></td></tr>
+    <tr><td>\(g \circ f\)</td><td>合成写像</td><td><a href="risan-ch10.html">第10章</a></td></tr>
+    <tr><td>\(f^{-1}\)、\(\mathrm{id}_U\)</td><td>逆写像、恒等写像</td><td><a href="risan-ch10.html">第10章</a></td></tr>
+    <tr><td>\(aRb\)、\((r_{ij})\)</td><td>関係、関係行列・隣接行列</td><td><a href="risan-ch11.html">第11章</a></td></tr>
+    <tr><td>\(G = (\mathbf{V}, \mathbf{E})\)、\(d(V_i)\)</td><td>グラフ、次数</td><td><a href="risan-ch11.html">第11章</a></td></tr>
+    <tr><td>\(K_N\)、\(K(m, n)\)</td><td>完全グラフ、完全 2 部グラフ</td><td><a href="risan-ch11.html">第11章</a></td></tr>
+    <tr><td>\(m \equiv n \pmod p\)、\([n]_p\)</td><td>合同、剰余類</td><td><a href="risan-ch12.html">第12章</a></td></tr>
+    <tr><td>\(\sim\)、\([a]_R\)、\(U/R\)</td><td>同値関係、同値類、商集合</td><td><a href="risan-ch12.html">第12章</a></td></tr>
+    <tr><td>\(\le,\ \preceq\)、\(x \mid y\)</td><td>半順序、\(x\) は \(y\) の約数</td><td><a href="risan-ch13.html">第13章</a></td></tr>
+    <tr><td>\(u \lessdot v\)</td><td>\(v\) は \(u\) の直後の要素</td><td><a href="risan-ch13.html">第13章</a></td></tr>
+    <tr><td>\(\max,\ \min,\ \sup,\ \inf\)</td><td>最大元、最小元、上限、下限</td><td><a href="risan-ch13.html">第13章</a></td></tr>
+  </tbody>
+</table></div>
+
+<section class="part-head" id="p3">
+  <h2>第3部　証明の型</h2>
+  <p>証明の書き出しと流れを型としてまとめました。各枠の見出しの下の行が、答案に書く文の骨組みです。</p>
+</section>
+<h3 id="s-pf1">論理の型</h3>
+<div class="box thm"><p><span class="bh">全称命題 \(\forall x \in U\, P(x)\)</span>　任意の要素で成り立つことを示す。</p>
+<div class="proof"><p>\(x \in U\) を任意にとる。</p>
+<p>（\(x\) について一般的に計算して）\(P(x)\) が成り立つ。</p>
+<p>\(x\) は任意なので \(\forall x \in U\, P(x)\)。<span class="qed">■</span></p></div>
+<p class="src">詳しくは <a href="risan-ch7.html">第7章</a></p></div>
+<div class="box thm"><p><span class="bh">存在命題 \(\exists x \in U\, P(x)\)</span>　具体例を一つ挙げる。</p>
+<div class="proof"><p>\(x = \)（具体的な値）とすると、\(x \in U\) であり、\(P(x)\) が成り立つ。</p>
+<p>よって存在する。<span class="qed">■</span></p></div>
+<p class="src">詳しくは <a href="risan-ch7.html">第7章</a></p></div>
+<div class="box thm"><p><span class="bh">反例（全称命題・含意の否定）</span>　「成り立たない」ことを示す。</p>
+<div class="proof"><p>\(x = \)（具体的な値）とすると、\(P(x)\) は真だが \(Q(x)\) は偽である。</p>
+<p>よって \(\forall x\,[P(x) \to Q(x)]\) は成り立たない。<span class="qed">■</span></p></div>
+<p class="src">詳しくは <a href="risan-ch4.html">第4章</a>、<a href="risan-ch7.html">第7章</a></p></div>
+<div class="box thm"><p><span class="bh">含意 \(P \to Q\)</span>　仮定を置いて結論を導く。</p>
+<div class="proof"><p>\(P\) を仮定する。</p>
+<p>（仮定から変形して）\(Q\) が成り立つ。</p>
+<p>よって \(P \to Q\)。<span class="qed">■</span></p></div>
+<p class="src">詳しくは <a href="risan-ch7.html">第7章</a></p></div>
+<div class="box thm"><p><span class="bh">対偶</span>　\(P \to Q\) の代わりに \(\neg Q \to \neg P\) を示す。</p>
+<div class="proof"><p>対偶 \(\neg Q \to \neg P\) を示す。\(\neg Q\) を仮定する。</p>
+<p>…より \(\neg P\)。</p>
+<p>対偶が真なので、もとの命題も真。<span class="qed">■</span></p></div>
+<p class="src">詳しくは <a href="risan-ch3.html">第3章</a>、<a href="risan-ch7.html">第7章</a></p></div>
+<div class="box thm"><p><span class="bh">背理法</span>　否定を仮定して矛盾を導く。</p>
+<div class="proof"><p>\(P\) でないと仮定する。</p>
+<p>（仮定から）…となり、…に矛盾する。</p>
+<p>よって \(P\) が成り立つ。<span class="qed">■</span></p></div>
+<p class="src">詳しくは <a href="risan-ch7.html">第7章</a></p></div>
+<div class="box thm"><p><span class="bh">場合分け</span>　すべての場合を漏れなく分ける。</p>
+<div class="proof"><p>(i) \(x \ge 0\) のとき：…。(ii) \(x \lt 0\) のとき：…。</p>
+<p>いずれの場合も成り立つ。<span class="qed">■</span></p></div>
+<p class="src">詳しくは <a href="risan-ch7.html">第7章</a></p></div>
+<div class="box thm"><p><span class="bh">数学的帰納法</span>　\(\forall n \in \mathbb{N}^{+}\, P(n)\) を示す。</p>
+<div class="proof"><p>(i) \(n = 1\) のとき：\(P(1)\) を確かめる。</p>
+<p>(ii) \(P(k)\) が成り立つと仮定する（帰納法の仮定）。仮定を使って \(P(k+1)\) を示す。</p>
+<p>(i)(ii) より、すべての \(n\) で \(P(n)\)。<span class="qed">■</span></p></div>
+<p class="src">詳しくは <a href="risan-ch8.html">第8章</a></p></div>
+<h3 id="s-pf2">集合の型</h3>
+<div class="box thm"><p><span class="bh">包含 \(A \subseteq B\)</span>　要素を一つとって追いかける。</p>
+<div class="proof"><p>\(x \in A\) とする。</p>
+<p>（\(A\) の条件から）…なので \(x \in B\)。</p>
+<p>よって \(A \subseteq B\)。<span class="qed">■</span></p></div>
+<p class="src">詳しくは <a href="risan-ch2.html">第2章</a>、<a href="risan-ch7.html">第7章</a></p></div>
+<div class="box thm"><p><span class="bh">集合の相等 \(A = B\)</span>　両方向の包含を示す。</p>
+<div class="proof"><p>(\(\subseteq\)) \(x \in A\) とすると … \(x \in B\)。</p>
+<p>(\(\supseteq\)) \(x \in B\) とすると … \(x \in A\)。</p>
+<p>よって \(A = B\)。<span class="qed">■</span></p></div>
+<p class="src">詳しくは <a href="risan-ch2.html">第2章</a></p></div>
+<div class="box thm"><p><span class="bh">集合の等式を論理で示す</span>　述語に書き換えて命題論理の法則を使う。</p>
+<div class="proof"><p>\(x \in A \cap (B \cup C)\)</p>
+<p>\(\iff x \in A \land (x \in B \lor x \in C)\)</p>
+<p>\(\iff (x \in A \land x \in B) \lor (x \in A \land x \in C)\)（分配律）</p>
+<p>\(\iff x \in (A \cap B) \cup (A \cap C)\)。<span class="qed">■</span></p></div>
+<p class="src">詳しくは <a href="risan-ch5.html">第5章</a></p></div>
+<div class="box thm"><p><span class="bh">包含の否定 \(A \not\subseteq B\)</span>　\(A\) にあって \(B\) にない要素を一つ挙げる。</p>
+<div class="proof"><p>\(x = \)（具体的な値）は \(x \in A\) だが \(x \notin B\)。</p>
+<p>よって \(A \not\subseteq B\)。<span class="qed">■</span></p></div>
+<p class="src">詳しくは <a href="risan-ch2.html">第2章</a>、<a href="risan-ch5.html">第5章</a></p></div>
+<h3 id="s-pf3">写像・関係の型</h3>
+<div class="box thm"><p><span class="bh">単射</span>　値が等しければ元も等しい。</p>
+<div class="proof"><p>\(x_1, x_2 \in U\)、\(f(x_1) = f(x_2)\) とする。</p>
+<p>（式を変形して）\(x_1 = x_2\)。よって \(f\) は単射。<span class="qed">■</span></p></div>
+<p class="src">詳しくは <a href="risan-ch9.html">第9章</a></p></div>
+<div class="box thm"><p><span class="bh">全射</span>　値をとって、元を値の式で見つける。</p>
+<div class="proof"><p>\(y \in V\) を任意にとる。\(x = \)（\(y\) の式）とすると \(x \in U\) で、\(f(x) = y\)。</p>
+<p>よって \(f\) は全射。<span class="qed">■</span></p></div>
+<p class="src">詳しくは <a href="risan-ch9.html">第9章</a></p></div>
+<div class="box thm"><p><span class="bh">単射・全射でないこと</span>　反例を一つ。</p>
+<div class="proof"><p>単射でない：\(x_1 \ne x_2\) で \(f(x_1) = f(x_2)\) となる例を挙げる。</p>
+<p>全射でない：どの \(x\) でも \(f(x) = y\) とならない \(y\) を挙げる。</p></div>
+<p class="src">詳しくは <a href="risan-ch9.html">第9章</a></p></div>
+<div class="box thm"><p><span class="bh">同値関係</span>　3 つの法則を順に示す。</p>
+<div class="proof"><p>反射律：\(x \in U\) とすると \(xRx\)。</p>
+<p>対称律：\(xRy\) とすると … より \(yRx\)。</p>
+<p>推移律：\(xRy\) かつ \(yRz\) とすると、2 つの式を合わせて \(xRz\)。</p>
+<p>以上より \(R\) は同値関係。<span class="qed">■</span></p></div>
+<p class="src">詳しくは <a href="risan-ch12.html">第12章</a></p></div>
+<div class="box thm"><p><span class="bh">半順序</span>　対称律の代わりに反対称律。</p>
+<div class="proof"><p>反射律：\(xRx\)。</p>
+<p>反対称律：\(xRy\) かつ \(yRx\) とすると … より \(x = y\)。</p>
+<p>推移律：\(xRy\) かつ \(yRz\) とすると \(xRz\)。</p>
+<p>以上より \(R\) は半順序。<span class="qed">■</span></p></div>
+<p class="src">詳しくは <a href="risan-ch13.html">第13章</a></p></div>
+<div class="box thm"><p><span class="bh">同値関係・半順序でないこと</span>　どれか 1 つの法則の反例を一つ。</p>
+<div class="proof"><p>例：\(a = 1\) とすると \(1 R 1\) が成り立たないので、反射律を満たさない。</p></div>
+<p class="src">詳しくは <a href="risan-ch12.html">第12章</a>、<a href="risan-ch13.html">第13章</a></p></div>
+
+<section class="part-head" id="p4">
+  <h2>第4部　間違えやすい点</h2>
+  <p>各章のノートの解説や注意で取り上げた点のうち、試験で間違えやすいものを集めました。</p>
+</section>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>間違えやすい点</th><th>正しくは</th><th>章</th></tr></thead>
+  <tbody>
+    <tr><td>\(\mathbb{N}\) に 0 を入れ忘れる</td><td>この教科書では \(\mathbb{N} = \{0, 1, 2, \dots\}\)。正の整数は \(\mathbb{N}^{+}\)</td><td><a href="risan-ch2.html">第2章</a></td></tr>
+    <tr><td>\(\in\) と \(\subseteq\) の混同</td><td>\(a \in \{a, b\}\)、\(\{a\} \subseteq \{a, b\}\)。\(\{a\} \in \{a, b\}\) は誤り</td><td><a href="risan-ch2.html">第2章</a></td></tr>
+    <tr><td>\(\emptyset\) と \(\{\emptyset\}\)</td><td>\(\emptyset\) は要素 0 個、\(\{\emptyset\}\) は要素 1 個</td><td><a href="risan-ch2.html">第2章</a>、<a href="risan-ch6.html">第6章</a></td></tr>
+    <tr><td>\(p \to q\) は \(p\) が偽なら偽、と思う</td><td>\(p\) が偽なら \(p \to q\) は真（空ゆえに真）</td><td><a href="risan-ch3.html">第3章</a>、<a href="risan-ch4.html">第4章</a></td></tr>
+    <tr><td>逆・裏ともとの命題を同じだと思う</td><td>同値なのは対偶だけ</td><td><a href="risan-ch3.html">第3章</a></td></tr>
+    <tr><td>十分条件と必要条件を逆にする</td><td>\(p \to q\) なら \(p\) が十分、\(q\) が必要。真理集合で小さいほうが十分条件</td><td><a href="risan-ch3.html">第3章</a>、<a href="risan-ch4.html">第4章</a></td></tr>
+    <tr><td>\(\neg\forall\) を \(\forall\neg\) にする</td><td>\(\neg\forall x\, P(x) \equiv \exists x\, \neg P(x)\)。「すべて〜でない」ではなく「〜でないものがある」</td><td><a href="risan-ch4.html">第4章</a></td></tr>
+    <tr><td>含意の否定を \(P \to \neg Q\) にする</td><td>\(\neg(P \to Q) \equiv P \land \neg Q\)</td><td><a href="risan-ch4.html">第4章</a>、<a href="risan-ch5.html">第5章</a></td></tr>
+    <tr><td>\(\forall x\, \exists y\) と \(\exists y\, \forall x\) を同じだと思う</td><td>前者は \(y\) が \(x\) ごとに変わってよい、後者は \(y\) が 1 つで全部の \(x\) に効く</td><td><a href="risan-ch2.html">第2章</a>、<a href="risan-ch7.html">第7章</a></td></tr>
+    <tr><td>\(\emptyset \subseteq A\) を偽と思う</td><td>空ゆえに真で、\(\emptyset\) はすべての集合の部分集合</td><td><a href="risan-ch5.html">第5章</a></td></tr>
+    <tr><td>\(n(2^A)\) を \(2n(A)\) にする</td><td>\(n(2^A) = 2^{n(A)}\)。\(\emptyset\) と \(A\) 自身も数える</td><td><a href="risan-ch6.html">第6章</a></td></tr>
+    <tr><td>具体例で全称命題を「証明」した</td><td>具体例は存在命題の証明か反例にしか使えない。全称命題は任意の要素で示す</td><td><a href="risan-ch7.html">第7章</a></td></tr>
+    <tr><td>帰納法で仮定を使っていない</td><td>(ii) では \(P(k)\) を必ず使って \(P(k+1)\) を導く</td><td><a href="risan-ch8.html">第8章</a></td></tr>
+    <tr><td>定義域を見落として写像かどうか判断する</td><td>同じ式でも \(\mathbb{N}\) と \(\mathbb{R}\) で単射・全射が変わる。終域も確認する</td><td><a href="risan-ch9.html">第9章</a></td></tr>
+    <tr><td>逆像 \(f^{-1}(B)\) を逆写像だと思う</td><td>逆像はどんな写像にもある。逆写像は全単射のときだけ</td><td><a href="risan-ch10.html">第10章</a></td></tr>
+    <tr><td>\(g \circ f\) の順番</td><td>\(f\) を先に、\(g\) を後に適用する。\((g \circ f)(x) = g(f(x))\)</td><td><a href="risan-ch10.html">第10章</a></td></tr>
+    <tr><td>関係行列の行と列を逆にする</td><td>\(r_{ij}\) は「\(i\) 番目から \(j\) 番目へ」。行が始点、列が終点</td><td><a href="risan-ch11.html">第11章</a></td></tr>
+    <tr><td>経路・小道・歩道の区別</td><td>経路は頂点の重複なし、小道は辺の重複なし、歩道は制限なし</td><td><a href="risan-ch11.html">第11章</a></td></tr>
+    <tr><td>クリークは最大の完全集合だと思う</td><td>クリークは極大（これ以上広げられない）完全集合。大きさはそろわない</td><td><a href="risan-ch11.html">第11章</a></td></tr>
+    <tr><td>同値関係の判定で、どの集合上かを見ない</td><td>\(ab \gt 0\) は \(\mathbb{R}\) 上では反射律が成り立たない。\(\mathbb{R} - \{0\}\) 上なら同値関係</td><td><a href="risan-ch12.html">第12章</a></td></tr>
+    <tr><td>商集合の要素を元の集合の要素だと思う</td><td>商集合の要素は同値類（集合）。同じ同値類は 1 つと数える</td><td><a href="risan-ch12.html">第12章</a></td></tr>
+    <tr><td>反対称律を「対称律でない」と思う</td><td>反対称律は「異なる 2 要素に往復がない」。等号は対称律と反対称律の両方を満たす</td><td><a href="risan-ch13.html">第13章</a></td></tr>
+    <tr><td>最大元と極大元、上界と上限の混同</td><td>最大元はすべて以上、極大元は上に何もない。上限は上界の最小元で、\(X\) の外にあってもよい</td><td><a href="risan-ch13.html">第13章</a></td></tr>
+    <tr><td>ハッセ図に推移律で分かる線まで描く</td><td>直後の関係 \(u \lessdot v\) だけを結ぶ。ループと矢印も省略</td><td><a href="risan-ch13.html">第13章</a></td></tr>
+  </tbody>
+</table></div>
+
+<section class="part-head" id="p5">
+  <h2>第5部　演習問題の解き方早見表</h2>
+  <p>章末の演習問題をタイプ別に分け、解き方の手順と代表的な問題を並べました。問題番号のリンクから、各章のノートの解答と解説を開けます。</p>
+</section>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>問題のタイプ</th><th>解き方</th><th>代表的な問題</th></tr></thead>
+  <tbody>
+    <tr><td>命題かどうかの判定</td><td>真か偽かが一つに決まるかを見る。「かもしれない」「かしこい」は決まらない。未解決でも真偽が決まっていれば命題</td><td><a href="risan-ch1.html">問題 1.3</a></td></tr>
+    <tr><td>「証明」の誤りを探す</td><td>0 で割っていないか、不等号の向き（負の数・対数）、結論を仮定していないかを確かめる</td><td><a href="risan-ch1.html">問題 1.1, 1.2</a></td></tr>
+    <tr><td>集合の記法の書きかえ</td><td>内包 → 外延：条件を満たす要素を列挙。外延 → 内包：共通の形（\(4n\)、\(7n\) など）を見つける</td><td><a href="risan-ch2.html">問題 2.1, 2.2</a></td></tr>
+    <tr><td>量化子付き命題の真偽</td><td>\(\forall\) は反例がないか、\(\exists\) は例が 1 つあるかを探す。入れ子は先頭から</td><td><a href="risan-ch2.html">問題 2.4, 2.5</a>、<a href="risan-ch7.html">問題 7.1</a></td></tr>
+    <tr><td>否定命題を作る</td><td>\(\forall \leftrightarrow \exists\) を入れかえ、中身を否定する。\(\land \leftrightarrow \lor\)（ド・モルガン）</td><td><a href="risan-ch2.html">問題 2.11</a>、<a href="risan-ch4.html">問題 4.2, 4.3</a></td></tr>
+    <tr><td>真理値表・論理同値</td><td>すべての真偽の組み合わせ（2 変数なら 4 行）を書く。または法則で式変形</td><td><a href="risan-ch3.html">問題 3.3, 3.4</a></td></tr>
+    <tr><td>含意の真偽</td><td>前件が偽なら真。前件が真で後件が偽のときだけ偽</td><td><a href="risan-ch3.html">問題 3.2</a></td></tr>
+    <tr><td>十分条件・必要条件</td><td>真理集合を求め、包含関係を見る。小さいほうが十分条件</td><td><a href="risan-ch4.html">問題 4.1</a></td></tr>
+    <tr><td>「ならば」命題の真偽</td><td>反例（前件が真で後件が偽の \(x\)）を探す。なければ真。前件を満たす \(x\) がなければ空ゆえに真</td><td><a href="risan-ch4.html">問題 4.3, 4.4</a>、<a href="risan-ch5.html">問題 5.1, 5.2</a></td></tr>
+    <tr><td>集合の等式・包含の証明</td><td>述語に書き換えて論理の法則を使う。または要素をとって両方向の包含</td><td><a href="risan-ch5.html">問題 5.3, 5.4</a>、<a href="risan-ch2.html">問題 2.7, 2.8</a></td></tr>
+    <tr><td>ベン図・要素の個数</td><td>ベン図に要素を書き込む。\(n(A \cup B) = n(A) + n(B) - n(A \cap B)\)</td><td><a href="risan-ch2.html">問題 2.9, 2.10, 2.12</a></td></tr>
+    <tr><td>直積・冪集合を求める</td><td>直積は座標平面の領域として図示。冪集合は要素数 0 個、1 個、… の順に漏れなく</td><td><a href="risan-ch6.html">問題 6.1, 6.2</a></td></tr>
+    <tr><td>集合系の和集合・共通部分</td><td>\(n\) を動かして集合の変化を見る。和集合は「どれかに入る」、共通部分は「全部に入る」</td><td><a href="risan-ch6.html">問題 6.3</a></td></tr>
+    <tr><td>全称・存在・背理法・対偶の証明</td><td>第3部の型に当てはめる。直接が難しければ対偶や背理法</td><td><a href="risan-ch7.html">第7章</a></td></tr>
+    <tr><td>数学的帰納法</td><td>\(n = 1\) を確認し、\(P(k)\) を仮定して \(P(k+1)\) を示す。式を \(P(k)\) の形が出るように変形</td><td><a href="risan-ch8.html">第8章</a></td></tr>
+    <tr><td>再帰的定義・再帰的計算</td><td>初期値から順に計算して表にする。プログラムは「終了条件」と「自分を呼ぶ式」の 2 つ</td><td><a href="risan-ch8.html">第8章</a></td></tr>
+    <tr><td>単射・全射の判定と証明</td><td>単射は \(f(x_1) = f(x_2)\) から \(x_1 = x_2\)、全射は \(y\) から \(x\) を作る。でないときは反例</td><td><a href="risan-ch9.html">第9章</a></td></tr>
+    <tr><td>像・逆像を求める</td><td>像は \(A\) の要素を全部写す。逆像は \(f(x) \in B\) を解く</td><td><a href="risan-ch10.html">第10章</a></td></tr>
+    <tr><td>合成・逆写像を求める</td><td>\(g(f(x))\) の順に代入。逆写像は \(y = f(x)\) を \(x\) について解く</td><td><a href="risan-ch10.html">第10章</a></td></tr>
+    <tr><td>関係行列・有向グラフ</td><td>関係がある組に 1 を書く／矢印を引く。自分との組はループ</td><td><a href="risan-ch11.html">問題 11.1, 11.2</a></td></tr>
+    <tr><td>関係を直積の部分集合で表す</td><td>条件を満たす順序対を全部集める。グループごとに \(S \times S\) と書くと速い</td><td><a href="risan-ch11.html">問題 11.3</a></td></tr>
+    <tr><td>同値関係の証明・否定</td><td>3 法則を順に示す。でないときは 1 つの法則の反例</td><td><a href="risan-ch12.html">問題 12.1〜12.3</a></td></tr>
+    <tr><td>同値類・商集合を求める</td><td>同じグループに入る要素をまとめる。「同じ値に写る」なら逆像ごとに分ける</td><td><a href="risan-ch12.html">第12章</a></td></tr>
+    <tr><td>半順序の判定・証明</td><td>反射律・反対称律・推移律。真部分集合や \(\lt\) は反射律で落ちる</td><td><a href="risan-ch13.html">問題 13.1, 13.3, 13.4</a></td></tr>
+    <tr><td>ハッセ図・最大元・上限</td><td>直後の関係だけ線で結ぶ。上に線のない頂点が極大元、上界の一番下が上限</td><td><a href="risan-ch13.html">問題 13.2</a></td></tr>
+  </tbody>
+</table></div>
+
+<footer>教科書「離散数学 命題・集合・論理から証明へ」（講義資料「離散数学」植野真臣 にもとづく教科書版）第1〜13章と付録A、および各章のノートにもとづいて作成。</footer>
+</main>
+
+</div>
+<script>
+(function(){
+"use strict";
+var main=document.querySelector('main');
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+var GLOSS={
+"空ゆえに真": "前件を満たす要素がないとき、「ならば」の命題は自動的に真になること。",
+"対偶": "p → q に対する ¬q → ¬p。もとの命題と同値。",
+"反例": "全称命題や「ならば」の命題が成り立たないことを示す具体例。",
+"真理集合": "述語 P(x) を真にする x 全体の集合。",
+"反対称律": "xRy かつ yRx ならば x = y。",
+"極大元": "それより大きい要素がない要素。"
+};
+(function(){
+  var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
+  var re=new RegExp(keys.join('|'),'g');
+  var SKIP={'MJX-CONTAINER':1,PRE:1,CODE:1,H1:1,H2:1,H3:1,H4:1,SUMMARY:1,BUTTON:1,LABEL:1,TEXTAREA:1,A:1,NAV:1,FOOTER:1,TH:1,SCRIPT:1,STYLE:1,DT:1,DD:1};
+  var SKIPCLS=['bh','ah','ph','rounds-wrap','rv','mondai','term','fx','jump','tag','lbl','badge','nm','en','try','hero','codewrap','sec','k','h'];
+  var scope='top',used={},items=[];
+  function exrScope(d){var no=d.querySelector('.no');return 'det:'+(d.id||(no?no.textContent:'')||Math.random());}
+  var w=document.createTreeWalker(main,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    if(n.nodeType===1){
+      if(n.tagName==='H3'){scope='h3:'+(n.id||Math.random());return NodeFilter.FILTER_REJECT;}
+      /* 約束10: scope を切り替えるのは演習（details.exr）だけ。考察の details.ks などには .no がない */
+      if(n.tagName==='DETAILS'&&n.classList.contains('exr'))scope=exrScope(n);
+      if(SKIP[n.tagName])return NodeFilter.FILTER_REJECT;
+      for(var i=0;i<SKIPCLS.length;i++)if(n.classList.contains(SKIPCLS[i]))return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_SKIP;
+    }
+    var d=n.parentElement&&n.parentElement.closest('details.exr');
+    items.push({node:n,scope:d?exrScope(d):scope});
+    return NodeFilter.FILTER_ACCEPT;
+  }});
+  while(w.nextNode()){}
+  items.forEach(function(it){
+    var t=it.node.nodeValue;if(!re.test(t)){re.lastIndex=0;return;}re.lastIndex=0;
+    var u=used[it.scope]||(used[it.scope]={}),frag=document.createDocumentFragment(),last=0,m,any=false;
+    while((m=re.exec(t))){
+      if(u[m[0]])continue;u[m[0]]=1;any=true;
+      frag.appendChild(document.createTextNode(t.slice(last,m.index)));
+      var s=el('span','term',m[0]);s.tabIndex=0;s.setAttribute('data-term',m[0]);s.setAttribute('role','button');s.setAttribute('aria-label',m[0]+'（用語の説明を表示）');
+      frag.appendChild(s);last=m.index+m[0].length;
+    }
+    if(!any)return;
+    frag.appendChild(document.createTextNode(t.slice(last)));
+    it.node.parentNode.replaceChild(frag,it.node);
+  });
+  var pop=el('div','gpop');pop.hidden=true;pop.setAttribute('role','tooltip');pop.id='gpop';document.body.appendChild(pop);
+  var cur=null;
+  var hideTimer=0;
+  function showT(t){
+    clearTimeout(hideTimer);
+    if(cur&&cur!==t)hideT();
+    cur=t;t.setAttribute('aria-expanded','true');var k=t.getAttribute('data-term');
+    pop.innerHTML='';pop.append(el('b',null,k),document.createTextNode(GLOSS[k]));pop.hidden=false;
+    t.setAttribute('aria-describedby','gpop');
+    var r=t.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+    var left=Math.min(Math.max(16,r.left+window.scrollX),window.scrollX+document.documentElement.clientWidth-pw-16);
+    var top=r.bottom+window.scrollY+6;
+    if(r.bottom+ph+12>window.innerHeight&&r.top>ph+12)top=r.top+window.scrollY-ph-6;
+    pop.style.left=left+'px';pop.style.top=top+'px';
+  }
+  function hideT(){clearTimeout(hideTimer);if(cur){cur.removeAttribute('aria-describedby');cur.setAttribute('aria-expanded','false');}cur=null;pop.hidden=true;}
+  function isOpen(t){return cur===t&&!pop.hidden;}
+  function termOf(e){return e.target&&e.target.closest?e.target.closest('.term'):null;}
+  main.querySelectorAll('.term').forEach(function(t){t.setAttribute('aria-expanded','false');});
+  /* マウスは乗せると出て、外すと消える。タッチやペンでは hover 系に反応せず、タップ（click）で開閉する */
+  var down=null; // 直前の pointerdown: {t: 押した用語, type: pointerType, was: 押す前に開いていたか}
+  document.addEventListener('pointerdown',function(e){var t=termOf(e);down=t?{t:t,type:e.pointerType,was:isOpen(t),at:Date.now()}:null;},true);
+  main.addEventListener('pointerover',function(e){if(e.pointerType!=='mouse')return;var t=termOf(e);if(t){if(isOpen(t))clearTimeout(hideTimer);else showT(t);}});
+  pop.addEventListener('pointerover',function(e){if(e.pointerType==='mouse')clearTimeout(hideTimer);});
+  function leave(e){
+    if(e.pointerType!=='mouse'||!cur)return;
+    var to=e.relatedTarget;
+    if(to&&(pop.contains(to)||cur.contains(to)))return; // 用語から説明の上へ、またはその逆へ動かしたときは消さない
+    if(cur===document.activeElement)return; // キーボードで開いているときは残す
+    clearTimeout(hideTimer);hideTimer=setTimeout(hideT,250); // 用語と説明のあいだのすき間を通るあいだは待つ
+  }
+  main.addEventListener('pointerout',function(e){if(termOf(e))leave(e);});
+  pop.addEventListener('pointerout',function(e){if(!pop.contains(e.relatedTarget))leave(e);});
+  main.addEventListener('focusin',function(e){
+    var t=e.target;if(!t.classList||!t.classList.contains('term'))return;
+    if(down&&down.t===t&&Date.now()-down.at<1500)return; // 押したことによる focus は click 側で扱う（二重に開閉しないように）
+    showT(t);
+  });
+  main.addEventListener('focusout',function(e){if(e.target.classList&&e.target.classList.contains('term')&&!pop.contains(e.relatedTarget))hideT();});
+  main.addEventListener('click',function(e){
+    var t=termOf(e);if(!t)return;
+    var d=down;down=null;
+    if(d&&d.t===t&&d.type!=='mouse'){if(d.was)hideT();else showT(t);} // タッチ・ペン: 押す前の状態で開閉を切り替える
+    else showT(t); // マウス: 乗せた時点で開いているので、押しても閉じない
+  });
+  main.addEventListener('keydown',function(e){
+    var t=termOf(e);if(!t||e.target!==t)return;
+    if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();if(isOpen(t))hideT();else showT(t);}
+  });
+  document.addEventListener('click',function(e){if(!termOf(e)&&!pop.contains(e.target))hideT();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hideT();});
+  window.addEventListener('resize',hideT);
+})();
+
+/* ---------- 5. 取り組み済みの印 ---------- */
+(function(){
+  var KEY='dmsum-done',done={};
+  try{done=JSON.parse(store(KEY)||'{}')||{};}catch(e){done={};}
+  var all=[].slice.call(document.querySelectorAll('details.exr'));
+  var prog=document.getElementById('prog');
+  function update(){
+    var n=all.filter(function(d){return d.classList.contains('is-done');}).length;
+    if(prog){prog.querySelector('b').textContent=n+' / '+all.length;prog.querySelector('.bar i').style.width=(100*n/all.length)+'%';}
+  }
+  all.forEach(function(d){
+    var id=d.querySelector('.no').textContent.trim();
+    var lab=el('label','done'),cb=el('input');cb.type='checkbox';cb.id='done-'+id;
+    cb.setAttribute('aria-label',id+' に取り組んだ');
+    lab.append(cb,el('span',null,'済'));
+    var chev=d.querySelector('summary .chev');chev.parentNode.insertBefore(lab,chev);
+    if(done[id]){cb.checked=true;d.classList.add('is-done');}
+    lab.addEventListener('click',function(e){e.stopPropagation();});
+    cb.addEventListener('change',function(){
+      d.classList.toggle('is-done',cb.checked);
+      if(cb.checked)done[id]=1;else delete done[id];
+      store(KEY,JSON.stringify(done));update();
+    });
+  });
+  update();
+})();
+
+/* ---------- 6. 印刷のときは演習と考察を全部開く（印刷後は元に戻す。元から開いていたものは開いたまま） ---------- */
+(function(){
+  var opened=[];
+  window.addEventListener('beforeprint',function(){
+    opened=[];
+    document.querySelectorAll('details.exr, details.ks').forEach(function(d){if(!d.open){d.open=true;opened.push(d);}});
+  });
+  window.addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false;});opened=[];});
+})();
+
+/* ---------- 7. スマホで縦に積む表: 各 td に列名（data-th）を入れる（約束4） ---------- */
+document.querySelectorAll('table.stack').forEach(function(tb){
+  var hr=tb.querySelector('thead tr')||tb.querySelector('tr');if(!hr)return;
+  var names=[];
+  [].forEach.call(hr.children,function(c){var n=+(c.getAttribute('colspan')||1);for(var k=0;k<n;k++)names.push(c.textContent.replace(/\s+/g,' ').trim());});
+  tb.querySelectorAll('tr').forEach(function(tr){
+    if(tr===hr)return;
+    var col=0;
+    [].forEach.call(tr.children,function(c){
+      if(c.tagName==='TD'&&!c.hasAttribute('data-th')&&names[col])c.setAttribute('data-th',names[col]);
+      col+=+(c.getAttribute('colspan')||1);
+    });
+  });
+});
+
+/* ---------- 8. 各演習の末尾に「この問題を閉じる」（約束8） ---------- */
+var REDUCE=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+document.querySelectorAll('details.exr').forEach(function(d){
+  var sum=d.querySelector('summary');
+  var b=el('button','exr-close','この問題を閉じる');b.type='button';
+  var no=d.querySelector('.no');if(no)b.setAttribute('aria-label',no.textContent.trim()+' を閉じる');
+  b.addEventListener('click',function(){
+    d.open=false;
+    if(!sum)return;
+    var r=sum.getBoundingClientRect();
+    if(r.top<0||r.top>window.innerHeight)sum.scrollIntoView({block:'start',behavior:REDUCE?'auto':'smooth'});
+    try{sum.focus({preventScroll:true});}catch(e){sum.focus();}
+  });
+  (d.querySelector(':scope > .body')||d).appendChild(b);
+});
+
+/* ---------- 9. URL の #ex-… で演習を開く（約束2）。大問の見出し（#ex-g3 など）は何もしない ---------- */
+(function(){
+  function openFromHash(scroll){
+    var h=location.hash;if(!/^#ex-/.test(h))return;
+    var id;try{id=decodeURIComponent(h.slice(1));}catch(e){id=h.slice(1);}
+    var d=document.getElementById(id);
+    if(!d||!d.matches('details.exr'))return;
+    d.open=true;
+    if(scroll)requestAnimationFrame(function(){d.scrollIntoView({block:'start'});});
+  }
+  openFromHash(true);
+  window.addEventListener('hashchange',function(){openFromHash(true);});
+  /* 同じ # のリンクをもう一度押したときは hashchange が来ないので、ここでも開く */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#ex-"]');
+    if(!a||a.getAttribute('href')!==location.hash)return;
+    var d=document.getElementById(a.getAttribute('href').slice(1));
+    if(d&&d.matches('details.exr'))d.open=true;
+  });
+})();
+})();
+
+/* 目次で、いま読んでいる節に印を付ける */
+(function(){
+  var toc=document.querySelector('nav.toc');if(!toc||!('IntersectionObserver' in window))return;
+  var links={};toc.querySelectorAll('a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var heads=[].slice.call(document.querySelectorAll('h3[id],h4.exg[id],.part-head[id],details.exr[id]')).filter(function(h){return links[h.id];});
+  var cur=null;
+  function pick(){
+    var y=window.innerHeight*0.25,best=null;
+    heads.forEach(function(h){if(h.getBoundingClientRect().top<=y)best=h;});
+    var a=best?links[best.id]:null;if(a===cur)return;
+    if(cur)cur.classList.remove('is-cur'),cur.removeAttribute('aria-current');
+    cur=a;if(cur){cur.classList.add('is-cur');cur.setAttribute('aria-current','location');}
+  }
+  var io=new IntersectionObserver(pick,{rootMargin:'0px 0px -60% 0px'});heads.forEach(function(h){io.observe(h);});
+  window.addEventListener('scroll',function(){window.requestAnimationFrame(pick);},{passive:true});pick();
+})();
+
+</script>
+</body></html>

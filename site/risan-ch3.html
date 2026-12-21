@@ -1,0 +1,1379 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>離散数学 第3章 命題論理</title>
+<meta name="claude:search" content="離散数学の教科書第3章（命題論理）の講義ノート。論理積・論理和・否定、真理値表、恒真命題と矛盾命題、論理同値と命題論理の法則、含意と必要条件・十分条件、同値、逆・裏・対偶を、定義・定理・例題・証明・真理値表つきでまとめ、章末演習問題の解答と解説を小問ごとに開閉できる。白地に紺の落ち着いた授業ノート風の見た目。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* 講義ノート型。白地に黒、差し色は紺だけ。読みやすさのための区切り（薄い地色、罫線）は残す。 */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --sunken:#F2F4F7; --ink:#1B1F27; --muted:#535B67; --line:#D7DBE2;
+  --accent:#23406B; --err:#9B2D2D;
+  --code-bg:#F6F7F9; --code-fg:#1B1F27; --code-dim:#646B76; --code-acc:#23406B; --code-str:#3E6B3A; --code-num:#7A4A12; --code-line:#DDE1E7;
+  
+  --f-head:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --f-mono:"BIZ UDGothic","Menlo","Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.95;letter-spacing:.02em;margin:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px;padding-block:32px 80px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:56px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-inline:16px}}
+@media (max-width:640px){body{font-size:16px;line-height:1.9}h3{margin-top:52px}}
+main{min-width:0;max-width:720px}
+
+/* 目次 */
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 28px);align-self:start;font-family:var(--f-head);font-size:13px;line-height:1.6}
+nav.toc .label{font-weight:700;color:var(--muted);margin-bottom:8px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{color:var(--muted);text-decoration:none;display:block;padding:3px 0}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);text-decoration:underline}
+nav.toc .part{color:var(--ink);font-weight:700;margin-top:12px}
+@media (max-width:860px){nav.toc{display:none}}
+/* スマホ用の目次（860px 以下だけ） */
+nav.toc-m{display:none}
+@media (max-width:860px){nav.toc-m{display:block;margin:-8px 0 20px;border-bottom:1px solid var(--line);font-family:var(--f-head)}}
+nav.toc-m summary{list-style:none;cursor:pointer;font-size:14.5px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:10px}
+nav.toc-m summary::-webkit-details-marker{display:none}
+nav.toc-m summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+nav.toc-m details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+nav.toc-m summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.toc-m ol{list-style:none;margin:0 0 12px;padding:0;font-size:14.5px;line-height:1.5}
+nav.toc-m li{margin:0}
+nav.toc-m a{display:block;padding:8px 0;color:var(--ink);text-decoration:none}
+nav.toc-m a.part{font-weight:700;margin-top:6px}
+nav.toc-m a:not(.part){color:var(--muted)}
+nav.toc li.sub,nav.toc-m li.sub{padding-left:1em}
+nav.toc-m a:hover,nav.toc-m a:focus-visible{color:var(--ink);text-decoration:underline}
+
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.45;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:26px}
+@media (max-width:640px){h2{font-size:23px}}
+p{text-wrap:pretty}
+h3{font-size:20px;margin-top:64px;margin-bottom:18px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;scroll-margin-top:16px}
+h3 .sec{font-family:var(--f-head);font-size:12px;color:var(--muted);font-weight:400;margin-left:auto}
+h4{font-size:17px;margin-top:34px;margin-bottom:10px;scroll-margin-top:16px}
+p{margin:0 0 18px}
+ul,ol{margin:0 0 18px;padding-left:1.5em}
+li{margin-bottom:6px}
+a{color:var(--accent)}
+strong{font-weight:700}
+sup{line-height:0}
+code{font-family:var(--f-mono);font-size:.95em}
+.ex{display:inline-block;font-family:var(--f-mono);font-size:11px;font-weight:400;color:var(--muted);border:1px solid var(--muted);border-radius:2px;padding:0 4px;line-height:1.5;vertical-align:2px}
+
+/* 表題 */
+header.hero{padding-bottom:20px;border-bottom:1px solid var(--ink);margin-bottom:24px}
+.hero .course{font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.hero h1{font-size:clamp(24px,4vw,30px);margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
+/* 冒頭の近道（文字リンクだけ） */
+.hero .quick{margin:8px 0 0;font-family:var(--f-head);font-size:14px;line-height:1.6}
+.hero .quick a{display:inline-block;padding:9px 0;margin-right:.6em;text-underline-offset:3px}
+.hero .quick~.toplink{display:none}
+.hero .src{margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+.lead{font-size:14.5px;color:var(--muted)}
+
+/* 部の扉 */
+.part-head{margin-top:64px;padding-top:14px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.part-head p{margin-top:8px}
+
+/* コード */
+pre{font-family:var(--f-mono);font-size:14px;line-height:1.75;letter-spacing:0;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:3px;padding:14px 16px;margin:0 0 20px;overflow-x:auto;tab-size:2}
+pre .c{color:var(--code-dim)} pre .k{color:var(--code-acc)} pre .s{color:var(--code-str)} pre .n{color:var(--code-num)} pre .p{color:var(--code-dim);user-select:none}
+pre .o{color:var(--code-fg)} pre .er{color:var(--code-fg)}
+/* 横にスクロールできるときだけ、右端（左端）に薄い影を出す。端まで送ると消える。 */
+pre,.tbl{background-repeat:no-repeat;background-size:28px 100%,28px 100%,12px 100%,12px 100%;background-position:left center,right center,left center,right center;background-attachment:local,local,scroll,scroll}
+pre{background-image:linear-gradient(to right,var(--code-bg) 40%,transparent),linear-gradient(to left,var(--code-bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 16%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 16%,transparent),transparent)}
+.tbl{background-color:var(--bg);background-image:linear-gradient(to right,var(--bg) 40%,transparent),linear-gradient(to left,var(--bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 14%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 14%,transparent),transparent)}
+/* スマホでは irb の実行例と実行結果だけ折り返して、エラー名や値が画面の外に出ないようにする */
+@media (max-width:640px){pre:has(.p),.try-out{white-space:pre-wrap;overflow-wrap:break-word}}
+/* スマホでは実行例の行末コメントを次の行に回し、字下げして読む */
+@media (max-width:640px){pre:has(.p) .c{display:inline-block;width:100%;box-sizing:border-box;padding-left:2em}}
+
+/* 表 */
+.tbl{overflow-x:auto;margin-bottom:22px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7;letter-spacing:0}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--f-head);font-weight:700;font-size:13px;white-space:nowrap;border-bottom:1px solid var(--ink);background:var(--sunken)}
+td.mono,td code{font-family:var(--f-mono)}
+@media (min-width:641px){td.mono{white-space:nowrap}}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--f-mono);white-space:nowrap}
+.bad{color:var(--err);font-weight:700;text-decoration:underline 1px;text-underline-offset:3px}
+.good{color:inherit}
+td code{white-space:nowrap}
+td:first-child{min-width:4.5em}
+/* スマホでは table.stack を1行ずつ縦に積む（JS が各 td に data-th を入れる） */
+@media (max-width:640px){
+  table.stack thead,table.stack tr:has(>th){display:none}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:auto}
+  table.stack tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{border:0;padding:1px 0;min-width:0}
+  table.stack td::before{content:attr(data-th);display:block;font-family:var(--f-head);font-size:12px;font-weight:400;color:var(--muted);line-height:1.5;margin-top:4px;letter-spacing:.02em}
+  table.stack td:first-child::before{margin-top:0}
+  table.stack td:not([data-th])::before,table.stack td[data-th=""]::before{content:none}
+  table.stack td:first-child:not([data-th]){font-family:var(--f-head);font-weight:700}
+  table.stack td.num{white-space:normal;overflow-wrap:normal}
+}
+
+/* 補足（注意・ヒントを1種類にまとめた控えめな書き方） */
+.aside{font-size:15.5px;line-height:1.85;color:var(--ink);background:var(--sunken);border-left:3px solid var(--accent);padding:12px 16px;margin:0 0 20px}
+.aside ul{margin-bottom:0}
+.small{font-size:14px;color:var(--muted)}
+
+/* 小さな例 */
+.demo{font-family:var(--f-mono);font-size:14px;line-height:1.7;margin:-8px 0 20px;padding-left:14px;white-space:pre;overflow-x:auto;color:var(--ink)}
+
+/* 演習 */
+details.exr{border-top:1px solid var(--line)}
+details.exr:last-of-type,details.exr:has(+h4.exg){border-bottom:1px solid var(--line)}
+details.exr>summary{list-style:none;cursor:pointer;padding:14px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:baseline}
+details.exr>summary::-webkit-details-marker{display:none}
+details.exr>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.exr>summary:hover{background:var(--sunken)}
+.exr .no{font-family:var(--f-head);font-weight:700;font-size:16px;color:var(--accent);white-space:nowrap;min-width:4.2em}
+.exr .tt{font-family:var(--f-head);font-weight:700;font-size:16px;line-height:1.55}
+.exr .tt small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
+.exr .tt{text-wrap:balance}
+.exr .done{align-self:center}
+/* 開いている演習の見出し行は、読み進めても上に残す */
+details.exr[open]>summary{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+details.exr[open]>summary:hover{background:var(--sunken)}
+@media (max-width:640px){
+  details.exr>summary{grid-template-columns:minmax(0,1fr) auto auto;gap:0 10px;padding:10px 4px 12px}
+  .exr .no{grid-column:1;grid-row:1;font-size:13.5px;min-width:0;line-height:1.5}
+  .exr .tt{grid-column:1;grid-row:2}
+  .exr .done{grid-column:2;grid-row:1/3}
+  .exr .chev{grid-column:3;grid-row:1/3}
+}
+/* 大問の見出し（3a・4a・5a・6a の前に1回だけ） */
+h4.exg{font-size:17px;margin:48px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;scroll-margin-top:16px}
+h4.exg span{font-size:12.5px;font-weight:400;color:var(--muted)}
+p.rel{margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+p.rel a{color:var(--muted);text-underline-offset:3px}
+p.rel a:hover,p.rel a:focus-visible{color:var(--ink)}
+@media (pointer:coarse){p.rel a{display:inline-block;padding:12px 0;margin:-12px 0}}
+/* 演習の最後の「閉じる」（JS が入れる） */
+.exr-close{display:inline-flex;align-items:center;min-height:44px;margin:20px 0 -12px;padding:0 4px;font-family:var(--f-head);font-size:13.5px;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.exr-close:hover{color:var(--ink)}
+.exr-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.exr .chev{width:16px;height:16px;transition:transform .2s;color:var(--muted);align-self:center}
+details.exr[open] .chev{transform:rotate(180deg)}
+.exr .body{padding:4px 8px 32px}
+.lbl{font-family:var(--f-head);font-weight:700;font-size:14.5px;margin:30px 0 10px;padding-left:8px;border-left:3px solid var(--ink);line-height:1.3}
+.kaisetsu,.kousatsu{font-size:16px}
+/* 字下げ: 演習の中は「コード例」「解説」などのラベルを左端に置き、その中身を1段下げる */
+:root{--ind:18px}
+@media (max-width:640px){:root{--ind:10px}}
+.exr .body>:is(pre,.codewrap,.pic,.kaisetsu,.tbl,.aside,.try,.demo,ul,ol,p:not(.cond):not(.rel)),
+.exr .body>details.ks>.kousatsu{margin-left:var(--ind)}
+.kaisetsu ul,.kaisetsu ol,.kousatsu ul,.kousatsu ol{padding-left:1.3em}
+.kousatsu{background:var(--sunken);padding:16px 18px}
+/* 考察は畳んでおく（.lbl と同じ格の小見出し。開くと .kousatsu） */
+details.ks{margin:30px 0 0}
+details.ks>summary{list-style:none;cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;min-height:44px;padding:4px 0 4px 11px;font-family:var(--f-head);font-weight:700;font-size:14.5px;line-height:1.3;background:linear-gradient(var(--ink),var(--ink)) left center/3px 1.3em no-repeat}
+details.ks>summary::-webkit-details-marker{display:none}
+details.ks>summary span{font-weight:400;font-size:12.5px;color:var(--muted)}
+details.ks>summary::after{content:"";width:6px;height:6px;margin-left:2px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+details.ks[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+details.ks>summary:hover span{color:var(--ink)}
+details.ks>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.ks>.kousatsu{margin-top:6px}
+.kousatsu p:last-child{margin-bottom:0}
+.kousatsu .tbl{background-color:var(--bg)}
+.kaisetsu h4{font-size:15px}
+.mondai{border:1px solid var(--line);border-left:3px solid var(--ink);padding:14px 18px;margin:8px 0 6px;font-size:15.5px;line-height:1.9}
+.mondai .mh{font-family:var(--f-head);font-weight:700;font-size:13px;margin-bottom:2px}
+.mondai .mh span{font-weight:400;color:var(--muted);margin-left:8px}
+.mondai p{margin:0 0 6px}.mondai p:last-child{margin:0}
+.mondai .stem{font-size:14px}
+/* 小問の文は「a.」をぶら下げて、折り返しても本文の頭がそろうようにする */
+.mondai p.item{padding-left:2.5em;text-indent:-1.5em}
+.mondai .fn{font-size:13px;color:var(--muted)}
+.mondai .mpre{font-family:var(--f-mono);font-size:13px;background:none;border:0;color:var(--ink);padding:4px 0 0 1em;margin:0;white-space:pre;overflow-x:auto}
+.cond{font-size:14px;color:var(--muted);margin:10px 0 0}
+
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.nw{white-space:nowrap}
+/* 用語 */
+.term{border-bottom:1px dotted var(--muted);cursor:help}
+.term:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gpop{position:absolute;z-index:20;max-width:min(320px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--ink);font-size:13.5px;line-height:1.7;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.gpop b{display:block;font-family:var(--f-head);font-size:13.5px;margin-bottom:2px}
+
+/* 済 */
+.done{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-head);font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none}
+.done input{width:14px;height:14px;margin:0;accent-color:var(--accent);cursor:pointer}
+.done:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+details.exr.is-done>summary .tt{color:var(--muted)}
+.prog{display:flex;align-items:center;gap:12px;margin:4px 0 16px;font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.prog .bar{flex:1 1 auto;height:6px;background:var(--line);overflow:hidden;max-width:240px}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.prog b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums}
+
+/* 印刷 */
+@media print{
+  html:root:not([data-theme="none"]){--bg:#fff;--surface:#fff;--sunken:#F2F2F2;--ink:#000;--muted:#333;--line:#BBB;--accent:#23406B;--err:#9B2D2D;--code-bg:#fff;--code-fg:#000;--code-dim:#555;--code-acc:#000;--code-str:#000;--code-num:#000;--code-line:#BBB;--bit-s:#EADCDC;--bit-e:#DCE3EE;--bit-m:#E2EADF;color-scheme:light}
+  body{font-size:10.5pt;line-height:1.7}
+  .wrap{display:block;padding:0;max-width:none}
+  main{max-width:none}
+  #s-rounds,.rounds-wrap,.toplink{display:none!important}
+  nav.toc,nav.toc-m,.hero .quick,.copybtn,.try,.done,.prog,.fx-chips,.gpop,.exr-close,.kbd-hint,.screen-only{display:none!important}
+  pre{white-space:pre-wrap;word-break:break-all}
+  pre,.tbl{background-image:none}
+  .try-out{max-height:none;overflow:visible}
+  /* 1ページ目が白紙にならないよう、大きな塊は途中で分けてよい。行と小さな枠だけ分けない */
+  .mondai,pre,tr{break-inside:avoid}
+  h2,h3,h4,.lbl,.mondai .mh,details.exr>summary,details.ks>summary{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  details.exr>summary .chev{display:none}
+  details.exr[open]>summary{position:static;border-bottom:0}
+  details.ks>summary{min-height:0;padding:0 0 0 8px;margin-bottom:10px;background:none;border-left:3px solid var(--ink)}
+  details.ks>summary span,details.ks>summary::after{display:none}
+  .term{border-bottom:0}
+  #tasks.part-head{break-before:page}
+}
+/* beforeprint が来ない経路でも、印刷では演習と考察の中身を出す（対応ブラウザのみ） */
+@media print{details.exr::details-content,details.ks::details-content{content-visibility:visible}}
+
+/* ===== 見やすさの調整（Version 22。refactoring-ui の考え方: 見出しの段差、余白の段階、ラベルは控えめ、値ははっきり） ===== */
+/* 見出しの段差をはっきりさせる（28 / 21 / 18 / 本文16.5） */
+h2{font-size:28px;letter-spacing:.01em}
+h3{font-size:21px;margin-top:72px;margin-bottom:20px;padding-bottom:8px}
+h4{font-size:18px;margin-top:40px;margin-bottom:8px}
+.kaisetsu h4{font-size:16px;margin-top:28px}
+@media (max-width:640px){h2{font-size:24px}h3{font-size:19.5px;margin-top:56px}h4{font-size:17px;margin-top:32px}}
+/* 部の扉は前とのあいだを広く取る */
+.part-head{margin-top:96px;padding-top:20px}
+.part-head p{color:var(--muted);font-size:15.5px}
+@media (max-width:640px){.part-head{margin-top:72px}}
+/* 表題まわり: 区切りは薄い線にし、導入文は本文に近い濃さで読めるように */
+header.hero{border-bottom-color:var(--line);padding-bottom:24px;margin-bottom:28px}
+.lead{font-size:15px;color:var(--ink);line-height:1.9}
+/* 本文中のコード（code）は薄い地色で本文と区別する */
+:where(p,li,td,dd,.aside,.mondai,.cond) code{background:var(--sunken);border-radius:3px;padding:.08em .38em;font-size:.92em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.aside code,.kousatsu code,th code,tr:has(>th) code{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+/* 表: 見出しは小さく薄く、値ははっきり。行の文字の高さをそろえる */
+th{color:var(--muted);font-size:12.5px;letter-spacing:.04em;padding-block:8px}
+th,td{vertical-align:baseline}
+td{padding-block:10px}
+/* コード欄: 行間を少し詰めて1行ずつ追いやすく */
+pre{line-height:1.7;padding:16px 18px}
+@media (max-width:640px){pre{padding:14px 14px;font-size:13.5px}}
+/* 演習の一覧: 番号と題名のすき間を詰め、開いた演習の中身との間をあける */
+details.exr>summary{gap:12px;padding-block:16px}
+.exr .body{padding-top:8px;padding-bottom:40px}
+.lbl{margin-top:36px}
+details.ks{margin-top:36px}
+/* 目次: いま読んでいる節を示す */
+nav.toc a{border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+nav.toc a.is-cur{color:var(--ink);border-left-color:var(--accent);font-weight:700}
+nav.toc li.sub a{padding-left:10px}
+/* スマホで縦に積んだ表は、1件ごとの区切りをはっきり */
+@media (max-width:640px){table.stack tr{padding:14px 12px}table.stack td::before{color:var(--muted)}}
+
+/* ===== 用語と説明（Version 23）=====
+   用語は左の欄に太字で置き、説明は右の欄にまとめる（用語集の「ぶら下げ」の組み方）。
+   1語ごとに罫線で区切り、説明の左には縦の線を引いて、どこまでがその用語の説明かを目で追えるようにする。 */
+.tdefs{margin:8px 0 28px;border-top:1px solid var(--line)}
+.tdef{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:0 24px;padding:20px 0 6px;border-bottom:1px solid var(--line)}
+.tdef-h{margin:0;font-size:17px;line-height:1.5;color:var(--accent);padding-top:2px}
+.tdef-h span{display:block;margin-top:2px;font-family:var(--f-body);font-weight:400;font-size:12.5px;letter-spacing:.02em;color:var(--muted)}
+.tdef-d{min-width:0;border-left:2px solid var(--line);padding-left:18px}
+.tdef-d>:last-child{margin-bottom:14px}
+.tdef-d .demo{margin-top:-6px}
+@media (max-width:640px){
+  .tdef{grid-template-columns:minmax(0,1fr);padding-top:16px}
+  .tdef-h{margin-bottom:8px}
+  .tdef-h span{display:inline;margin-left:.6em}
+  .tdef-d{padding-left:12px}
+}
+
+/* ===== 見分けやすさ（Version 24） ===== */
+/* コード例の行番号（解説の「1行目」と対応） */
+pre.lnum{counter-reset:ln;padding-left:12px}
+pre.lnum .ln{counter-increment:ln}
+pre.lnum .ln::before{content:counter(ln);display:inline-block;width:1.6em;margin-right:14px;text-align:right;color:var(--code-dim);opacity:.75;user-select:none;-webkit-user-select:none}
+/* 実行例: 自分で打つ行は濃く、返ってきた行は一段下げる */
+pre.io .io-in{font-weight:700}
+pre.io .io-in .p{font-weight:400}
+pre.io .io-out{display:inline-block;padding-left:2ch;color:var(--code-fg)}
+pre.io .io-out .c{font-weight:400}
+@media (max-width:640px){pre.io .io-out{display:inline;padding-left:0}pre.io .io-out::before{content:"  "}}
+/* 本文で初めて出る用語 */
+strong.def{font-weight:700;color:var(--ink)}
+/* 用語欄の詰めた形（記号や短い説明用） */
+.tdefs.compact .tdef{grid-template-columns:7em minmax(0,1fr);padding:14px 0 2px}
+.tdefs.compact .tdef-h{font-size:15.5px}
+.tdefs.compact .tdef-h code{background:none;padding:0;font-size:16px;color:var(--accent)}
+.tdefs.compact .tdef-d>:last-child{margin-bottom:12px}
+@media (max-width:640px){.tdefs.compact .tdef{grid-template-columns:minmax(0,1fr)}.tdefs.compact .tdef-h br{display:none}}
+/* 提出物の中の小見出し（書くこと・アンケート） */
+.tdef-d .sub-h{font-family:var(--f-head);font-weight:700;font-size:13.5px;color:var(--muted);margin:16px 0 4px;letter-spacing:.04em}
+.tdef-d ul,.tdef-d ol{margin-bottom:8px}
+.tdef-d li{margin-bottom:2px}
+.prog small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.prog b{white-space:nowrap}
+pre.io .io-in .c{font-weight:400}
+@media (max-width:640px){.prog{flex-wrap:wrap;row-gap:6px}.prog>span:first-child{flex-basis:100%}.prog .bar{max-width:none}}
+/* ===== 見出し番号と演算子の表（Version 25） ===== */
+h4 .hn{color:var(--accent);margin-right:.65em;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+table.op td{vertical-align:middle;padding-block:12px}
+table.op td:first-child{width:2.2em;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+table.op td:nth-child(2) code{font-size:16px;font-weight:700;padding:2px 8px;margin-right:6px}
+table.op td small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);font-family:var(--f-body)}
+table.op td:nth-child(3){white-space:nowrap}
+table.op .op-s{display:block;color:var(--muted)}
+@media (max-width:640px){table.op th,table.op td{padding-inline:6px}table.op td:nth-child(2) code{font-size:15px;padding:1px 6px;margin-right:4px}table.op td.mono{font-size:14px}table.op td:first-child{width:1.4em;padding-inline:4px}table.op .op-s{white-space:nowrap;font-size:13px}}
+.exr .body>:is(.codewrap,.pic){margin-left:var(--ind)}
+
+/* ===== 離散数学ノートで追加 ===== */
+:root{--def:#23406B;--thm:#8A2E2E;--exm:#2F5D3A;--note:#7A5212;--def-bg:#EEF2F8;--thm-bg:#F8EFEE;--exm-bg:#EEF4EF;--note-bg:#F7F2E8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--def:#9FB8DC;--thm:#E3A3A3;--exm:#A6CFAE;--note:#E2BE8C;--def-bg:#1E2530;--thm-bg:#2A1F1F;--exm-bg:#1D2820;--note-bg:#29241B}}
+:root[data-theme="dark"]{--def:#9FB8DC;--thm:#E3A3A3;--exm:#A6CFAE;--note:#E2BE8C;--def-bg:#1E2530;--thm-bg:#2A1F1F;--exm-bg:#1D2820;--note-bg:#29241B}
+.wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+@media (max-width:860px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+/* 定義・定理・例題・注意の枠（教科書の色分けにそろえる） */
+.box{border-left:3px solid var(--k);background:var(--kb);padding:12px 16px;margin:0 0 20px}
+.box>:last-child{margin-bottom:0}
+.box .bh{font-family:var(--f-head);font-weight:700;color:var(--k);margin-right:.6em}
+.box.def{--k:var(--def);--kb:var(--def-bg)}
+.box.thm{--k:var(--thm);--kb:var(--thm-bg)}
+.box.exm{--k:var(--exm);--kb:var(--exm-bg)}
+.box.note{--k:var(--note);--kb:var(--note-bg)}
+.ans{margin:0 0 20px}
+.ans .ah{font-family:var(--f-head);font-weight:700;margin-right:.6em}
+.proof{margin:0 0 20px}
+.proof .ph{font-family:var(--f-head);font-weight:700;margin-right:.6em}
+.qed{float:right;margin-left:1em}
+.goal{margin:0 0 20px;padding:12px 16px;border:1px solid var(--line)}
+.goal .gh{font-family:var(--f-head);font-weight:700;font-size:14px;color:var(--muted);margin-bottom:4px}
+.goal ol{margin:0}
+/* 数式 */
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+mjx-container[display="true"]{margin:8px 0 18px!important;padding:2px 0}
+.mondai mjx-container[display="true"]{margin:4px 0 8px!important}
+/* 図 */
+figure.fig{margin:4px 0 22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end}
+figure.fig svg{flex:none;max-width:100%;height:auto}
+figure.fig figcaption{flex:1 1 220px;min-width:0;font-size:14px;color:var(--muted);line-height:1.7}
+.fig .stroke{stroke:var(--ink)}
+.fig .fillc{fill:var(--def-bg)}
+.fig text{fill:var(--ink);font-family:"Times New Roman",serif;font-style:italic;font-size:15px}
+/* ホームページへ */
+.homebar{font-family:var(--f-head);font-size:1.25em;font-weight:bold;padding:0 0 12px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.homebar a{text-decoration:none}.homebar a:hover{text-decoration:underline}
+/* 解答・解説ラベルの中の段落 */
+.exr .body>.ansbox{margin-left:var(--ind)}
+.ansbox{font-size:16px}
+.ansbox p:last-child{margin-bottom:0}
+@media (max-width:640px),(pointer:coarse){.done{padding:12px 10px;margin:-12px -10px}.done input{width:18px;height:18px}}
+@media print{.homebar{display:none!important}.box{break-inside:avoid}}
+/* 第2章以降：ベン図の塗り */
+.fig .shd{fill:var(--def);fill-opacity:.3}
+.fig .lab{font-size:13px}
+.fig .rm{font-style:normal;font-family:inherit;font-size:13px}
+.figrow{display:flex;flex-wrap:wrap;gap:10px 18px;margin:4px 0 6px}
+.figrow>div{text-align:center;font-size:14px;color:var(--muted)}
+.tbl table.tt{width:auto;min-width:0}.tbl table.tt th,.tbl table.tt td{text-align:center;padding-left:14px;padding-right:14px}
+.tttwo{display:flex;flex-wrap:wrap;gap:0 28px}.tttwo>.tbl{flex:0 1 auto}
+.fig .fillink{fill:var(--ink)}
+
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false,ignoreHtmlClass:'nomath'}};
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<div class="wrap">
+<nav class="toc" aria-label="目次">
+  <div class="label">目次</div>
+  <ol>
+    <li><a class="part" href="#lesson">第1部　授業内容</a></li>
+    <li><a href="#s-goal">0. この章の目標</a></li>
+    <li><a href="#s3-1">3.1 命題と命題記号</a></li>
+    <li><a href="#s3-2">3.2 命題演算</a></li>
+    <li><a href="#s3-3">3.3 恒真命題と矛盾命題</a></li>
+    <li><a href="#s3-4">3.4 論理同値</a></li>
+    <li><a href="#s3-5">3.5 命題論理の法則</a></li>
+    <li><a href="#s3-6">3.6 含意</a></li>
+    <li><a href="#s3-7">3.7 同値（双条件）</a></li>
+    <li><a href="#s3-8">3.8 逆・裏・対偶</a></li>
+    <li><a href="#s3-9">3.9 命題演算による証明</a></li>
+    <li><a href="#s-sum">この章のまとめ</a></li>
+    <li><a class="part" href="#terms">第2部　記号と用語</a></li>
+    <li><a href="#s-t-sym">1. 第3章の記号</a></li>
+    <li><a href="#s-t-new">2. 第3章の用語</a></li>
+    <li><a class="part" href="#tasks">第3部　演習問題</a></li>
+    <li class="sub"><a href="#ex-g1">問題 3.1</a></li>
+    <li class="sub"><a href="#ex-g2">問題 3.2</a></li>
+    <li class="sub"><a href="#ex-g3">問題 3.3</a></li>
+    <li class="sub"><a href="#ex-g4">問題 3.4</a></li>
+  </ol>
+</nav>
+
+<main>
+<p class="homebar-x" style="font-size:1.25em;font-weight:700;margin:0 0 16px;line-height:1.5"><a href="index.html">ホームページへ</a></p>
+<header class="hero">
+  <div class="course">離散数学　第3章</div>
+  <h1>命題論理</h1>
+  <p class="src">教科書：第3章 p.16–25、解答 p.102–103。</p>
+  <p class="quick"><a href="#terms">記号と用語</a>　<a href="#tasks">演習問題</a></p>
+</header>
+
+<nav class="toc-m" aria-label="目次"><details><summary>目次</summary><ol>
+    <li><a class="part" href="#lesson">第1部　授業内容</a></li>
+    <li><a href="#s-goal">0. この章の目標</a></li>
+    <li><a href="#s3-1">3.1 命題と命題記号</a></li>
+    <li><a href="#s3-2">3.2 命題演算</a></li>
+    <li><a href="#s3-3">3.3 恒真命題と矛盾命題</a></li>
+    <li><a href="#s3-4">3.4 論理同値</a></li>
+    <li><a href="#s3-5">3.5 命題論理の法則</a></li>
+    <li><a href="#s3-6">3.6 含意</a></li>
+    <li><a href="#s3-7">3.7 同値（双条件）</a></li>
+    <li><a href="#s3-8">3.8 逆・裏・対偶</a></li>
+    <li><a href="#s3-9">3.9 命題演算による証明</a></li>
+    <li><a href="#s-sum">この章のまとめ</a></li>
+    <li><a class="part" href="#terms">第2部　記号と用語</a></li>
+    <li><a href="#s-t-sym">1. 第3章の記号</a></li>
+    <li><a href="#s-t-new">2. 第3章の用語</a></li>
+    <li><a class="part" href="#tasks">第3部　演習問題</a></li>
+    <li class="sub"><a href="#ex-g1">問題 3.1</a></li>
+    <li class="sub"><a href="#ex-g2">問題 3.2</a></li>
+    <li class="sub"><a href="#ex-g3">問題 3.3</a></li>
+    <li class="sub"><a href="#ex-g4">問題 3.4</a></li>
+</ol></details></nav>
+
+<p class="lead">第1部は教科書の本文を節ごとにまとめたもの、第2部はこの章で初めて出てきた用語と記号の一覧、第3部は章末の演習問題の解答と解説です。<span class="screen-only">点線の下線が付いた用語は、触れると説明が出ます。演習問題は1問ずつ開閉でき、「済」に印を付けると進み具合が記録されます（このブラウザの中だけ）。</span></p>
+
+<!-- ======================= 第1部 ======================= -->
+<section class="part-head" id="lesson">
+  <h2>第1部　授業内容</h2>
+  <p>教科書 3.1〜3.9 の順に進めます。命題を記号で表し、「かつ」「または」「でない」「ならば」を計算できるようにする章です。第2章で日本語の意味で処理した否定や「ならば」が、ここで記号の計算になります。</p>
+</section>
+
+<h3 id="s-goal">0. この章の目標 <span class="sec">p.16</span></h3>
+<div class="goal"><div class="gh">教科書が挙げる目標</div><ol>
+  <li>命題論理とは何かを理解する。</li>
+  <li>論理積・論理和・否定などの命題演算ができる。</li>
+  <li>真理値表と命題演算を用いて論理同値を証明できる。</li>
+  <li>含意、必要条件、十分条件、同値（必要十分条件）を理解する。</li>
+  <li>逆、裏、対偶を理解する。</li>
+</ol></div>
+
+<h3 id="s3-1">3.1 命題と命題記号 <span class="sec">p.16</span></h3>
+<p>第1章で、命題を「真か偽か判断できる記述」と定義しました。命題は \(p, q, r, s\) などの<strong class="def">命題記号</strong>で表します。たとえば</p>
+\[\begin{aligned}
+p &: f(x) = x^2 + x - 2 \text{ とすると } f(1) = 0\\
+q &: \forall a,\ \forall b \in \mathbb{Z},\ (a+b)^2 = a^2 + 2ab + b^2\\
+r &: \exists a,\ \exists b,\ \exists c \in \mathbb{N},\ a^3 + b^3 = c^3\\
+s &: \exists a,\ \exists b,\ \exists c \in \mathbb{N}^{+},\ a^3 + b^3 = c^3
+\end{aligned}\]
+<p>のように書きます。命題を取り扱う論理を<strong class="def">命題論理</strong>（propositional logic）といいます。</p>
+<div class="box def"><p><span class="bh">定義 3.1（真理値）</span>命題の<strong>真理値</strong>（truth value）は、真（T）か偽（F）のいずれかである。</p></div>
+<div class="box exm"><p><span class="bh">例題 3.2</span>上の命題 \(p, q, r, s\) の真理値を答えよ。</p></div>
+<div class="ans"><p><span class="ah">解答</span>\(p\)：\(f(1) = 1 + 1 - 2 = 0\) なので T。\(q\)：展開公式そのものなので T。\(r\)：\(a = b = c = 0\) とすれば成り立つので T。\(s\)：1 以上の自然数では \(a^3 + b^3 = c^3\) を満たす組は存在しない（フェルマーの最終定理の \(n = 3\) の場合）ので F。\(r\) と \(s\) の違いは、0 を含むかどうかだけである。</p></div>
+<p>\(r\) と \(s\) は、範囲が \(\mathbb{N}\) か \(\mathbb{N}^{+}\) かだけが違います。\(\mathbb{N}\) は 0 を含むので \(0^3 + 0^3 = 0^3\) が例になりますが、\(\mathbb{N}^{+}\) では 0 が使えず、真偽が逆になります。第1章の問題 1.3 (5) で出てきたフェルマーの最終定理の、\(n = 3\) の場合です。</p>
+
+<h3 id="s3-2">3.2 命題演算 <span class="sec">p.17</span></h3>
+<p>命題を組み合わせて新しい命題を作る操作を<strong class="def">命題演算</strong>といいます。基本となるのは論理積 \(\wedge\)、論理和 \(\vee\)、否定 \(\neg\) です。</p>
+<div class="box def"><p><span class="bh">定義 3.3（真理値表）</span>命題記号のとりうる真理値のすべての組合せに対して、命題の真理値を並べた表を<strong>真理値表</strong>という。</p></div>
+<p>命題記号が \(p, q\) の2つなら組合せは \(2 \times 2 = 4\) 通り、\(p, q, r\) の3つなら \(2^3 = 8\) 通りです。この教科書では行の順を (T,T), (T,F), (F,T), (F,F) にそろえています。</p>
+<h4 id="s3-2-1"><span class="hn">3.2.1</span>論理積</h4>
+<div class="box def"><p><span class="bh">定義 3.4（論理積）</span>命題 \(p, q\) を「かつ」で結んだ命題「\(p\) かつ \(q\)」を \(p\) と \(q\) の<strong>論理積</strong>（<strong>連言</strong>、れんげん）といい、\(p \wedge q\) と書く。\(p \wedge q\) は、\(p\) と \(q\) がともに真のときに限り真である。</p></div>
+<h4 id="s3-2-2"><span class="hn">3.2.2</span>論理和</h4>
+<div class="box def"><p><span class="bh">定義 3.5（論理和）</span>命題 \(p, q\) を「または」で結んだ命題「\(p\) または \(q\)」を \(p\) と \(q\) の<strong>論理和</strong>（<strong>選言</strong>、せんげん）といい、\(p \vee q\) と書く。\(p \vee q\) は、\(p, q\) の少なくとも一方が真のとき真である。</p></div>
+<h4 id="s3-2-3"><span class="hn">3.2.3</span>否定</h4>
+<div class="box def"><p><span class="bh">定義 3.6（否定）</span>命題 \(p\) に対して「\(p\) でない」という命題を \(p\) の<strong>否定</strong>といい、\(\neg p\) と書く。\(\neg\) と \(\wedge, \vee\) が同時に現れる場合には、\(\neg\) を \(\wedge, \vee\) よりも優先して計算する。</p></div>
+<div class="tttwo"><div class="tbl"><table class="tt">
+<thead><tr><th>\(p\)</th><th>\(q\)</th><th>\(p \wedge q\)</th></tr></thead>
+<tbody>
+<tr><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>F</td></tr>
+</tbody></table></div>
+<div class="tbl"><table class="tt">
+<thead><tr><th>\(p\)</th><th>\(q\)</th><th>\(p \vee q\)</th></tr></thead>
+<tbody>
+<tr><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>F</td></tr>
+</tbody></table></div>
+<div class="tbl"><table class="tt">
+<thead><tr><th>\(p\)</th><th>\(\neg p\)</th></tr></thead>
+<tbody>
+<tr><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>T</td></tr>
+</tbody></table></div>
+</div>
+<p class="small" style="margin-top:-12px">表 3.1　論理積・論理和・否定の真理値表</p>
+<p>記号の形は、集合の \(\cap\)（積集合）と \(\cup\)（和集合）に似せてあります。\(\wedge\) は「かつ」で \(\cap\)、\(\vee\) は「または」で \(\cup\) に対応します。数学の「または」は「少なくとも一方」なので、\(p\) と \(q\) が両方とも真のとき \(p \vee q\) は真です（日常語の「AかBのどちらか一方」とは違います）。</p>
+<p>優先順位の約束により、\(\neg p \vee q\) は \((\neg p) \vee q\) の意味で、\(\neg(p \vee q)\) とは別物です。</p>
+<div class="box exm"><p><span class="bh">例</span>命題 \(p\)：「私は車を運転する」、命題 \(q\)：「私は免許を持っている」とすると、</p>
+<ul>
+<li>\(\neg p\)：「私は車を運転しない」</li>
+<li>\(p \wedge q\)：「私は車を運転するし、免許も持っている」</li>
+<li>\(p \vee q\)：「私は車を運転するか、または、免許を持っている」</li>
+<li>\(\neg p \vee q\)：「私は車を運転しないか、または、免許を持っている」</li>
+</ul></div>
+<p>最後の \(\neg p \vee q\) は、3.6 で見るように「運転するならば免許を持っている」と同じ意味になります。</p>
+<div class="box note"><p><span class="bh">コラム：真理値表とウィトゲンシュタイン</span>真理値表は、哲学者ウィトゲンシュタインの『論理哲学論考』（1921 年）によって広く知られるようになった。そこでは、真理値表で確かめられる命題が論理のいわば「原子」とされる。数学とは、人が何度チェックしても同じ結果になるルールの集まりだと考えることもできる。たとえば \(2 + 2 = 4\) とは、二つと二つを合わせて数えれば、誰が何度数えても四つになる、というルールである。</p>
+<p>ウィトゲンシュタインの死後に出版された『哲学探究』（1953 年）の考え方を講義では次のように紹介している。個人の判断や実践が集団的・歴史的に積み重なり、社会の中で「事実として一致する規則」として承認されると、やがて新しく学ぶ人がいちいち確かめなくても使える論理命題へと変わっていく。真の知識は先験的（アプリオリ）に存在するのではなく、人間社会が承認してきたものを知識と呼んでいる、という見方である。また、人は知識全体のごく一部しか知らないが、社会の他の人と知識を分業して持つことで、社会として初めて知識がうまく働く（分散認知）。</p></div>
+<p>第1章 1.1 で「数学の土台にも人間が共通に受け入れてきた判断が置かれていることを示す」と予告されていたのが、このコラムです。</p>
+
+<h3 id="s3-3">3.3 恒真命題と矛盾命題 <span class="sec">p.18</span></h3>
+<p>命題 \(p \vee \neg p\) と \(p \wedge \neg p\) の真理値表は次のようになります。</p>
+<div class="tttwo"><div class="tbl"><table class="tt">
+<thead><tr><th>\(p\)</th><th>\(\neg p\)</th><th>\(p \vee \neg p\)</th></tr></thead>
+<tbody>
+<tr><td>T</td><td>F</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>T</td></tr>
+</tbody></table></div>
+<div class="tbl"><table class="tt">
+<thead><tr><th>\(p\)</th><th>\(\neg p\)</th><th>\(p \wedge \neg p\)</th></tr></thead>
+<tbody>
+<tr><td>T</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>F</td></tr>
+</tbody></table></div>
+</div>
+<p>\(p\) の値が何であっても \(p \vee \neg p\) は T になります。</p>
+<div class="box def"><p><span class="bh">定義 3.7（恒真命題と矛盾命題）</span>命題記号を含む命題の真理値が、含んでいる命題記号の真理値に関係なく常に T となるとき、その命題を<strong>恒真命題</strong>（こうしんめいだい）または<strong>トートロジー</strong>（tautology）という。逆に、常に F となるとき、その命題を<strong>矛盾命題</strong>という。</p></div>
+<p>たとえば \(p \vee \neg p\) は恒真命題、\(p \wedge \neg p\) は矛盾命題です。「雨が降るか、または降らない」は、天気に関係なく真です。「雨が降り、かつ降らない」は、天気に関係なく偽です。真理値表の結論の列がすべて T なら恒真、すべて F なら矛盾と判定できます。</p>
+
+<h3 id="s3-4">3.4 論理同値 <span class="sec">p.18–19</span></h3>
+<div class="box exm"><p><span class="bh">例題 3.8</span>\(\neg p \wedge q\) と \(\neg(p \vee \neg q)\) の真理値表を作成せよ。</p></div>
+<div class="ans"><p><span class="ah">解答</span></p></div>
+<div class="tttwo"><div class="tbl"><table class="tt">
+<thead><tr><th>\(p\)</th><th>\(q\)</th><th>\(\neg p\)</th><th>\(\neg p \wedge q\)</th></tr></thead>
+<tbody>
+<tr><td>T</td><td>T</td><td>F</td><td>F</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>F</td></tr>
+</tbody></table></div>
+<div class="tbl"><table class="tt">
+<thead><tr><th>\(p\)</th><th>\(q\)</th><th>\(\neg q\)</th><th>\(p \vee \neg q\)</th><th>\(\neg(p \vee \neg q)\)</th></tr></thead>
+<tbody>
+<tr><td>T</td><td>T</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>T</td><td>F</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>F</td><td>F</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>T</td><td>F</td></tr>
+</tbody></table></div>
+</div>
+<p>二つの真理値表の最後の列が一致しています。複雑な式は、このように途中の式（\(\neg q\)、\(p \vee \neg q\)）の列を作ってから順に計算すると間違えにくくなります。</p>
+<div class="box def"><p><span class="bh">定義 3.9（論理同値）</span>二つの命題 \(P, Q\) の真理値表が一致するとき、\(P\) と \(Q\) は<strong>論理同値</strong>であるといい、\(P \equiv Q\) と書く。</p></div>
+<p>上の例では \(\neg p \wedge q \equiv \neg(p \vee \neg q)\) です。論理同値であるとは、二つの命題が「命題として同じである」、言い換えれば「同じ内容を主張している」ことを意味します。実際、\(p\)：「私は車を運転する」、\(q\)：「私は免許を持っている」とすると、</p>
+<ul>
+<li>\(\neg p \wedge q\)：「私は車を運転しない、かつ、免許を持っている」</li>
+<li>\(\neg(p \vee \neg q)\)：「『私は車を運転する、または、免許を持っていない』ということはない」</li>
+</ul>
+<p>は同じ内容を主張しています。</p>
+
+<h3 id="s3-5">3.5 命題論理の法則 <span class="sec">p.19</span></h3>
+<p>真理値表によって確かめられる、よく使う論理同値をまとめておきます。</p>
+<div class="box thm"><p><span class="bh">定理 3.10（命題論理の基本法則）</span>命題 \(p, q, r\) について次が成り立つ。</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>名前</th><th>式</th></tr></thead>
+<tbody>
+<tr><td>二重否定</td><td>\(\neg\neg p \equiv p\)</td></tr>
+<tr><td>交換律</td><td>\(p \wedge q \equiv q \wedge p\)、\(p \vee q \equiv q \vee p\)</td></tr>
+<tr><td>結合律</td><td>\((p \wedge q) \wedge r \equiv p \wedge (q \wedge r)\)、\((p \vee q) \vee r \equiv p \vee (q \vee r)\)</td></tr>
+<tr><td>分配律</td><td>\(p \vee (q \wedge r) \equiv (p \vee q) \wedge (p \vee r)\)、\(p \wedge (q \vee r) \equiv (p \wedge q) \vee (p \wedge r)\)</td></tr>
+<tr><td>ド・モルガンの法則</td><td>\(\neg(p \vee q) \equiv \neg p \wedge \neg q\)、\(\neg(p \wedge q) \equiv \neg p \vee \neg q\)</td></tr>
+<tr><td>排中律・矛盾律</td><td>\(p \vee \neg p \equiv \mathrm{T}\)、\(p \wedge \neg p \equiv \mathrm{F}\)</td></tr>
+<tr><td>単位元</td><td>\(p \wedge \mathrm{T} \equiv p\)、\(p \vee \mathrm{F} \equiv p\)、\(p \vee \mathrm{T} \equiv \mathrm{T}\)、\(p \wedge \mathrm{F} \equiv \mathrm{F}\)</td></tr>
+</tbody></table></div></div>
+<p>いずれも真理値表を書けば確かめられます。講義では特に分配律とド・モルガンの法則が重要です。</p>
+<p>式の中の T と F は、「常に真の命題」「常に偽の命題」を表します。分配律は数の \(a(b + c) = ab + ac\) に似ていますが、命題論理では \(\wedge\) と \(\vee\) のどちらを外側にしても分配できる点が数と違います。ド・モルガンの法則は、第2章の集合のド・モルガンの法則 \(\overline{A \cup B} = \overline{A} \cap \overline{B}\) と同じ形で、補集合のバーが \(\neg\)、\(\cup\) が \(\vee\)、\(\cap\) が \(\wedge\) に対応しています。</p>
+<details class="ks"><summary>補足 <span>分配律を真理値表で確かめる</span></summary><div class="kousatsu">
+<p>\(p \vee (q \wedge r) \equiv (p \vee q) \wedge (p \vee r)\) を確かめます。命題記号が3つなので 8 行です。</p>
+<div class="tbl"><table class="tt">
+<thead><tr><th>\(p\)</th><th>\(q\)</th><th>\(r\)</th><th>\(q \wedge r\)</th><th>\(p \vee (q \wedge r)\)</th><th>\(p \vee q\)</th><th>\(p \vee r\)</th><th>\((p \vee q) \wedge (p \vee r)\)</th></tr></thead>
+<tbody>
+<tr><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>T</td><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td>F</td><td>F</td><td>F</td><td>F</td><td>F</td></tr>
+</tbody></table></div>
+
+<p>5 列目と 8 列目が一致するので論理同値です。\(p\) が T の上 4 行はどちらも T になり、\(p\) が F の下 4 行では両辺とも \(q \wedge r\) と同じ値になる、と見ると覚えやすくなります。</p>
+</div></details>
+<h4 id="s3-5-1">双対性</h4>
+<p>命題論理の法則には、その法則に含まれる \(\vee\) と \(\wedge\) を交換し、T と F を交換しても、やはり成り立つという性質があります。これを<strong class="def">双対性</strong>（duality）といい、変形された式を元の式の<strong class="def">双対</strong>（dual）といいます。たとえば</p>
+<ul>
+<li>\(p \vee (q \wedge r) \equiv (p \vee q) \wedge (p \vee r)\) の双対は \(p \wedge (q \vee r) \equiv (p \wedge q) \vee (p \wedge r)\)（分配律）。</li>
+<li>\(\neg(p \vee q) \equiv \neg p \wedge \neg q\) の双対は \(\neg(p \wedge q) \equiv \neg p \vee \neg q\)（ド・モルガンの法則）。</li>
+</ul>
+<p>定理 3.10 の表で、各行の2つの式（単位元の行は2つずつ）は互いに双対になっています。片方を覚えれば、もう片方は \(\wedge \leftrightarrow \vee\)、T \(\leftrightarrow\) F の入れ替えで作れます。</p>
+
+<h3 id="s3-6">3.6 含意 <span class="sec">p.20–21</span></h3>
+<div class="box def"><p><span class="bh">定義 3.11（含意）</span>「\(p\) ならば \(q\) である」という文を<strong>条件文</strong>という。このとき命題 \(p\) を<strong>仮定</strong>、命題 \(q\) を<strong>結論</strong>と呼び、\(p \rightarrow q\) と書く。論理演算子 \(\rightarrow\) を<strong>含意</strong>（がんい）という。</p></div>
+<p>\(p \rightarrow q\) は次のように解釈します。</p>
+<ul>
+<li>仮定 \(p\) が真のときには、結論 \(q\) も真でなければならない。</li>
+<li>仮定 \(p\) が偽のときには、結論 \(q\) は真でも偽でも構わない。</li>
+</ul>
+<div class="box exm"><p><span class="bh">例</span>「私が車を運転する（\(p\)）ならば、私は免許を持っている（\(q\)）」というルールがある。次の状況でルールは守られているか。</p></div>
+<div class="tbl"><table class="stack">
+<thead><tr><th>状況</th><th>ルール</th></tr></thead>
+<tbody>
+<tr><td>車を運転するし、免許を持っている</td><td>守られている</td></tr>
+<tr><td>車を運転するが、免許を持っていない</td><td><strong>破られている</strong></td></tr>
+<tr><td>車を運転しないが、免許を持っている</td><td>守られている</td></tr>
+<tr><td>車を運転しないし、免許も持っていない</td><td>守られている</td></tr>
+</tbody></table></div>
+<p>ルールが破られるのは、運転するのに免許を持っていない場合だけです。運転しない人は、免許があってもなくてもルールに違反していません。この考察から、含意の真理値表は次のように定まります。\(\neg p \vee q\) の真理値表と並べてみます。</p>
+<div class="tttwo"><div class="tbl"><table class="tt">
+<thead><tr><th>\(p\)</th><th>\(q\)</th><th>\(p \rightarrow q\)</th></tr></thead>
+<tbody>
+<tr><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>T</td></tr>
+</tbody></table></div>
+<div class="tbl"><table class="tt">
+<thead><tr><th>\(p\)</th><th>\(q\)</th><th>\(\neg p\)</th><th>\(\neg p \vee q\)</th></tr></thead>
+<tbody>
+<tr><td>T</td><td>T</td><td>F</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>T</td></tr>
+</tbody></table></div>
+</div>
+<p class="small" style="margin-top:-12px">表 3.2　含意 \(p \rightarrow q\) と \(\neg p \vee q\) の真理値表</p>
+<div class="box thm"><p><span class="bh">定理 3.12（含意の書き換え）</span></p>
+\[p \rightarrow q \ \equiv\ \neg p \vee q\]
+<p>すなわち「\(p\) ならば \(q\)」とは、「\(p\) が偽であるか、または \(q\) が真である」という意味である。</p></div>
+<p>この定理はこの先何度も使います。\(\rightarrow\) が出てきたら \(\neg p \vee q\) に直すと、ド・モルガンの法則や分配律で計算できるようになります。仮定が偽なら含意は常に真、という点（表の下2行）は最初は不自然に感じますが、「ルールに違反していない」と読めば納得できます。</p>
+<div class="box def"><p><span class="bh">定義 3.13（十分条件と必要条件）</span>命題 \(p \rightarrow q\) が真のとき、\(p\) を \(q\) の<strong>十分条件</strong>、\(q\) を \(p\) の<strong>必要条件</strong>という。</p></div>
+<p>「車を運転する」ことは「免許を持っている」ことの十分条件です。車を運転しているなら免許を持っていますが、運転しなくても免許を持っている場合はあります。一方、「免許を持っている」ことは「車を運転する」ことの必要条件です。車を運転するためには、必ず免許を持っていなければなりません。</p>
+<p>矢印の向きで覚えると、矢印の根元（\(p\)）が十分条件、矢印の先（\(q\)）が必要条件です。</p>
+<div class="box exm"><p><span class="bh">例題 3.14（ウェイソンの選択課題）</span>ある工場では、表に文字、裏に数字を印刷したカードを「片方の面が母音ならば、もう一方の面は偶数」という規則に従って製造している。次の 4 枚のカードの見えている面が</p>
+<p style="text-align:center;font-size:20px;letter-spacing:.2em">［E］［K］［4］［7］</p>
+<p>であるとき、製造規則が守られているかどうかを調べるには、最低限どのカードを裏返さなければならないか。</p></div>
+<div class="ans"><p><span class="ah">解答</span>\(p\)：「表が母音」、\(q\)：「裏が偶数」とすると、規則は \(p \rightarrow q\) である。規則違反が起きる（\(p \rightarrow q\) が F になる）のは \(p\) が真で \(q\) が偽のときだけである。したがって、\(p\) が真である「E」と、\(q\) が偽である「7」の 2 枚を裏返せばよい。「K」は \(p\) が偽なので裏が何でも違反にならず、「4」は \(q\) が真なので裏が何でも違反にならない。</p>
+<p>この問題は多くの人が「E と 4」と誤答することで知られている。含意の真理値表を正しく使えば迷わずに解ける。</p></div>
+<p>「4」を裏返して母音でなかったとしても、表 3.2 の3行目（\(p\) が F、\(q\) が T）にあたり、規則は守られています。調べる必要があるのは、表 3.2 の2行目（T, F）になる可能性のあるカードだけです。</p>
+<div class="box note"><p><span class="bh">第2章の疑問への答え</span>第2章で「\(\forall x\,[x \in A \rightarrow x \in B]\) と \(\forall x \in A,\ x \in B\) は同じ形の式か」という疑問を提示した。\(x \in A \rightarrow x \in B\) は定理 3.12 より \(x \notin A \vee x \in B\) であり、\(x \notin A\) の場合にも（自動的に真として）意味をもつ。一方 \(\forall x \in A,\ x \in B\) という書き方では \(x \notin A\) の場合が記述されていない。含意を用いた前者の形で考えることで、否定などの論理計算を機械的に行えるようになる。</p></div>
+
+<h3 id="s3-7">3.7 同値（双条件） <span class="sec">p.21–22</span></h3>
+<div class="box def"><p><span class="bh">定義 3.15（同値）</span>\(p\) が真のとき \(q\) も真であり、\(p\) が偽のとき \(q\) も偽であるとき、「\(p\) と \(q\) は同値である」といい、\(p \leftrightarrow q\) と書く。</p></div>
+<div class="box exm"><p><span class="bh">例</span>まおみさんの家では「学校のテストで満点をとったときのみ、おやつにケーキが出る」という約束がある。</p></div>
+<div class="tbl"><table class="stack">
+<thead><tr><th>状況</th><th>約束</th></tr></thead>
+<tbody>
+<tr><td>満点をとって、ケーキが出た</td><td>守られた</td></tr>
+<tr><td>満点をとったのに、ケーキが出なかった</td><td><strong>守られなかった</strong></td></tr>
+<tr><td>満点をとらなかったのに、ケーキが出た</td><td><strong>守られなかった</strong></td></tr>
+<tr><td>満点をとらなかったので、ケーキが出なかった</td><td>守られた</td></tr>
+</tbody></table></div>
+<div class="tttwo"><div class="tbl"><table class="tt">
+<thead><tr><th>\(p\)</th><th>\(q\)</th><th>\(p \leftrightarrow q\)</th></tr></thead>
+<tbody>
+<tr><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>T</td></tr>
+</tbody></table></div>
+<div class="tbl"><table class="tt">
+<thead><tr><th>\(p\)</th><th>\(q\)</th><th>\(p \rightarrow q\)</th><th>\(q \rightarrow p\)</th><th>\((p \rightarrow q) \wedge (q \rightarrow p)\)</th></tr></thead>
+<tbody>
+<tr><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+</tbody></table></div>
+</div>
+<p class="small" style="margin-top:-12px">表 3.3　同値の真理値表</p>
+<p>含意（表 3.2）と違うのは3行目です。「満点をとらなかったのにケーキが出た」は、含意なら違反になりませんが、「〜のときのみ」という約束では違反です。</p>
+<div class="box thm"><p><span class="bh">定理 3.16</span></p>
+\[p \leftrightarrow q \ \equiv\ (p \rightarrow q) \wedge (q \rightarrow p) \ \equiv\ (p \wedge q) \vee (\neg p \wedge \neg q)\]</div>
+<div class="proof"><p><span class="ph">証明</span>1 つ目の論理同値は表 3.3 から分かる。2 つ目は命題演算で示す。</p>
+\[\begin{aligned}
+(p \rightarrow q) \wedge (q \rightarrow p) &\equiv (\neg p \vee q) \wedge (\neg q \vee p) && (\text{定理 3.12})\\
+&\equiv \{\neg p \wedge (\neg q \vee p)\} \vee \{q \wedge (\neg q \vee p)\} && (\text{分配律})\\
+&\equiv (\neg p \wedge \neg q) \vee (\neg p \wedge p) \vee (q \wedge \neg q) \vee (q \wedge p) && (\text{分配律})\\
+&\equiv (\neg p \wedge \neg q) \vee (p \wedge q). && (\neg p \wedge p \equiv q \wedge \neg q \equiv \mathrm{F})
+\end{aligned}\]
+<p>つまり \(p \leftrightarrow q\) は、\(p\) と \(q\) が同時に真か、同時に偽のときに真となる。<span class="qed">■</span></p></div>
+<p>2行目は、\(X = \neg p \vee q\)、\(Y = \neg q \vee p\) とみて \(X \wedge Y = (\neg p \wedge Y) \vee (q \wedge Y)\) と分配しています。3行目でさらに中を分配し、矛盾命題（F）になる2項を単位元の法則 \(r \vee \mathrm{F} \equiv r\) で消すと、最後の形になります。最後は交換律で \(q \wedge p\) を \(p \wedge q\) に直し、順序を入れ替えています。</p>
+<div class="box def"><p><span class="bh">定義 3.17（必要十分条件）</span>\(p\) と \(q\) が同値（\(p \leftrightarrow q\)）のとき、\(p\) を \(q\) の（\(q\) を \(p\) の）<strong>必要十分条件</strong>という。</p></div>
+<p>先のまおみさんの例では、次の表現はすべて同じ意味です。</p>
+<ul>
+<li>「テストで満点をとること」は「おやつにケーキが出ること」の必要十分条件である。</li>
+<li>「テストで満点をとること」と「おやつにケーキが出ること」は同値である。</li>
+<li>テストで満点をとるときのみ、おやつにケーキが出る。</li>
+<li>テストで満点をとる \(\leftrightarrow\) おやつにケーキが出る。</li>
+</ul>
+<div class="box note"><p><span class="bh">含意と包含関係</span>第2章の部分集合の定義 \(A \subseteq B \iff \forall x\,[x \in A \rightarrow x \in B]\) を思い出そう。「\(A\) であれば \(B\) である」ことは「\(A\) が \(B\) に含まれる」ことに対応する。含意 \(\rightarrow\) は、集合では包含 \(\subseteq\) に対応し、命題論理では \(\neg p \vee q\) と書ける。この対応は第4章・第5章で詳しく扱う。</p></div>
+
+<h3 id="s3-8">3.8 逆・裏・対偶 <span class="sec">p.22–23</span></h3>
+<div class="box def"><p><span class="bh">定義 3.18（逆・裏・対偶）</span>条件文 \(p \rightarrow q\) に対して、</p>
+<ul>
+<li>仮定と結論を入れ替えた \(q \rightarrow p\) を<strong>逆</strong>という。</li>
+<li>仮定と結論の両方を否定した \(\neg p \rightarrow \neg q\) を<strong>裏</strong>という。</li>
+<li>仮定と結論を入れ替え、さらに両方を否定した \(\neg q \rightarrow \neg p\) を<strong>対偶</strong>という。</li>
+</ul></div>
+<figure class="fig">
+<svg width="330" height="190" viewBox="0 0 330 190" role="img" aria-label="図3.1 p→q と q→p が逆、p→q と ¬p→¬q が裏、p→q と ¬q→¬p が対偶の関係にあることを示す図">
+  <defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fillink"/></marker></defs>
+  <g class="stroke" stroke-width="1.2" fill="none">
+    <rect x="8" y="10" width="96" height="32" rx="4"/><rect x="226" y="10" width="96" height="32" rx="4"/>
+    <rect x="8" y="148" width="96" height="32" rx="4"/><rect x="226" y="148" width="96" height="32" rx="4"/>
+    <line x1="108" y1="26" x2="222" y2="26" marker-start="url(#ah3)" marker-end="url(#ah3)"/>
+    <line x1="108" y1="164" x2="222" y2="164" marker-start="url(#ah3)" marker-end="url(#ah3)"/>
+    <line x1="56" y1="46" x2="56" y2="144" marker-start="url(#ah3)" marker-end="url(#ah3)"/>
+    <line x1="274" y1="46" x2="274" y2="144" marker-start="url(#ah3)" marker-end="url(#ah3)"/>
+    <line x1="106" y1="44" x2="224" y2="146" marker-start="url(#ah3)" marker-end="url(#ah3)"/>
+    <line x1="224" y1="44" x2="106" y2="146" marker-start="url(#ah3)" marker-end="url(#ah3)"/>
+  </g>
+  <text x="34" y="31">p → q</text><text x="252" y="31">q → p</text>
+  <text x="22" y="169">¬p → ¬q</text><text x="240" y="169">¬q → ¬p</text>
+  <text x="155" y="18" class="rm">逆</text><text x="155" y="184" class="rm">逆</text>
+  <text x="34" y="100" class="rm">裏</text><text x="282" y="100" class="rm">裏</text>
+  <text x="152" y="64" class="rm">対偶</text><text x="152" y="136" class="rm">対偶</text>
+</svg>
+<figcaption>図 3.1　逆・裏・対偶の関係。横が逆、縦が裏、対角線が対偶です。どの命題から見ても、同じ関係になります。</figcaption>
+</figure>
+<p>真理値表で比べてみます。</p>
+<div class="tbl"><table class="tt">
+<thead><tr><th>\(p\)</th><th>\(q\)</th><th>\(p \rightarrow q\)</th><th>\(\neg q\)</th><th>\(\neg p\)</th><th>\(\neg q \rightarrow \neg p\)</th></tr></thead>
+<tbody>
+<tr><td>T</td><td>T</td><td>T</td><td>F</td><td>F</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+</tbody></table></div>
+
+<p>\(p \rightarrow q\) と対偶 \(\neg q \rightarrow \neg p\) の真理値は完全に一致します。</p>
+<div class="box thm"><p><span class="bh">定理 3.19（対偶）</span>命題 \(p \rightarrow q\) とその対偶 \(\neg q \rightarrow \neg p\) は論理同値である。</p>
+\[p \rightarrow q \ \equiv\ \neg q \rightarrow \neg p\]</div>
+<p>真理値表による確認に加えて、命題演算でも証明しておきます。真理値表は命題論理の最も根本的なチェック法であり証明法です。真理値表ですでに証明された論理同値（分配律やド・モルガンの法則など）を用いれば、式の変形だけで証明ができます。</p>
+<div class="proof"><p><span class="ph">証明</span>定理 3.12 より \(p \rightarrow q \equiv \neg p \vee q\) だから、</p>
+\[\neg q \rightarrow \neg p \equiv \neg\neg q \vee \neg p \equiv q \vee \neg p \equiv \neg p \vee q \equiv p \rightarrow q.\]
+<p><span class="qed">■</span></p></div>
+<p>1つ目の \(\equiv\) は定理 3.12（\(p\) の位置に \(\neg q\)、\(q\) の位置に \(\neg p\) を入れたもの）、2つ目は二重否定、3つ目は交換律、4つ目は定理 3.12 を逆向きに使っています。</p>
+<div class="box note"><p><span class="bh">注意</span>命題を証明することと、その命題の対偶を証明することは同じである。一方、逆や裏はもとの命題と論理同値ではない（表 3.2 と表 3.3 を比べてみよ）。</p></div>
+<p>逆 \(q \rightarrow p\) の列は表 3.3 にあり、T T F T です。\(p \rightarrow q\) の T F T T とは2行目と3行目が違います。裏 \(\neg p \rightarrow \neg q\) は逆の対偶なので、逆と同じ T T F T です。「逆は必ずしも真ならず」は、このことを言っています。</p>
+<div class="box exm"><p><span class="bh">例（対偶）</span>「まおみさんが満点をとる \(\rightarrow\) おやつにケーキが出る」の対偶は、「おやつにケーキが出ていない \(\rightarrow\) まおみさんは満点をとっていない」である。</p></div>
+<div class="box note"><p><span class="bh">「〜と〜」は含意とは限らない</span>「まおみさんは怒られないと怠ける」を「怒られない \(\rightarrow\) 怠ける」と読み、その対偶を「怠けない \(\rightarrow\) 怒られる」とすると、奇妙な文になる。これは、もとの文がそもそも含意命題として適切に表されていないからである。「怠ける」は「怒られない」の必要条件になっていない（怒られなくても怠けない人はいる）。日常語の「A ならば B」「A すると B」を含意として扱うときは、<strong>B が A の必要条件になっているか</strong>を必ずチェックすること。</p></div>
+
+<h3 id="s3-9">3.9 命題演算による証明 <span class="sec">p.24</span></h3>
+<div class="box exm"><p><span class="bh">例題 3.20</span>\(\neg(p \rightarrow q) \equiv (p \rightarrow \neg q)\) は正しいか。</p></div>
+<div class="ans"><p><span class="ah">解答</span>正しくない。</p>
+\[\neg(p \rightarrow q) \equiv \neg(\neg p \vee q) \equiv p \wedge \neg q\]
+<p>である一方、\(p \rightarrow \neg q \equiv \neg p \vee \neg q\) である。たとえば \(p = \mathrm{F}\) のとき前者は F、後者は T となり一致しない。</p></div>
+<p>「ならば」の否定は「ならば〜でない」ではありません。正しくは「\(p\) であって、しかも \(q\) でない」（\(p \wedge \neg q\)）です。含意が偽になるのは「\(p\) が真で \(q\) が偽」の場合だけだった、という表 3.2 の2行目と一致しています。</p>
+<div class="box note"><p><span class="bh">第2章との関係</span>したがって、\(\forall x\,[x \in A \rightarrow x \in B]\) の否定は \(\forall x\,[x \in A \rightarrow x \notin B]\) <strong>ではない</strong>。正しくは</p>
+\[\exists x \in A,\ x \notin B \qquad (\text{すなわち } \exists x\,[x \in A \wedge x \notin B])\]
+<p>である（第4章で証明する）。</p></div>
+<div class="box exm"><p><span class="bh">例題 3.21</span>命題演算を用いて \(p \vee \neg(p \vee q) \equiv q \rightarrow p\) を証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span></p>
+\[\begin{aligned}
+p \vee \neg(p \vee q) &\equiv p \vee (\neg p \wedge \neg q) && (\text{ド・モルガンの法則})\\
+&\equiv (p \vee \neg p) \wedge (p \vee \neg q) && (\text{分配律})\\
+&\equiv p \vee \neg q && (p \vee \neg p \equiv \mathrm{T})\\
+&\equiv \neg q \vee p \ \equiv\ q \rightarrow p. && (\text{交換律、定理 3.12})
+\end{aligned}\]
+<p><span class="qed">■</span></p></div>
+<p>3行目は、\(p \vee \neg p \equiv \mathrm{T}\)（排中律）のあと、単位元の法則 \(\mathrm{T} \wedge r \equiv r\) を使っています。命題演算による証明は、各行の右に使った法則を書くのが基本です。</p>
+
+<h3 id="s-sum">この章のまとめ <span class="sec">p.24</span></h3>
+<p>教科書の章末のまとめをそのまま載せます。</p>
+<ul>
+  <li>命題演算の基本は \(\wedge\)（かつ）、\(\vee\)（または）、\(\neg\)（でない）であり、真理値表で定義される。</li>
+  <li>真理値表が一致する命題は論理同値（\(\equiv\)）である。分配律やド・モルガンの法則を使えば式変形で証明できる。</li>
+  <li>含意 \(p \rightarrow q \equiv \neg p \vee q\)。偽になるのは「\(p\) が真で \(q\) が偽」のときだけ。</li>
+  <li>\(p \rightarrow q\) が真のとき、\(p\) は \(q\) の十分条件、\(q\) は \(p\) の必要条件。</li>
+  <li>\(p \leftrightarrow q \equiv (p \rightarrow q) \wedge (q \rightarrow p)\)。このとき \(p\) と \(q\) は互いに必要十分条件。</li>
+  <li>命題とその対偶は論理同値。逆・裏は一般には論理同値でない。</li>
+</ul>
+
+<!-- ======================= 第2部 ======================= -->
+<section class="part-head" id="terms">
+  <h2>第2部　新しく出てきた記号と用語</h2>
+  <p>第3章で初めて出てきた記号と用語です。「節」の列から、説明している場所に戻れます。</p>
+</section>
+<h3 id="s-t-sym">1. 第3章の記号</h3>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>用語・記号</th><th>意味</th><th>節</th></tr></thead>
+  <tbody>
+    <tr><td>\(p, q, r, s\)</td><td>命題記号</td><td><a href="#s3-1">3.1</a></td></tr>
+    <tr><td>T、F</td><td>真理値の真（True）と偽（False）（定義 3.1）</td><td><a href="#s3-1">3.1</a></td></tr>
+    <tr><td>\(p \wedge q\)</td><td>論理積（連言）。「\(p\) かつ \(q\)」（定義 3.4）</td><td><a href="#s3-2-1">3.2.1</a></td></tr>
+    <tr><td>\(p \vee q\)</td><td>論理和（選言）。「\(p\) または \(q\)」（定義 3.5）</td><td><a href="#s3-2-2">3.2.2</a></td></tr>
+    <tr><td>\(\neg p\)</td><td>否定。「\(p\) でない」。\(\wedge, \vee\) より先に計算する（定義 3.6）</td><td><a href="#s3-2-3">3.2.3</a></td></tr>
+    <tr><td>\(P \equiv Q\)</td><td>論理同値。真理値表が一致する（定義 3.9）</td><td><a href="#s3-4">3.4</a></td></tr>
+    <tr><td>\(p \rightarrow q\)</td><td>含意。「\(p\) ならば \(q\)」。\(\neg p \vee q\) と同じ（定義 3.11、定理 3.12）</td><td><a href="#s3-6">3.6</a></td></tr>
+    <tr><td>\(p \leftrightarrow q\)</td><td>同値（双条件）（定義 3.15）</td><td><a href="#s3-7">3.7</a></td></tr>
+  </tbody>
+</table></div>
+<p class="aside">集合と論理の記号の対応：\(\cap\) と \(\wedge\)、\(\cup\) と \(\vee\)、補集合のバーと \(\neg\)、\(\subseteq\) と \(\rightarrow\)、\(=\)（集合の相等）と \(\leftrightarrow\)。第4章・第5章でこの対応を詳しく扱います。</p>
+<h3 id="s-t-new">2. 第3章の用語</h3>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>用語・記号</th><th>意味</th><th>節</th></tr></thead>
+  <tbody>
+    <tr><td>命題記号</td><td>命題を表す文字 \(p, q, r, \dots\)</td><td><a href="#s3-1">3.1</a></td></tr>
+    <tr><td>命題論理</td><td>命題を取り扱う論理</td><td><a href="#s3-1">3.1</a></td></tr>
+    <tr><td>真理値</td><td>命題の真（T）か偽（F）か</td><td><a href="#s3-1">3.1</a></td></tr>
+    <tr><td>命題演算</td><td>命題を組み合わせて新しい命題を作る操作</td><td><a href="#s3-2">3.2</a></td></tr>
+    <tr><td>真理値表</td><td>命題記号の真理値のすべての組合せに対して、命題の真理値を並べた表</td><td><a href="#s3-2">3.2</a></td></tr>
+    <tr><td>恒真命題（トートロジー）</td><td>命題記号の真理値に関係なく常に T になる命題</td><td><a href="#s3-3">3.3</a></td></tr>
+    <tr><td>矛盾命題</td><td>命題記号の真理値に関係なく常に F になる命題</td><td><a href="#s3-3">3.3</a></td></tr>
+    <tr><td>論理同値</td><td>真理値表が一致すること。同じ内容を主張している</td><td><a href="#s3-4">3.4</a></td></tr>
+    <tr><td>二重否定・交換律・結合律・分配律</td><td>定理 3.10 の基本法則</td><td><a href="#s3-5">3.5</a></td></tr>
+    <tr><td>排中律・矛盾律</td><td>\(p \vee \neg p \equiv \mathrm{T}\)、\(p \wedge \neg p \equiv \mathrm{F}\)</td><td><a href="#s3-5">3.5</a></td></tr>
+    <tr><td>双対性・双対</td><td>\(\wedge\) と \(\vee\)、T と F を交換しても法則が成り立つ性質と、交換した式</td><td><a href="#s3-5-1">3.5</a></td></tr>
+    <tr><td>条件文・仮定・結論</td><td>「\(p\) ならば \(q\)」という文と、その \(p\)、\(q\)</td><td><a href="#s3-6">3.6</a></td></tr>
+    <tr><td>含意</td><td>論理演算子 \(\rightarrow\)</td><td><a href="#s3-6">3.6</a></td></tr>
+    <tr><td>十分条件・必要条件</td><td>\(p \rightarrow q\) が真のときの \(p\)（十分）と \(q\)（必要）</td><td><a href="#s3-6">3.6</a></td></tr>
+    <tr><td>同値・必要十分条件</td><td>\(p \leftrightarrow q\) のときの関係</td><td><a href="#s3-7">3.7</a></td></tr>
+    <tr><td>逆・裏・対偶</td><td>\(q \rightarrow p\)、\(\neg p \rightarrow \neg q\)、\(\neg q \rightarrow \neg p\)</td><td><a href="#s3-8">3.8</a></td></tr>
+    <tr><td>吸収律</td><td>\((p \wedge q) \vee p \equiv p\)、\((p \vee q) \wedge p \equiv p\)（問題 3.4 の解答で登場）</td><td><a href="#ex-g4">問題 3.4</a></td></tr>
+  </tbody>
+</table></div>
+
+<!-- ======================= 第3部 ======================= -->
+<section class="part-head" id="tasks">
+  <h2>第3部　演習問題</h2>
+  <p>教科書 p.24–25 の演習問題です。小問ごとに、問題文、解答（教科書の付録A p.102–103 にもとづく）、解説、補足を載せました。</p>
+</section>
+<div class="prog" id="prog"><span>取り組んだ問題</span><span class="bar"><i></i></span><b>0 / 0</b></div>
+
+<h4 class="exg" id="ex-g1">問題 3.1 <span>補習授業のルール（p.24–25）</span></h4>
+<details class="exr" id="ex-3-1">
+<summary><span class="no">3.1</span><span class="tt">誰を調べればルールが守られているか分かるか<small>ウェイソンの選択課題と同じ形</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 3.1<span>p.24–25</span></div>
+<p>「テストが 60 点未満だった者は補習授業を受けなければならない」というルールがある。次のように、テストの点数か補習授業への出席状況のどちらか一方だけが分かっている 4 人がいる。</p><p style="text-align:center">［テスト 80 点］［テスト 30 点］［補習授業 欠席］［補習授業 出席］</p><p>このルールが守られているかどうかを確かめるためには、誰を調べる必要があるか。</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(p\)：「テストが 60 点未満」、\(q\)：「補習授業を受ける」とすると、ルールは \(p \rightarrow q\) である。違反が起こりうるのは \(p\) が真で \(q\) が偽の場合だけなので、\(p\) が真と分かっている「テスト 30 点」の人と、\(q\) が偽と分かっている「補習授業欠席」の人の 2 人を調べればよい。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>例題 3.14（ウェイソンの選択課題）と同じ構造です。4 人それぞれについて、違反（\(p\) が T かつ \(q\) が F）の可能性があるかを確かめます。</p><div class="tbl"><table class="stack"><thead><tr><th>分かっていること</th><th>違反の可能性</th><th>理由</th></tr></thead><tbody><tr><td>テスト 80 点</td><td>なし</td><td>\(p\) が F。補習を受けても受けなくても違反でない</td></tr><tr><td>テスト 30 点</td><td><strong>あり</strong></td><td>\(p\) が T。補習を欠席していたら違反</td></tr><tr><td>補習授業 欠席</td><td><strong>あり</strong></td><td>\(q\) が F。60 点未満だったら違反</td></tr><tr><td>補習授業 出席</td><td>なし</td><td>\(q\) が T。点数が何点でも違反でない</td></tr></tbody></table></div><p>「補習授業 出席」の人を調べたくなりますが、80 点で補習に出ていても「60 点以上は受けてはいけない」というルールではないので違反になりません。</p>
+</div>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g2">問題 3.2 <span>次の各命題の真偽を答えよ。（p.25）</span></h4>
+<details class="exr" id="ex-3-2-1">
+<summary><span class="no">3.2 (1)</span><span class="tt">\(1+1 = 2 \rightarrow 2+1 = 3\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>T \(\rightarrow\) T なので真。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>仮定 \(1+1=2\) も結論 \(2+1=3\) も真なので、表 3.2 の1行目で真です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-3-2-2">
+<summary><span class="no">3.2 (2)</span><span class="tt">\(1+3 = 5 \rightarrow 1+3 = 4\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(1+3 = 5\) は偽なので（結論に関係なく）真。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>仮定 \(1+3=5\) が偽です。仮定が偽の含意は、結論が何であっても真になります（表 3.2 の3、4行目）。ここでは結論 \(1+3=4\) も真なので3行目にあたります。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-3-2-3">
+<summary><span class="no">3.2 (3)</span><span class="tt">\(2 \lt 1 \rightarrow 5 \lt 3\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>F \(\rightarrow\) F なので真。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>仮定も結論も偽なので、表 3.2 の4行目で真です。「偽からは何でも言える」と覚えておくと、問題 1.2 の解答（偽の命題からでも真の命題が導ける）ともつながります。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-3-2-4">
+<summary><span class="no">3.2 (4)</span><span class="tt">\(1+2 = 1 \rightarrow 2+1 = 4\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>F \(\rightarrow\) F なので真。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(1+2 = 3 \ne 1\)、\(2+1 = 3 \ne 4\) なので、どちらも偽で、4行目にあたり真です。含意が偽になるのは「仮定が真で結論が偽」のときだけで、この問題の (1)〜(4) にはその形がないので、すべて真になります。</p>
+</div>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g3">問題 3.3 <span>真理値表を作り、恒真命題・矛盾命題を挙げる（p.25）</span></h4>
+<p class="aside">付録Aは \((p, q)\) の値の順序を (T,T), (T,F), (F,T), (F,F) として、各命題の真理値を並べています。矛盾命題は (3)、恒真命題はありません。なお (4) は \(q\) と、(5) は \(p\) と論理同値（問題 3.4 参照）、(7) は \(\neg(p \vee q) \equiv \neg p \wedge \neg q\) と論理同値です。</p>
+<details class="exr" id="ex-3-3-1">
+<summary><span class="no">3.3 (1)</span><span class="tt">\(p \wedge \neg q\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\((p,q)\) = TT, TF, FT, FF の順に F T F F</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<div class="tbl"><table class="tt">
+<thead><tr><th>\(p\)</th><th>\(q\)</th><th>\(\neg q\)</th><th>\(p \wedge \neg q\)</th></tr></thead>
+<tbody>
+<tr><td>T</td><td>T</td><td>F</td><td>F</td></tr>
+<tr><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>F</td></tr>
+</tbody></table></div>
+<p>\(p\) が T で \(q\) が F の行だけが T です。これは含意 \(p \rightarrow q\) の否定 \(\neg(p \rightarrow q) \equiv p \wedge \neg q\)（例題 3.20）と同じ式です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-3-3-2">
+<summary><span class="no">3.3 (2)</span><span class="tt">\(\neg(p \wedge \neg q)\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\((p,q)\) = TT, TF, FT, FF の順に T F T T</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<div class="tbl"><table class="tt">
+<thead><tr><th>\(p\)</th><th>\(q\)</th><th>\(\neg q\)</th><th>\(p \wedge \neg q\)</th><th>\(\neg(p \wedge \neg q)\)</th></tr></thead>
+<tbody>
+<tr><td>T</td><td>T</td><td>F</td><td>F</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>F</td><td>F</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>F</td><td>T</td></tr>
+</tbody></table></div>
+<p>(1) を否定したので、(1) の T と F が入れ替わります。ド・モルガンの法則で \(\neg p \vee q\) となり、含意 \(p \rightarrow q\) と同じ列（T F T T）です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-3-3-3">
+<summary><span class="no">3.3 (3)</span><span class="tt">\(q \wedge \neg(p \vee q)\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\((p,q)\) = TT, TF, FT, FF の順に F F F F。<strong>矛盾命題</strong></p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<div class="tbl"><table class="tt">
+<thead><tr><th>\(p\)</th><th>\(q\)</th><th>\(p \vee q\)</th><th>\(\neg(p \vee q)\)</th><th>\(q \wedge \neg(p \vee q)\)</th></tr></thead>
+<tbody>
+<tr><td>T</td><td>T</td><td>T</td><td>F</td><td>F</td></tr>
+<tr><td>T</td><td>F</td><td>T</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td>T</td><td>F</td></tr>
+</tbody></table></div>
+<p>すべて F なので<strong>矛盾命題</strong>です。\(\neg(p \vee q) \equiv \neg p \wedge \neg q\) なので、式は \(q \wedge \neg p \wedge \neg q\) となり、\(q \wedge \neg q\)（矛盾律で F）を含むため常に偽です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-3-3-4">
+<summary><span class="no">3.3 (4)</span><span class="tt">\((p \wedge q) \vee q\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\((p,q)\) = TT, TF, FT, FF の順に T F T F</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<div class="tbl"><table class="tt">
+<thead><tr><th>\(p\)</th><th>\(q\)</th><th>\(p \wedge q\)</th><th>\((p \wedge q) \vee q\)</th></tr></thead>
+<tbody>
+<tr><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>F</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td>F</td></tr>
+</tbody></table></div>
+<p>結論の列 T F T F は \(q\) の列と同じです。つまり \((p \wedge q) \vee q \equiv q\)（吸収律、問題 3.4 (1) と同じ形）です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-3-3-5">
+<summary><span class="no">3.3 (5)</span><span class="tt">\((p \vee q) \wedge p\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\((p,q)\) = TT, TF, FT, FF の順に T T F F</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<div class="tbl"><table class="tt">
+<thead><tr><th>\(p\)</th><th>\(q\)</th><th>\(p \vee q\)</th><th>\((p \vee q) \wedge p\)</th></tr></thead>
+<tbody>
+<tr><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td>F</td></tr>
+</tbody></table></div>
+<p>結論の列 T T F F は \(p\) の列と同じで、\((p \vee q) \wedge p \equiv p\)（吸収律、問題 3.4 (2)）です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-3-3-6">
+<summary><span class="no">3.3 (6)</span><span class="tt">\(\neg(p \wedge q)\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\((p,q)\) = TT, TF, FT, FF の順に F T T T</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<div class="tbl"><table class="tt">
+<thead><tr><th>\(p\)</th><th>\(q\)</th><th>\(p \wedge q\)</th><th>\(\neg(p \wedge q)\)</th></tr></thead>
+<tbody>
+<tr><td>T</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>F</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td>T</td></tr>
+</tbody></table></div>
+<p>論理積の否定なので、論理積の列の T と F を入れ替えます。ド・モルガンの法則で \(\neg p \vee \neg q\) とも書けます。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-3-3-7">
+<summary><span class="no">3.3 (7)</span><span class="tt">\(\neg(\neg p \rightarrow q)\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\((p,q)\) = TT, TF, FT, FF の順に F F F T</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<div class="tbl"><table class="tt">
+<thead><tr><th>\(p\)</th><th>\(q\)</th><th>\(\neg p\)</th><th>\(\neg p \rightarrow q\)</th><th>\(\neg(\neg p \rightarrow q)\)</th></tr></thead>
+<tbody>
+<tr><td>T</td><td>T</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>F</td><td>T</td></tr>
+</tbody></table></div>
+<p>\(\neg p \rightarrow q \equiv \neg\neg p \vee q \equiv p \vee q\) なので、その否定は \(\neg(p \vee q) \equiv \neg p \wedge \neg q\) です。両方とも F の行だけが T になります。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-3-3-8">
+<summary><span class="no">3.3 (8)</span><span class="tt">\(\neg p \rightarrow \neg q\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\((p,q)\) = TT, TF, FT, FF の順に T T F T</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<div class="tbl"><table class="tt">
+<thead><tr><th>\(p\)</th><th>\(q\)</th><th>\(\neg p\)</th><th>\(\neg q\)</th><th>\(\neg p \rightarrow \neg q\)</th></tr></thead>
+<tbody>
+<tr><td>T</td><td>T</td><td>F</td><td>F</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+</tbody></table></div>
+<p>これは \(p \rightarrow q\) の<strong>裏</strong>です。含意が偽になるのは仮定 \(\neg p\) が T で結論 \(\neg q\) が F の行、つまり \(p\) が F で \(q\) が T の3行目だけです。\(p \rightarrow q\)（T F T T）とは一致せず、逆 \(q \rightarrow p\)（T T F T）と一致します。</p>
+</div>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g4">問題 3.4 <span>次を証明せよ。（p.25）</span></h4>
+<details class="exr" id="ex-3-4-1">
+<summary><span class="no">3.4 (1)</span><span class="tt">\((p \wedge q) \vee p \equiv p\)<small>吸収律</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox">\[(p \wedge q) \vee p \equiv (p \wedge q) \vee (p \wedge \mathrm{T}) \equiv p \wedge (q \vee \mathrm{T}) \equiv p \wedge \mathrm{T} \equiv p\quad(\text{分配律})\]</div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>ポイントは、最初に \(p\) を \(p \wedge \mathrm{T}\)（単位元の法則）と書き直して、2つの項の形をそろえることです。すると分配律 \((p \wedge q) \vee (p \wedge r) \equiv p \wedge (q \vee r)\) を右から左へ使って \(p\) をくくり出せます。\(q \vee \mathrm{T} \equiv \mathrm{T}\) なので、残りは \(p \wedge \mathrm{T} \equiv p\) です。</p>
+</div>
+<details class="ks"><summary>補足 <span>真理値表でも確かめられる</span></summary><div class="kousatsu">
+<p>問題 3.3 (4) と同じく、\((p \wedge q) \vee p\) の列は T T F F で \(p\) と一致します。言葉で言えば、「\(p\) かつ \(q\)」または「\(p\)」は、結局「\(p\)」と同じです（\(p\) が真なら全体が真、\(p\) が偽なら両方の項が偽）。</p>
+</div></details>
+</div>
+</details>
+<details class="exr" id="ex-3-4-2">
+<summary><span class="no">3.4 (2)</span><span class="tt">\((p \vee q) \wedge p \equiv p\)<small>吸収律</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox">\[(p \vee q) \wedge p \equiv (p \vee q) \wedge (p \vee \mathrm{F}) \equiv p \vee (q \wedge \mathrm{F}) \equiv p \vee \mathrm{F} \equiv p\]（(1) の双対。これらを<strong>吸収律</strong>という。）</div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>(1) の式で \(\wedge\) と \(\vee\)、T と F を入れ替えたものなので、3.5 の双対性により (1) の証明の各行も入れ替えれば、そのまま証明になります。\(p \equiv p \vee \mathrm{F}\)、\(q \wedge \mathrm{F} \equiv \mathrm{F}\) を使っています。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-3-4-3">
+<summary><span class="no">3.4 (3)</span><span class="tt">\(\neg(\neg p \wedge q) \equiv p \vee \neg q\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox">\[\neg(\neg p \wedge q) \equiv \neg\neg p \vee \neg q \equiv p \vee \neg q\quad(\text{ド・モルガンの法則、二重否定})\]</div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>ド・モルガンの法則 \(\neg(a \wedge b) \equiv \neg a \vee \neg b\) で \(a = \neg p\)、\(b = q\) とすると \(\neg\neg p \vee \neg q\) になり、二重否定で \(p \vee \neg q\) です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-3-4-4">
+<summary><span class="no">3.4 (4)</span><span class="tt">\(\neg q \rightarrow p \equiv \neg(\neg p \wedge \neg q)\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(\neg q \rightarrow p \equiv \neg\neg q \vee p \equiv q \vee p\)。一方 \(\neg(\neg p \wedge \neg q) \equiv p \vee q\)。交換律より等しい。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>左辺と右辺をそれぞれ簡単な形 \(p \vee q\) に変形し、一致することを示しています。左辺は定理 3.12 と二重否定、右辺はド・モルガンの法則と二重否定です。両辺を同じ形にそろえるのは、等式の証明でもよく使う方法です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-3-4-5">
+<summary><span class="no">3.4 (5)</span><span class="tt">\(p \rightarrow q \equiv \neg q \rightarrow \neg p\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>定理 3.19 の証明と同じ。\(\neg q \rightarrow \neg p \equiv q \vee \neg p \equiv \neg p \vee q \equiv p \rightarrow q\)。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>対偶の定理そのものです。\(\neg q \rightarrow \neg p \equiv \neg\neg q \vee \neg p\)（定理 3.12）の二重否定を外して \(q \vee \neg p\)、交換律で \(\neg p \vee q\)、定理 3.12 を逆に使って \(p \rightarrow q\) です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-3-4-6">
+<summary><span class="no">3.4 (6)</span><span class="tt">\((p \rightarrow q) \rightarrow r \equiv (p \wedge \neg q) \vee r\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox">\[\begin{aligned}(p \rightarrow q) \rightarrow r &\equiv \neg(p \rightarrow q) \vee r\\ &\equiv \neg(\neg p \vee q) \vee r \equiv (p \wedge \neg q) \vee r\end{aligned}\]</div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>外側の \(\rightarrow\) から順に定理 3.12 で書き換えます。外側は「\(X \rightarrow r\)」（\(X = p \rightarrow q\)）なので \(\neg X \vee r\)。次に \(X\) の中も書き換えて \(\neg(\neg p \vee q)\)、ド・モルガンの法則と二重否定で \(p \wedge \neg q\) です。例題 3.20 の \(\neg(p \rightarrow q) \equiv p \wedge \neg q\) をそのまま使っても同じです。</p>
+</div>
+<details class="ks"><summary>補足 <span>矢印の結合の向き</span></summary><div class="kousatsu">
+<p>\((p \rightarrow q) \rightarrow r\) と \(p \rightarrow (q \rightarrow r)\) は別の命題です。後者は \(\neg p \vee \neg q \vee r \equiv (p \wedge q) \rightarrow r\) となり、たとえば \(p = \mathrm{F}\)、\(r = \mathrm{F}\) のとき後者は T、前者は \((p \wedge \neg q) \vee r = \mathrm{F}\) で一致しません。括弧は省略しないで書くのが安全です。</p>
+</div></details>
+</div>
+</details>
+
+<footer>教科書「離散数学 命題・集合・論理から証明へ」（講義資料「離散数学」植野真臣 にもとづく教科書版）第3章と付録Aにもとづいて作成。</footer>
+</main>
+
+</div>
+<script>
+(function(){
+"use strict";
+var main=document.querySelector('main');
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+var GLOSS={
+"命題記号": "命題を表す文字。p, q, r, s など。",
+"真理値表": "命題記号のとりうる真理値のすべての組合せに対して、命題の真理値を並べた表。",
+"真理値": "命題の真（T）か偽（F）か。",
+"論理積": "「p かつ q」。p ∧ q と書き、p と q がともに真のときだけ真。連言ともいう。",
+"論理和": "「p または q」。p ∨ q と書き、少なくとも一方が真のとき真。選言ともいう。",
+"恒真命題": "命題記号の真理値に関係なく常に真になる命題。トートロジー。",
+"矛盾命題": "命題記号の真理値に関係なく常に偽になる命題。",
+"論理同値": "二つの命題の真理値表が一致すること。P ≡ Q と書く。",
+"双対性": "法則の ∧ と ∨、T と F を入れ替えても法則が成り立つ性質。",
+"含意": "「p ならば q」を表す論理演算子 →。p → q ≡ ¬p ∨ q。",
+"十分条件": "p → q が真のときの p。",
+"必要条件": "p → q が真のときの q。",
+"必要十分条件": "p ↔ q のとき、p を q の（q を p の）必要十分条件という。",
+"対偶": "p → q に対する ¬q → ¬p。もとの命題と論理同値。",
+"吸収律": "(p ∧ q) ∨ p ≡ p、(p ∨ q) ∧ p ≡ p。"
+};
+(function(){
+  var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
+  var re=new RegExp(keys.join('|'),'g');
+  var SKIP={'MJX-CONTAINER':1,PRE:1,CODE:1,H1:1,H2:1,H3:1,H4:1,SUMMARY:1,BUTTON:1,LABEL:1,TEXTAREA:1,A:1,NAV:1,FOOTER:1,TH:1,SCRIPT:1,STYLE:1,DT:1,DD:1};
+  var SKIPCLS=['bh','ah','ph','rounds-wrap','rv','mondai','term','fx','jump','tag','lbl','badge','nm','en','try','hero','codewrap','sec','k','h'];
+  var scope='top',used={},items=[];
+  function exrScope(d){var no=d.querySelector('.no');return 'det:'+(d.id||(no?no.textContent:'')||Math.random());}
+  var w=document.createTreeWalker(main,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    if(n.nodeType===1){
+      if(n.tagName==='H3'){scope='h3:'+(n.id||Math.random());return NodeFilter.FILTER_REJECT;}
+      /* 約束10: scope を切り替えるのは演習（details.exr）だけ。考察の details.ks などには .no がない */
+      if(n.tagName==='DETAILS'&&n.classList.contains('exr'))scope=exrScope(n);
+      if(SKIP[n.tagName])return NodeFilter.FILTER_REJECT;
+      for(var i=0;i<SKIPCLS.length;i++)if(n.classList.contains(SKIPCLS[i]))return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_SKIP;
+    }
+    var d=n.parentElement&&n.parentElement.closest('details.exr');
+    items.push({node:n,scope:d?exrScope(d):scope});
+    return NodeFilter.FILTER_ACCEPT;
+  }});
+  while(w.nextNode()){}
+  items.forEach(function(it){
+    var t=it.node.nodeValue;if(!re.test(t)){re.lastIndex=0;return;}re.lastIndex=0;
+    var u=used[it.scope]||(used[it.scope]={}),frag=document.createDocumentFragment(),last=0,m,any=false;
+    while((m=re.exec(t))){
+      if(u[m[0]])continue;u[m[0]]=1;any=true;
+      frag.appendChild(document.createTextNode(t.slice(last,m.index)));
+      var s=el('span','term',m[0]);s.tabIndex=0;s.setAttribute('data-term',m[0]);s.setAttribute('role','button');s.setAttribute('aria-label',m[0]+'（用語の説明を表示）');
+      frag.appendChild(s);last=m.index+m[0].length;
+    }
+    if(!any)return;
+    frag.appendChild(document.createTextNode(t.slice(last)));
+    it.node.parentNode.replaceChild(frag,it.node);
+  });
+  var pop=el('div','gpop');pop.hidden=true;pop.setAttribute('role','tooltip');pop.id='gpop';document.body.appendChild(pop);
+  var cur=null;
+  var hideTimer=0;
+  function showT(t){
+    clearTimeout(hideTimer);
+    if(cur&&cur!==t)hideT();
+    cur=t;t.setAttribute('aria-expanded','true');var k=t.getAttribute('data-term');
+    pop.innerHTML='';pop.append(el('b',null,k),document.createTextNode(GLOSS[k]));pop.hidden=false;
+    t.setAttribute('aria-describedby','gpop');
+    var r=t.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+    var left=Math.min(Math.max(16,r.left+window.scrollX),window.scrollX+document.documentElement.clientWidth-pw-16);
+    var top=r.bottom+window.scrollY+6;
+    if(r.bottom+ph+12>window.innerHeight&&r.top>ph+12)top=r.top+window.scrollY-ph-6;
+    pop.style.left=left+'px';pop.style.top=top+'px';
+  }
+  function hideT(){clearTimeout(hideTimer);if(cur){cur.removeAttribute('aria-describedby');cur.setAttribute('aria-expanded','false');}cur=null;pop.hidden=true;}
+  function isOpen(t){return cur===t&&!pop.hidden;}
+  function termOf(e){return e.target&&e.target.closest?e.target.closest('.term'):null;}
+  main.querySelectorAll('.term').forEach(function(t){t.setAttribute('aria-expanded','false');});
+  /* マウスは乗せると出て、外すと消える。タッチやペンでは hover 系に反応せず、タップ（click）で開閉する */
+  var down=null; // 直前の pointerdown: {t: 押した用語, type: pointerType, was: 押す前に開いていたか}
+  document.addEventListener('pointerdown',function(e){var t=termOf(e);down=t?{t:t,type:e.pointerType,was:isOpen(t),at:Date.now()}:null;},true);
+  main.addEventListener('pointerover',function(e){if(e.pointerType!=='mouse')return;var t=termOf(e);if(t){if(isOpen(t))clearTimeout(hideTimer);else showT(t);}});
+  pop.addEventListener('pointerover',function(e){if(e.pointerType==='mouse')clearTimeout(hideTimer);});
+  function leave(e){
+    if(e.pointerType!=='mouse'||!cur)return;
+    var to=e.relatedTarget;
+    if(to&&(pop.contains(to)||cur.contains(to)))return; // 用語から説明の上へ、またはその逆へ動かしたときは消さない
+    if(cur===document.activeElement)return; // キーボードで開いているときは残す
+    clearTimeout(hideTimer);hideTimer=setTimeout(hideT,250); // 用語と説明のあいだのすき間を通るあいだは待つ
+  }
+  main.addEventListener('pointerout',function(e){if(termOf(e))leave(e);});
+  pop.addEventListener('pointerout',function(e){if(!pop.contains(e.relatedTarget))leave(e);});
+  main.addEventListener('focusin',function(e){
+    var t=e.target;if(!t.classList||!t.classList.contains('term'))return;
+    if(down&&down.t===t&&Date.now()-down.at<1500)return; // 押したことによる focus は click 側で扱う（二重に開閉しないように）
+    showT(t);
+  });
+  main.addEventListener('focusout',function(e){if(e.target.classList&&e.target.classList.contains('term')&&!pop.contains(e.relatedTarget))hideT();});
+  main.addEventListener('click',function(e){
+    var t=termOf(e);if(!t)return;
+    var d=down;down=null;
+    if(d&&d.t===t&&d.type!=='mouse'){if(d.was)hideT();else showT(t);} // タッチ・ペン: 押す前の状態で開閉を切り替える
+    else showT(t); // マウス: 乗せた時点で開いているので、押しても閉じない
+  });
+  main.addEventListener('keydown',function(e){
+    var t=termOf(e);if(!t||e.target!==t)return;
+    if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();if(isOpen(t))hideT();else showT(t);}
+  });
+  document.addEventListener('click',function(e){if(!termOf(e)&&!pop.contains(e.target))hideT();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hideT();});
+  window.addEventListener('resize',hideT);
+})();
+
+/* ---------- 5. 取り組み済みの印 ---------- */
+(function(){
+  var KEY='dm03-done',done={};
+  try{done=JSON.parse(store(KEY)||'{}')||{};}catch(e){done={};}
+  var all=[].slice.call(document.querySelectorAll('details.exr'));
+  var prog=document.getElementById('prog');
+  function update(){
+    var n=all.filter(function(d){return d.classList.contains('is-done');}).length;
+    if(prog){prog.querySelector('b').textContent=n+' / '+all.length;prog.querySelector('.bar i').style.width=(100*n/all.length)+'%';}
+  }
+  all.forEach(function(d){
+    var id=d.querySelector('.no').textContent.trim();
+    var lab=el('label','done'),cb=el('input');cb.type='checkbox';cb.id='done-'+id;
+    cb.setAttribute('aria-label',id+' に取り組んだ');
+    lab.append(cb,el('span',null,'済'));
+    var chev=d.querySelector('summary .chev');chev.parentNode.insertBefore(lab,chev);
+    if(done[id]){cb.checked=true;d.classList.add('is-done');}
+    lab.addEventListener('click',function(e){e.stopPropagation();});
+    cb.addEventListener('change',function(){
+      d.classList.toggle('is-done',cb.checked);
+      if(cb.checked)done[id]=1;else delete done[id];
+      store(KEY,JSON.stringify(done));update();
+    });
+  });
+  update();
+})();
+
+/* ---------- 6. 印刷のときは演習と考察を全部開く（印刷後は元に戻す。元から開いていたものは開いたまま） ---------- */
+(function(){
+  var opened=[];
+  window.addEventListener('beforeprint',function(){
+    opened=[];
+    document.querySelectorAll('details.exr, details.ks').forEach(function(d){if(!d.open){d.open=true;opened.push(d);}});
+  });
+  window.addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false;});opened=[];});
+})();
+
+/* ---------- 7. スマホで縦に積む表: 各 td に列名（data-th）を入れる（約束4） ---------- */
+document.querySelectorAll('table.stack').forEach(function(tb){
+  var hr=tb.querySelector('thead tr')||tb.querySelector('tr');if(!hr)return;
+  var names=[];
+  [].forEach.call(hr.children,function(c){var n=+(c.getAttribute('colspan')||1);for(var k=0;k<n;k++)names.push(c.textContent.replace(/\s+/g,' ').trim());});
+  tb.querySelectorAll('tr').forEach(function(tr){
+    if(tr===hr)return;
+    var col=0;
+    [].forEach.call(tr.children,function(c){
+      if(c.tagName==='TD'&&!c.hasAttribute('data-th')&&names[col])c.setAttribute('data-th',names[col]);
+      col+=+(c.getAttribute('colspan')||1);
+    });
+  });
+});
+
+/* ---------- 8. 各演習の末尾に「この問題を閉じる」（約束8） ---------- */
+var REDUCE=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+document.querySelectorAll('details.exr').forEach(function(d){
+  var sum=d.querySelector('summary');
+  var b=el('button','exr-close','この問題を閉じる');b.type='button';
+  var no=d.querySelector('.no');if(no)b.setAttribute('aria-label',no.textContent.trim()+' を閉じる');
+  b.addEventListener('click',function(){
+    d.open=false;
+    if(!sum)return;
+    var r=sum.getBoundingClientRect();
+    if(r.top<0||r.top>window.innerHeight)sum.scrollIntoView({block:'start',behavior:REDUCE?'auto':'smooth'});
+    try{sum.focus({preventScroll:true});}catch(e){sum.focus();}
+  });
+  (d.querySelector(':scope > .body')||d).appendChild(b);
+});
+
+/* ---------- 9. URL の #ex-… で演習を開く（約束2）。大問の見出し（#ex-g3 など）は何もしない ---------- */
+(function(){
+  function openFromHash(scroll){
+    var h=location.hash;if(!/^#ex-/.test(h))return;
+    var id;try{id=decodeURIComponent(h.slice(1));}catch(e){id=h.slice(1);}
+    var d=document.getElementById(id);
+    if(!d||!d.matches('details.exr'))return;
+    d.open=true;
+    if(scroll)requestAnimationFrame(function(){d.scrollIntoView({block:'start'});});
+  }
+  openFromHash(true);
+  window.addEventListener('hashchange',function(){openFromHash(true);});
+  /* 同じ # のリンクをもう一度押したときは hashchange が来ないので、ここでも開く */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#ex-"]');
+    if(!a||a.getAttribute('href')!==location.hash)return;
+    var d=document.getElementById(a.getAttribute('href').slice(1));
+    if(d&&d.matches('details.exr'))d.open=true;
+  });
+})();
+})();
+
+/* 目次で、いま読んでいる節に印を付ける */
+(function(){
+  var toc=document.querySelector('nav.toc');if(!toc||!('IntersectionObserver' in window))return;
+  var links={};toc.querySelectorAll('a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var heads=[].slice.call(document.querySelectorAll('h3[id],h4.exg[id],.part-head[id],details.exr[id]')).filter(function(h){return links[h.id];});
+  var cur=null;
+  function pick(){
+    var y=window.innerHeight*0.25,best=null;
+    heads.forEach(function(h){if(h.getBoundingClientRect().top<=y)best=h;});
+    var a=best?links[best.id]:null;if(a===cur)return;
+    if(cur)cur.classList.remove('is-cur'),cur.removeAttribute('aria-current');
+    cur=a;if(cur){cur.classList.add('is-cur');cur.setAttribute('aria-current','location');}
+  }
+  var io=new IntersectionObserver(pick,{rootMargin:'0px 0px -60% 0px'});heads.forEach(function(h){io.observe(h);});
+  window.addEventListener('scroll',function(){window.requestAnimationFrame(pick);},{passive:true});pick();
+})();
+
+</script>
+</body></html>

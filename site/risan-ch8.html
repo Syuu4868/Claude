@@ -1,0 +1,965 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>離散数学 第8章 再帰的定義と数学的帰納法</title>
+<meta name="claude:search" content="離散数学 第8章 再帰的定義と数学的帰納法 ペアノの公理 数学的帰納法 漸化式 フィボナッチ数列 ユークリッドの互除法 ハノイの塔 演習問題">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* 講義ノート型。白地に黒、差し色は紺だけ。読みやすさのための区切り（薄い地色、罫線）は残す。 */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --sunken:#F2F4F7; --ink:#1B1F27; --muted:#535B67; --line:#D7DBE2;
+  --accent:#23406B; --err:#9B2D2D;
+  --code-bg:#F6F7F9; --code-fg:#1B1F27; --code-dim:#646B76; --code-acc:#23406B; --code-str:#3E6B3A; --code-num:#7A4A12; --code-line:#DDE1E7;
+  
+  --f-head:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --f-mono:"BIZ UDGothic","Menlo","Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.95;letter-spacing:.02em;margin:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px;padding-block:32px 80px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:56px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-inline:16px}}
+@media (max-width:640px){body{font-size:16px;line-height:1.9}h3{margin-top:52px}}
+main{min-width:0;max-width:720px}
+
+/* 目次 */
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 28px);align-self:start;font-family:var(--f-head);font-size:13px;line-height:1.6}
+nav.toc .label{font-weight:700;color:var(--muted);margin-bottom:8px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{color:var(--muted);text-decoration:none;display:block;padding:3px 0}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);text-decoration:underline}
+nav.toc .part{color:var(--ink);font-weight:700;margin-top:12px}
+@media (max-width:860px){nav.toc{display:none}}
+/* スマホ用の目次（860px 以下だけ） */
+nav.toc-m{display:none}
+@media (max-width:860px){nav.toc-m{display:block;margin:-8px 0 20px;border-bottom:1px solid var(--line);font-family:var(--f-head)}}
+nav.toc-m summary{list-style:none;cursor:pointer;font-size:14.5px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:10px}
+nav.toc-m summary::-webkit-details-marker{display:none}
+nav.toc-m summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+nav.toc-m details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+nav.toc-m summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.toc-m ol{list-style:none;margin:0 0 12px;padding:0;font-size:14.5px;line-height:1.5}
+nav.toc-m li{margin:0}
+nav.toc-m a{display:block;padding:8px 0;color:var(--ink);text-decoration:none}
+nav.toc-m a.part{font-weight:700;margin-top:6px}
+nav.toc-m a:not(.part){color:var(--muted)}
+nav.toc li.sub,nav.toc-m li.sub{padding-left:1em}
+nav.toc-m a:hover,nav.toc-m a:focus-visible{color:var(--ink);text-decoration:underline}
+
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.45;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:26px}
+@media (max-width:640px){h2{font-size:23px}}
+p{text-wrap:pretty}
+h3{font-size:20px;margin-top:64px;margin-bottom:18px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;scroll-margin-top:16px}
+h3 .sec{font-family:var(--f-head);font-size:12px;color:var(--muted);font-weight:400;margin-left:auto}
+h4{font-size:17px;margin-top:34px;margin-bottom:10px;scroll-margin-top:16px}
+p{margin:0 0 18px}
+ul,ol{margin:0 0 18px;padding-left:1.5em}
+li{margin-bottom:6px}
+a{color:var(--accent)}
+strong{font-weight:700}
+sup{line-height:0}
+code{font-family:var(--f-mono);font-size:.95em}
+.ex{display:inline-block;font-family:var(--f-mono);font-size:11px;font-weight:400;color:var(--muted);border:1px solid var(--muted);border-radius:2px;padding:0 4px;line-height:1.5;vertical-align:2px}
+
+/* 表題 */
+header.hero{padding-bottom:20px;border-bottom:1px solid var(--ink);margin-bottom:24px}
+.hero .course{font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.hero h1{font-size:clamp(24px,4vw,30px);margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
+/* 冒頭の近道（文字リンクだけ） */
+.hero .quick{margin:8px 0 0;font-family:var(--f-head);font-size:14px;line-height:1.6}
+.hero .quick a{display:inline-block;padding:9px 0;margin-right:.6em;text-underline-offset:3px}
+.hero .quick~.toplink{display:none}
+.hero .src{margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+.lead{font-size:14.5px;color:var(--muted)}
+
+/* 部の扉 */
+.part-head{margin-top:64px;padding-top:14px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.part-head p{margin-top:8px}
+
+/* コード */
+pre{font-family:var(--f-mono);font-size:14px;line-height:1.75;letter-spacing:0;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:3px;padding:14px 16px;margin:0 0 20px;overflow-x:auto;tab-size:2}
+pre .c{color:var(--code-dim)} pre .k{color:var(--code-acc)} pre .s{color:var(--code-str)} pre .n{color:var(--code-num)} pre .p{color:var(--code-dim);user-select:none}
+pre .o{color:var(--code-fg)} pre .er{color:var(--code-fg)}
+/* 横にスクロールできるときだけ、右端（左端）に薄い影を出す。端まで送ると消える。 */
+pre,.tbl{background-repeat:no-repeat;background-size:28px 100%,28px 100%,12px 100%,12px 100%;background-position:left center,right center,left center,right center;background-attachment:local,local,scroll,scroll}
+pre{background-image:linear-gradient(to right,var(--code-bg) 40%,transparent),linear-gradient(to left,var(--code-bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 16%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 16%,transparent),transparent)}
+.tbl{background-color:var(--bg);background-image:linear-gradient(to right,var(--bg) 40%,transparent),linear-gradient(to left,var(--bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 14%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 14%,transparent),transparent)}
+/* スマホでは irb の実行例と実行結果だけ折り返して、エラー名や値が画面の外に出ないようにする */
+@media (max-width:640px){pre:has(.p),.try-out{white-space:pre-wrap;overflow-wrap:break-word}}
+/* スマホでは実行例の行末コメントを次の行に回し、字下げして読む */
+@media (max-width:640px){pre:has(.p) .c{display:inline-block;width:100%;box-sizing:border-box;padding-left:2em}}
+
+/* 表 */
+.tbl{overflow-x:auto;margin-bottom:22px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7;letter-spacing:0}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--f-head);font-weight:700;font-size:13px;white-space:nowrap;border-bottom:1px solid var(--ink);background:var(--sunken)}
+td.mono,td code{font-family:var(--f-mono)}
+@media (min-width:641px){td.mono{white-space:nowrap}}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--f-mono);white-space:nowrap}
+.bad{color:var(--err);font-weight:700;text-decoration:underline 1px;text-underline-offset:3px}
+.good{color:inherit}
+td code{white-space:nowrap}
+td:first-child{min-width:4.5em}
+/* スマホでは table.stack を1行ずつ縦に積む（JS が各 td に data-th を入れる） */
+@media (max-width:640px){
+  table.stack thead,table.stack tr:has(>th){display:none}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:auto}
+  table.stack tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{border:0;padding:1px 0;min-width:0}
+  table.stack td::before{content:attr(data-th);display:block;font-family:var(--f-head);font-size:12px;font-weight:400;color:var(--muted);line-height:1.5;margin-top:4px;letter-spacing:.02em}
+  table.stack td:first-child::before{margin-top:0}
+  table.stack td:not([data-th])::before,table.stack td[data-th=""]::before{content:none}
+  table.stack td:first-child:not([data-th]){font-family:var(--f-head);font-weight:700}
+  table.stack td.num{white-space:normal;overflow-wrap:normal}
+}
+
+/* 補足（注意・ヒントを1種類にまとめた控えめな書き方） */
+.aside{font-size:15.5px;line-height:1.85;color:var(--ink);background:var(--sunken);border-left:3px solid var(--accent);padding:12px 16px;margin:0 0 20px}
+.aside ul{margin-bottom:0}
+.small{font-size:14px;color:var(--muted)}
+
+/* 小さな例 */
+.demo{font-family:var(--f-mono);font-size:14px;line-height:1.7;margin:-8px 0 20px;padding-left:14px;white-space:pre;overflow-x:auto;color:var(--ink)}
+
+/* 演習 */
+details.exr{border-top:1px solid var(--line)}
+details.exr:last-of-type,details.exr:has(+h4.exg){border-bottom:1px solid var(--line)}
+details.exr>summary{list-style:none;cursor:pointer;padding:14px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:baseline}
+details.exr>summary::-webkit-details-marker{display:none}
+details.exr>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.exr>summary:hover{background:var(--sunken)}
+.exr .no{font-family:var(--f-head);font-weight:700;font-size:16px;color:var(--accent);white-space:nowrap;min-width:4.2em}
+.exr .tt{font-family:var(--f-head);font-weight:700;font-size:16px;line-height:1.55}
+.exr .tt small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
+.exr .tt{text-wrap:balance}
+.exr .done{align-self:center}
+/* 開いている演習の見出し行は、読み進めても上に残す */
+details.exr[open]>summary{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+details.exr[open]>summary:hover{background:var(--sunken)}
+@media (max-width:640px){
+  details.exr>summary{grid-template-columns:minmax(0,1fr) auto auto;gap:0 10px;padding:10px 4px 12px}
+  .exr .no{grid-column:1;grid-row:1;font-size:13.5px;min-width:0;line-height:1.5}
+  .exr .tt{grid-column:1;grid-row:2}
+  .exr .done{grid-column:2;grid-row:1/3}
+  .exr .chev{grid-column:3;grid-row:1/3}
+}
+/* 大問の見出し（3a・4a・5a・6a の前に1回だけ） */
+h4.exg{font-size:17px;margin:48px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;scroll-margin-top:16px}
+h4.exg span{font-size:12.5px;font-weight:400;color:var(--muted)}
+p.rel{margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+p.rel a{color:var(--muted);text-underline-offset:3px}
+p.rel a:hover,p.rel a:focus-visible{color:var(--ink)}
+@media (pointer:coarse){p.rel a{display:inline-block;padding:12px 0;margin:-12px 0}}
+/* 演習の最後の「閉じる」（JS が入れる） */
+.exr-close{display:inline-flex;align-items:center;min-height:44px;margin:20px 0 -12px;padding:0 4px;font-family:var(--f-head);font-size:13.5px;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.exr-close:hover{color:var(--ink)}
+.exr-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.exr .chev{width:16px;height:16px;transition:transform .2s;color:var(--muted);align-self:center}
+details.exr[open] .chev{transform:rotate(180deg)}
+.exr .body{padding:4px 8px 32px}
+.lbl{font-family:var(--f-head);font-weight:700;font-size:14.5px;margin:30px 0 10px;padding-left:8px;border-left:3px solid var(--ink);line-height:1.3}
+.kaisetsu,.kousatsu{font-size:16px}
+/* 字下げ: 演習の中は「コード例」「解説」などのラベルを左端に置き、その中身を1段下げる */
+:root{--ind:18px}
+@media (max-width:640px){:root{--ind:10px}}
+.exr .body>:is(pre,.codewrap,.pic,.kaisetsu,.tbl,.aside,.try,.demo,ul,ol,p:not(.cond):not(.rel)),
+.exr .body>details.ks>.kousatsu{margin-left:var(--ind)}
+.kaisetsu ul,.kaisetsu ol,.kousatsu ul,.kousatsu ol{padding-left:1.3em}
+.kousatsu{background:var(--sunken);padding:16px 18px}
+/* 考察は畳んでおく（.lbl と同じ格の小見出し。開くと .kousatsu） */
+details.ks{margin:30px 0 0}
+details.ks>summary{list-style:none;cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;min-height:44px;padding:4px 0 4px 11px;font-family:var(--f-head);font-weight:700;font-size:14.5px;line-height:1.3;background:linear-gradient(var(--ink),var(--ink)) left center/3px 1.3em no-repeat}
+details.ks>summary::-webkit-details-marker{display:none}
+details.ks>summary span{font-weight:400;font-size:12.5px;color:var(--muted)}
+details.ks>summary::after{content:"";width:6px;height:6px;margin-left:2px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+details.ks[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+details.ks>summary:hover span{color:var(--ink)}
+details.ks>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.ks>.kousatsu{margin-top:6px}
+.kousatsu p:last-child{margin-bottom:0}
+.kousatsu .tbl{background-color:var(--bg)}
+.kaisetsu h4{font-size:15px}
+.mondai{border:1px solid var(--line);border-left:3px solid var(--ink);padding:14px 18px;margin:8px 0 6px;font-size:15.5px;line-height:1.9}
+.mondai .mh{font-family:var(--f-head);font-weight:700;font-size:13px;margin-bottom:2px}
+.mondai .mh span{font-weight:400;color:var(--muted);margin-left:8px}
+.mondai p{margin:0 0 6px}.mondai p:last-child{margin:0}
+.mondai .stem{font-size:14px}
+/* 小問の文は「a.」をぶら下げて、折り返しても本文の頭がそろうようにする */
+.mondai p.item{padding-left:2.5em;text-indent:-1.5em}
+.mondai .fn{font-size:13px;color:var(--muted)}
+.mondai .mpre{font-family:var(--f-mono);font-size:13px;background:none;border:0;color:var(--ink);padding:4px 0 0 1em;margin:0;white-space:pre;overflow-x:auto}
+.cond{font-size:14px;color:var(--muted);margin:10px 0 0}
+
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.nw{white-space:nowrap}
+/* 用語 */
+.term{border-bottom:1px dotted var(--muted);cursor:help}
+.term:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gpop{position:absolute;z-index:20;max-width:min(320px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--ink);font-size:13.5px;line-height:1.7;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.gpop b{display:block;font-family:var(--f-head);font-size:13.5px;margin-bottom:2px}
+
+/* 済 */
+.done{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-head);font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none}
+.done input{width:14px;height:14px;margin:0;accent-color:var(--accent);cursor:pointer}
+.done:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+details.exr.is-done>summary .tt{color:var(--muted)}
+.prog{display:flex;align-items:center;gap:12px;margin:4px 0 16px;font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.prog .bar{flex:1 1 auto;height:6px;background:var(--line);overflow:hidden;max-width:240px}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.prog b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums}
+
+/* 印刷 */
+@media print{
+  html:root:not([data-theme="none"]){--bg:#fff;--surface:#fff;--sunken:#F2F2F2;--ink:#000;--muted:#333;--line:#BBB;--accent:#23406B;--err:#9B2D2D;--code-bg:#fff;--code-fg:#000;--code-dim:#555;--code-acc:#000;--code-str:#000;--code-num:#000;--code-line:#BBB;--bit-s:#EADCDC;--bit-e:#DCE3EE;--bit-m:#E2EADF;color-scheme:light}
+  body{font-size:10.5pt;line-height:1.7}
+  .wrap{display:block;padding:0;max-width:none}
+  main{max-width:none}
+  #s-rounds,.rounds-wrap,.toplink{display:none!important}
+  nav.toc,nav.toc-m,.hero .quick,.copybtn,.try,.done,.prog,.fx-chips,.gpop,.exr-close,.kbd-hint,.screen-only{display:none!important}
+  pre{white-space:pre-wrap;word-break:break-all}
+  pre,.tbl{background-image:none}
+  .try-out{max-height:none;overflow:visible}
+  /* 1ページ目が白紙にならないよう、大きな塊は途中で分けてよい。行と小さな枠だけ分けない */
+  .mondai,pre,tr{break-inside:avoid}
+  h2,h3,h4,.lbl,.mondai .mh,details.exr>summary,details.ks>summary{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  details.exr>summary .chev{display:none}
+  details.exr[open]>summary{position:static;border-bottom:0}
+  details.ks>summary{min-height:0;padding:0 0 0 8px;margin-bottom:10px;background:none;border-left:3px solid var(--ink)}
+  details.ks>summary span,details.ks>summary::after{display:none}
+  .term{border-bottom:0}
+  #tasks.part-head{break-before:page}
+}
+/* beforeprint が来ない経路でも、印刷では演習と考察の中身を出す（対応ブラウザのみ） */
+@media print{details.exr::details-content,details.ks::details-content{content-visibility:visible}}
+
+/* ===== 見やすさの調整（Version 22。refactoring-ui の考え方: 見出しの段差、余白の段階、ラベルは控えめ、値ははっきり） ===== */
+/* 見出しの段差をはっきりさせる（28 / 21 / 18 / 本文16.5） */
+h2{font-size:28px;letter-spacing:.01em}
+h3{font-size:21px;margin-top:72px;margin-bottom:20px;padding-bottom:8px}
+h4{font-size:18px;margin-top:40px;margin-bottom:8px}
+.kaisetsu h4{font-size:16px;margin-top:28px}
+@media (max-width:640px){h2{font-size:24px}h3{font-size:19.5px;margin-top:56px}h4{font-size:17px;margin-top:32px}}
+/* 部の扉は前とのあいだを広く取る */
+.part-head{margin-top:96px;padding-top:20px}
+.part-head p{color:var(--muted);font-size:15.5px}
+@media (max-width:640px){.part-head{margin-top:72px}}
+/* 表題まわり: 区切りは薄い線にし、導入文は本文に近い濃さで読めるように */
+header.hero{border-bottom-color:var(--line);padding-bottom:24px;margin-bottom:28px}
+.lead{font-size:15px;color:var(--ink);line-height:1.9}
+/* 本文中のコード（code）は薄い地色で本文と区別する */
+:where(p,li,td,dd,.aside,.mondai,.cond) code{background:var(--sunken);border-radius:3px;padding:.08em .38em;font-size:.92em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.aside code,.kousatsu code,th code,tr:has(>th) code{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+/* 表: 見出しは小さく薄く、値ははっきり。行の文字の高さをそろえる */
+th{color:var(--muted);font-size:12.5px;letter-spacing:.04em;padding-block:8px}
+th,td{vertical-align:baseline}
+td{padding-block:10px}
+/* コード欄: 行間を少し詰めて1行ずつ追いやすく */
+pre{line-height:1.7;padding:16px 18px}
+@media (max-width:640px){pre{padding:14px 14px;font-size:13.5px}}
+/* 演習の一覧: 番号と題名のすき間を詰め、開いた演習の中身との間をあける */
+details.exr>summary{gap:12px;padding-block:16px}
+.exr .body{padding-top:8px;padding-bottom:40px}
+.lbl{margin-top:36px}
+details.ks{margin-top:36px}
+/* 目次: いま読んでいる節を示す */
+nav.toc a{border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+nav.toc a.is-cur{color:var(--ink);border-left-color:var(--accent);font-weight:700}
+nav.toc li.sub a{padding-left:10px}
+/* スマホで縦に積んだ表は、1件ごとの区切りをはっきり */
+@media (max-width:640px){table.stack tr{padding:14px 12px}table.stack td::before{color:var(--muted)}}
+
+/* ===== 用語と説明（Version 23）=====
+   用語は左の欄に太字で置き、説明は右の欄にまとめる（用語集の「ぶら下げ」の組み方）。
+   1語ごとに罫線で区切り、説明の左には縦の線を引いて、どこまでがその用語の説明かを目で追えるようにする。 */
+.tdefs{margin:8px 0 28px;border-top:1px solid var(--line)}
+.tdef{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:0 24px;padding:20px 0 6px;border-bottom:1px solid var(--line)}
+.tdef-h{margin:0;font-size:17px;line-height:1.5;color:var(--accent);padding-top:2px}
+.tdef-h span{display:block;margin-top:2px;font-family:var(--f-body);font-weight:400;font-size:12.5px;letter-spacing:.02em;color:var(--muted)}
+.tdef-d{min-width:0;border-left:2px solid var(--line);padding-left:18px}
+.tdef-d>:last-child{margin-bottom:14px}
+.tdef-d .demo{margin-top:-6px}
+@media (max-width:640px){
+  .tdef{grid-template-columns:minmax(0,1fr);padding-top:16px}
+  .tdef-h{margin-bottom:8px}
+  .tdef-h span{display:inline;margin-left:.6em}
+  .tdef-d{padding-left:12px}
+}
+
+/* ===== 見分けやすさ（Version 24） ===== */
+/* コード例の行番号（解説の「1行目」と対応） */
+pre.lnum{counter-reset:ln;padding-left:12px}
+pre.lnum .ln{counter-increment:ln}
+pre.lnum .ln::before{content:counter(ln);display:inline-block;width:1.6em;margin-right:14px;text-align:right;color:var(--code-dim);opacity:.75;user-select:none;-webkit-user-select:none}
+/* 実行例: 自分で打つ行は濃く、返ってきた行は一段下げる */
+pre.io .io-in{font-weight:700}
+pre.io .io-in .p{font-weight:400}
+pre.io .io-out{display:inline-block;padding-left:2ch;color:var(--code-fg)}
+pre.io .io-out .c{font-weight:400}
+@media (max-width:640px){pre.io .io-out{display:inline;padding-left:0}pre.io .io-out::before{content:"  "}}
+/* 本文で初めて出る用語 */
+strong.def{font-weight:700;color:var(--ink)}
+/* 用語欄の詰めた形（記号や短い説明用） */
+.tdefs.compact .tdef{grid-template-columns:7em minmax(0,1fr);padding:14px 0 2px}
+.tdefs.compact .tdef-h{font-size:15.5px}
+.tdefs.compact .tdef-h code{background:none;padding:0;font-size:16px;color:var(--accent)}
+.tdefs.compact .tdef-d>:last-child{margin-bottom:12px}
+@media (max-width:640px){.tdefs.compact .tdef{grid-template-columns:minmax(0,1fr)}.tdefs.compact .tdef-h br{display:none}}
+/* 提出物の中の小見出し（書くこと・アンケート） */
+.tdef-d .sub-h{font-family:var(--f-head);font-weight:700;font-size:13.5px;color:var(--muted);margin:16px 0 4px;letter-spacing:.04em}
+.tdef-d ul,.tdef-d ol{margin-bottom:8px}
+.tdef-d li{margin-bottom:2px}
+.prog small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.prog b{white-space:nowrap}
+pre.io .io-in .c{font-weight:400}
+@media (max-width:640px){.prog{flex-wrap:wrap;row-gap:6px}.prog>span:first-child{flex-basis:100%}.prog .bar{max-width:none}}
+/* ===== 見出し番号と演算子の表（Version 25） ===== */
+h4 .hn{color:var(--accent);margin-right:.65em;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+table.op td{vertical-align:middle;padding-block:12px}
+table.op td:first-child{width:2.2em;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+table.op td:nth-child(2) code{font-size:16px;font-weight:700;padding:2px 8px;margin-right:6px}
+table.op td small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);font-family:var(--f-body)}
+table.op td:nth-child(3){white-space:nowrap}
+table.op .op-s{display:block;color:var(--muted)}
+@media (max-width:640px){table.op th,table.op td{padding-inline:6px}table.op td:nth-child(2) code{font-size:15px;padding:1px 6px;margin-right:4px}table.op td.mono{font-size:14px}table.op td:first-child{width:1.4em;padding-inline:4px}table.op .op-s{white-space:nowrap;font-size:13px}}
+.exr .body>:is(.codewrap,.pic){margin-left:var(--ind)}
+
+/* ===== 離散数学ノートで追加 ===== */
+:root{--def:#23406B;--thm:#8A2E2E;--exm:#2F5D3A;--note:#7A5212;--def-bg:#EEF2F8;--thm-bg:#F8EFEE;--exm-bg:#EEF4EF;--note-bg:#F7F2E8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--def:#9FB8DC;--thm:#E3A3A3;--exm:#A6CFAE;--note:#E2BE8C;--def-bg:#1E2530;--thm-bg:#2A1F1F;--exm-bg:#1D2820;--note-bg:#29241B}}
+:root[data-theme="dark"]{--def:#9FB8DC;--thm:#E3A3A3;--exm:#A6CFAE;--note:#E2BE8C;--def-bg:#1E2530;--thm-bg:#2A1F1F;--exm-bg:#1D2820;--note-bg:#29241B}
+.wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+@media (max-width:860px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+/* 定義・定理・例題・注意の枠（教科書の色分けにそろえる） */
+.box{border-left:3px solid var(--k);background:var(--kb);padding:12px 16px;margin:0 0 20px}
+.box>:last-child{margin-bottom:0}
+.box .bh{font-family:var(--f-head);font-weight:700;color:var(--k);margin-right:.6em}
+.box.def{--k:var(--def);--kb:var(--def-bg)}
+.box.thm{--k:var(--thm);--kb:var(--thm-bg)}
+.box.exm{--k:var(--exm);--kb:var(--exm-bg)}
+.box.note{--k:var(--note);--kb:var(--note-bg)}
+.ans{margin:0 0 20px}
+.ans .ah{font-family:var(--f-head);font-weight:700;margin-right:.6em}
+.proof{margin:0 0 20px}
+.proof .ph{font-family:var(--f-head);font-weight:700;margin-right:.6em}
+.qed{float:right;margin-left:1em}
+.goal{margin:0 0 20px;padding:12px 16px;border:1px solid var(--line)}
+.goal .gh{font-family:var(--f-head);font-weight:700;font-size:14px;color:var(--muted);margin-bottom:4px}
+.goal ol{margin:0}
+/* 数式 */
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+mjx-container[display="true"]{margin:8px 0 18px!important;padding:2px 0}
+.mondai mjx-container[display="true"]{margin:4px 0 8px!important}
+/* 図 */
+figure.fig{margin:4px 0 22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end}
+figure.fig svg{flex:none;max-width:100%;height:auto}
+figure.fig figcaption{flex:1 1 220px;min-width:0;font-size:14px;color:var(--muted);line-height:1.7}
+.fig .stroke{stroke:var(--ink)}
+.fig .fillc{fill:var(--def-bg)}
+.fig text{fill:var(--ink);font-family:"Times New Roman",serif;font-style:italic;font-size:15px}
+/* ホームページへ */
+.homebar{font-family:var(--f-head);font-size:1.25em;font-weight:bold;padding:0 0 12px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.homebar a{text-decoration:none}.homebar a:hover{text-decoration:underline}
+/* 解答・解説ラベルの中の段落 */
+.exr .body>.ansbox{margin-left:var(--ind)}
+.ansbox{font-size:16px}
+.ansbox p:last-child{margin-bottom:0}
+@media (max-width:640px),(pointer:coarse){.done{padding:12px 10px;margin:-12px -10px}.done input{width:18px;height:18px}}
+@media print{.homebar{display:none!important}.box{break-inside:avoid}}
+/* 第2章以降：ベン図の塗り */
+.fig .shd{fill:var(--def);fill-opacity:.3}
+.fig .lab{font-size:13px}
+.fig .rm{font-style:normal;font-family:inherit;font-size:13px}
+.figrow{display:flex;flex-wrap:wrap;gap:10px 18px;margin:4px 0 6px}
+.figrow>div{text-align:center;font-size:14px;color:var(--muted)}
+.tbl table.tt{width:auto;min-width:0}.tbl table.tt th,.tbl table.tt td{text-align:center;padding-left:14px;padding-right:14px}
+.tttwo{display:flex;flex-wrap:wrap;gap:0 28px}.tttwo>.tbl{flex:0 1 auto}
+.fig .fillink{fill:var(--ink)}
+
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false,ignoreHtmlClass:'nomath'}};
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<div class="wrap">
+<nav class="toc" aria-label="目次">
+  <div class="label">目次</div>
+  <ol>
+    <li><a class="part" href="#lesson">第1部　授業内容</a></li>
+    <li><a href="#s-goal">0. この章の目標</a></li>
+    <li><a href="#s8-1">8.1 自然数とペアノの公理</a></li>
+    <li><a href="#s8-2">8.2 数学的帰納法</a></li>
+    <li><a href="#s8-3">8.3 漸化式</a></li>
+    <li><a href="#s8-4">8.4 再帰的定義</a></li>
+    <li><a href="#s8-5">8.5 再帰的計算</a></li>
+    <li><a href="#s-sum">この章のまとめ</a></li>
+    <li><a class="part" href="#terms">第2部　記号と用語</a></li>
+    <li><a href="#s-t-sym">1. 第8章の記号</a></li>
+    <li><a href="#s-t-new">2. 第8章の用語</a></li>
+    <li><a class="part" href="#tasks">第3部　演習問題</a></li>
+    <li class="sub"><a href="#ex-g1">問題 8.1</a></li>
+    <li class="sub"><a href="#ex-g2">問題 8.2</a></li>
+    <li class="sub"><a href="#ex-g3">問題 8.3</a></li>
+    <li class="sub"><a href="#ex-g4">問題 8.4</a></li>
+  </ol>
+</nav>
+
+<main>
+<p class="homebar-x" style="font-size:1.25em;font-weight:700;margin:0 0 16px;line-height:1.5"><a href="index.html">ホームページへ</a></p>
+<header class="hero">
+  <div class="course">離散数学　第8章</div>
+  <h1>再帰的定義と数学的帰納法</h1>
+  <p class="src">教科書：第8章 p.59–65、解答 p.107。</p>
+  <p class="quick"><a href="#terms">記号と用語</a>　<a href="#tasks">演習問題</a></p>
+</header>
+
+<nav class="toc-m" aria-label="目次"><details><summary>目次</summary><ol>
+    <li><a class="part" href="#lesson">第1部　授業内容</a></li>
+    <li><a href="#s-goal">0. この章の目標</a></li>
+    <li><a href="#s8-1">8.1 自然数とペアノの公理</a></li>
+    <li><a href="#s8-2">8.2 数学的帰納法</a></li>
+    <li><a href="#s8-3">8.3 漸化式</a></li>
+    <li><a href="#s8-4">8.4 再帰的定義</a></li>
+    <li><a href="#s8-5">8.5 再帰的計算</a></li>
+    <li><a href="#s-sum">この章のまとめ</a></li>
+    <li><a class="part" href="#terms">第2部　記号と用語</a></li>
+    <li><a href="#s-t-sym">1. 第8章の記号</a></li>
+    <li><a href="#s-t-new">2. 第8章の用語</a></li>
+    <li><a class="part" href="#tasks">第3部　演習問題</a></li>
+    <li class="sub"><a href="#ex-g1">問題 8.1</a></li>
+    <li class="sub"><a href="#ex-g2">問題 8.2</a></li>
+    <li class="sub"><a href="#ex-g3">問題 8.3</a></li>
+    <li class="sub"><a href="#ex-g4">問題 8.4</a></li>
+</ol></details></nav>
+
+<p class="lead">第1部は教科書の本文を節ごとにまとめたもの、第2部はこの章で初めて出てきた用語と記号の一覧、第3部は章末の演習問題の解答と解説です。<span class="screen-only">点線の下線が付いた用語は、触れると説明が出ます。演習問題は1問ずつ開閉でき、「済」に印を付けると進み具合が記録されます（このブラウザの中だけ）。</span></p>
+
+<!-- ======================= 第1部 ======================= -->
+<section class="part-head" id="lesson">
+  <h2>第1部　授業内容</h2>
+  <p>教科書 8.1〜8.5 の順に進めます。自然数をペアノの公理で定義し、そこから数学的帰納法が正しい理由を導きます。後半は、同じ「1 つ前から次を決める」考え方で数列や集合、計算手続きを定義する再帰的定義・再帰的計算を扱います。</p>
+</section>
+
+<h3 id="s-goal">0. この章の目標 <span class="sec">p.59</span></h3>
+<div class="goal"><div class="gh">教科書が挙げる目標</div><ol>
+  <li>ペアノの公理による自然数の定義を知る。</li>
+  <li>数学的帰納法の原理を理解し、その手順に従って証明を書ける。</li>
+  <li>漸化式・再帰的定義を理解し、対象を再帰的に定義できる。</li>
+  <li>再帰的計算（再帰的手続き）の考え方を知る。</li>
+</ol></div>
+
+<h3 id="s8-1">8.1 自然数とペアノの公理 <span class="sec">p.59</span></h3>
+<p>自然数とは何でしょうか。ペアノ（G. Peano, 1858–1932）は自然数を次のように定義しました。本章では 1 以上の自然数 \(\mathbb{N}^{+}\) を扱います。</p>
+<div class="box def"><p><span class="bh">定義 8.1（ペアノの公理）</span></p>
+<p>(1) \(1 \in \mathbb{N}^{+}\)。</p>
+<p>(2) 任意の \(x \in \mathbb{N}^{+}\) に対し、\(x\) の「次の数」と呼ばれる \(x + 1 \in \mathbb{N}^{+}\) がただ一つ存在する。</p>
+<p>(3) \(x + 1 = 1\) となる \(x \in \mathbb{N}^{+}\) は存在しない。</p>
+<p>(4) \(x + 1 = y + 1\) ならば \(x = y\)。</p>
+<p>(5) \(\mathbb{N}^{+}\) は (1)–(4) を満たす<strong>最小の</strong>集合である。</p></div>
+<p>つまり \(\mathbb{N}^{+}\) とは \(\{1,\ 1{+}1,\ 1{+}1{+}1,\ 1{+}1{+}1{+}1,\ \dots\}\) のことであり、これを簡単に \(\{1, 2, 3, 4, \dots\}\) と書きます。</p>
+<p>各公理の役割を確かめておきます。(3) は「1 は誰の次の数でもない」、つまり 1 が出発点であることを、(4) は「違う数の次の数は違う」ことを言っています。この 2 つがないと、たとえば \(\{1, 2, 3\}\) で 3 の次を 1 に戻す、のような輪になった集合も条件を満たしてしまいます。(5) は、\(\{1, 2, 3, \dots\}\) に余計なもの（たとえば 0.5 や \(-1\)）を混ぜた集合を除くための条件です。</p>
+<div class="box thm"><p><span class="bh">定理 8.2</span>自然数の部分集合 \(\mathbb{N}' \subseteq \mathbb{N}^{+}\) について、</p>
+<p>(1) \(1 \in \mathbb{N}'\)　　(2) \(x \in \mathbb{N}' \rightarrow x + 1 \in \mathbb{N}'\)</p>
+<p>が成り立てば、\(\mathbb{N}' = \mathbb{N}^{+}\) である。</p></div>
+<div class="proof"><p><span class="ph">証明</span>条件 (1)(2) を満たす \(\mathbb{N}'\) は、ペアノの公理の (1)–(4) を満たす（(3)(4) は \(\mathbb{N}^{+}\) の要素について成り立つ性質なので、その部分集合でも成り立つ）。\(\mathbb{N}^{+}\) は (1)–(4) を満たす最小の集合だから \(\mathbb{N}^{+} \subseteq \mathbb{N}'\)。\(\mathbb{N}' \subseteq \mathbb{N}^{+}\) と合わせて \(\mathbb{N}' = \mathbb{N}^{+}\)。<span class="qed">■</span></p></div>
+<p>集合の相等を両方向の包含で示す、第2章以来の型です。\(\mathbb{N}' \subseteq \mathbb{N}^{+}\) は仮定で、\(\mathbb{N}^{+} \subseteq \mathbb{N}'\) を公理 (5)「最小」から得ています。「1 を含み、次の数をとる操作で閉じている」部分集合は、全体と一致するしかない、という定理です。</p>
+
+<h3 id="s8-2">8.2 数学的帰納法 <span class="sec">p.60–61</span></h3>
+<div class="box thm"><p><span class="bh">定理 8.3（数学的帰納法）</span>\(P(n)\) を \(n \in \mathbb{N}^{+}\) についての述語とする。</p>
+<p>(1) \(P(1)\) が真であり、</p>
+<p>(2) \(\forall k \in \mathbb{N}^{+}\,[P(k) \rightarrow P(k+1)]\) が真である</p>
+<p>ならば、\(\forall n \in \mathbb{N}^{+}\, P(n)\) は真である。</p></div>
+<div class="proof"><p><span class="ph">証明</span>\(P(n)\) の真理集合 \(\mathbb{N}' = \{\, n \in \mathbb{N}^{+} \mid P(n) \,\}\) を考える。(1) より \(1 \in \mathbb{N}'\)、(2) より \(k \in \mathbb{N}' \rightarrow k + 1 \in \mathbb{N}'\)。定理 8.2 より \(\mathbb{N}' = \mathbb{N}^{+}\)、すなわち \(\forall n \in \mathbb{N}^{+}\, P(n)\)。<span class="qed">■</span></p></div>
+<p>直観的には、\(P(1)\) が真 \(\Rightarrow\) \(P(2)\) が真 \(\Rightarrow\) \(P(3)\) が真 \(\Rightarrow \cdots\) とドミノ倒しのように真が伝わっていきます。定理 8.2 は、この定理を真理集合の言葉で書き換えたものにすぎません。</p>
+<p>第4章の「述語と集合は等価」がここでも使われています。「すべての \(n\) で \(P(n)\) が真」は「真理集合が \(\mathbb{N}^{+}\) 全体」と同じことなので、真理集合が定理 8.2 の条件を満たすことを確かめれば済みます。</p>
+<div class="box def"><p><span class="bh">定義 8.4（数学的帰納法の手順）</span></p>
+<p>(1)「\(n \in \mathbb{N}^{+}\) についての命題を \(P(n)\) とおき、数学的帰納法により証明する」と書く。</p>
+<p>(2)「\(n = 1\) のとき」と場合分けし、\(P(1)\) が真であることを示す。</p>
+<p>(3)「\(n = k\) のとき \(P(k)\) が真であると仮定する」と書く。（\(\rightarrow\) の証明なので含意型命題の手順と同じ。この仮定を<strong>帰納法の仮定</strong>という。）</p>
+<p>(4) 帰納法の仮定を用いて、\(P(k+1)\) が真であることを示す。</p>
+<p>(5)「以上より、\(\forall n \in \mathbb{N}^{+}\, P(n)\) が成り立つ」と書く。</p></div>
+<p>(3) で仮定するのは「\(P(k)\)」であって「すべての \(n\) で \(P(n)\)」ではありません。後者を仮定すると、示したい結論そのものを仮定することになってしまいます。手順 (3)(4) は第7章の含意型命題 \(\forall k\,[P(k) \rightarrow P(k+1)]\) の証明そのものです。</p>
+<div class="box exm"><p><span class="bh">例題 8.5</span>\(\forall n \in \mathbb{N}^{+}\)、\(1 + 2 + \cdots + n = \dfrac{1}{2}n(n+1)\) を証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>命題 \(P(n)\)：「\(1 + 2 + \cdots + n = \frac{1}{2}n(n+1)\)」とおき、数学的帰納法により証明する。</p>
+<p>(1) \(n = 1\) のとき、左辺は 1、右辺は \(\frac{1}{2} \cdot 1 \cdot 2 = 1\) なので \(P(1)\) は真。</p>
+<p>(2) \(n = k\) のとき \(P(k)\) が真、すなわち \(1 + 2 + \cdots + k = \frac{1}{2}k(k+1)\)　①　と仮定する。\(n = k + 1\) のとき、①より</p>
+\[\begin{aligned}1 + 2 + \cdots + k + (k+1) &= \frac{1}{2}k(k+1) + (k+1)\\ &= \frac{1}{2}(k+1)(k+2)\end{aligned}\]
+<p>であり、これは \(P(k+1)\) の右辺に等しい。よって \(P(k+1)\) は真。</p>
+<p>以上より、\(\forall n \in \mathbb{N}^{+}\, P(n)\) が成り立つ。<span class="qed">■</span></p></div>
+<p>(2) の計算のこつは、\(P(k+1)\) の左辺 \(1 + \cdots + k + (k+1)\) の中に \(P(k)\) の左辺 \(1 + \cdots + k\) を見つけて、①で置き換えることです。その後は \((k+1)\) でくくって \(\frac{1}{2}(k+1)(k+2)\) にします。これは \(P(k+1)\) の右辺 \(\frac{1}{2}n(n+1)\) に \(n = k+1\) を代入した形です。</p>
+<div class="box exm"><p><span class="bh">例題 8.6</span>\(\forall n \in \mathbb{N}^{+}\)、\(\displaystyle\sum_{i=1}^{n} (2i - 1) = n^2\) を証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>命題 \(P(n)\)：「\(\sum_{i=1}^{n} (2i - 1) = n^2\)」とおき、数学的帰納法により証明する。(1) \(n = 1\) のとき、左辺は \(2 \cdot 1 - 1 = 1\)、右辺は \(1^2 = 1\) なので \(P(1)\) は真。(2) \(P(k)\)：\(\sum_{i=1}^{k} (2i - 1) = k^2\) が真と仮定する。\(n = k + 1\) のとき</p>
+\[\begin{aligned}\sum_{i=1}^{k+1} (2i - 1) &= k^2 + \{2(k+1) - 1\}\\ &= k^2 + 2k + 1 = (k+1)^2\end{aligned}\]
+<p>なので \(P(k+1)\) は真。以上より \(\forall n \in \mathbb{N}^{+}\, P(n)\)。<span class="qed">■</span></p></div>
+<p>奇数を 1 から順に足すと平方数になる（\(1 = 1^2\)、\(1 + 3 = 2^2\)、\(1 + 3 + 5 = 3^2\)）という性質です。\(\sum_{i=1}^{k+1}\) を「\(\sum_{i=1}^{k}\) ＋ 最後の項（\(i = k+1\)）」に分けるのが、和の帰納法の定石です。</p>
+<div class="box exm"><p><span class="bh">例題 8.7</span>\(\forall n \in \mathbb{N}^{+}\) について、\(7^n - 2n - 1\) が 4 の倍数であることを証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>命題 \(P(n)\)：「\(7^n - 2n - 1\) は 4 の倍数」とおき、数学的帰納法により証明する。(1) \(n = 1\) のとき、\(7 - 2 - 1 = 4\) なので \(P(1)\) は真。(2) \(P(k)\) が真、すなわちある \(m \in \mathbb{Z}\) について \(7^k - 2k - 1 = 4m\)　①　と仮定する。\(n = k + 1\) のとき、①より \(7^k = 4m + 2k + 1\) だから</p>
+\[\begin{aligned}&7^{k+1} - 2(k+1) - 1\\ &= 7(4m + 2k + 1) - 2k - 3\\ &= 28m + 12k + 4 = 4(7m + 3k + 1).\end{aligned}\]
+<p>\(7m + 3k + 1\) は整数なので、これは 4 の倍数であり \(P(k+1)\) は真。以上より \(\forall n \in \mathbb{N}^{+}\, P(n)\)。<span class="qed">■</span></p></div>
+<p>「4 の倍数」は「ある整数 \(m\) について \(4m\) と書ける」という存在命題なので、帰納法の仮定では \(m\) を使って等式①で書きます。\(7^{k+1} = 7 \cdot 7^k\) の \(7^k\) を①で置き換えるのがこつです。</p>
+<p>数学的帰納法は \(n = 1\) 以外から始めてもかまいません。\(n_0\) から始める場合は、(1) で \(P(n_0)\) を示し、(2) で \(k \ge n_0\) について \(P(k) \rightarrow P(k+1)\) を示せば、\(n \ge n_0\) のすべての \(n\) について \(P(n)\) が成り立ちます。</p>
+<div class="box exm"><p><span class="bh">例題 8.8</span>\(n \ge 5\) を満たすすべての自然数 \(n\) について \(n^2 \lt 2^n\) を証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>命題 \(P(n)\)：「\(n^2 \lt 2^n\)」とおき、\(n \ge 5\) について数学的帰納法により証明する。(1) \(n = 5\) のとき、\(5^2 = 25 \lt 32 = 2^5\) なので \(P(5)\) は真。(2) \(k \ge 5\) として \(P(k)\)：\(k^2 \lt 2^k\) が真と仮定する。\(n = k + 1\) のとき</p>
+\[\begin{aligned}2^{k+1} - (k+1)^2 &= 2 \cdot 2^k - (k+1)^2\\ &\gt 2k^2 - (k+1)^2\\ &= k^2 - 2k - 1 = (k-1)^2 - 2.\end{aligned}\]
+<p>\(k \ge 5\) より \((k-1)^2 - 2 \ge 14 \gt 0\)。よって \((k+1)^2 \lt 2^{k+1}\) となり \(P(k+1)\) は真。以上より、\(n \ge 5\) のすべての自然数について \(P(n)\) が成り立つ。<span class="qed">■</span></p></div>
+<p>\(n = 2, 3, 4\) では \(4 = 4\)、\(9 \gt 8\)、\(16 = 16\) と成り立たないので、\(n_0 = 5\) から始める必要があります。2 行目の不等号は、帰納法の仮定 \(2^k \gt k^2\) を使って \(2 \cdot 2^k \gt 2k^2\) としたところです。最後の \((k-1)^2 - 2 \gt 0\) は \(k \ge 3\) なら成り立つので、\(k \ge 5\) なら十分です。</p>
+
+<h3 id="s8-3">8.3 漸化式 <span class="sec">p.61–62</span></h3>
+<div class="box def"><p><span class="bh">定義 8.9（等差数列・等比数列・漸化式）</span></p>
+<ul>
+  <li>数列 \(a_1, a_2, \dots\) が \(a_1 = a\)、\(a_n = a_{n-1} + d\)（\(n \ge 2\)）を満たすとき、<strong>等差数列</strong>という。</li>
+  <li>数列 \(a_1, a_2, \dots\) が \(a_1 = a\)、\(a_n = a_{n-1} r\)（\(n \ge 2\)）を満たすとき、<strong>等比数列</strong>という。</li>
+  <li>一般に、数列の第 \(n\) 項 \(a_n\) が \(a_{n-1}\) までの項と初期値 \(a_1 = a\) で表されるとき、その式を<strong>漸化式</strong>という。</li>
+</ul></div>
+<div class="box exm"><p><span class="bh">例題 8.10</span>数列 \(\{a_n\}\) を \(a_1 = 1\)、\(a_{n+1} = \dfrac{a_n}{1 + 3a_n}\)（\(n = 1, 2, 3, \dots\)）と定義する。\(a_2, a_3, a_4\) を求めたのち、一般項を推測して証明せよ。</p></div>
+<div class="ans"><p><span class="ah">解答</span>\(a_2 = \frac{1}{1+3} = \frac{1}{4}\)、\(a_3 = \frac{1/4}{1 + 3/4} = \frac{1}{7}\)、\(a_4 = \frac{1/7}{1 + 3/7} = \frac{1}{10}\)。分母が初項 1、公差 3 の等差数列になっているので、\(a_n = \dfrac{1}{3n - 2}\) と推測できる。</p></div>
+<div class="proof"><p><span class="ph">証明</span>\(P(n)\)：「\(a_n = \frac{1}{3n-2}\)」とおき、数学的帰納法により証明する。(1) \(n = 1\) のとき \(a_1 = 1 = \frac{1}{3 \cdot 1 - 2}\) なので \(P(1)\) は真。(2) \(P(k)\)：\(a_k = \frac{1}{3k-2}\) が真と仮定する。このとき</p>
+\[a_{k+1} = \frac{\frac{1}{3k-2}}{1 + \frac{3}{3k-2}} = \frac{1}{3k - 2 + 3} = \frac{1}{3(k+1) - 2}\]
+<p>なので \(P(k+1)\) は真。以上より \(\forall n \in \mathbb{N}^{+}\)、\(a_n = \frac{1}{3n-2}\)。<span class="qed">■</span></p></div>
+<p>2 つ目の等号は、分子・分母に \(3k - 2\) を掛けて繁分数を解消しています。漸化式は「1 つ前から次を決める」形なので、一般項の推測を証明するには数学的帰納法がぴったりです。</p>
+
+<h3 id="s8-4">8.4 再帰的定義 <span class="sec">p.62–63</span></h3>
+<p>漸化式のように、初期値が与えられ、\(a_n\) が \(a_{n-1}\) までの式で与えられる定義は数学的帰納法に似ています。このように、<strong>定義しようとしている概念そのものを用いて概念を定義すること</strong>を<strong>再帰的定義</strong>（帰納的定義）といいます。</p>
+<div class="box exm"><p><span class="bh">例（子孫）</span>自分の子孫は、次のように再帰的に定義できる。(1) 自分の子どもは子孫である。(2) 子孫の子どもは子孫である。</p></div>
+<div class="box exm"><p><span class="bh">例（階乗）</span>\(n!\) は一般に \(n! = n \cdot (n-1) \cdots 1\) と書かれるが、「\(\cdots\)」は定義としてはあいまいである。再帰的に定義すると「\(\cdots\)」なしで明確に定義できる。</p>
+<p>(1) \(0! = 1\)、　(2) \(n \in \mathbb{N}^{+}\) について \(n! = n \cdot (n-1)!\)。</p></div>
+<div class="box exm"><p><span class="bh">例（総和記号）</span>\(\sum_{i=1}^{n} a_i = a_1 + a_2 + \cdots + a_n\) も次のように再帰的に定義できる。</p>
+<p>(1) \(\displaystyle\sum_{i=1}^{1} a_i = a_1\)、　(2) \(n \ge 2\) について \(\displaystyle\sum_{i=1}^{n} a_i = \sum_{i=1}^{n-1} a_i + a_n\)。</p></div>
+<div class="box exm"><p><span class="bh">例（正の奇数・偶数の集合）</span>正の奇数全体の集合 \(O\) は (1) \(1 \in O\)、(2) \(n \in O \rightarrow n + 2 \in O\) で、正の偶数全体の集合 \(E\) は (1) \(2 \in E\)、(2) \(n \in E \rightarrow n + 2 \in E\) で再帰的に定義される（ただし、それぞれ条件を満たす<strong>最小の</strong>集合とする）。</p></div>
+<div class="box exm"><p><span class="bh">例（行列式の余因子展開）</span>\(n\) 次正方行列 \(A = (a_{ij})\) から第 \(i\) 行と第 \(j\) 列を取り除いて得られる \((n-1)\) 次正方行列を \(A_{ij}\) とする。行列式は次のように再帰的に計算できる。</p>
+<p>(1) \(n = 1\) のとき \(\det A = a_{11}\)、</p>
+<p>(2) \(n \ge 2\) のとき \(\displaystyle\det A = \sum_{j=1}^{n} (-1)^{1+j} a_{1j} \det A_{1j}\)。</p>
+<p>たとえば</p>
+\[\begin{aligned}\det\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix} &= 1 \cdot \det\begin{pmatrix}5&6\\8&9\end{pmatrix} - 2 \cdot \det\begin{pmatrix}4&6\\7&9\end{pmatrix}\\ &\quad + 3 \cdot \det\begin{pmatrix}4&5\\7&8\end{pmatrix}\\ &= -3 + 12 - 9 = 0.\end{aligned}\]</div>
+<p>どの例も「(1) 一番小さい場合（初期値、出発点）」と「(2) 小さい場合を使って大きい場合を決める規則」の 2 段構えです。階乗なら \(3! = 3 \cdot 2! = 3 \cdot 2 \cdot 1! = 3 \cdot 2 \cdot 1 \cdot 0! = 6\) と、(2) を繰り返して (1) にたどり着きます。奇数の集合の「最小の」は、ペアノの公理 (5) と同じ役割で、\(\{1, 3, 5, \dots\} \cup \{100\}\) のような余計な要素を含む集合を除きます。</p>
+<p>行列式の例では、3 次の行列式を 2 次の行列式 3 つで計算しています。2 次の行列式も同じ規則で 1 次（数そのもの）に下ろせて、\(\det\begin{pmatrix}5&6\\8&9\end{pmatrix} = 5 \cdot 9 - 6 \cdot 8 = -3\) です。同様に \(4 \cdot 9 - 6 \cdot 7 = -6\)、\(4 \cdot 8 - 5 \cdot 7 = -3\) なので、\(1 \cdot (-3) - 2 \cdot (-6) + 3 \cdot (-3) = 0\) です。</p>
+
+<h4 id="s8-4-1">8.4.1 フィボナッチ数列 <span class="sec">p.62–63</span></h4>
+<p>数列 \(1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, \dots\) は、はじめの二つの 1 を除くと、各項が 1 つ前の項と 2 つ前の項の和になっています。</p>
+<div class="box def"><p><span class="bh">定義 8.11（フィボナッチ数列）</span>数列 \(a_1, a_2, \dots\) が</p>
+<p>(1) \(a_1 = 1\)、\(a_2 = 1\)、　(2) \(n \ge 3\) について \(a_n = a_{n-1} + a_{n-2}\)</p>
+<p>を満たすとき、<strong>フィボナッチ数列</strong>という。</p></div>
+<p>2 つ前まで使う漸化式なので、初期値も 2 つ（\(a_1\) と \(a_2\)）必要です。</p>
+<p>フィボナッチ数列には多くの興味深い性質があります。</p>
+<ul>
+  <li>松ぼっくりやパイナップルのかさは、右回りと左回りのらせんの数が \((8, 5)\) や \((5, 3)\) のように隣り合うフィボナッチ数になっていることが多い。</li>
+  <li>各項をある数で割った余りの列は周期的になる。たとえば 2 で割ると \(1, 1, 0, 1, 1, 0, \dots\)（周期 3）、3 で割ると \(1, 1, 2, 0, 2, 2, 1, 0, \dots\)（周期 8）、11 で割ると周期 10 である。</li>
+  <li>フィボナッチ数列から 2 つの数を取り出したとき、その最大公約数もフィボナッチ数列の項になる。</li>
+  <li>隣り合う 2 項の比 \(a_{n+1}/a_n\) は<strong>黄金比</strong> \(\frac{1+\sqrt{5}}{2} \approx 1.618\) に収束する。黄金比は古代ギリシャ以来、最も均整のとれた美しい比とされ、建築や美術作品に現れるとしばしば言われる。</li>
+</ul>
+<div class="box thm"><p><span class="bh">定理 8.12（カッシーニの恒等式）</span>フィボナッチ数列 \(\{a_n\}\) について、\(\forall n \in \mathbb{N}^{+}\)、\(a_{n+1}^2 - a_{n+2}a_n = (-1)^n\)。</p></div>
+<div class="proof"><p><span class="ph">証明</span>\(P(n)\)：「\(a_{n+1}^2 - a_{n+2}a_n = (-1)^n\)」とおき、数学的帰納法により証明する。</p>
+<p>(1) \(n = 1\) のとき、\(a_2^2 - a_3 a_1 = 1 - 2 \cdot 1 = -1 = (-1)^1\) なので \(P(1)\) は真。</p>
+<p>(2) \(P(k)\)：\(a_{k+1}^2 - a_{k+2}a_k = (-1)^k\) が真と仮定する。\(a_{k+3} = a_{k+2} + a_{k+1}\) より</p>
+\[a_{k+2}^2 - a_{k+3}a_{k+1} = a_{k+2}^2 - a_{k+2}a_{k+1} - a_{k+1}^2.\]
+<p>仮定より \(a_{k+1}^2 = a_{k+2}a_k + (-1)^k\) を代入して</p>
+\[\begin{aligned}&= a_{k+2}^2 - a_{k+2}a_{k+1} - a_{k+2}a_k - (-1)^k\\ &= a_{k+2}(a_{k+2} - a_{k+1} - a_k) + (-1)^{k+1}.\end{aligned}\]
+<p>定義より \(a_{k+2} - a_{k+1} - a_k = 0\) なので、これは \((-1)^{k+1}\) に等しく、\(P(k+1)\) は真。以上より \(\forall n \in \mathbb{N}^{+}\, P(n)\)。<span class="qed">■</span></p></div>
+<p>具体的に確かめると、\(n = 2\) で \(a_3^2 - a_4 a_2 = 4 - 3 = 1\)、\(n = 3\) で \(a_4^2 - a_5 a_3 = 9 - 10 = -1\) と、\(+1\) と \(-1\) が交互に出ます。証明では、\(P(k+1)\) の左辺に出てくる \(a_{k+3}\) を定義で 1 つ下の項に直し、帰納法の仮定が使える \(a_{k+1}^2\) を作り出しています。\(-(-1)^k = (-1)^{k+1}\) にも注意しましょう。</p>
+
+<h3 id="s8-5">8.5 再帰的計算 <span class="sec">p.63–64</span></h3>
+<p>「自分自身と同じ構造」を次々にたどっていく計算を<strong>再帰的計算</strong>（再帰的手続き）といいます。プログラミングでは、関数が自分自身を呼び出す<strong>再帰呼び出し</strong>として実現されます。</p>
+<div class="box exm"><p><span class="bh">例（階乗のプログラム）</span>階乗の再帰的定義 \(0! = 1\)、\(n! = n \cdot (n-1)!\) はそのままプログラムになる。</p>
+<pre><code><span class="k">int</span> fact(<span class="k">int</span> n) {
+  <span class="k">if</span> (n == <span class="n">0</span>) <span class="k">return</span> <span class="n">1</span>;      <span class="c">// 0! = 1</span>
+  <span class="k">int</span> m = fact(n - <span class="n">1</span>);       <span class="c">// (n-1)! を求めて m とおく（再帰呼び出し）</span>
+  <span class="k">return</span> n * m;              <span class="c">// n! = n * m</span>
+}</code></pre></div>
+<p>たとえば fact(3) を呼ぶと、fact(2)、fact(1)、fact(0) と順に呼び出され、fact(0) が 1 を返したところで折り返して、\(1 \cdot 1 = 1\)、\(2 \cdot 1 = 2\)、\(3 \cdot 2 = 6\) と計算が戻ってきます。1 行目の「n == 0 なら 1 を返す」が再帰的定義の (1) にあたり、これがないと呼び出しが止まりません。</p>
+<div class="box thm"><p><span class="bh">定理 8.13（ユークリッドの互除法）</span>\(m, n \in \mathbb{N}^{+}\)、\(m \ge n\) とし、\(m\) を \(n\) で割った余りを \(r\) とすると、\(\gcd(m, n) = \gcd(n, r)\) である。ここで \(\gcd\) は最大公約数を表す。</p></div>
+<p>これにより、最大公約数は次のように再帰的に計算できます。</p>
+\[\gcd(m, n) = \begin{cases} m & (n = 0)\\ \gcd(n,\ m \bmod n) & (n \ne 0)\end{cases}\]
+<div class="box exm"><p><span class="bh">例</span>\(\gcd(36, 21)\)：\(36 = 1 \times 21 + 15\) より \(\gcd(36, 21) = \gcd(21, 15)\)。\(21 = 1 \times 15 + 6\) より \(= \gcd(15, 6)\)。\(15 = 2 \times 6 + 3\) より \(= \gcd(6, 3)\)。\(6 = 2 \times 3 + 0\) より \(= \gcd(3, 0) = 3\)。</p>
+<pre><code><span class="k">int</span> gcd(<span class="k">int</span> a, <span class="k">int</span> b) {
+  <span class="k">if</span> (a % b == <span class="n">0</span>) <span class="k">return</span> b;
+  <span class="k">return</span> gcd(b, a % b);
+}</code></pre></div>
+<p>定理 8.13 が成り立つ理由は、\(m = qn + r\) と書くと、「\(m\) と \(n\) の公約数」と「\(n\) と \(r\) の公約数」が同じものになるからです。\(d\) が \(m, n\) を割り切れば \(r = m - qn\) も割り切り、\(d\) が \(n, r\) を割り切れば \(m = qn + r\) も割り切ります。公約数の集合が同じなら、その最大値（最大公約数）も同じです。余りは毎回小さくなるので、計算は必ず有限回で終わります。</p>
+<p>プログラムでは、\(n = 0\) を待たずに「割り切れたら（余りが 0 なら）割った数 b を返す」と 1 段早く止めています。数式の版で \(\gcd(6, 3) = \gcd(3, 0) = 3\) となる部分を、\(6 \bmod 3 = 0\) を見て 3 を返す形にしたものです。</p>
+<div class="box exm"><p><span class="bh">例（ハノイの塔）</span>3 本の棒 A, B, C があり、A に大きさの異なる \(n\) 枚の円盤が下から大きい順に積まれている。1 回に 1 枚ずつ、小さい円盤の上に大きい円盤を置かないように動かして、全部を C に移したい。\(n\) 枚を A から C へ移す手続きを \(\mathrm{Hanoi}(n, \mathrm{A}, \mathrm{C})\)、円盤 \(n\) を A から C へ動かすことを \(\mathrm{Move}(\#n, \mathrm{A}, \mathrm{C})\) とすると、</p>
+<p>(1) \(n = 1\) のとき：\(\mathrm{Move}(\#1, \mathrm{A}, \mathrm{C})\)。</p>
+<p>(2) \(n \ge 2\) のとき：\(\mathrm{Hanoi}(n-1, \mathrm{A}, \mathrm{B})\)、\(\mathrm{Move}(\#n, \mathrm{A}, \mathrm{C})\)、\(\mathrm{Hanoi}(n-1, \mathrm{B}, \mathrm{C})\) を順に行う。</p>
+<p>という再帰的手続きで解ける。上の \(n-1\) 枚をいったん B に退避し、一番大きい円盤を C に移し、退避した \(n-1\) 枚を C に移す、という考え方である。</p></div>
+<p>\(n = 2\) なら、円盤 1 を A→B、円盤 2 を A→C、円盤 1 を B→C の 3 手です。\(n = 3\) なら、まず上の 2 枚を（C を経由して）B に移す 3 手、円盤 3 を A→C の 1 手、B の 2 枚を C に移す 3 手で、合計 7 手です。手数を \(h_n\) とすると \(h_1 = 1\)、\(h_n = 2h_{n-1} + 1\) という漸化式になり、数学的帰納法で \(h_n = 2^n - 1\) が示せます。</p>
+
+<h3 id="s-sum">この章のまとめ <span class="sec">p.64</span></h3>
+<p>教科書の章末のまとめをそのまま載せます。</p>
+<ul>
+  <li>自然数はペアノの公理で定義され、\(\mathbb{N}^{+}\) は「1 を含み、次の数をとる操作で閉じた最小の集合」である。</li>
+  <li>数学的帰納法：\(P(1)\) と \(\forall k\,[P(k) \rightarrow P(k+1)]\) から \(\forall n\, P(n)\) が従う。</li>
+  <li>再帰的定義は、初期値と「自分自身を使った規則」で対象を定義する。階乗、総和、フィボナッチ数列など。</li>
+  <li>再帰的計算はプログラムの再帰呼び出しとして実現できる（階乗、ユークリッドの互除法、ハノイの塔）。</li>
+</ul>
+
+<!-- ======================= 第2部 ======================= -->
+<section class="part-head" id="terms">
+  <h2>第2部　新しく出てきた記号と用語</h2>
+  <p>第8章で初めて出てきた記号と用語です。「節」の列から、説明している場所に戻れます。</p>
+</section>
+<h3 id="s-t-sym">1. 第8章の記号</h3>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>用語・記号</th><th>意味</th><th>節</th></tr></thead>
+  <tbody>
+    <tr><td>\(x + 1\)（ペアノの公理）</td><td>\(x\) の「次の数」</td><td><a href="#s8-1">8.1</a></td></tr>
+    <tr><td>\(\mathbb{N}^{\prime}\)</td><td>\(\mathbb{N}^{+}\) の部分集合（定理 8.2）。帰納法では \(P(n)\) の真理集合</td><td><a href="#s8-1">8.1</a></td></tr>
+    <tr><td>\(a_n\)、\(\{a_n\}\)</td><td>数列の第 \(n\) 項、数列</td><td><a href="#s8-3">8.3</a></td></tr>
+    <tr><td>\(n!\)</td><td>\(n\) の階乗。\(0! = 1\)、\(n! = n \cdot (n-1)!\)</td><td><a href="#s8-4">8.4</a></td></tr>
+    <tr><td>\(\sum_{i=1}^{n} a_i\)</td><td>\(a_1 + \cdots + a_n\)。再帰的に定義できる</td><td><a href="#s8-4">8.4</a></td></tr>
+    <tr><td>\(\det A\)</td><td>正方行列 \(A\) の行列式</td><td><a href="#s8-4">8.4</a></td></tr>
+    <tr><td>\(\gcd(m, n)\)</td><td>\(m\) と \(n\) の最大公約数</td><td><a href="#s8-5">8.5</a></td></tr>
+    <tr><td>\(m \bmod n\)</td><td>\(m\) を \(n\) で割った余り</td><td><a href="#s8-5">8.5</a></td></tr>
+  </tbody>
+</table></div>
+<h3 id="s-t-new">2. 第8章の用語</h3>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>用語・記号</th><th>意味</th><th>節</th></tr></thead>
+  <tbody>
+    <tr><td>ペアノの公理</td><td>自然数を定義する 5 つの公理（定義 8.1）</td><td><a href="#s8-1">8.1</a></td></tr>
+    <tr><td>数学的帰納法</td><td>\(P(1)\) と \(\forall k\,[P(k) \rightarrow P(k+1)]\) から \(\forall n\, P(n)\) を導く証明法（定理 8.3）</td><td><a href="#s8-2">8.2</a></td></tr>
+    <tr><td>帰納法の仮定</td><td>手順 (3) で置く仮定「\(P(k)\) が真」</td><td><a href="#s8-2">8.2</a></td></tr>
+    <tr><td>等差数列・等比数列</td><td>前の項に一定の数を足す／掛けて次の項を作る数列（定義 8.9）</td><td><a href="#s8-3">8.3</a></td></tr>
+    <tr><td>漸化式</td><td>\(a_n\) を \(a_{n-1}\) までの項と初期値で表す式（定義 8.9）</td><td><a href="#s8-3">8.3</a></td></tr>
+    <tr><td>再帰的定義（帰納的定義）</td><td>定義しようとしている概念そのものを用いて概念を定義すること</td><td><a href="#s8-4">8.4</a></td></tr>
+    <tr><td>余因子展開</td><td>行列式を 1 つ小さい行列式で表す再帰的な計算法</td><td><a href="#s8-4">8.4</a></td></tr>
+    <tr><td>フィボナッチ数列</td><td>\(a_1 = a_2 = 1\)、\(a_n = a_{n-1} + a_{n-2}\)（定義 8.11）</td><td><a href="#s8-4-1">8.4.1</a></td></tr>
+    <tr><td>黄金比</td><td>\(\frac{1+\sqrt{5}}{2} \approx 1.618\)。フィボナッチ数列の隣り合う項の比の極限</td><td><a href="#s8-4-1">8.4.1</a></td></tr>
+    <tr><td>カッシーニの恒等式</td><td>\(a_{n+1}^2 - a_{n+2}a_n = (-1)^n\)（定理 8.12）</td><td><a href="#s8-4-1">8.4.1</a></td></tr>
+    <tr><td>再帰的計算（再帰的手続き）</td><td>自分自身と同じ構造を次々にたどっていく計算</td><td><a href="#s8-5">8.5</a></td></tr>
+    <tr><td>再帰呼び出し</td><td>プログラムで関数が自分自身を呼び出すこと</td><td><a href="#s8-5">8.5</a></td></tr>
+    <tr><td>ユークリッドの互除法</td><td>\(\gcd(m, n) = \gcd(n, r)\) を繰り返して最大公約数を求める方法（定理 8.13）</td><td><a href="#s8-5">8.5</a></td></tr>
+    <tr><td>ハノイの塔</td><td>円盤を移すパズル。再帰的手続きで解ける</td><td><a href="#s8-5">8.5</a></td></tr>
+    <tr><td>累積帰納法（強い帰納法）</td><td>\(n\) より小さいすべての \(i\) での成立を仮定して \(P(n)\) を示す帰納法（問題 8.2）</td><td><a href="#ex-g2">問題 8.2</a></td></tr>
+  </tbody>
+</table></div>
+
+<!-- ======================= 第3部 ======================= -->
+<section class="part-head" id="tasks">
+  <h2>第3部　演習問題</h2>
+  <p>教科書 p.64–65 の演習問題です。問題ごとに、問題文、解答（教科書の付録A p.107 にもとづく）、解説、補足を載せました。</p>
+</section>
+<div class="prog" id="prog"><span>取り組んだ問題</span><span class="bar"><i></i></span><b>0 / 0</b></div>
+
+<h4 class="exg" id="ex-g1">問題 8.1 <span>3 乗の和の公式（p.64）</span></h4>
+<details class="exr" id="ex-8-1">
+<summary><span class="no">8.1</span><span class="tt">\(1^3 + 2^3 + \cdots + n^3 = \bigl\{\frac{1}{2}n(n+1)\bigr\}^2\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 8.1<span>p.64</span></div>
+<p>\(\forall n \in \mathbb{N}^{+}\)、\(1^3 + 2^3 + \cdots + n^3 = \Bigl\{\dfrac{1}{2}n(n+1)\Bigr\}^2\) を証明せよ。</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><div class="proof"><p><span class="ph">証明</span>\(P(n)\)：「\(\sum_{i=1}^{n} i^3 = \bigl\{\frac{1}{2}n(n+1)\bigr\}^2\)」とおき、数学的帰納法で示す。(1) \(n = 1\) のとき両辺とも 1。(2) \(P(k)\) を仮定すると、</p>
+\[\begin{aligned}\sum_{i=1}^{k+1} i^3 &= \frac{k^2(k+1)^2}{4} + (k+1)^3\\ &= \frac{(k+1)^2(k^2 + 4k + 4)}{4}\\ &= \Bigl\{\frac{1}{2}(k+1)(k+2)\Bigr\}^2\end{aligned}\]
+<p>なので \(P(k+1)\) も真。以上より \(\forall n \in \mathbb{N}^{+}\, P(n)\)。<span class="qed">■</span></p></div></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>例題 8.6 と同じく、\(\sum_{i=1}^{k+1}\) を \(\sum_{i=1}^{k}\) と最後の項 \((k+1)^3\) に分け、前半を帰納法の仮定で \(\bigl\{\frac{1}{2}k(k+1)\bigr\}^2 = \frac{k^2(k+1)^2}{4}\) に置き換えます。</p><p>2 行目は \(\frac{(k+1)^2}{4}\) でくくっています。\((k+1)^3 = \frac{(k+1)^2 \cdot 4(k+1)}{4}\) なので、かっこの中は \(k^2 + 4(k+1) = k^2 + 4k + 4 = (k+2)^2\) です。目標の形 \(\bigl\{\frac{1}{2}(k+1)(k+2)\bigr\}^2\)（\(P(k+1)\) の右辺）を先に書いておくと、どうくくればよいか見当がつきます。</p>
+</div>
+<details class="ks"><summary>補足 <span>例題 8.5 との関係</span></summary><div class="kousatsu">
+<p>右辺は例題 8.5 の \(1 + 2 + \cdots + n\) の 2 乗です。つまり \(1^3 + 2^3 + \cdots + n^3 = (1 + 2 + \cdots + n)^2\) という、きれいな関係が成り立っています。たとえば \(n = 3\) で \(1 + 8 + 27 = 36 = 6^2\) です。</p>
+</div></details>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g2">問題 8.2 <span>累積帰納法（p.64）</span></h4>
+<details class="exr" id="ex-8-2">
+<summary><span class="no">8.2</span><span class="tt">累積帰納法（強い帰納法）の証明</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 8.2<span>p.64</span></div>
+<p>述語 \(P(n)\) について、次を証明せよ（<strong>累積帰納法</strong>、強い帰納法）。</p>\[\begin{aligned}&\forall n \in \mathbb{N}^{+}\,\bigl[\forall i \in \mathbb{N}^{+}\,(i \lt n \rightarrow P(i)) \rightarrow P(n)\bigr]\\ &\rightarrow\ \forall n \in \mathbb{N}^{+}\, P(n)\end{aligned}\]</div>
+<div class="lbl">解答</div>
+<div class="ansbox"><div class="proof"><p><span class="ph">証明</span>仮定 \(\forall n \in \mathbb{N}^{+}\,[\forall i \in \mathbb{N}^{+}\,(i \lt n \rightarrow P(i)) \rightarrow P(n)]\)　(★) のもとで、\(Q(n)\)：「\(\forall i \in \mathbb{N}^{+}\,(i \le n \rightarrow P(i))\)」を通常の数学的帰納法で示す。(1) \(n = 1\) のとき、\(i \lt 1\) となる \(i \in \mathbb{N}^{+}\) はないので (★) の前件は空ゆえに真であり、\(P(1)\) が成り立つ。よって \(Q(1)\) は真。(2) \(Q(k)\) を仮定すると、\(\forall i\,(i \lt k + 1 \rightarrow P(i))\) が成り立つので、(★) より \(P(k+1)\)。よって \(Q(k+1)\) も真。以上より \(\forall n\, Q(n)\)、特に \(\forall n\, P(n)\) が成り立つ。<span class="qed">■</span></p></div></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>示す命題は「(★) ならば \(\forall n\, P(n)\)」という含意なので、(★) を仮定して \(\forall n\, P(n)\) を示します。ふつうの帰納法では「\(P(k)\) だけ」から \(P(k+1)\) を導きますが、(★) は「\(P(1), \dots, P(n-1)\) の全部」から \(P(n)\) を導く形なので、そのままでは定理 8.3 に当てはまりません。</p><p>そこで「\(P(1)\) から \(P(n)\) まで全部成り立つ」という命題 \(Q(n)\) を作り、\(Q\) について通常の帰納法を使います。\(Q(k)\) は「\(i \le k\)（つまり \(i \lt k+1\)）のすべての \(i\) で \(P(i)\)」なので、(★) の前件そのものになり、\(P(k+1)\) が出ます。\(Q(k)\) と \(P(k+1)\) を合わせれば \(Q(k+1)\) です。</p><p>(1) の \(n = 1\) では、「1 より小さい正の自然数」がないので、(★) の前件 \(\forall i\,(i \lt 1 \rightarrow P(i))\) は空ゆえに真（第4章）になり、(★) から直接 \(P(1)\) が得られます。</p>
+</div>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g3">問題 8.3 <span>素数の積で表せる（p.65）</span></h4>
+<details class="exr" id="ex-8-3">
+<summary><span class="no">8.3</span><span class="tt">すべての \(n \in \mathbb{N}^{+}\) は素数の積で表せる</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 8.3<span>p.65</span></div>
+<p>問題 8.2 の定理を用いて、「すべての \(n \in \mathbb{N}^{+}\) は素数の積で表せる」ことを証明せよ。ただし、ここでは 1 を素数として扱い、1 つの数だけからなる積も積とみなす。</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><div class="proof"><p><span class="ph">証明</span>\(P(n)\)：「\(n\) は素数の積で表せる」とし、問題 8.2 の定理を用いる。\(n \in \mathbb{N}^{+}\) とし、\(n\) より小さいすべての \(i \in \mathbb{N}^{+}\) について \(P(i)\) が成り立つと仮定する。\(n\) が素数（1 を含む）ならば、\(n\) 自身が素数の積である。\(n\) が素数でなければ、\(n = ab\)、\(1 \lt a \lt n\)、\(1 \lt b \lt n\) と書ける。仮定より \(a\) も \(b\) も素数の積で表せるので、\(n = ab\) も素数の積で表せる。よって問題 8.2 より \(\forall n \in \mathbb{N}^{+}\, P(n)\)。<span class="qed">■</span></p></div></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>累積帰納法が役に立つ典型例です。\(n = ab\) と分解したとき、\(a\) や \(b\) は \(n - 1\) とは限らず、\(n\) より小さいどれかの数です。通常の帰納法の仮定「\(P(n-1)\)」だけでは足りず、「\(n\) より小さいすべての数で成り立つ」という仮定が必要になります。</p><p>たとえば \(n = 12\) なら \(12 = 3 \times 4\) で、仮定から \(3\)（素数）と \(4 = 2 \times 2\) は素数の積なので、\(12 = 3 \times 2 \times 2\) と表せます。</p>
+</div>
+<details class="ks"><summary>補足 <span>1 を素数として扱う理由</span></summary><div class="kousatsu">
+<p>ふつう 1 は素数に含めませんが、そうすると \(n = 1\) が「素数の積」で表せず、場合分けが必要になります。問題文はその手間を省くために 1 を素数として扱っています。\(n = 1\) は「\(n\) が素数」の場合に入るので、(★) の前件が空ゆえに真であることと合わせて、特別扱いせずに済みます。</p>
+</div></details>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g4">問題 8.4 <span>有限個の集合のド・モルガンの法則（p.65）</span></h4>
+<details class="exr" id="ex-8-4-1">
+<summary><span class="no">8.4 (1)</span><span class="tt">\(\overline{\bigcup_{i=1}^{n} A_i} = \bigcap_{i=1}^{n} \overline{A_i}\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 8.4 (1)<span>p.65</span></div>
+<p>普遍集合 \(U\) の部分集合 \(A_1, \dots, A_n\) について、次を数学的帰納法で証明せよ。</p><p>(1) \(\displaystyle\overline{\bigcup_{i=1}^{n} A_i} = \bigcap_{i=1}^{n} \overline{A_i}\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><div class="proof"><p><span class="ph">証明</span>\(n\) についての数学的帰納法で示す。\(n = 1\) のときは両辺とも \(\overline{A_1}\)。\(n = k\) で成り立つと仮定すると、第2章のド・モルガンの法則と帰納法の仮定より</p>
+\[\begin{aligned}\overline{\bigcup_{i=1}^{k+1} A_i} &= \overline{\Bigl(\bigcup_{i=1}^{k} A_i\Bigr) \cup A_{k+1}}\\ &= \overline{\bigcup_{i=1}^{k} A_i} \cap \overline{A_{k+1}}\\ &= \Bigl(\bigcap_{i=1}^{k} \overline{A_i}\Bigr) \cap \overline{A_{k+1}} = \bigcap_{i=1}^{k+1} \overline{A_i}.\end{aligned}\]
+<p><span class="qed">■</span></p></div></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>1 行目は総和記号と同じ再帰的定義「\(\bigcup_{i=1}^{k+1} A_i = \bigl(\bigcup_{i=1}^{k} A_i\bigr) \cup A_{k+1}\)」で、\(k\) 個の和集合と最後の 1 個に分けています。こうすると 2 つの集合 \(X = \bigcup_{i=1}^{k} A_i\) と \(A_{k+1}\) のド・モルガンの法則 \(\overline{X \cup Y} = \overline{X} \cap \overline{Y}\)（第2章）が使えます。3 行目で帰納法の仮定を使い、最後に共通部分の再帰的定義で 1 つにまとめます。</p><p>第6章の定理 6.13 は量化子を使って無限個の場合も一度に示しましたが、ここでは 2 個の場合の法則だけから、帰納法で \(n\) 個の場合を導いています。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-8-4-2">
+<summary><span class="no">8.4 (2)</span><span class="tt">\(\overline{\bigcap_{i=1}^{n} A_i} = \bigcup_{i=1}^{n} \overline{A_i}\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 8.4 (2)<span>p.65</span></div>
+<p>普遍集合 \(U\) の部分集合 \(A_1, \dots, A_n\) について、次を数学的帰納法で証明せよ。</p><p>(2) \(\displaystyle\overline{\bigcap_{i=1}^{n} A_i} = \bigcup_{i=1}^{n} \overline{A_i}\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(\cup\) と \(\cap\) を入れ替えて同様に示せる。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>(1) と同じ流れで書くと次のとおりです。\(n = 1\) のときは両辺とも \(\overline{A_1}\)。\(n = k\) で成り立つと仮定すると、</p>
+\[\begin{aligned}\overline{\bigcap_{i=1}^{k+1} A_i} &= \overline{\Bigl(\bigcap_{i=1}^{k} A_i\Bigr) \cap A_{k+1}}\\ &= \overline{\bigcap_{i=1}^{k} A_i} \cup \overline{A_{k+1}}\\ &= \Bigl(\bigcup_{i=1}^{k} \overline{A_i}\Bigr) \cup \overline{A_{k+1}} = \bigcup_{i=1}^{k+1} \overline{A_i}.\end{aligned}\]
+<p>2 行目で使うのは、もう一方のド・モルガンの法則 \(\overline{X \cap Y} = \overline{X} \cup \overline{Y}\) です。</p>
+</div>
+</div>
+</details>
+
+<footer>教科書「離散数学 命題・集合・論理から証明へ」（講義資料「離散数学」植野真臣 にもとづく教科書版）第8章と付録Aにもとづいて作成。</footer>
+</main>
+
+</div>
+<script>
+(function(){
+"use strict";
+var main=document.querySelector('main');
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+var GLOSS={
+"ペアノの公理": "自然数を「1 から始まり、次の数をとる操作で作られる最小の集合」として定義する公理。",
+"帰納法の仮定": "数学的帰納法の手順で置く仮定「P(k) が真」。",
+"真理集合": "述語を真にする変域の要素をすべて集めた集合。",
+"漸化式": "数列の項を、前の項と初期値で表す式。",
+"再帰的定義": "定義しようとしている概念そのものを用いて概念を定義すること。",
+"再帰呼び出し": "プログラムで関数が自分自身を呼び出すこと。",
+"空ゆえに真": "仮定を満たす要素がないとき、含意が結論に関係なく真になること。",
+"累積帰納法": "n より小さいすべての i で P(i) が成り立つことを仮定して P(n) を示す帰納法。",
+"繁分数": "分子や分母にさらに分数を含む分数。"
+};
+(function(){
+  var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
+  var re=new RegExp(keys.join('|'),'g');
+  var SKIP={'MJX-CONTAINER':1,PRE:1,CODE:1,H1:1,H2:1,H3:1,H4:1,SUMMARY:1,BUTTON:1,LABEL:1,TEXTAREA:1,A:1,NAV:1,FOOTER:1,TH:1,SCRIPT:1,STYLE:1,DT:1,DD:1};
+  var SKIPCLS=['bh','ah','ph','rounds-wrap','rv','mondai','term','fx','jump','tag','lbl','badge','nm','en','try','hero','codewrap','sec','k','h'];
+  var scope='top',used={},items=[];
+  function exrScope(d){var no=d.querySelector('.no');return 'det:'+(d.id||(no?no.textContent:'')||Math.random());}
+  var w=document.createTreeWalker(main,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    if(n.nodeType===1){
+      if(n.tagName==='H3'){scope='h3:'+(n.id||Math.random());return NodeFilter.FILTER_REJECT;}
+      /* 約束10: scope を切り替えるのは演習（details.exr）だけ。考察の details.ks などには .no がない */
+      if(n.tagName==='DETAILS'&&n.classList.contains('exr'))scope=exrScope(n);
+      if(SKIP[n.tagName])return NodeFilter.FILTER_REJECT;
+      for(var i=0;i<SKIPCLS.length;i++)if(n.classList.contains(SKIPCLS[i]))return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_SKIP;
+    }
+    var d=n.parentElement&&n.parentElement.closest('details.exr');
+    items.push({node:n,scope:d?exrScope(d):scope});
+    return NodeFilter.FILTER_ACCEPT;
+  }});
+  while(w.nextNode()){}
+  items.forEach(function(it){
+    var t=it.node.nodeValue;if(!re.test(t)){re.lastIndex=0;return;}re.lastIndex=0;
+    var u=used[it.scope]||(used[it.scope]={}),frag=document.createDocumentFragment(),last=0,m,any=false;
+    while((m=re.exec(t))){
+      if(u[m[0]])continue;u[m[0]]=1;any=true;
+      frag.appendChild(document.createTextNode(t.slice(last,m.index)));
+      var s=el('span','term',m[0]);s.tabIndex=0;s.setAttribute('data-term',m[0]);s.setAttribute('role','button');s.setAttribute('aria-label',m[0]+'（用語の説明を表示）');
+      frag.appendChild(s);last=m.index+m[0].length;
+    }
+    if(!any)return;
+    frag.appendChild(document.createTextNode(t.slice(last)));
+    it.node.parentNode.replaceChild(frag,it.node);
+  });
+  var pop=el('div','gpop');pop.hidden=true;pop.setAttribute('role','tooltip');pop.id='gpop';document.body.appendChild(pop);
+  var cur=null;
+  var hideTimer=0;
+  function showT(t){
+    clearTimeout(hideTimer);
+    if(cur&&cur!==t)hideT();
+    cur=t;t.setAttribute('aria-expanded','true');var k=t.getAttribute('data-term');
+    pop.innerHTML='';pop.append(el('b',null,k),document.createTextNode(GLOSS[k]));pop.hidden=false;
+    t.setAttribute('aria-describedby','gpop');
+    var r=t.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+    var left=Math.min(Math.max(16,r.left+window.scrollX),window.scrollX+document.documentElement.clientWidth-pw-16);
+    var top=r.bottom+window.scrollY+6;
+    if(r.bottom+ph+12>window.innerHeight&&r.top>ph+12)top=r.top+window.scrollY-ph-6;
+    pop.style.left=left+'px';pop.style.top=top+'px';
+  }
+  function hideT(){clearTimeout(hideTimer);if(cur){cur.removeAttribute('aria-describedby');cur.setAttribute('aria-expanded','false');}cur=null;pop.hidden=true;}
+  function isOpen(t){return cur===t&&!pop.hidden;}
+  function termOf(e){return e.target&&e.target.closest?e.target.closest('.term'):null;}
+  main.querySelectorAll('.term').forEach(function(t){t.setAttribute('aria-expanded','false');});
+  /* マウスは乗せると出て、外すと消える。タッチやペンでは hover 系に反応せず、タップ（click）で開閉する */
+  var down=null; // 直前の pointerdown: {t: 押した用語, type: pointerType, was: 押す前に開いていたか}
+  document.addEventListener('pointerdown',function(e){var t=termOf(e);down=t?{t:t,type:e.pointerType,was:isOpen(t),at:Date.now()}:null;},true);
+  main.addEventListener('pointerover',function(e){if(e.pointerType!=='mouse')return;var t=termOf(e);if(t){if(isOpen(t))clearTimeout(hideTimer);else showT(t);}});
+  pop.addEventListener('pointerover',function(e){if(e.pointerType==='mouse')clearTimeout(hideTimer);});
+  function leave(e){
+    if(e.pointerType!=='mouse'||!cur)return;
+    var to=e.relatedTarget;
+    if(to&&(pop.contains(to)||cur.contains(to)))return; // 用語から説明の上へ、またはその逆へ動かしたときは消さない
+    if(cur===document.activeElement)return; // キーボードで開いているときは残す
+    clearTimeout(hideTimer);hideTimer=setTimeout(hideT,250); // 用語と説明のあいだのすき間を通るあいだは待つ
+  }
+  main.addEventListener('pointerout',function(e){if(termOf(e))leave(e);});
+  pop.addEventListener('pointerout',function(e){if(!pop.contains(e.relatedTarget))leave(e);});
+  main.addEventListener('focusin',function(e){
+    var t=e.target;if(!t.classList||!t.classList.contains('term'))return;
+    if(down&&down.t===t&&Date.now()-down.at<1500)return; // 押したことによる focus は click 側で扱う（二重に開閉しないように）
+    showT(t);
+  });
+  main.addEventListener('focusout',function(e){if(e.target.classList&&e.target.classList.contains('term')&&!pop.contains(e.relatedTarget))hideT();});
+  main.addEventListener('click',function(e){
+    var t=termOf(e);if(!t)return;
+    var d=down;down=null;
+    if(d&&d.t===t&&d.type!=='mouse'){if(d.was)hideT();else showT(t);} // タッチ・ペン: 押す前の状態で開閉を切り替える
+    else showT(t); // マウス: 乗せた時点で開いているので、押しても閉じない
+  });
+  main.addEventListener('keydown',function(e){
+    var t=termOf(e);if(!t||e.target!==t)return;
+    if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();if(isOpen(t))hideT();else showT(t);}
+  });
+  document.addEventListener('click',function(e){if(!termOf(e)&&!pop.contains(e.target))hideT();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hideT();});
+  window.addEventListener('resize',hideT);
+})();
+
+/* ---------- 5. 取り組み済みの印 ---------- */
+(function(){
+  var KEY='dm08-done',done={};
+  try{done=JSON.parse(store(KEY)||'{}')||{};}catch(e){done={};}
+  var all=[].slice.call(document.querySelectorAll('details.exr'));
+  var prog=document.getElementById('prog');
+  function update(){
+    var n=all.filter(function(d){return d.classList.contains('is-done');}).length;
+    if(prog){prog.querySelector('b').textContent=n+' / '+all.length;prog.querySelector('.bar i').style.width=(100*n/all.length)+'%';}
+  }
+  all.forEach(function(d){
+    var id=d.querySelector('.no').textContent.trim();
+    var lab=el('label','done'),cb=el('input');cb.type='checkbox';cb.id='done-'+id;
+    cb.setAttribute('aria-label',id+' に取り組んだ');
+    lab.append(cb,el('span',null,'済'));
+    var chev=d.querySelector('summary .chev');chev.parentNode.insertBefore(lab,chev);
+    if(done[id]){cb.checked=true;d.classList.add('is-done');}
+    lab.addEventListener('click',function(e){e.stopPropagation();});
+    cb.addEventListener('change',function(){
+      d.classList.toggle('is-done',cb.checked);
+      if(cb.checked)done[id]=1;else delete done[id];
+      store(KEY,JSON.stringify(done));update();
+    });
+  });
+  update();
+})();
+
+/* ---------- 6. 印刷のときは演習と考察を全部開く（印刷後は元に戻す。元から開いていたものは開いたまま） ---------- */
+(function(){
+  var opened=[];
+  window.addEventListener('beforeprint',function(){
+    opened=[];
+    document.querySelectorAll('details.exr, details.ks').forEach(function(d){if(!d.open){d.open=true;opened.push(d);}});
+  });
+  window.addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false;});opened=[];});
+})();
+
+/* ---------- 7. スマホで縦に積む表: 各 td に列名（data-th）を入れる（約束4） ---------- */
+document.querySelectorAll('table.stack').forEach(function(tb){
+  var hr=tb.querySelector('thead tr')||tb.querySelector('tr');if(!hr)return;
+  var names=[];
+  [].forEach.call(hr.children,function(c){var n=+(c.getAttribute('colspan')||1);for(var k=0;k<n;k++)names.push(c.textContent.replace(/\s+/g,' ').trim());});
+  tb.querySelectorAll('tr').forEach(function(tr){
+    if(tr===hr)return;
+    var col=0;
+    [].forEach.call(tr.children,function(c){
+      if(c.tagName==='TD'&&!c.hasAttribute('data-th')&&names[col])c.setAttribute('data-th',names[col]);
+      col+=+(c.getAttribute('colspan')||1);
+    });
+  });
+});
+
+/* ---------- 8. 各演習の末尾に「この問題を閉じる」（約束8） ---------- */
+var REDUCE=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+document.querySelectorAll('details.exr').forEach(function(d){
+  var sum=d.querySelector('summary');
+  var b=el('button','exr-close','この問題を閉じる');b.type='button';
+  var no=d.querySelector('.no');if(no)b.setAttribute('aria-label',no.textContent.trim()+' を閉じる');
+  b.addEventListener('click',function(){
+    d.open=false;
+    if(!sum)return;
+    var r=sum.getBoundingClientRect();
+    if(r.top<0||r.top>window.innerHeight)sum.scrollIntoView({block:'start',behavior:REDUCE?'auto':'smooth'});
+    try{sum.focus({preventScroll:true});}catch(e){sum.focus();}
+  });
+  (d.querySelector(':scope > .body')||d).appendChild(b);
+});
+
+/* ---------- 9. URL の #ex-… で演習を開く（約束2）。大問の見出し（#ex-g3 など）は何もしない ---------- */
+(function(){
+  function openFromHash(scroll){
+    var h=location.hash;if(!/^#ex-/.test(h))return;
+    var id;try{id=decodeURIComponent(h.slice(1));}catch(e){id=h.slice(1);}
+    var d=document.getElementById(id);
+    if(!d||!d.matches('details.exr'))return;
+    d.open=true;
+    if(scroll)requestAnimationFrame(function(){d.scrollIntoView({block:'start'});});
+  }
+  openFromHash(true);
+  window.addEventListener('hashchange',function(){openFromHash(true);});
+  /* 同じ # のリンクをもう一度押したときは hashchange が来ないので、ここでも開く */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#ex-"]');
+    if(!a||a.getAttribute('href')!==location.hash)return;
+    var d=document.getElementById(a.getAttribute('href').slice(1));
+    if(d&&d.matches('details.exr'))d.open=true;
+  });
+})();
+})();
+
+/* 目次で、いま読んでいる節に印を付ける */
+(function(){
+  var toc=document.querySelector('nav.toc');if(!toc||!('IntersectionObserver' in window))return;
+  var links={};toc.querySelectorAll('a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var heads=[].slice.call(document.querySelectorAll('h3[id],h4.exg[id],.part-head[id],details.exr[id]')).filter(function(h){return links[h.id];});
+  var cur=null;
+  function pick(){
+    var y=window.innerHeight*0.25,best=null;
+    heads.forEach(function(h){if(h.getBoundingClientRect().top<=y)best=h;});
+    var a=best?links[best.id]:null;if(a===cur)return;
+    if(cur)cur.classList.remove('is-cur'),cur.removeAttribute('aria-current');
+    cur=a;if(cur){cur.classList.add('is-cur');cur.setAttribute('aria-current','location');}
+  }
+  var io=new IntersectionObserver(pick,{rootMargin:'0px 0px -60% 0px'});heads.forEach(function(h){io.observe(h);});
+  window.addEventListener('scroll',function(){window.requestAnimationFrame(pick);},{passive:true});pick();
+})();
+
+</script>
+</body></html>

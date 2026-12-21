@@ -1,0 +1,1259 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>離散数学 第4章 述語論理</title>
+<meta name="claude:search" content="離散数学の教科書第4章（述語論理）の講義ノート。述語と真理集合、述語の同値と十分条件・必要条件、全称命題と存在命題とその否定、「ならば」の否定と反例、空ゆえに真、述語と集合の対応、三段論法を、定義・定理・例題・証明つきでまとめ、章末演習問題の解答と解説を小問ごとに開閉できる。白地に紺の落ち着いた授業ノート風の見た目。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* 講義ノート型。白地に黒、差し色は紺だけ。読みやすさのための区切り（薄い地色、罫線）は残す。 */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --sunken:#F2F4F7; --ink:#1B1F27; --muted:#535B67; --line:#D7DBE2;
+  --accent:#23406B; --err:#9B2D2D;
+  --code-bg:#F6F7F9; --code-fg:#1B1F27; --code-dim:#646B76; --code-acc:#23406B; --code-str:#3E6B3A; --code-num:#7A4A12; --code-line:#DDE1E7;
+  
+  --f-head:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --f-mono:"BIZ UDGothic","Menlo","Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.95;letter-spacing:.02em;margin:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px;padding-block:32px 80px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:56px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-inline:16px}}
+@media (max-width:640px){body{font-size:16px;line-height:1.9}h3{margin-top:52px}}
+main{min-width:0;max-width:720px}
+
+/* 目次 */
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 28px);align-self:start;font-family:var(--f-head);font-size:13px;line-height:1.6}
+nav.toc .label{font-weight:700;color:var(--muted);margin-bottom:8px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{color:var(--muted);text-decoration:none;display:block;padding:3px 0}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);text-decoration:underline}
+nav.toc .part{color:var(--ink);font-weight:700;margin-top:12px}
+@media (max-width:860px){nav.toc{display:none}}
+/* スマホ用の目次（860px 以下だけ） */
+nav.toc-m{display:none}
+@media (max-width:860px){nav.toc-m{display:block;margin:-8px 0 20px;border-bottom:1px solid var(--line);font-family:var(--f-head)}}
+nav.toc-m summary{list-style:none;cursor:pointer;font-size:14.5px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:10px}
+nav.toc-m summary::-webkit-details-marker{display:none}
+nav.toc-m summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+nav.toc-m details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+nav.toc-m summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.toc-m ol{list-style:none;margin:0 0 12px;padding:0;font-size:14.5px;line-height:1.5}
+nav.toc-m li{margin:0}
+nav.toc-m a{display:block;padding:8px 0;color:var(--ink);text-decoration:none}
+nav.toc-m a.part{font-weight:700;margin-top:6px}
+nav.toc-m a:not(.part){color:var(--muted)}
+nav.toc li.sub,nav.toc-m li.sub{padding-left:1em}
+nav.toc-m a:hover,nav.toc-m a:focus-visible{color:var(--ink);text-decoration:underline}
+
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.45;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:26px}
+@media (max-width:640px){h2{font-size:23px}}
+p{text-wrap:pretty}
+h3{font-size:20px;margin-top:64px;margin-bottom:18px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;scroll-margin-top:16px}
+h3 .sec{font-family:var(--f-head);font-size:12px;color:var(--muted);font-weight:400;margin-left:auto}
+h4{font-size:17px;margin-top:34px;margin-bottom:10px;scroll-margin-top:16px}
+p{margin:0 0 18px}
+ul,ol{margin:0 0 18px;padding-left:1.5em}
+li{margin-bottom:6px}
+a{color:var(--accent)}
+strong{font-weight:700}
+sup{line-height:0}
+code{font-family:var(--f-mono);font-size:.95em}
+.ex{display:inline-block;font-family:var(--f-mono);font-size:11px;font-weight:400;color:var(--muted);border:1px solid var(--muted);border-radius:2px;padding:0 4px;line-height:1.5;vertical-align:2px}
+
+/* 表題 */
+header.hero{padding-bottom:20px;border-bottom:1px solid var(--ink);margin-bottom:24px}
+.hero .course{font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.hero h1{font-size:clamp(24px,4vw,30px);margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
+/* 冒頭の近道（文字リンクだけ） */
+.hero .quick{margin:8px 0 0;font-family:var(--f-head);font-size:14px;line-height:1.6}
+.hero .quick a{display:inline-block;padding:9px 0;margin-right:.6em;text-underline-offset:3px}
+.hero .quick~.toplink{display:none}
+.hero .src{margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+.lead{font-size:14.5px;color:var(--muted)}
+
+/* 部の扉 */
+.part-head{margin-top:64px;padding-top:14px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.part-head p{margin-top:8px}
+
+/* コード */
+pre{font-family:var(--f-mono);font-size:14px;line-height:1.75;letter-spacing:0;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:3px;padding:14px 16px;margin:0 0 20px;overflow-x:auto;tab-size:2}
+pre .c{color:var(--code-dim)} pre .k{color:var(--code-acc)} pre .s{color:var(--code-str)} pre .n{color:var(--code-num)} pre .p{color:var(--code-dim);user-select:none}
+pre .o{color:var(--code-fg)} pre .er{color:var(--code-fg)}
+/* 横にスクロールできるときだけ、右端（左端）に薄い影を出す。端まで送ると消える。 */
+pre,.tbl{background-repeat:no-repeat;background-size:28px 100%,28px 100%,12px 100%,12px 100%;background-position:left center,right center,left center,right center;background-attachment:local,local,scroll,scroll}
+pre{background-image:linear-gradient(to right,var(--code-bg) 40%,transparent),linear-gradient(to left,var(--code-bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 16%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 16%,transparent),transparent)}
+.tbl{background-color:var(--bg);background-image:linear-gradient(to right,var(--bg) 40%,transparent),linear-gradient(to left,var(--bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 14%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 14%,transparent),transparent)}
+/* スマホでは irb の実行例と実行結果だけ折り返して、エラー名や値が画面の外に出ないようにする */
+@media (max-width:640px){pre:has(.p),.try-out{white-space:pre-wrap;overflow-wrap:break-word}}
+/* スマホでは実行例の行末コメントを次の行に回し、字下げして読む */
+@media (max-width:640px){pre:has(.p) .c{display:inline-block;width:100%;box-sizing:border-box;padding-left:2em}}
+
+/* 表 */
+.tbl{overflow-x:auto;margin-bottom:22px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7;letter-spacing:0}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--f-head);font-weight:700;font-size:13px;white-space:nowrap;border-bottom:1px solid var(--ink);background:var(--sunken)}
+td.mono,td code{font-family:var(--f-mono)}
+@media (min-width:641px){td.mono{white-space:nowrap}}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--f-mono);white-space:nowrap}
+.bad{color:var(--err);font-weight:700;text-decoration:underline 1px;text-underline-offset:3px}
+.good{color:inherit}
+td code{white-space:nowrap}
+td:first-child{min-width:4.5em}
+/* スマホでは table.stack を1行ずつ縦に積む（JS が各 td に data-th を入れる） */
+@media (max-width:640px){
+  table.stack thead,table.stack tr:has(>th){display:none}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:auto}
+  table.stack tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{border:0;padding:1px 0;min-width:0}
+  table.stack td::before{content:attr(data-th);display:block;font-family:var(--f-head);font-size:12px;font-weight:400;color:var(--muted);line-height:1.5;margin-top:4px;letter-spacing:.02em}
+  table.stack td:first-child::before{margin-top:0}
+  table.stack td:not([data-th])::before,table.stack td[data-th=""]::before{content:none}
+  table.stack td:first-child:not([data-th]){font-family:var(--f-head);font-weight:700}
+  table.stack td.num{white-space:normal;overflow-wrap:normal}
+}
+
+/* 補足（注意・ヒントを1種類にまとめた控えめな書き方） */
+.aside{font-size:15.5px;line-height:1.85;color:var(--ink);background:var(--sunken);border-left:3px solid var(--accent);padding:12px 16px;margin:0 0 20px}
+.aside ul{margin-bottom:0}
+.small{font-size:14px;color:var(--muted)}
+
+/* 小さな例 */
+.demo{font-family:var(--f-mono);font-size:14px;line-height:1.7;margin:-8px 0 20px;padding-left:14px;white-space:pre;overflow-x:auto;color:var(--ink)}
+
+/* 演習 */
+details.exr{border-top:1px solid var(--line)}
+details.exr:last-of-type,details.exr:has(+h4.exg){border-bottom:1px solid var(--line)}
+details.exr>summary{list-style:none;cursor:pointer;padding:14px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:baseline}
+details.exr>summary::-webkit-details-marker{display:none}
+details.exr>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.exr>summary:hover{background:var(--sunken)}
+.exr .no{font-family:var(--f-head);font-weight:700;font-size:16px;color:var(--accent);white-space:nowrap;min-width:4.2em}
+.exr .tt{font-family:var(--f-head);font-weight:700;font-size:16px;line-height:1.55}
+.exr .tt small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
+.exr .tt{text-wrap:balance}
+.exr .done{align-self:center}
+/* 開いている演習の見出し行は、読み進めても上に残す */
+details.exr[open]>summary{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+details.exr[open]>summary:hover{background:var(--sunken)}
+@media (max-width:640px){
+  details.exr>summary{grid-template-columns:minmax(0,1fr) auto auto;gap:0 10px;padding:10px 4px 12px}
+  .exr .no{grid-column:1;grid-row:1;font-size:13.5px;min-width:0;line-height:1.5}
+  .exr .tt{grid-column:1;grid-row:2}
+  .exr .done{grid-column:2;grid-row:1/3}
+  .exr .chev{grid-column:3;grid-row:1/3}
+}
+/* 大問の見出し（3a・4a・5a・6a の前に1回だけ） */
+h4.exg{font-size:17px;margin:48px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;scroll-margin-top:16px}
+h4.exg span{font-size:12.5px;font-weight:400;color:var(--muted)}
+p.rel{margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+p.rel a{color:var(--muted);text-underline-offset:3px}
+p.rel a:hover,p.rel a:focus-visible{color:var(--ink)}
+@media (pointer:coarse){p.rel a{display:inline-block;padding:12px 0;margin:-12px 0}}
+/* 演習の最後の「閉じる」（JS が入れる） */
+.exr-close{display:inline-flex;align-items:center;min-height:44px;margin:20px 0 -12px;padding:0 4px;font-family:var(--f-head);font-size:13.5px;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.exr-close:hover{color:var(--ink)}
+.exr-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.exr .chev{width:16px;height:16px;transition:transform .2s;color:var(--muted);align-self:center}
+details.exr[open] .chev{transform:rotate(180deg)}
+.exr .body{padding:4px 8px 32px}
+.lbl{font-family:var(--f-head);font-weight:700;font-size:14.5px;margin:30px 0 10px;padding-left:8px;border-left:3px solid var(--ink);line-height:1.3}
+.kaisetsu,.kousatsu{font-size:16px}
+/* 字下げ: 演習の中は「コード例」「解説」などのラベルを左端に置き、その中身を1段下げる */
+:root{--ind:18px}
+@media (max-width:640px){:root{--ind:10px}}
+.exr .body>:is(pre,.codewrap,.pic,.kaisetsu,.tbl,.aside,.try,.demo,ul,ol,p:not(.cond):not(.rel)),
+.exr .body>details.ks>.kousatsu{margin-left:var(--ind)}
+.kaisetsu ul,.kaisetsu ol,.kousatsu ul,.kousatsu ol{padding-left:1.3em}
+.kousatsu{background:var(--sunken);padding:16px 18px}
+/* 考察は畳んでおく（.lbl と同じ格の小見出し。開くと .kousatsu） */
+details.ks{margin:30px 0 0}
+details.ks>summary{list-style:none;cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;min-height:44px;padding:4px 0 4px 11px;font-family:var(--f-head);font-weight:700;font-size:14.5px;line-height:1.3;background:linear-gradient(var(--ink),var(--ink)) left center/3px 1.3em no-repeat}
+details.ks>summary::-webkit-details-marker{display:none}
+details.ks>summary span{font-weight:400;font-size:12.5px;color:var(--muted)}
+details.ks>summary::after{content:"";width:6px;height:6px;margin-left:2px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+details.ks[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+details.ks>summary:hover span{color:var(--ink)}
+details.ks>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.ks>.kousatsu{margin-top:6px}
+.kousatsu p:last-child{margin-bottom:0}
+.kousatsu .tbl{background-color:var(--bg)}
+.kaisetsu h4{font-size:15px}
+.mondai{border:1px solid var(--line);border-left:3px solid var(--ink);padding:14px 18px;margin:8px 0 6px;font-size:15.5px;line-height:1.9}
+.mondai .mh{font-family:var(--f-head);font-weight:700;font-size:13px;margin-bottom:2px}
+.mondai .mh span{font-weight:400;color:var(--muted);margin-left:8px}
+.mondai p{margin:0 0 6px}.mondai p:last-child{margin:0}
+.mondai .stem{font-size:14px}
+/* 小問の文は「a.」をぶら下げて、折り返しても本文の頭がそろうようにする */
+.mondai p.item{padding-left:2.5em;text-indent:-1.5em}
+.mondai .fn{font-size:13px;color:var(--muted)}
+.mondai .mpre{font-family:var(--f-mono);font-size:13px;background:none;border:0;color:var(--ink);padding:4px 0 0 1em;margin:0;white-space:pre;overflow-x:auto}
+.cond{font-size:14px;color:var(--muted);margin:10px 0 0}
+
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.nw{white-space:nowrap}
+/* 用語 */
+.term{border-bottom:1px dotted var(--muted);cursor:help}
+.term:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gpop{position:absolute;z-index:20;max-width:min(320px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--ink);font-size:13.5px;line-height:1.7;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.gpop b{display:block;font-family:var(--f-head);font-size:13.5px;margin-bottom:2px}
+
+/* 済 */
+.done{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-head);font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none}
+.done input{width:14px;height:14px;margin:0;accent-color:var(--accent);cursor:pointer}
+.done:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+details.exr.is-done>summary .tt{color:var(--muted)}
+.prog{display:flex;align-items:center;gap:12px;margin:4px 0 16px;font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.prog .bar{flex:1 1 auto;height:6px;background:var(--line);overflow:hidden;max-width:240px}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.prog b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums}
+
+/* 印刷 */
+@media print{
+  html:root:not([data-theme="none"]){--bg:#fff;--surface:#fff;--sunken:#F2F2F2;--ink:#000;--muted:#333;--line:#BBB;--accent:#23406B;--err:#9B2D2D;--code-bg:#fff;--code-fg:#000;--code-dim:#555;--code-acc:#000;--code-str:#000;--code-num:#000;--code-line:#BBB;--bit-s:#EADCDC;--bit-e:#DCE3EE;--bit-m:#E2EADF;color-scheme:light}
+  body{font-size:10.5pt;line-height:1.7}
+  .wrap{display:block;padding:0;max-width:none}
+  main{max-width:none}
+  #s-rounds,.rounds-wrap,.toplink{display:none!important}
+  nav.toc,nav.toc-m,.hero .quick,.copybtn,.try,.done,.prog,.fx-chips,.gpop,.exr-close,.kbd-hint,.screen-only{display:none!important}
+  pre{white-space:pre-wrap;word-break:break-all}
+  pre,.tbl{background-image:none}
+  .try-out{max-height:none;overflow:visible}
+  /* 1ページ目が白紙にならないよう、大きな塊は途中で分けてよい。行と小さな枠だけ分けない */
+  .mondai,pre,tr{break-inside:avoid}
+  h2,h3,h4,.lbl,.mondai .mh,details.exr>summary,details.ks>summary{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  details.exr>summary .chev{display:none}
+  details.exr[open]>summary{position:static;border-bottom:0}
+  details.ks>summary{min-height:0;padding:0 0 0 8px;margin-bottom:10px;background:none;border-left:3px solid var(--ink)}
+  details.ks>summary span,details.ks>summary::after{display:none}
+  .term{border-bottom:0}
+  #tasks.part-head{break-before:page}
+}
+/* beforeprint が来ない経路でも、印刷では演習と考察の中身を出す（対応ブラウザのみ） */
+@media print{details.exr::details-content,details.ks::details-content{content-visibility:visible}}
+
+/* ===== 見やすさの調整（Version 22。refactoring-ui の考え方: 見出しの段差、余白の段階、ラベルは控えめ、値ははっきり） ===== */
+/* 見出しの段差をはっきりさせる（28 / 21 / 18 / 本文16.5） */
+h2{font-size:28px;letter-spacing:.01em}
+h3{font-size:21px;margin-top:72px;margin-bottom:20px;padding-bottom:8px}
+h4{font-size:18px;margin-top:40px;margin-bottom:8px}
+.kaisetsu h4{font-size:16px;margin-top:28px}
+@media (max-width:640px){h2{font-size:24px}h3{font-size:19.5px;margin-top:56px}h4{font-size:17px;margin-top:32px}}
+/* 部の扉は前とのあいだを広く取る */
+.part-head{margin-top:96px;padding-top:20px}
+.part-head p{color:var(--muted);font-size:15.5px}
+@media (max-width:640px){.part-head{margin-top:72px}}
+/* 表題まわり: 区切りは薄い線にし、導入文は本文に近い濃さで読めるように */
+header.hero{border-bottom-color:var(--line);padding-bottom:24px;margin-bottom:28px}
+.lead{font-size:15px;color:var(--ink);line-height:1.9}
+/* 本文中のコード（code）は薄い地色で本文と区別する */
+:where(p,li,td,dd,.aside,.mondai,.cond) code{background:var(--sunken);border-radius:3px;padding:.08em .38em;font-size:.92em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.aside code,.kousatsu code,th code,tr:has(>th) code{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+/* 表: 見出しは小さく薄く、値ははっきり。行の文字の高さをそろえる */
+th{color:var(--muted);font-size:12.5px;letter-spacing:.04em;padding-block:8px}
+th,td{vertical-align:baseline}
+td{padding-block:10px}
+/* コード欄: 行間を少し詰めて1行ずつ追いやすく */
+pre{line-height:1.7;padding:16px 18px}
+@media (max-width:640px){pre{padding:14px 14px;font-size:13.5px}}
+/* 演習の一覧: 番号と題名のすき間を詰め、開いた演習の中身との間をあける */
+details.exr>summary{gap:12px;padding-block:16px}
+.exr .body{padding-top:8px;padding-bottom:40px}
+.lbl{margin-top:36px}
+details.ks{margin-top:36px}
+/* 目次: いま読んでいる節を示す */
+nav.toc a{border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+nav.toc a.is-cur{color:var(--ink);border-left-color:var(--accent);font-weight:700}
+nav.toc li.sub a{padding-left:10px}
+/* スマホで縦に積んだ表は、1件ごとの区切りをはっきり */
+@media (max-width:640px){table.stack tr{padding:14px 12px}table.stack td::before{color:var(--muted)}}
+
+/* ===== 用語と説明（Version 23）=====
+   用語は左の欄に太字で置き、説明は右の欄にまとめる（用語集の「ぶら下げ」の組み方）。
+   1語ごとに罫線で区切り、説明の左には縦の線を引いて、どこまでがその用語の説明かを目で追えるようにする。 */
+.tdefs{margin:8px 0 28px;border-top:1px solid var(--line)}
+.tdef{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:0 24px;padding:20px 0 6px;border-bottom:1px solid var(--line)}
+.tdef-h{margin:0;font-size:17px;line-height:1.5;color:var(--accent);padding-top:2px}
+.tdef-h span{display:block;margin-top:2px;font-family:var(--f-body);font-weight:400;font-size:12.5px;letter-spacing:.02em;color:var(--muted)}
+.tdef-d{min-width:0;border-left:2px solid var(--line);padding-left:18px}
+.tdef-d>:last-child{margin-bottom:14px}
+.tdef-d .demo{margin-top:-6px}
+@media (max-width:640px){
+  .tdef{grid-template-columns:minmax(0,1fr);padding-top:16px}
+  .tdef-h{margin-bottom:8px}
+  .tdef-h span{display:inline;margin-left:.6em}
+  .tdef-d{padding-left:12px}
+}
+
+/* ===== 見分けやすさ（Version 24） ===== */
+/* コード例の行番号（解説の「1行目」と対応） */
+pre.lnum{counter-reset:ln;padding-left:12px}
+pre.lnum .ln{counter-increment:ln}
+pre.lnum .ln::before{content:counter(ln);display:inline-block;width:1.6em;margin-right:14px;text-align:right;color:var(--code-dim);opacity:.75;user-select:none;-webkit-user-select:none}
+/* 実行例: 自分で打つ行は濃く、返ってきた行は一段下げる */
+pre.io .io-in{font-weight:700}
+pre.io .io-in .p{font-weight:400}
+pre.io .io-out{display:inline-block;padding-left:2ch;color:var(--code-fg)}
+pre.io .io-out .c{font-weight:400}
+@media (max-width:640px){pre.io .io-out{display:inline;padding-left:0}pre.io .io-out::before{content:"  "}}
+/* 本文で初めて出る用語 */
+strong.def{font-weight:700;color:var(--ink)}
+/* 用語欄の詰めた形（記号や短い説明用） */
+.tdefs.compact .tdef{grid-template-columns:7em minmax(0,1fr);padding:14px 0 2px}
+.tdefs.compact .tdef-h{font-size:15.5px}
+.tdefs.compact .tdef-h code{background:none;padding:0;font-size:16px;color:var(--accent)}
+.tdefs.compact .tdef-d>:last-child{margin-bottom:12px}
+@media (max-width:640px){.tdefs.compact .tdef{grid-template-columns:minmax(0,1fr)}.tdefs.compact .tdef-h br{display:none}}
+/* 提出物の中の小見出し（書くこと・アンケート） */
+.tdef-d .sub-h{font-family:var(--f-head);font-weight:700;font-size:13.5px;color:var(--muted);margin:16px 0 4px;letter-spacing:.04em}
+.tdef-d ul,.tdef-d ol{margin-bottom:8px}
+.tdef-d li{margin-bottom:2px}
+.prog small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.prog b{white-space:nowrap}
+pre.io .io-in .c{font-weight:400}
+@media (max-width:640px){.prog{flex-wrap:wrap;row-gap:6px}.prog>span:first-child{flex-basis:100%}.prog .bar{max-width:none}}
+/* ===== 見出し番号と演算子の表（Version 25） ===== */
+h4 .hn{color:var(--accent);margin-right:.65em;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+table.op td{vertical-align:middle;padding-block:12px}
+table.op td:first-child{width:2.2em;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+table.op td:nth-child(2) code{font-size:16px;font-weight:700;padding:2px 8px;margin-right:6px}
+table.op td small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);font-family:var(--f-body)}
+table.op td:nth-child(3){white-space:nowrap}
+table.op .op-s{display:block;color:var(--muted)}
+@media (max-width:640px){table.op th,table.op td{padding-inline:6px}table.op td:nth-child(2) code{font-size:15px;padding:1px 6px;margin-right:4px}table.op td.mono{font-size:14px}table.op td:first-child{width:1.4em;padding-inline:4px}table.op .op-s{white-space:nowrap;font-size:13px}}
+.exr .body>:is(.codewrap,.pic){margin-left:var(--ind)}
+
+/* ===== 離散数学ノートで追加 ===== */
+:root{--def:#23406B;--thm:#8A2E2E;--exm:#2F5D3A;--note:#7A5212;--def-bg:#EEF2F8;--thm-bg:#F8EFEE;--exm-bg:#EEF4EF;--note-bg:#F7F2E8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--def:#9FB8DC;--thm:#E3A3A3;--exm:#A6CFAE;--note:#E2BE8C;--def-bg:#1E2530;--thm-bg:#2A1F1F;--exm-bg:#1D2820;--note-bg:#29241B}}
+:root[data-theme="dark"]{--def:#9FB8DC;--thm:#E3A3A3;--exm:#A6CFAE;--note:#E2BE8C;--def-bg:#1E2530;--thm-bg:#2A1F1F;--exm-bg:#1D2820;--note-bg:#29241B}
+.wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+@media (max-width:860px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+/* 定義・定理・例題・注意の枠（教科書の色分けにそろえる） */
+.box{border-left:3px solid var(--k);background:var(--kb);padding:12px 16px;margin:0 0 20px}
+.box>:last-child{margin-bottom:0}
+.box .bh{font-family:var(--f-head);font-weight:700;color:var(--k);margin-right:.6em}
+.box.def{--k:var(--def);--kb:var(--def-bg)}
+.box.thm{--k:var(--thm);--kb:var(--thm-bg)}
+.box.exm{--k:var(--exm);--kb:var(--exm-bg)}
+.box.note{--k:var(--note);--kb:var(--note-bg)}
+.ans{margin:0 0 20px}
+.ans .ah{font-family:var(--f-head);font-weight:700;margin-right:.6em}
+.proof{margin:0 0 20px}
+.proof .ph{font-family:var(--f-head);font-weight:700;margin-right:.6em}
+.qed{float:right;margin-left:1em}
+.goal{margin:0 0 20px;padding:12px 16px;border:1px solid var(--line)}
+.goal .gh{font-family:var(--f-head);font-weight:700;font-size:14px;color:var(--muted);margin-bottom:4px}
+.goal ol{margin:0}
+/* 数式 */
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+mjx-container[display="true"]{margin:8px 0 18px!important;padding:2px 0}
+.mondai mjx-container[display="true"]{margin:4px 0 8px!important}
+/* 図 */
+figure.fig{margin:4px 0 22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end}
+figure.fig svg{flex:none;max-width:100%;height:auto}
+figure.fig figcaption{flex:1 1 220px;min-width:0;font-size:14px;color:var(--muted);line-height:1.7}
+.fig .stroke{stroke:var(--ink)}
+.fig .fillc{fill:var(--def-bg)}
+.fig text{fill:var(--ink);font-family:"Times New Roman",serif;font-style:italic;font-size:15px}
+/* ホームページへ */
+.homebar{font-family:var(--f-head);font-size:1.25em;font-weight:bold;padding:0 0 12px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.homebar a{text-decoration:none}.homebar a:hover{text-decoration:underline}
+/* 解答・解説ラベルの中の段落 */
+.exr .body>.ansbox{margin-left:var(--ind)}
+.ansbox{font-size:16px}
+.ansbox p:last-child{margin-bottom:0}
+@media (max-width:640px),(pointer:coarse){.done{padding:12px 10px;margin:-12px -10px}.done input{width:18px;height:18px}}
+@media print{.homebar{display:none!important}.box{break-inside:avoid}}
+/* 第2章以降：ベン図の塗り */
+.fig .shd{fill:var(--def);fill-opacity:.3}
+.fig .lab{font-size:13px}
+.fig .rm{font-style:normal;font-family:inherit;font-size:13px}
+.figrow{display:flex;flex-wrap:wrap;gap:10px 18px;margin:4px 0 6px}
+.figrow>div{text-align:center;font-size:14px;color:var(--muted)}
+.tbl table.tt{width:auto;min-width:0}.tbl table.tt th,.tbl table.tt td{text-align:center;padding-left:14px;padding-right:14px}
+.tttwo{display:flex;flex-wrap:wrap;gap:0 28px}.tttwo>.tbl{flex:0 1 auto}
+.fig .fillink{fill:var(--ink)}
+
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false,ignoreHtmlClass:'nomath'}};
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<div class="wrap">
+<nav class="toc" aria-label="目次">
+  <div class="label">目次</div>
+  <ol>
+    <li><a class="part" href="#lesson">第1部　授業内容</a></li>
+    <li><a href="#s-goal">0. この章の目標</a></li>
+    <li><a href="#s4-1">4.1 述語</a></li>
+    <li><a href="#s4-2">4.2 真理集合</a></li>
+    <li><a href="#s4-3">4.3 述語の同値・十分条件・必要条件</a></li>
+    <li><a href="#s4-4">4.4 述語の演算と真理集合</a></li>
+    <li><a href="#s4-5">4.5 述語論理の含意と同値</a></li>
+    <li><a href="#s4-6">4.6 全称命題と存在命題</a></li>
+    <li><a href="#s4-7">4.7 全称命題・存在命題の否定</a></li>
+    <li><a href="#s4-8">4.8 「〜ならば」の述語表現</a></li>
+    <li><a href="#s4-9">4.9 「〜ならば」命題の否定と反例</a></li>
+    <li><a href="#s4-10">4.10 空ゆえに真</a></li>
+    <li><a href="#s4-11">4.11 述語と集合は等価</a></li>
+    <li><a href="#s4-12">4.12 述語論理と推論</a></li>
+    <li><a href="#s-sum">この章のまとめ</a></li>
+    <li><a class="part" href="#terms">第2部　記号と用語</a></li>
+    <li><a href="#s-t-sym">1. 第4章の記号</a></li>
+    <li><a href="#s-t-new">2. 第4章の用語</a></li>
+    <li><a class="part" href="#tasks">第3部　演習問題</a></li>
+    <li class="sub"><a href="#ex-g1">問題 4.1</a></li>
+    <li class="sub"><a href="#ex-g2">問題 4.2</a></li>
+    <li class="sub"><a href="#ex-g3">問題 4.3</a></li>
+    <li class="sub"><a href="#ex-g4">問題 4.4</a></li>
+  </ol>
+</nav>
+
+<main>
+<p class="homebar-x" style="font-size:1.25em;font-weight:700;margin:0 0 16px;line-height:1.5"><a href="index.html">ホームページへ</a></p>
+<header class="hero">
+  <div class="course">離散数学　第4章</div>
+  <h1>述語論理</h1>
+  <p class="src">教科書：第4章 p.26–34、解答 p.103–104。</p>
+  <p class="quick"><a href="#terms">記号と用語</a>　<a href="#tasks">演習問題</a></p>
+</header>
+
+<nav class="toc-m" aria-label="目次"><details><summary>目次</summary><ol>
+    <li><a class="part" href="#lesson">第1部　授業内容</a></li>
+    <li><a href="#s-goal">0. この章の目標</a></li>
+    <li><a href="#s4-1">4.1 述語</a></li>
+    <li><a href="#s4-2">4.2 真理集合</a></li>
+    <li><a href="#s4-3">4.3 述語の同値・十分条件・必要条件</a></li>
+    <li><a href="#s4-4">4.4 述語の演算と真理集合</a></li>
+    <li><a href="#s4-5">4.5 述語論理の含意と同値</a></li>
+    <li><a href="#s4-6">4.6 全称命題と存在命題</a></li>
+    <li><a href="#s4-7">4.7 全称命題・存在命題の否定</a></li>
+    <li><a href="#s4-8">4.8 「〜ならば」の述語表現</a></li>
+    <li><a href="#s4-9">4.9 「〜ならば」命題の否定と反例</a></li>
+    <li><a href="#s4-10">4.10 空ゆえに真</a></li>
+    <li><a href="#s4-11">4.11 述語と集合は等価</a></li>
+    <li><a href="#s4-12">4.12 述語論理と推論</a></li>
+    <li><a href="#s-sum">この章のまとめ</a></li>
+    <li><a class="part" href="#terms">第2部　記号と用語</a></li>
+    <li><a href="#s-t-sym">1. 第4章の記号</a></li>
+    <li><a href="#s-t-new">2. 第4章の用語</a></li>
+    <li><a class="part" href="#tasks">第3部　演習問題</a></li>
+    <li class="sub"><a href="#ex-g1">問題 4.1</a></li>
+    <li class="sub"><a href="#ex-g2">問題 4.2</a></li>
+    <li class="sub"><a href="#ex-g3">問題 4.3</a></li>
+    <li class="sub"><a href="#ex-g4">問題 4.4</a></li>
+</ol></details></nav>
+
+<p class="lead">第1部は教科書の本文を節ごとにまとめたもの、第2部はこの章で初めて出てきた用語と記号の一覧、第3部は章末の演習問題の解答と解説です。<span class="screen-only">点線の下線が付いた用語は、触れると説明が出ます。演習問題は1問ずつ開閉でき、「済」に印を付けると進み具合が記録されます（このブラウザの中だけ）。</span></p>
+
+<!-- ======================= 第1部 ======================= -->
+<section class="part-head" id="lesson">
+  <h2>第1部　授業内容</h2>
+  <p>教科書 4.1〜4.12 の順に進めます。第3章の命題 \(p, q\) を、変数を含む述語 \(P(x), Q(x)\) に広げ、述語と集合（真理集合）を対応させます。第2章で予告された「空ゆえに真」と、全称命題の否定の証明もこの章で出てきます。</p>
+</section>
+
+<h3 id="s-goal">0. この章の目標 <span class="sec">p.26</span></h3>
+<div class="goal"><div class="gh">教科書が挙げる目標</div><ol>
+  <li>述語論理とは何かを理解する。</li>
+  <li>述語の真理集合を求められる。</li>
+  <li>述語の同値、十分条件・必要条件を真理集合で理解する。</li>
+  <li>全称命題と存在命題、およびその否定を扱える。</li>
+  <li>述語論理での含意と「空ゆえに真」を理解する。</li>
+  <li>述語と集合が等価であることを理解する。</li>
+</ol></div>
+
+<h3 id="s4-1">4.1 述語 <span class="sec">p.26</span></h3>
+<p>これまで扱ってきた命題は、「ソクラテスは人間である」「\(2^2 + 1 = 5\)」「2 は偶数である」のように、特定の対象についての記述でした。これらを一般化して「\(x\) は人間である」「\(x^2 + 1 = 5\)」「\(x\) は偶数である」のように変数を含む形にすると、<strong class="def">述語論理</strong>になります。</p>
+<div class="box def"><p><span class="bh">定義 4.1（述語）</span><strong>述語</strong>（predicate）とは、値の決まっていない変数（<strong>自由変数</strong>）を含み、その変数の値を定めれば真か偽か判断できる記述である。</p></div>
+<p>自由変数 \(x\) についての述語を \(P(x), Q(x), \dots\) などの記号で表し、\(P(x)\) を「自由変数 \(x\) についての述語」といいます。述語 \(P(x)\) の自由変数に値 \(a\) を代入したものを \(P(a)\) と書きます。</p>
+<div class="box exm"><p><span class="bh">例</span>\(P(x)\)：「\(x\) は人間である」、\(Q(x)\)：「\(x^2 + 1 = 5\)」とすると、</p>
+<p>(1) \(P(\text{ソクラテス})\)：「ソクラテスは人間である」<br>(2) \(Q(2)\)：「\(2^2 + 1 = 5\)」</p></div>
+<p>(2) から分かるように、方程式も等式を用いた特別な述語の一つです。第1章で「\(x^2 - 1 = 0\) は命題ではない」と述べたのは、これが述語だからです。\(x\) に値を入れれば \(Q(2)\) のように命題になり、真偽が決まります（\(Q(2)\) は \(4 + 1 = 5\) で真、\(Q(3)\) は偽）。</p>
+<div class="box note"><p><span class="bh">述語と条件</span>「条件」という言葉は、しばしば述語と同じ意味で使われる。自由変数 \(x\) についての述語 \(P(x)\) を「\(x\) についての条件」と呼ぶことがある。このとき、要素 \(a\) を代入した命題 \(P(a)\) が真であることを「要素 \(a\) は条件 \(P(x)\) を満たす」という。</p></div>
+<p>第2章の内包的記法 \(\{\, n \mid \text{条件} \,\}\) の「条件」は、この述語のことです。</p>
+
+<h3 id="s4-2">4.2 真理集合 <span class="sec">p.27</span></h3>
+<div class="box def"><p><span class="bh">定義 4.2（真理集合）</span>\(P(x)\) を自由変数 \(x\) についての述語とし、\(x\) の<strong>変域</strong>（\(x\) のとりうる値の範囲）を集合 \(U\) とする。\(U\) の要素のうち、\(P(x)\) の \(x\) に代入した命題が真になるものをすべて集めた集合</p>
+\[A = \{\, x \mid P(x) \,\}\]
+<p>を、述語 \(P(x)\) の<strong>真理集合</strong>という。</p></div>
+<p>変域は、第2章の普遍集合にあたります。真理集合は「その条件を満たす要素の集まり」で、内包的記法そのものです。</p>
+<div class="box exm"><p><span class="bh">例（変域が変わると真理集合も変わる）</span></p>
+<ul>
+<li>\(x \in \mathbb{N}\) についての述語 \(P(x)\)：「\(x \lt 3\)」の真理集合は \(\{0, 1, 2\}\)。</li>
+<li>\(x \in \mathbb{N}\) についての述語 \(P(x)\)：「\(|x| \le 1\)」の真理集合は \(\{0, 1\}\)。</li>
+<li>\(x \in \mathbb{R}\) についての述語 \(P(x)\)：「\(|x| \le 1\)」の真理集合は \(\{\, x \mid -1 \le x \le 1 \,\}\)。</li>
+<li>\(x \in \mathbb{C}\) についての述語 \(P(x)\)：「\(|x| \le 1\)」の真理集合は、複素数平面の単位円の円周およびその内部。</li>
+</ul>
+<p>同じ述語でも、変域が変わると真理集合は大きく変わる。</p></div>
+<p>\(\mathbb{N}\) では負の数がないので \(|x| \le 1\) は \(\{0,1\}\) だけ、\(\mathbb{R}\) では \(-1\) から \(1\) までの区間、\(\mathbb{C}\) では \(|x|\) が原点からの距離なので半径 1 の円板になります。</p>
+<div class="box exm"><p><span class="bh">例</span></p>
+<ul>
+<li>\(x \in \mathbb{N}\) について、\(\{\, x \mid x^2 - 4x = 0 \,\} = \{0, 4\}\)。</li>
+<li>\(x \in \mathbb{N}\) について、\(\{\, x \mid x^2 - x + \frac{1}{4} = 0 \,\} = \emptyset\)。（\(\left(x - \frac{1}{2}\right)^2 = 0\) の解 \(x = \frac{1}{2}\) は自然数でない。）</li>
+<li>\(x \in \mathbb{R}\) について、\(\{\, x \mid (x-2)^2 \ge 0 \,\} = \mathbb{R}\)。</li>
+<li>\(x \in \mathbb{R}\) について、\(\{\, x \mid (x-2)^2 \lt 0 \,\} = \emptyset\)。</li>
+</ul></div>
+<p>1つ目は \(x(x - 4) = 0\) で、\(\mathbb{N}\) が 0 を含むので 0 も入ります。3つ目のように変域全体が真理集合になる述語は、どの値を入れても真です。4つ目のように真理集合が空集合になる述語は、どの値を入れても偽で、4.10 の「空ゆえに真」で使います。</p>
+
+<h3 id="s4-3">4.3 述語の同値・十分条件・必要条件 <span class="sec">p.27–28</span></h3>
+<div class="box def"><p><span class="bh">定義 4.3（述語の同値）</span>\(P(x), Q(x)\) を自由変数 \(x\) についての述語とする。\(\{\, x \mid P(x) \,\} = \{\, x \mid Q(x) \,\}\) であるとき、述語 \(P(x)\) と \(Q(x)\) は<strong>同値</strong>であるといい、\(P(x) \equiv Q(x)\) または \(P(x) \iff Q(x)\) と書く。</p></div>
+<div class="box exm"><p><span class="bh">例題 4.4</span>\(x \in \mathbb{N}\) についての述語 \(P(x)\)：「\(x \lt 3\)」、\(Q(x)\)：「\(x \le 2\)」は同値か。</p></div>
+<div class="ans"><p><span class="ah">解答</span>\(\{\, x \mid P(x) \,\} = \{\, x \mid Q(x) \,\} = \{0, 1, 2\}\)。したがって \(P(x) \equiv Q(x)\)。</p></div>
+<div class="box exm"><p><span class="bh">例題 4.5</span>変域を \(x \in \mathbb{R}\) に変えると、\(P(x)\)：「\(x \lt 3\)」と \(Q(x)\)：「\(x \le 2\)」は同値か。</p></div>
+<div class="ans"><p><span class="ah">解答</span>同値でない。</p></div>
+<div class="proof"><p><span class="ph">証明</span>\(\{\, x \mid P(x) \,\} = \{\, x \mid x \lt 3 \,\}\)、\(\{\, x \mid Q(x) \,\} = \{\, x \mid x \le 2 \,\}\) である。\(P(2.5)\) は真だが \(Q(2.5)\) は偽である。すなわち \(\exists x \in \mathbb{R}\,[P(x) \wedge \neg Q(x)]\) であり、二つの真理集合は異なる。したがって \(P(x) \not\equiv Q(x)\)。<span class="qed">■</span></p></div>
+<p>整数の間には「2 と 3 の間の数」がないので \(\mathbb{N}\) では同値ですが、実数では 2.5 のような数があるので同値でなくなります。同値かどうかも変域しだいです。</p>
+<div class="box def"><p><span class="bh">定義 4.6（十分条件・必要条件・必要十分条件）</span>\(P(x), Q(x)\) を自由変数 \(x\) についての述語とする。</p>
+<ul>
+<li>\(\{\, x \mid P(x) \,\} \subseteq \{\, x \mid Q(x) \,\}\) となるとき、\(P(x)\) は \(Q(x)\) の<strong>十分条件</strong>であるといい、\(Q(x)\) は \(P(x)\) の<strong>必要条件</strong>であるという。</li>
+<li>\(P(x)\) が \(Q(x)\) の十分条件であり、かつ必要条件であるとき、\(P(x)\) は \(Q(x)\) の<strong>必要十分条件</strong>であるという。このとき \(\{\, x \mid P(x) \,\} \subseteq \{\, x \mid Q(x) \,\}\) かつ \(\{\, x \mid P(x) \,\} \supseteq \{\, x \mid Q(x) \,\}\) なので \(\{\, x \mid P(x) \,\} = \{\, x \mid Q(x) \,\}\)、すなわち \(P(x)\) と \(Q(x)\) は同値である。</li>
+</ul></div>
+<figure class="fig">
+<svg width="250" height="130" viewBox="0 0 250 130" role="img" aria-label="図4.1 P(x) の真理集合が Q(x) の真理集合の内側に入っているベン図">
+  <rect x="4" y="4" width="242" height="122" fill="none" class="stroke" stroke-width="1.2"/>
+  <ellipse cx="122" cy="68" rx="104" ry="48" class="fillc stroke" stroke-width="1.2"/>
+  <ellipse cx="80" cy="68" rx="48" ry="28" class="shd stroke" stroke-width="1.2"/>
+  <text x="56" y="73" class="lab">P(x)</text><text x="160" y="73" class="lab">Q(x)</text><text x="226" y="24">U</text>
+</svg>
+<figcaption>図 4.1　\(P(x)\) は \(Q(x)\) の十分条件、\(Q(x)\) は \(P(x)\) の必要条件。内側の楕円が \(\{\, x \mid P(x) \,\}\)、外側が \(\{\, x \mid Q(x) \,\}\) です。</figcaption>
+</figure>
+<p>「小さい集合（内側）が十分条件、大きい集合（外側）が必要条件」と覚えます。第3章の定義 3.13 では \(p \rightarrow q\) が真のとき \(p\) が十分条件でしたが、ここでは真理集合の包含 \(\subseteq\) で同じことを定義しています（3.7 の「含意と包含関係」の対応です）。</p>
+<div class="box exm"><p><span class="bh">例</span>\(x \in \mathbb{R}\) について \(P(x)\)：「\(x \le 2\)」、\(Q(x)\)：「\(x \lt 3\)」とすると、\(\{\, x \mid P(x) \,\} \subseteq \{\, x \mid Q(x) \,\}\) なので、\(P(x)\) は \(Q(x)\) の十分条件、\(Q(x)\) は \(P(x)\) の必要条件である。一方 \(x \in \mathbb{N}\) の場合は、両者の真理集合が \(\{0, 1, 2\}\) で一致するので、\(P(x)\) は \(Q(x)\) の必要十分条件である。</p></div>
+
+<h3 id="s4-4">4.4 述語の演算と真理集合 <span class="sec">p.28</span></h3>
+<p>述語どうしも \(\wedge, \vee, \neg\) で組み合わせられます。そのとき真理集合は次のように振る舞います。</p>
+<div class="box thm"><p><span class="bh">定理 4.7（論理演算と集合演算の対応）</span>\(P(x), Q(x)\) を自由変数 \(x\) についての述語とすると、次が成り立つ。</p>
+\[\begin{aligned}
+&(1)\quad \{\, x \mid P(x) \wedge Q(x) \,\} = \{\, x \mid P(x) \,\} \cap \{\, x \mid Q(x) \,\}\\
+&(2)\quad \{\, x \mid P(x) \vee Q(x) \,\} = \{\, x \mid P(x) \,\} \cup \{\, x \mid Q(x) \,\}\\
+&(3)\quad \{\, x \mid \neg P(x) \,\} = \overline{\{\, x \mid P(x) \,\}}
+\end{aligned}\]</div>
+<p><strong>論理演算が集合演算に対応している</strong>ことが重要です。\(\wedge\) は \(\cap\) に、\(\vee\) は \(\cup\) に、\(\neg\) は補集合に対応します。これは第2章の定義 2.15 で和集合・積集合・補集合を「または」「かつ」「含まれない」で定義したことから、そのまま出てきます。</p>
+<div class="box exm"><p><span class="bh">例</span>\(x \in \mathbb{N}\) について \(P(x)\)：「\(x \gt 2\)」、\(Q(x)\)：「\(x \lt 5\)」とすると、</p>
+\[\{\, x \mid P(x) \wedge Q(x) \,\} = \{\, x \mid x \gt 2 \,\} \cap \{\, x \mid x \lt 5 \,\} = \{3, 4\}.\]</div>
+
+<h3 id="s4-5">4.5 述語論理の含意と同値 <span class="sec">p.29</span></h3>
+<div class="box thm"><p><span class="bh">定理 4.8</span>\(P(x), Q(x)\) を自由変数 \(x\) についての述語とすると、次が成り立つ。</p>
+\[\begin{aligned}
+&(1)\quad P(x) \rightarrow Q(x) \iff \neg P(x) \vee Q(x)\\
+&(2)\quad P(x) \leftrightarrow Q(x) \iff (P(x) \wedge Q(x)) \vee (\neg P(x) \wedge \neg Q(x))\\
+&(3)\quad \{\, x \mid P(x) \rightarrow Q(x) \,\} = \overline{\{\, x \mid P(x) \,\}} \cup \{\, x \mid Q(x) \,\}\\
+&(4)\quad \{\, x \mid P(x) \leftrightarrow Q(x) \,\}\\
+&\qquad = \bigl(\{\, x \mid P(x) \,\} \cap \{\, x \mid Q(x) \,\}\bigr) \cup \bigl(\overline{\{\, x \mid P(x) \,\}} \cap \overline{\{\, x \mid Q(x) \,\}}\bigr)
+\end{aligned}\]</div>
+<div class="proof"><p><span class="ph">証明</span>(1) は第3章の定理 3.12 を各 \(x\) について適用したものである。(2) を示す。</p>
+\[\begin{aligned}
+P(x) \leftrightarrow Q(x) &\iff [\neg P(x) \vee Q(x)] \wedge [P(x) \vee \neg Q(x)]\\
+&\iff [\neg P(x) \wedge P(x)] \vee [P(x) \wedge Q(x)] \vee [\neg P(x) \wedge \neg Q(x)] \vee [Q(x) \wedge \neg Q(x)]\\
+&\iff [P(x) \wedge Q(x)] \vee [\neg P(x) \wedge \neg Q(x)].
+\end{aligned}\]
+<p>(3)(4) は (1)(2) に定理 4.7 を適用すれば得られる。<span class="qed">■</span></p></div>
+<p>(2) の証明は第3章の定理 3.16 と同じ計算で、\(p, q\) を \(P(x), Q(x)\) に置き換えただけです。(3) は \(\neg P(x)\) を補集合、\(\vee\) を \(\cup\) に置き換えています。「\(P\) ならば \(Q\)」が成り立つ \(x\) は、「\(P\) を満たさない \(x\)」と「\(Q\) を満たす \(x\)」を合わせた集合です。</p>
+
+<h3 id="s4-6">4.6 全称命題と存在命題 <span class="sec">p.29</span></h3>
+<div class="box def"><p><span class="bh">定義 4.9（全称命題・存在命題）</span>集合 \(U\) を変域とする \(x\) についての述語 \(P(x)\) に対して、</p>
+<ul>
+<li>「すべての \(x\) について \(P(x)\)」という命題を<strong>全称命題</strong>といい、\(\forall x \in U\ P(x)\) と書く。\(\forall x\) を<strong>全称量化子</strong>という。</li>
+<li>「ある \(x\) について \(P(x)\)」という命題を<strong>存在命題</strong>といい、\(\exists x \in U\ P(x)\) と書く。\(\exists x\) を<strong>存在量化子</strong>という。</li>
+</ul></div>
+<div class="box def"><p><span class="bh">定義 4.10（束縛変数）</span>全称命題・存在命題の中の \(x\) は、自由に値を代入できるという自由変数の性質を失っている。このように、述語や命題の内容を示すためだけに用いられる変数を<strong>束縛変数</strong>という。</p></div>
+<p>述語 \(P(x)\) は（\(x\) が自由変数なので）命題ではありませんが、量化子をつけた \(\forall x \in U\ P(x)\) や \(\exists x \in U\ P(x)\) は真偽が定まる命題です。</p>
+<p>述語を命題にする方法は2つあることになります。一つは \(x\) に値を代入する方法（\(P(2)\)）、もう一つは量化子をつける方法（\(\forall x\ P(x)\)）です。束縛変数は名前を変えても意味が変わらず、\(\forall x\ P(x)\) と \(\forall y\ P(y)\) は同じ命題です。</p>
+<div class="box exm"><p><span class="bh">例題 4.11</span>述語 \(P(x)\)：「\(x - 2 = 3\)」について、次の命題の真偽を答えよ。(1) \(\forall x \in \mathbb{N}\ P(x)\)　(2) \(\exists x \in \mathbb{N}\ P(x)\)</p></div>
+<div class="ans"><p><span class="ah">解答</span>(1) 偽（たとえば \(x = 0\) は \(P(x)\) を満たさない）。(2) 真（\(x = 5\) が \(P(x)\) を満たす）。</p></div>
+
+<h3 id="s4-7">4.7 全称命題・存在命題の否定 <span class="sec">p.30</span></h3>
+<div class="box thm"><p><span class="bh">定理 4.12（量化子の否定）</span></p>
+\[\begin{aligned}
+&(1)\quad \neg\bigl(\forall x \in U\ P(x)\bigr) \equiv \exists x \in U\ \neg P(x)\\
+&(2)\quad \neg\bigl(\exists x \in U\ P(x)\bigr) \equiv \forall x \in U\ \neg P(x)
+\end{aligned}\]</div>
+<div class="proof"><p><span class="ph">証明</span>(1) \(\forall x \in U\ P(x)\) は「\(U\) のすべての要素が \(P(x)\) を満たす」という意味である。その否定は「\(U\) のある要素は \(P(x)\) を満たさない」、すなわち「\(U\) のある要素は \(\neg P(x)\) を満たす」であり、これは \(\exists x \in U\ \neg P(x)\) である。</p>
+<p>(2) \(\exists x \in U\ P(x)\) は「\(U\) のある要素が \(P(x)\) を満たす」という意味である。その否定は「\(U\) のどの要素も \(P(x)\) を満たさない」、すなわち「\(U\) のすべての要素は \(\neg P(x)\) を満たす」であり、これは \(\forall x \in U\ \neg P(x)\) である。<span class="qed">■</span></p></div>
+<p>否定 \(\neg\) が量化子を通り抜けると、\(\forall\) と \(\exists\) が入れ替わります。ド・モルガンの法則に似た形で、実際 \(U = \{a, b\}\) なら \(\forall x\ P(x)\) は \(P(a) \wedge P(b)\)、\(\exists x\ P(x)\) は \(P(a) \vee P(b)\) なので、ド・モルガンの法則そのものです。第2章の問題 2.11 (5) で使ったのはこの定理です。</p>
+
+<h3 id="s4-8">4.8 「〜ならば」の述語表現 <span class="sec">p.30</span></h3>
+<p>命題論理では、\(p \rightarrow q\) は「\(p\) ならば \(q\)」を意味していました。しかし述語論理では、\(P(x) \rightarrow Q(x)\) は自由変数 \(x\) を含む述語にすぎず、「\(P(x)\) ならば \(Q(x)\)」という主張そのものではありません。数学で「\(P(x)\) ならば \(Q(x)\)」と言うときは、<strong>すべての \(x\) について成り立つこと</strong>を主張しており、</p>
+\[\forall x\,[P(x) \rightarrow Q(x)] \qquad \text{すなわち} \qquad \forall x\,[\neg P(x) \vee Q(x)]\]
+<p>という意味です。</p>
+<p>たとえば「\(x \gt 3\) ならば \(x \gt 1\)」は、特定の \(x\) ではなく「どんな \(x\) でも」という主張です。数学の文章では \(\forall x\) が省略されることが多いので、補って読む必要があります。</p>
+<div class="box thm"><p><span class="bh">定理 4.13</span></p>
+\[\forall x \in U\,[P(x) \rightarrow Q(x)] \iff \{\, x \mid P(x) \,\} \subseteq \{\, x \mid Q(x) \,\}\]</div>
+<div class="proof"><p><span class="ph">証明</span>部分集合の定義より、</p>
+\[\begin{aligned}
+\{\, x \mid P(x) \,\} \subseteq \{\, x \mid Q(x) \,\} &\iff \forall x \in U\,\bigl[x \in \{\, x \mid P(x) \,\} \rightarrow x \in \{\, x \mid Q(x) \,\}\bigr]\\
+&\iff \forall x \in U\,[P(x) \rightarrow Q(x)].
+\end{aligned}\]
+<p><span class="qed">■</span></p></div>
+<p>\(x \in \{\, x \mid P(x) \,\}\) は「\(x\) が \(P(x)\) を満たす」、つまり \(P(x)\) そのものです。これで定義 4.6（真理集合の包含で決めた十分条件）と、第3章の定義 3.13（含意で決めた十分条件）が同じものだと分かります。</p>
+
+<h3 id="s4-9">4.9 「〜ならば」命題の否定と反例 <span class="sec">p.30–31</span></h3>
+<div class="box thm"><p><span class="bh">定理 4.14（「ならば」の否定）</span>命題「\(P(x)\) ならば \(Q(x)\)」の否定は、「\(P(x)\) かつ \(\neg Q(x)\) を満たす要素が存在する」である。</p>
+\[\neg\forall x\,[P(x) \rightarrow Q(x)] \equiv \exists x\,[P(x) \wedge \neg Q(x)]\]</div>
+<div class="proof"><p><span class="ph">証明</span></p>
+\[\begin{aligned}
+\neg\forall x\,[P(x) \rightarrow Q(x)] &\equiv \neg\forall x\,[\neg P(x) \vee Q(x)] && (\text{定理 4.8})\\
+&\equiv \exists x\,\neg[\neg P(x) \vee Q(x)] && (\text{定理 4.12})\\
+&\equiv \exists x\,[\neg\neg P(x) \wedge \neg Q(x)] && (\text{ド・モルガン})\\
+&\equiv \exists x\,[P(x) \wedge \neg Q(x)]. && (\text{二重否定})
+\end{aligned}\]
+<p><span class="qed">■</span></p></div>
+<p>「\(P(x)\) ならば \(Q(x)\)」を否定するには、\(P(x)\) かつ \(\neg Q(x)\) を満たす要素を一つ見つけて示せばよいことになります。この要素を<strong class="def">反例</strong>といいます。第2章で「\(\neg\forall x\,[x \in A \rightarrow x \in B]\) は \(\exists x \in A,\ x \notin B\) と同じ」とした部分と、第3章の例題 3.20 の「第2章との関係」で予告された証明が、これです（\(P(x)\) を \(x \in A\)、\(Q(x)\) を \(x \in B\) とすればそのまま当てはまります）。</p>
+<div class="box exm"><p><span class="bh">例題 4.15</span>述語 \(P(x)\)：「\(x \ge 0\)」と \(Q(x)\)：「\(x \gt 1\)」について、\(\forall x \in \mathbb{N}\,[P(x) \rightarrow Q(x)]\) が成り立たないことを証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>（反例は 0 か 1 のどちらかを挙げればよい。）\(1 \in \mathbb{N}\) は \(P(x)\)：「\(x \ge 0\)」を満たすが、\(Q(x)\)：「\(x \gt 1\)」は満たさない。すなわち 1 は \(P(x) \wedge \neg Q(x)\) を満たし、\(\exists x \in \mathbb{N}\,[P(x) \wedge \neg Q(x)]\) が成り立つ。定理 4.14 より、反例が存在するので \(\forall x \in \mathbb{N}\,[P(x) \rightarrow Q(x)]\) は成り立たない。<span class="qed">■</span></p></div>
+<p>反例の候補は「\(x \ge 0\) かつ \(x \le 1\)」を満たす自然数で、0 と 1 の2つです。どちらか一つを示せば十分です。</p>
+
+<h3 id="s4-10">4.10 空ゆえに真 <span class="sec">p.31–32</span></h3>
+<p>命題論理では、\(p\) が偽のとき \(q\) の値に関わらず \(p \rightarrow q\) は真でした。述語論理ではこれが次の形で現れます。</p>
+<div class="box def"><p><span class="bh">定義 4.16（空ゆえに真）</span>述語 \(P(x)\) の真理集合が空集合であれば、述語 \(Q(x)\) が何であっても \(\forall x\,[P(x) \rightarrow Q(x)]\) は真である。つまり、条件 \(P(x)\) を満たす要素が存在しなければ、\(P(x) \rightarrow Q(x)\) は自動的に真になる。これを「<strong>空ゆえに真</strong>」（vacuously true, vacuous truth）という。</p></div>
+<div class="box exm"><p><span class="bh">例</span>普遍集合 \(U\) を「日本の小学生」全体とし、\(P(x)\)：「\(x\) は車を運転する」、\(Q(x)\)：「\(x\) は運転免許を持っている」とする。小学生で車を運転する者はいないので、\(\forall x \in U\,[P(x) \rightarrow Q(x)]\) は空ゆえに真である。</p></div>
+<p>第3章の運転と免許のルールで言えば、運転しない人は誰もルールに違反しません。小学生は全員が運転しないので、全員がルールを守っていることになります。「違反している人（反例）がいない」から真、と考えると納得しやすくなります。</p>
+<div class="box exm"><p><span class="bh">例題 4.17</span>\(x \in \mathbb{R}\) について \(P(x)\)：「\((x-2)^2 \lt 0\)」、\(Q(x)\)：「\(x^2 \lt 0\)」とすると、\(\forall x \in \mathbb{R}\,[P(x) \rightarrow Q(x)]\) が空ゆえに真であることを証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span></p>
+\[\begin{aligned}\forall x \in \mathbb{R}\,[P(x) \rightarrow Q(x)] &\equiv \forall x \in \mathbb{R}\,[\neg P(x) \vee Q(x)]\\ &\equiv \forall x \in \mathbb{R}\,[(x-2)^2 \ge 0 \vee Q(x)].\end{aligned}\]
+<p>\(\neg P(x)\)、すなわち \((x-2)^2 \ge 0\) はすべての \(x \in \mathbb{R}\) について真である。したがって \(Q(x)\) に関わらず、\(\forall x \in \mathbb{R}\,[P(x) \rightarrow Q(x)]\) は真である。<span class="qed">■</span></p></div>
+<p>結論 \(Q(x)\)：「\(x^2 \lt 0\)」は実数ではどの \(x\) でも偽ですが、それでも全体は真です。仮定を満たす \(x\) が一つもないので、結論を確かめる場面が一度も来ない、ということです。</p>
+<div class="box exm"><p><span class="bh">例題 4.18</span>\(x \in \mathbb{R}\) について、条件 \(P(x)\) を満たす要素が存在しなければ、\(\forall x \in \mathbb{R}\,[P(x) \rightarrow Q(x)]\) は空ゆえに真であることを証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>\(\forall x \in \mathbb{R}\,[P(x) \rightarrow Q(x)]\) \(\equiv \forall x \in \mathbb{R}\,[\neg P(x) \vee Q(x)]\) であり、定理 4.7 より述語 \(\neg P(x) \vee Q(x)\) の真理集合は</p>
+\[\overline{\{\, x \mid P(x) \,\}} \cup \{\, x \mid Q(x) \,\}\]
+<p>である。ここで \(\{\, x \mid P(x) \,\} = \emptyset\) より \(\overline{\{\, x \mid P(x) \,\}} = \mathbb{R}\) だから、</p>
+\[\overline{\{\, x \mid P(x) \,\}} \cup \{\, x \mid Q(x) \,\} = \mathbb{R} \cup \{\, x \mid Q(x) \,\} = \mathbb{R}.\]
+<p>\(Q(x)\) に関わらず真理集合が変域 \(\mathbb{R}\) 全体となるので、\(\forall x \in \mathbb{R}\,[P(x) \rightarrow Q(x)]\) は真である。<span class="qed">■</span></p></div>
+<p>「\(\forall x \in U\ R(x)\) が真」は「\(R(x)\) の真理集合が \(U\) 全体」と同じです。この証明は、それを真理集合の計算で示しています。集合で言えば、空集合はどんな集合の部分集合でもある（\(\emptyset \subseteq B\)）ことと同じ内容です（定理 4.13）。第2章の問題 2.6 (1) で \(\emptyset\) を部分集合に数えたのも、空ゆえに真によります。</p>
+
+<h3 id="s4-11">4.11 述語と集合は等価 <span class="sec">p.32</span></h3>
+<p>述語には真理集合が対応しました（\(P(x) \Rightarrow \{\, x \mid P(x) \,\}\)）。逆に、集合の演算や関係は述語で表すことができます。</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>集合</th><th>述語による表現</th></tr></thead>
+<tbody>
+<tr><td>\(A \cap B\)</td><td>\(\{\, x \mid (x \in A) \wedge (x \in B) \,\}\)</td></tr>
+<tr><td>\(A \cup B\)</td><td>\(\{\, x \mid (x \in A) \vee (x \in B) \,\}\)</td></tr>
+<tr><td>\(\overline{A}\)</td><td>\(\{\, x \mid \neg(x \in A) \,\}\)</td></tr>
+<tr><td>\(A \subseteq B\)</td><td>\(\forall x\,[x \in A \rightarrow x \in B]\)</td></tr>
+<tr><td>\(A = B\)</td><td>\(\forall x\,[x \in A \leftrightarrow x \in B]\)</td></tr>
+</tbody></table></div>
+<p class="small" style="margin-top:-12px">表 4.1　集合と述語の対応</p>
+<p>このように、<strong>述語と集合は等価</strong>です。この事実を使って集合の性質を証明することが第5章の主題です。第2章ではド・モルガンの法則を日本語の意味で証明しましたが、この表を使えば集合の等式を述語の等式に直し、第3章の命題論理の法則で計算して証明できます。</p>
+
+<h3 id="s4-12">4.12 述語論理と推論 <span class="sec">p.32–33</span></h3>
+<p>述語論理は、初期（1980 年代ごろ）の人工知能における推論の基礎でした。</p>
+<div class="box exm"><p><span class="bh">例（三段論法）</span>\(P(x)\)：「\(x\) はギリシャ人である」、\(Q(x)\)：「\(x\) は人間である」、\(R(x)\)：「\(x\) は死ぬ」とする。知識として</p>
+\[\forall x\,[P(x) \rightarrow Q(x)], \qquad \forall x\,[Q(x) \rightarrow R(x)]\]
+<p>が与えられ、さらに \(P(\text{ソクラテス})\) が真であれば、\(Q(\text{ソクラテス})\)、\(R(\text{ソクラテス})\) が順に真と推論できる。すなわち「ソクラテスはギリシャ人である」から「ソクラテスは人間である」「ソクラテスは死ぬ」が導かれる。</p></div>
+<div class="box exm"><p><span class="bh">例題 4.19（三段論法の正しさ）</span>次を証明せよ。</p>
+\[\forall x\,\Bigl[\bigl\{(P(x) \rightarrow Q(x)) \wedge (Q(x) \rightarrow R(x))\bigr\} \rightarrow \bigl(P(x) \rightarrow R(x)\bigr)\Bigr]\]</div>
+<div class="proof"><p><span class="ph">証明</span>各 \(x\) について、含意を \(\neg\)・\(\vee\) に書き換えて変形する（以下 \((x)\) を省略する）。</p>
+\[\begin{aligned}
+&\neg\bigl\{(P \rightarrow Q) \wedge (Q \rightarrow R)\bigr\} \vee (\neg P \vee R)\\
+&\equiv \neg\bigl\{(\neg P \vee Q) \wedge (\neg Q \vee R)\bigr\} \vee \neg P \vee R\\
+&\equiv (P \wedge \neg Q) \vee (Q \wedge \neg R) \vee \neg P \vee R && (\text{ド・モルガン})\\
+&\equiv \bigl\{(P \wedge \neg Q) \vee \neg P\bigr\} \vee \bigl\{(Q \wedge \neg R) \vee R\bigr\}\\
+&\equiv (\neg Q \vee \neg P) \vee (Q \vee R) && (\text{分配の法則})\\
+&\equiv (\neg Q \vee Q) \vee \neg P \vee R \ \equiv\ \mathrm{T}.
+\end{aligned}\]
+<p>これはすべての \(x\) について真（恒真命題）であるから、与えられた命題は真である。<span class="qed">■</span></p></div>
+<p>1行目は、外側の \(\{\cdots\} \rightarrow (P \rightarrow R)\) を定理 3.12 で \(\neg\{\cdots\} \vee (\neg P \vee R)\) に書き換えた形です。5行目の分配は \((P \wedge \neg Q) \vee \neg P\) \(\equiv (P \vee \neg P) \wedge (\neg Q \vee \neg P)\) \(\equiv \neg Q \vee \neg P\) で、もう一方も同様に \((Q \vee R) \wedge (\neg R \vee R) \equiv Q \vee R\) です。最後に \(\neg Q \vee Q \equiv \mathrm{T}\)（排中律）があるので、全体が T になります。</p>
+<div class="box exm"><p><span class="bh">例（対偶による推論）</span>上の知識のもとで「ドラえもんは死なない」（\(\neg R(\text{ドラえもん})\)）が分かれば、対偶 \(\neg R(x) \rightarrow \neg Q(x)\)、\(\neg Q(x) \rightarrow \neg P(x)\) を用いて「ドラえもんは人間でない」「ドラえもんはギリシャ人でない」と推論できる。</p></div>
+<div class="box note"><p><span class="bh">結論が真でも仮定は推論できない</span>「ネズミは死ぬ」（\(R(\text{ネズミ})\) が真）からは、「ネズミは人間である」も「ネズミはギリシャ人である」も推論できない。\(P \rightarrow Q\) が真で \(Q\) が真であっても、\(P\) の真偽は決まらないからである。このような「結果から原因を推し量る」推論は帰納推論と呼ばれ、確率的な推論へとつながる。</p></div>
+<p>含意の真理値表（表 3.2）で \(q\) が T の行は、\(p\) が T の行（1行目）と F の行（3行目）の両方があります。だから \(q\) が真と分かっても \(p\) は決まりません。これは逆 \(q \rightarrow p\) が成り立つとは限らないことと同じです。</p>
+<div class="box note"><p><span class="bh">コラム：述語論理と人工知能のその後</span>述語論理に基づく初期の人工知能には、推論の計算量が爆発する、人間が知識を入力しないと学習できない、例外がある場合の処理が複雑になる、不確実な知識を扱えない、といった欠点があった。1990 年代以降、人工知能の分野は機械学習や確率的なアプローチへと重心を移し、それが現在の AI の繁栄につながっている。</p></div>
+
+<h3 id="s-sum">この章のまとめ <span class="sec">p.33</span></h3>
+<p>教科書の章末のまとめをそのまま載せます。</p>
+<ul>
+  <li>述語は自由変数を含み、値を代入すると命題になる。述語 \(P(x)\) には真理集合 \(\{\, x \mid P(x) \,\}\) が対応する。</li>
+  <li>\(\wedge, \vee, \neg\) はそれぞれ真理集合の \(\cap, \cup\)、補集合に対応する。</li>
+  <li>\(\{\, x \mid P(x) \,\} \subseteq \{\, x \mid Q(x) \,\}\) のとき、\(P(x)\) は \(Q(x)\) の十分条件、\(Q(x)\) は \(P(x)\) の必要条件。</li>
+  <li>\(\neg\forall x\ P(x) \equiv \exists x\ \neg P(x)\)、\(\neg\exists x\ P(x) \equiv \forall x\ \neg P(x)\)。</li>
+  <li>「\(P(x)\) ならば \(Q(x)\)」は \(\forall x\,[P(x) \rightarrow Q(x)]\) を意味し、その否定は \(\exists x\,[P(x) \wedge \neg Q(x)]\)（反例の存在）。</li>
+  <li>\(P(x)\) を満たす要素がなければ \(\forall x\,[P(x) \rightarrow Q(x)]\) は空ゆえに真。</li>
+  <li>述語と集合は等価である。</li>
+</ul>
+
+<!-- ======================= 第2部 ======================= -->
+<section class="part-head" id="terms">
+  <h2>第2部　新しく出てきた記号と用語</h2>
+  <p>第4章で初めて出てきた記号と用語です。「節」の列から、説明している場所に戻れます。</p>
+</section>
+<h3 id="s-t-sym">1. 第4章の記号</h3>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>用語・記号</th><th>意味</th><th>節</th></tr></thead>
+  <tbody>
+    <tr><td>\(P(x), Q(x)\)</td><td>自由変数 \(x\) についての述語</td><td><a href="#s4-1">4.1</a></td></tr>
+    <tr><td>\(P(a)\)</td><td>述語 \(P(x)\) の \(x\) に \(a\) を代入した命題</td><td><a href="#s4-1">4.1</a></td></tr>
+    <tr><td>\(\{\, x \mid P(x) \,\}\)</td><td>述語 \(P(x)\) の真理集合（定義 4.2）</td><td><a href="#s4-2">4.2</a></td></tr>
+    <tr><td>\(P(x) \equiv Q(x)\)、\(P(x) \iff Q(x)\)</td><td>述語の同値。真理集合が等しい（定義 4.3）</td><td><a href="#s4-3">4.3</a></td></tr>
+    <tr><td>\(\not\equiv\)</td><td>同値でない</td><td><a href="#s4-3">4.3</a></td></tr>
+    <tr><td>\(\forall x \in U\ P(x)\)</td><td>全称命題。\(\forall x\) は全称量化子（定義 4.9）</td><td><a href="#s4-6">4.6</a></td></tr>
+    <tr><td>\(\exists x \in U\ P(x)\)</td><td>存在命題。\(\exists x\) は存在量化子（定義 4.9）</td><td><a href="#s4-6">4.6</a></td></tr>
+    <tr><td>\(\forall x\,[P(x) \rightarrow Q(x)]\)</td><td>「\(P(x)\) ならば \(Q(x)\)」の述語表現</td><td><a href="#s4-8">4.8</a></td></tr>
+  </tbody>
+</table></div>
+<h3 id="s-t-new">2. 第4章の用語</h3>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>用語・記号</th><th>意味</th><th>節</th></tr></thead>
+  <tbody>
+    <tr><td>述語論理</td><td>変数を含む述語を扱う論理</td><td><a href="#s4-1">4.1</a></td></tr>
+    <tr><td>述語</td><td>自由変数を含み、変数の値を定めれば真偽が判断できる記述</td><td><a href="#s4-1">4.1</a></td></tr>
+    <tr><td>自由変数</td><td>値の決まっていない、自由に値を代入できる変数</td><td><a href="#s4-1">4.1</a></td></tr>
+    <tr><td>条件</td><td>述語と同じ意味で使われることがある。「\(a\) は条件 \(P(x)\) を満たす」</td><td><a href="#s4-1">4.1</a></td></tr>
+    <tr><td>変域</td><td>変数 \(x\) のとりうる値の範囲</td><td><a href="#s4-2">4.2</a></td></tr>
+    <tr><td>真理集合</td><td>述語を真にする変域の要素をすべて集めた集合</td><td><a href="#s4-2">4.2</a></td></tr>
+    <tr><td>十分条件・必要条件・必要十分条件</td><td>真理集合の包含 \(\subseteq\) と相等で定義（定義 4.6）</td><td><a href="#s4-3">4.3</a></td></tr>
+    <tr><td>全称命題・存在命題</td><td>「すべての \(x\) について」「ある \(x\) について」の命題</td><td><a href="#s4-6">4.6</a></td></tr>
+    <tr><td>全称量化子・存在量化子</td><td>\(\forall x\)、\(\exists x\)</td><td><a href="#s4-6">4.6</a></td></tr>
+    <tr><td>束縛変数</td><td>量化子のついた命題の中の変数。値を代入できない</td><td><a href="#s4-6">4.6</a></td></tr>
+    <tr><td>反例</td><td>「\(P(x)\) ならば \(Q(x)\)」に対し、\(P(x) \wedge \neg Q(x)\) を満たす要素</td><td><a href="#s4-9">4.9</a></td></tr>
+    <tr><td>空ゆえに真</td><td>\(P(x)\) を満たす要素がないとき \(\forall x\,[P(x) \rightarrow Q(x)]\) が自動的に真になること</td><td><a href="#s4-10">4.10</a></td></tr>
+    <tr><td>三段論法</td><td>\(P \rightarrow Q\)、\(Q \rightarrow R\) から \(P \rightarrow R\) を導く推論</td><td><a href="#s4-12">4.12</a></td></tr>
+    <tr><td>帰納推論</td><td>結果から原因を推し量る推論。確率的な推論につながる</td><td><a href="#s4-12">4.12</a></td></tr>
+  </tbody>
+</table></div>
+
+<!-- ======================= 第3部 ======================= -->
+<section class="part-head" id="tasks">
+  <h2>第3部　演習問題</h2>
+  <p>教科書 p.34 の演習問題です。小問ごとに、問題文、解答（教科書の付録A p.103–104 にもとづく）、解説、補足を載せました。</p>
+</section>
+<div class="prog" id="prog"><span>取り組んだ問題</span><span class="bar"><i></i></span><b>0 / 0</b></div>
+
+<h4 class="exg" id="ex-g1">問題 4.1 <span>真理集合と、十分条件・必要条件（p.34）</span></h4>
+<div class="mondai"><div class="mh">問題 4.1 の設定<span>p.34</span></div>
+<p>\(U = \{\, x \in \mathbb{N} \mid 1 \le x \le 10 \,\}\) を変域とし、\(P_1(x)\)：「\(x \le 8\)」、\(P_2(x)\)：「\(x \gt 5\)」、\(P_3(x)\)：「\(x \gt 6\)」、\(P_4(x)\)：「\(x^2 - 10x + 9 = 0\)」とする。</p>
+<p>(1) 次の述語の真理集合を外延的記法で示せ。<br>(2) 次の空欄に「必要十分条件である」「十分条件だが必要条件ではない」「必要条件だが十分条件ではない」「十分条件でも必要条件でもない」のいずれかを入れよ。</p></div>
+<p class="aside">付録Aは、各述語の真理集合を \(S_1 = \{1, \dots, 8\}\)、\(S_2 = \{6, \dots, 10\}\)、\(S_3 = \{7, \dots, 10\}\)、\(S_4 = \{1, 9\}\) とおいています（\(x^2 - 10x + 9 = (x-1)(x-9)\)）。(2) は「\(S \subseteq T\) なら十分条件、\(S \supseteq T\) なら必要条件」で判定します。</p>
+<details class="exr" id="ex-4-1-1a">
+<summary><span class="no">4.1 (1)(a)</span><span class="tt">\(P_1(x)\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(\{1,2,3,4,5,6,7,8\}\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(U\) の中で 8 以下の数です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-4-1-1b">
+<summary><span class="no">4.1 (1)(b)</span><span class="tt">\(P_4(x)\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(\{1,9\}\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(x^2 - 10x + 9 = (x-1)(x-9) = 0\) より \(x = 1, 9\)。どちらも \(U\) に入っています。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-4-1-1c">
+<summary><span class="no">4.1 (1)(c)</span><span class="tt">\(\neg P_2(x)\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(\{1,2,3,4,5\}\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(\neg P_2(x)\) は「\(x \le 5\)」で、真理集合は \(S_2\) の補集合 \(\overline{S_2}\) です（定理 4.7 (3)）。補集合は変域 \(U\) の中でとるので、0 は入りません。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-4-1-1d">
+<summary><span class="no">4.1 (1)(d)</span><span class="tt">\(P_2(x) \wedge \neg P_4(x)\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(\{6,7,8,10\}\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(S_2 \cap \overline{S_4} = \{6,\dots,10\} - \{1,9\}\) で、9 を除きます。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-4-1-1e">
+<summary><span class="no">4.1 (1)(e)</span><span class="tt">\(P_1(x) \vee P_2(x)\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(\{1,2,\dots,10\} = U\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(S_1 \cup S_2 = \{1,\dots,8\} \cup \{6,\dots,10\}\) で、すき間がないので \(U\) 全体です。どの \(x\) も「8 以下」か「5 より大」のどちらかを満たします。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-4-1-1f">
+<summary><span class="no">4.1 (1)(f)</span><span class="tt">\(P_3(x) \wedge P_4(x)\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(\{9\}\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(S_3 \cap S_4 = \{7,\dots,10\} \cap \{1,9\} = \{9\}\)。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-4-1-2a">
+<summary><span class="no">4.1 (2)(a)</span><span class="tt">\(P_3(x)\) は \(P_2(x)\) の ＿</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(S_3 \subset S_2\)。十分条件だが必要条件ではない。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(S_3 = \{7,\dots,10\}\) は \(S_2 = \{6,\dots,10\}\) にすっぽり入るので、\(P_3\) は \(P_2\) の十分条件です。逆に 6 は \(S_2\) に入って \(S_3\) に入らないので、\(S_2 \subseteq S_3\) は成り立たず、必要条件ではありません。「6 より大きい」なら「5 より大きい」ですが、逆は言えません。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-4-1-2b">
+<summary><span class="no">4.1 (2)(b)</span><span class="tt">\(P_1(x)\) は \(P_4(x)\) の ＿</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(S_1 = \{1,\dots,8\}\) と \(S_4 = \{1,9\}\)：\(9 \in S_4 - S_1\)、\(2 \in S_1 - S_4\)。十分条件でも必要条件でもない。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>包含関係が一方向でも成り立たないことを示すには、それぞれの向きの反例を挙げます。\(S_1 \subseteq S_4\) の反例が 2、\(S_4 \subseteq S_1\) の反例が 9 です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-4-1-2c">
+<summary><span class="no">4.1 (2)(c)</span><span class="tt">\(P_4(x)\) は \(P_1(x) \wedge P_2(x)\) の ＿</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(S_4 = \{1,9\}\) と \(S_1 \cap S_2 = \{6,7,8\}\)：互いに包含関係がない。十分条件でも必要条件でもない。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>2つの集合は共通部分すらありません（互いに素）。空集合でない互いに素な集合どうしには、包含関係はありません。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-4-1-2d">
+<summary><span class="no">4.1 (2)(d)</span><span class="tt">\(P_3(x)\) は \(\neg P_4(x)\) の ＿</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(S_3 = \{7,8,9,10\}\) と \(\overline{S_4} = \{2,\dots,8,10\}\)：\(9 \in S_3 - \overline{S_4}\)、\(2 \in \overline{S_4} - S_3\)。十分条件でも必要条件でもない。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(\neg P_4\) の真理集合は \(U\) から 1 と 9 を除いたものです。9 だけが \(S_3\) からはみ出すので、十分条件になりそうでなりません。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-4-1-2e">
+<summary><span class="no">4.1 (2)(e)</span><span class="tt">\(P_1(x) \vee P_3(x)\) は \(P_2(x)\) の ＿</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(S_1 \cup S_3 = U \supset S_2\)。必要条件だが十分条件ではない。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(S_1 \cup S_3 = \{1,\dots,8\} \cup \{7,\dots,10\} = U\) です。変域全体はどの真理集合も含むので、必要条件になります。一方、\(U \subseteq S_2\) ではない（1 が反例）ので十分条件ではありません。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-4-1-2f">
+<summary><span class="no">4.1 (2)(f)</span><span class="tt">\(\neg P_1(x) \vee P_4(x)\) は \(P_2(x)\) の ＿</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(\overline{S_1} \cup S_4 = \{1,9,10\}\) と \(S_2 = \{6,\dots,10\}\)：\(1 \notin S_2\)、\(6 \notin \{1,9,10\}\)。十分条件でも必要条件でもない。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(\overline{S_1} = \{9, 10\}\)、これに \(S_4 = \{1, 9\}\) を合わせて \(\{1, 9, 10\}\) です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-4-1-2g">
+<summary><span class="no">4.1 (2)(g)</span><span class="tt">\(P_1(x) \vee P_2(x)\) は \(P_4(x)\) の ＿</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(S_1 \cup S_2 = U \supset S_4\)。必要条件だが十分条件ではない。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>(1)(e) で求めたとおり \(S_1 \cup S_2 = U\) なので、(e) と同じ理由で必要条件です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-4-1-2h">
+<summary><span class="no">4.1 (2)(h)</span><span class="tt">\(P_1(x) \wedge P_3(x)\) は \(P_4(x)\) の ＿</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(S_1 \cap S_3 = \{7,8\}\) と \(S_4 = \{1,9\}\)：包含関係がない。十分条件でも必要条件でもない。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>(c) と同じく互いに素なので、どちらの向きにも包含されません。</p>
+</div>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g2">問題 4.2 <span>\(x \in \mathbb{R}\) について、次の命題の否定命題を書け。（p.34）</span></h4>
+<details class="exr" id="ex-4-2-1">
+<summary><span class="no">4.2 (1)</span><span class="tt">\(\forall x \in \mathbb{R}\,[x^2 - 2x + 1 \gt 0]\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(\exists x \in \mathbb{R}\,[x^2 - 2x + 1 \le 0]\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>定理 4.12 (1) で \(\forall\) を \(\exists\) に変え、中身を否定します。\(\gt\) の否定は \(\le\) です（等号が入る）。もとの命題は \(x = 1\) で \((x-1)^2 = 0\) となるので偽、否定命題は真です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-4-2-2">
+<summary><span class="no">4.2 (2)</span><span class="tt">\(\forall x \in \mathbb{R}\,[2x^2 - x + 3 \ge 0]\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(\exists x \in \mathbb{R}\,[2x^2 - x + 3 \lt 0]\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(\ge\) の否定は \(\lt\) です。判別式 \(1 - 24 \lt 0\) なので、もとの命題が真、否定命題は偽です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-4-2-3">
+<summary><span class="no">4.2 (3)</span><span class="tt">\(\forall x \in \mathbb{R}\,[x \gt 3 \vee x \le 7]\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(\exists x \in \mathbb{R}\,[x \le 3 \wedge x \gt 7]\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>中身の \(\vee\) はド・モルガンの法則で \(\wedge\) に変わります。\(\neg(x \gt 3 \vee x \le 7) \equiv x \le 3 \wedge x \gt 7\)。もとの命題はどの実数でも成り立つので真、否定命題（3 以下かつ 7 より大）は偽です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-4-2-4">
+<summary><span class="no">4.2 (4)</span><span class="tt">\(\exists x \in \mathbb{R}\,[x^2 - x + 2 = 0]\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(\forall x \in \mathbb{R}\,[x^2 - x + 2 \ne 0]\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>定理 4.12 (2) で \(\exists\) を \(\forall\) に変えます。判別式 \(1 - 8 \lt 0\) で実数解がないので、否定命題が真です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-4-2-5">
+<summary><span class="no">4.2 (5)</span><span class="tt">\(\exists x \in \mathbb{R}\,[x^2 - 2x + 10 \ne 0]\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(\forall x \in \mathbb{R}\,[x^2 - 2x + 10 = 0]\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(\ne\) の否定は \(=\) です。もとの命題は \(x = 0\) で \(10 \ne 0\) なので真です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-4-2-6">
+<summary><span class="no">4.2 (6)</span><span class="tt">\(\exists x \in \mathbb{R}\,[x \ne 0 \wedge x^2 \ge 0]\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(\forall x \in \mathbb{R}\,[x = 0 \vee x^2 \lt 0]\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(\wedge\) が \(\vee\) に変わり、それぞれ \(x \ne 0\) が \(x = 0\)、\(x^2 \ge 0\) が \(x^2 \lt 0\) になります。もとの命題は \(x = 1\) で真です。</p>
+</div>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g3">問題 4.3 <span>真偽と、偽の場合の否定命題の証明（p.34）</span></h4>
+<p class="aside">問題文：\(x \in \mathbb{R}\) についての次の命題の真偽を答えよ。偽の場合は、その否定命題を述べ、それが真であることを証明せよ。（(2)–(4) は「すべての \(x \in \mathbb{R}\) について」が省略されている。）</p>
+<details class="exr" id="ex-4-3-1">
+<summary><span class="no">4.3 (1)</span><span class="tt">\(\forall x \in \mathbb{R}\,[x^2 - 5x + 6 \ge 0]\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>偽。否定は \(\exists x \in \mathbb{R}\,[x^2 - 5x + 6 \lt 0]\)。\(x = \frac{5}{2}\) のとき \(x^2 - 5x + 6 = -\frac{1}{4} \lt 0\) なので真。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(x^2 - 5x + 6 = (x-2)(x-3)\) は \(2 \lt x \lt 3\) で負になります。その範囲の数を一つ示せばよく、\(\frac{5}{2}\) は頂点の \(x\) 座標なので計算しやすい選び方です。\(\frac{25}{4} - \frac{50}{4} + \frac{24}{4} = -\frac{1}{4}\)。2.5 以外に 2.1 なども使えます。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-4-3-2">
+<summary><span class="no">4.3 (2)</span><span class="tt">\(x \gt 3 \rightarrow x \gt 10\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>偽。否定は \(\exists x \in \mathbb{R}\,[x \gt 3 \wedge x \le 10]\)。\(x = 4\) が満たすので真。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>省略された \(\forall x\) を補うと \(\forall x\,[x \gt 3 \rightarrow x \gt 10]\) です。定理 4.14 で否定すると \(\exists x\,[x \gt 3 \wedge \neg(x \gt 10)]\)、つまり「3 より大きく 10 以下の数がある」です。反例は 4 から 10 までのどれでも構いません。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-4-3-3">
+<summary><span class="no">4.3 (3)</span><span class="tt">\(x^2 = 9 \rightarrow x = 3\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>偽。否定は \(\exists x \in \mathbb{R}\,[x^2 = 9 \wedge x \ne 3]\)。\(x = -3\) が満たすので真。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(x^2 = 9\) の解は \(x = \pm 3\) なので、\(x = -3\) が反例です。逆の \(x = 3 \rightarrow x^2 = 9\) は真なので、「\(x = 3\) は \(x^2 = 9\) の十分条件だが必要条件ではない」と言えます。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-4-3-4">
+<summary><span class="no">4.3 (4)</span><span class="tt">\(x \lt 4 \rightarrow x^2 \lt 16\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>偽。否定は \(\exists x \in \mathbb{R}\,[x \lt 4 \wedge x^2 \ge 16]\)。\(x = -5\) のとき \(x^2 = 25 \ge 16\) なので真。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>正の数だけ考えると成り立ちそうですが、負の数で崩れます。\(x \le -4\) の数はどれも \(x \lt 4\) かつ \(x^2 \ge 16\) を満たすので反例になります。</p>
+</div>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g4">問題 4.4 <span>空ゆえに真の証明（p.34）</span></h4>
+<details class="exr" id="ex-4-4">
+<summary><span class="no">4.4</span><span class="tt">\(P(x)\)：「\(2^x \le 0\)」、\(Q(x)\)：「\(x = 0\)」で \(\forall x \in \mathbb{R}\,[P(x) \rightarrow Q(x)]\)<small>空ゆえに真</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 4.4<span>p.34</span></div>
+<p>\(x \in \mathbb{R}\) についての述語 \(P(x)\) を「\(2^x \le 0\)」、\(Q(x)\) を「\(x = 0\)」とする。\(P(x)\) が偽のとき、\(Q(x)\) の真偽に関係なく \(\forall x \in \mathbb{R}\,[P(x) \rightarrow Q(x)]\) が成り立つことを証明せよ。</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><div class="proof"><p><span class="ph">証明</span>任意の実数 \(x\) について \(2^x \gt 0\) なので、\(P(x)\)：「\(2^x \le 0\)」の真理集合は \(\emptyset\) である。定理 4.8 (3) より、述語 \(P(x) \rightarrow Q(x)\) の真理集合は</p>
+\[\overline{\{\, x \mid P(x) \,\}} \cup \{\, x \mid Q(x) \,\} = \mathbb{R} \cup \{\, x \mid x = 0 \,\} = \mathbb{R}\]
+<p>であり、\(Q(x)\) によらず変域全体となる。したがって \(\forall x \in \mathbb{R}\,[P(x) \rightarrow Q(x)]\) は（空ゆえに）真である。<span class="qed">■</span></p></div></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>例題 4.18 の具体例です。手順は3つです。</p><ol><li>仮定 \(P(x)\) を満たす \(x\) がないこと（真理集合が \(\emptyset\)）を示す。指数関数 \(2^x\) は常に正なので、\(2^x \le 0\) となる実数はない。</li><li>定理 4.8 (3) で、含意の真理集合を「\(P\) の補集合 \(\cup\) \(Q\) の真理集合」に直す。</li><li>\(\emptyset\) の補集合は変域全体 \(\mathbb{R}\) なので、何と合わせても \(\mathbb{R}\)。真理集合が変域全体なので、全称命題は真。</li></ol>
+</div>
+<details class="ks"><summary>補足 <span>別の書き方</span></summary><div class="kousatsu">
+<p>例題 4.17 と同じく、\(\forall x\,[\neg P(x) \vee Q(x)]\) と書き直し、\(\neg P(x)\)：「\(2^x \gt 0\)」がすべての実数で真なので、\(\vee\) の片方が常に真で全体も常に真、と示すこともできます。どちらの証明でも構いません。</p>
+</div></details>
+</div>
+</details>
+
+<footer>教科書「離散数学 命題・集合・論理から証明へ」（講義資料「離散数学」植野真臣 にもとづく教科書版）第4章と付録Aにもとづいて作成。</footer>
+</main>
+
+</div>
+<script>
+(function(){
+"use strict";
+var main=document.querySelector('main');
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+var GLOSS={
+"述語論理": "変数を含む述語を扱う論理。",
+"自由変数": "値の決まっていない、自由に値を代入できる変数。",
+"真理集合": "述語を真にする変域の要素をすべて集めた集合 { x | P(x) }。",
+"変域": "変数のとりうる値の範囲。",
+"全称命題": "「すべての x について P(x)」という命題。∀x P(x)。",
+"存在命題": "「ある x について P(x)」という命題。∃x P(x)。",
+"束縛変数": "量化子のついた命題の中の変数。自由に値を代入できない。",
+"反例": "「P(x) ならば Q(x)」に対し、P(x) かつ ¬Q(x) を満たす要素。一つ示せば否定できる。",
+"空ゆえに真": "P(x) を満たす要素がないとき、∀x[P(x) → Q(x)] が Q(x) に関係なく真になること。",
+"十分条件": "真理集合が相手の真理集合に含まれる述語。",
+"必要条件": "真理集合が相手の真理集合を含む述語。",
+"三段論法": "P→Q と Q→R から P→R を導く推論。",
+"帰納推論": "結果から原因を推し量る推論。"
+};
+(function(){
+  var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
+  var re=new RegExp(keys.join('|'),'g');
+  var SKIP={'MJX-CONTAINER':1,PRE:1,CODE:1,H1:1,H2:1,H3:1,H4:1,SUMMARY:1,BUTTON:1,LABEL:1,TEXTAREA:1,A:1,NAV:1,FOOTER:1,TH:1,SCRIPT:1,STYLE:1,DT:1,DD:1};
+  var SKIPCLS=['bh','ah','ph','rounds-wrap','rv','mondai','term','fx','jump','tag','lbl','badge','nm','en','try','hero','codewrap','sec','k','h'];
+  var scope='top',used={},items=[];
+  function exrScope(d){var no=d.querySelector('.no');return 'det:'+(d.id||(no?no.textContent:'')||Math.random());}
+  var w=document.createTreeWalker(main,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    if(n.nodeType===1){
+      if(n.tagName==='H3'){scope='h3:'+(n.id||Math.random());return NodeFilter.FILTER_REJECT;}
+      /* 約束10: scope を切り替えるのは演習（details.exr）だけ。考察の details.ks などには .no がない */
+      if(n.tagName==='DETAILS'&&n.classList.contains('exr'))scope=exrScope(n);
+      if(SKIP[n.tagName])return NodeFilter.FILTER_REJECT;
+      for(var i=0;i<SKIPCLS.length;i++)if(n.classList.contains(SKIPCLS[i]))return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_SKIP;
+    }
+    var d=n.parentElement&&n.parentElement.closest('details.exr');
+    items.push({node:n,scope:d?exrScope(d):scope});
+    return NodeFilter.FILTER_ACCEPT;
+  }});
+  while(w.nextNode()){}
+  items.forEach(function(it){
+    var t=it.node.nodeValue;if(!re.test(t)){re.lastIndex=0;return;}re.lastIndex=0;
+    var u=used[it.scope]||(used[it.scope]={}),frag=document.createDocumentFragment(),last=0,m,any=false;
+    while((m=re.exec(t))){
+      if(u[m[0]])continue;u[m[0]]=1;any=true;
+      frag.appendChild(document.createTextNode(t.slice(last,m.index)));
+      var s=el('span','term',m[0]);s.tabIndex=0;s.setAttribute('data-term',m[0]);s.setAttribute('role','button');s.setAttribute('aria-label',m[0]+'（用語の説明を表示）');
+      frag.appendChild(s);last=m.index+m[0].length;
+    }
+    if(!any)return;
+    frag.appendChild(document.createTextNode(t.slice(last)));
+    it.node.parentNode.replaceChild(frag,it.node);
+  });
+  var pop=el('div','gpop');pop.hidden=true;pop.setAttribute('role','tooltip');pop.id='gpop';document.body.appendChild(pop);
+  var cur=null;
+  var hideTimer=0;
+  function showT(t){
+    clearTimeout(hideTimer);
+    if(cur&&cur!==t)hideT();
+    cur=t;t.setAttribute('aria-expanded','true');var k=t.getAttribute('data-term');
+    pop.innerHTML='';pop.append(el('b',null,k),document.createTextNode(GLOSS[k]));pop.hidden=false;
+    t.setAttribute('aria-describedby','gpop');
+    var r=t.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+    var left=Math.min(Math.max(16,r.left+window.scrollX),window.scrollX+document.documentElement.clientWidth-pw-16);
+    var top=r.bottom+window.scrollY+6;
+    if(r.bottom+ph+12>window.innerHeight&&r.top>ph+12)top=r.top+window.scrollY-ph-6;
+    pop.style.left=left+'px';pop.style.top=top+'px';
+  }
+  function hideT(){clearTimeout(hideTimer);if(cur){cur.removeAttribute('aria-describedby');cur.setAttribute('aria-expanded','false');}cur=null;pop.hidden=true;}
+  function isOpen(t){return cur===t&&!pop.hidden;}
+  function termOf(e){return e.target&&e.target.closest?e.target.closest('.term'):null;}
+  main.querySelectorAll('.term').forEach(function(t){t.setAttribute('aria-expanded','false');});
+  /* マウスは乗せると出て、外すと消える。タッチやペンでは hover 系に反応せず、タップ（click）で開閉する */
+  var down=null; // 直前の pointerdown: {t: 押した用語, type: pointerType, was: 押す前に開いていたか}
+  document.addEventListener('pointerdown',function(e){var t=termOf(e);down=t?{t:t,type:e.pointerType,was:isOpen(t),at:Date.now()}:null;},true);
+  main.addEventListener('pointerover',function(e){if(e.pointerType!=='mouse')return;var t=termOf(e);if(t){if(isOpen(t))clearTimeout(hideTimer);else showT(t);}});
+  pop.addEventListener('pointerover',function(e){if(e.pointerType==='mouse')clearTimeout(hideTimer);});
+  function leave(e){
+    if(e.pointerType!=='mouse'||!cur)return;
+    var to=e.relatedTarget;
+    if(to&&(pop.contains(to)||cur.contains(to)))return; // 用語から説明の上へ、またはその逆へ動かしたときは消さない
+    if(cur===document.activeElement)return; // キーボードで開いているときは残す
+    clearTimeout(hideTimer);hideTimer=setTimeout(hideT,250); // 用語と説明のあいだのすき間を通るあいだは待つ
+  }
+  main.addEventListener('pointerout',function(e){if(termOf(e))leave(e);});
+  pop.addEventListener('pointerout',function(e){if(!pop.contains(e.relatedTarget))leave(e);});
+  main.addEventListener('focusin',function(e){
+    var t=e.target;if(!t.classList||!t.classList.contains('term'))return;
+    if(down&&down.t===t&&Date.now()-down.at<1500)return; // 押したことによる focus は click 側で扱う（二重に開閉しないように）
+    showT(t);
+  });
+  main.addEventListener('focusout',function(e){if(e.target.classList&&e.target.classList.contains('term')&&!pop.contains(e.relatedTarget))hideT();});
+  main.addEventListener('click',function(e){
+    var t=termOf(e);if(!t)return;
+    var d=down;down=null;
+    if(d&&d.t===t&&d.type!=='mouse'){if(d.was)hideT();else showT(t);} // タッチ・ペン: 押す前の状態で開閉を切り替える
+    else showT(t); // マウス: 乗せた時点で開いているので、押しても閉じない
+  });
+  main.addEventListener('keydown',function(e){
+    var t=termOf(e);if(!t||e.target!==t)return;
+    if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();if(isOpen(t))hideT();else showT(t);}
+  });
+  document.addEventListener('click',function(e){if(!termOf(e)&&!pop.contains(e.target))hideT();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hideT();});
+  window.addEventListener('resize',hideT);
+})();
+
+/* ---------- 5. 取り組み済みの印 ---------- */
+(function(){
+  var KEY='dm04-done',done={};
+  try{done=JSON.parse(store(KEY)||'{}')||{};}catch(e){done={};}
+  var all=[].slice.call(document.querySelectorAll('details.exr'));
+  var prog=document.getElementById('prog');
+  function update(){
+    var n=all.filter(function(d){return d.classList.contains('is-done');}).length;
+    if(prog){prog.querySelector('b').textContent=n+' / '+all.length;prog.querySelector('.bar i').style.width=(100*n/all.length)+'%';}
+  }
+  all.forEach(function(d){
+    var id=d.querySelector('.no').textContent.trim();
+    var lab=el('label','done'),cb=el('input');cb.type='checkbox';cb.id='done-'+id;
+    cb.setAttribute('aria-label',id+' に取り組んだ');
+    lab.append(cb,el('span',null,'済'));
+    var chev=d.querySelector('summary .chev');chev.parentNode.insertBefore(lab,chev);
+    if(done[id]){cb.checked=true;d.classList.add('is-done');}
+    lab.addEventListener('click',function(e){e.stopPropagation();});
+    cb.addEventListener('change',function(){
+      d.classList.toggle('is-done',cb.checked);
+      if(cb.checked)done[id]=1;else delete done[id];
+      store(KEY,JSON.stringify(done));update();
+    });
+  });
+  update();
+})();
+
+/* ---------- 6. 印刷のときは演習と考察を全部開く（印刷後は元に戻す。元から開いていたものは開いたまま） ---------- */
+(function(){
+  var opened=[];
+  window.addEventListener('beforeprint',function(){
+    opened=[];
+    document.querySelectorAll('details.exr, details.ks').forEach(function(d){if(!d.open){d.open=true;opened.push(d);}});
+  });
+  window.addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false;});opened=[];});
+})();
+
+/* ---------- 7. スマホで縦に積む表: 各 td に列名（data-th）を入れる（約束4） ---------- */
+document.querySelectorAll('table.stack').forEach(function(tb){
+  var hr=tb.querySelector('thead tr')||tb.querySelector('tr');if(!hr)return;
+  var names=[];
+  [].forEach.call(hr.children,function(c){var n=+(c.getAttribute('colspan')||1);for(var k=0;k<n;k++)names.push(c.textContent.replace(/\s+/g,' ').trim());});
+  tb.querySelectorAll('tr').forEach(function(tr){
+    if(tr===hr)return;
+    var col=0;
+    [].forEach.call(tr.children,function(c){
+      if(c.tagName==='TD'&&!c.hasAttribute('data-th')&&names[col])c.setAttribute('data-th',names[col]);
+      col+=+(c.getAttribute('colspan')||1);
+    });
+  });
+});
+
+/* ---------- 8. 各演習の末尾に「この問題を閉じる」（約束8） ---------- */
+var REDUCE=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+document.querySelectorAll('details.exr').forEach(function(d){
+  var sum=d.querySelector('summary');
+  var b=el('button','exr-close','この問題を閉じる');b.type='button';
+  var no=d.querySelector('.no');if(no)b.setAttribute('aria-label',no.textContent.trim()+' を閉じる');
+  b.addEventListener('click',function(){
+    d.open=false;
+    if(!sum)return;
+    var r=sum.getBoundingClientRect();
+    if(r.top<0||r.top>window.innerHeight)sum.scrollIntoView({block:'start',behavior:REDUCE?'auto':'smooth'});
+    try{sum.focus({preventScroll:true});}catch(e){sum.focus();}
+  });
+  (d.querySelector(':scope > .body')||d).appendChild(b);
+});
+
+/* ---------- 9. URL の #ex-… で演習を開く（約束2）。大問の見出し（#ex-g3 など）は何もしない ---------- */
+(function(){
+  function openFromHash(scroll){
+    var h=location.hash;if(!/^#ex-/.test(h))return;
+    var id;try{id=decodeURIComponent(h.slice(1));}catch(e){id=h.slice(1);}
+    var d=document.getElementById(id);
+    if(!d||!d.matches('details.exr'))return;
+    d.open=true;
+    if(scroll)requestAnimationFrame(function(){d.scrollIntoView({block:'start'});});
+  }
+  openFromHash(true);
+  window.addEventListener('hashchange',function(){openFromHash(true);});
+  /* 同じ # のリンクをもう一度押したときは hashchange が来ないので、ここでも開く */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#ex-"]');
+    if(!a||a.getAttribute('href')!==location.hash)return;
+    var d=document.getElementById(a.getAttribute('href').slice(1));
+    if(d&&d.matches('details.exr'))d.open=true;
+  });
+})();
+})();
+
+/* 目次で、いま読んでいる節に印を付ける */
+(function(){
+  var toc=document.querySelector('nav.toc');if(!toc||!('IntersectionObserver' in window))return;
+  var links={};toc.querySelectorAll('a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var heads=[].slice.call(document.querySelectorAll('h3[id],h4.exg[id],.part-head[id],details.exr[id]')).filter(function(h){return links[h.id];});
+  var cur=null;
+  function pick(){
+    var y=window.innerHeight*0.25,best=null;
+    heads.forEach(function(h){if(h.getBoundingClientRect().top<=y)best=h;});
+    var a=best?links[best.id]:null;if(a===cur)return;
+    if(cur)cur.classList.remove('is-cur'),cur.removeAttribute('aria-current');
+    cur=a;if(cur){cur.classList.add('is-cur');cur.setAttribute('aria-current','location');}
+  }
+  var io=new IntersectionObserver(pick,{rootMargin:'0px 0px -60% 0px'});heads.forEach(function(h){io.observe(h);});
+  window.addEventListener('scroll',function(){window.requestAnimationFrame(pick);},{passive:true});pick();
+})();
+
+</script>
+</body></html>

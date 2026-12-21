@@ -1,0 +1,1362 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>離散数学 第7章 様々な証明法</title>
+<meta name="claude:search" content="離散数学 第7章 様々な証明法 全称命題 存在命題 背理法 含意 場合分け 対偶 包含関係 量化子の入れ子 演習問題">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* 講義ノート型。白地に黒、差し色は紺だけ。読みやすさのための区切り（薄い地色、罫線）は残す。 */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --sunken:#F2F4F7; --ink:#1B1F27; --muted:#535B67; --line:#D7DBE2;
+  --accent:#23406B; --err:#9B2D2D;
+  --code-bg:#F6F7F9; --code-fg:#1B1F27; --code-dim:#646B76; --code-acc:#23406B; --code-str:#3E6B3A; --code-num:#7A4A12; --code-line:#DDE1E7;
+  
+  --f-head:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --f-mono:"BIZ UDGothic","Menlo","Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.95;letter-spacing:.02em;margin:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px;padding-block:32px 80px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:56px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-inline:16px}}
+@media (max-width:640px){body{font-size:16px;line-height:1.9}h3{margin-top:52px}}
+main{min-width:0;max-width:720px}
+
+/* 目次 */
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 28px);align-self:start;font-family:var(--f-head);font-size:13px;line-height:1.6}
+nav.toc .label{font-weight:700;color:var(--muted);margin-bottom:8px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{color:var(--muted);text-decoration:none;display:block;padding:3px 0}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);text-decoration:underline}
+nav.toc .part{color:var(--ink);font-weight:700;margin-top:12px}
+@media (max-width:860px){nav.toc{display:none}}
+/* スマホ用の目次（860px 以下だけ） */
+nav.toc-m{display:none}
+@media (max-width:860px){nav.toc-m{display:block;margin:-8px 0 20px;border-bottom:1px solid var(--line);font-family:var(--f-head)}}
+nav.toc-m summary{list-style:none;cursor:pointer;font-size:14.5px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:10px}
+nav.toc-m summary::-webkit-details-marker{display:none}
+nav.toc-m summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+nav.toc-m details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+nav.toc-m summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.toc-m ol{list-style:none;margin:0 0 12px;padding:0;font-size:14.5px;line-height:1.5}
+nav.toc-m li{margin:0}
+nav.toc-m a{display:block;padding:8px 0;color:var(--ink);text-decoration:none}
+nav.toc-m a.part{font-weight:700;margin-top:6px}
+nav.toc-m a:not(.part){color:var(--muted)}
+nav.toc li.sub,nav.toc-m li.sub{padding-left:1em}
+nav.toc-m a:hover,nav.toc-m a:focus-visible{color:var(--ink);text-decoration:underline}
+
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.45;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:26px}
+@media (max-width:640px){h2{font-size:23px}}
+p{text-wrap:pretty}
+h3{font-size:20px;margin-top:64px;margin-bottom:18px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;scroll-margin-top:16px}
+h3 .sec{font-family:var(--f-head);font-size:12px;color:var(--muted);font-weight:400;margin-left:auto}
+h4{font-size:17px;margin-top:34px;margin-bottom:10px;scroll-margin-top:16px}
+p{margin:0 0 18px}
+ul,ol{margin:0 0 18px;padding-left:1.5em}
+li{margin-bottom:6px}
+a{color:var(--accent)}
+strong{font-weight:700}
+sup{line-height:0}
+code{font-family:var(--f-mono);font-size:.95em}
+.ex{display:inline-block;font-family:var(--f-mono);font-size:11px;font-weight:400;color:var(--muted);border:1px solid var(--muted);border-radius:2px;padding:0 4px;line-height:1.5;vertical-align:2px}
+
+/* 表題 */
+header.hero{padding-bottom:20px;border-bottom:1px solid var(--ink);margin-bottom:24px}
+.hero .course{font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.hero h1{font-size:clamp(24px,4vw,30px);margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
+/* 冒頭の近道（文字リンクだけ） */
+.hero .quick{margin:8px 0 0;font-family:var(--f-head);font-size:14px;line-height:1.6}
+.hero .quick a{display:inline-block;padding:9px 0;margin-right:.6em;text-underline-offset:3px}
+.hero .quick~.toplink{display:none}
+.hero .src{margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+.lead{font-size:14.5px;color:var(--muted)}
+
+/* 部の扉 */
+.part-head{margin-top:64px;padding-top:14px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.part-head p{margin-top:8px}
+
+/* コード */
+pre{font-family:var(--f-mono);font-size:14px;line-height:1.75;letter-spacing:0;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:3px;padding:14px 16px;margin:0 0 20px;overflow-x:auto;tab-size:2}
+pre .c{color:var(--code-dim)} pre .k{color:var(--code-acc)} pre .s{color:var(--code-str)} pre .n{color:var(--code-num)} pre .p{color:var(--code-dim);user-select:none}
+pre .o{color:var(--code-fg)} pre .er{color:var(--code-fg)}
+/* 横にスクロールできるときだけ、右端（左端）に薄い影を出す。端まで送ると消える。 */
+pre,.tbl{background-repeat:no-repeat;background-size:28px 100%,28px 100%,12px 100%,12px 100%;background-position:left center,right center,left center,right center;background-attachment:local,local,scroll,scroll}
+pre{background-image:linear-gradient(to right,var(--code-bg) 40%,transparent),linear-gradient(to left,var(--code-bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 16%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 16%,transparent),transparent)}
+.tbl{background-color:var(--bg);background-image:linear-gradient(to right,var(--bg) 40%,transparent),linear-gradient(to left,var(--bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 14%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 14%,transparent),transparent)}
+/* スマホでは irb の実行例と実行結果だけ折り返して、エラー名や値が画面の外に出ないようにする */
+@media (max-width:640px){pre:has(.p),.try-out{white-space:pre-wrap;overflow-wrap:break-word}}
+/* スマホでは実行例の行末コメントを次の行に回し、字下げして読む */
+@media (max-width:640px){pre:has(.p) .c{display:inline-block;width:100%;box-sizing:border-box;padding-left:2em}}
+
+/* 表 */
+.tbl{overflow-x:auto;margin-bottom:22px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7;letter-spacing:0}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--f-head);font-weight:700;font-size:13px;white-space:nowrap;border-bottom:1px solid var(--ink);background:var(--sunken)}
+td.mono,td code{font-family:var(--f-mono)}
+@media (min-width:641px){td.mono{white-space:nowrap}}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--f-mono);white-space:nowrap}
+.bad{color:var(--err);font-weight:700;text-decoration:underline 1px;text-underline-offset:3px}
+.good{color:inherit}
+td code{white-space:nowrap}
+td:first-child{min-width:4.5em}
+/* スマホでは table.stack を1行ずつ縦に積む（JS が各 td に data-th を入れる） */
+@media (max-width:640px){
+  table.stack thead,table.stack tr:has(>th){display:none}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:auto}
+  table.stack tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{border:0;padding:1px 0;min-width:0}
+  table.stack td::before{content:attr(data-th);display:block;font-family:var(--f-head);font-size:12px;font-weight:400;color:var(--muted);line-height:1.5;margin-top:4px;letter-spacing:.02em}
+  table.stack td:first-child::before{margin-top:0}
+  table.stack td:not([data-th])::before,table.stack td[data-th=""]::before{content:none}
+  table.stack td:first-child:not([data-th]){font-family:var(--f-head);font-weight:700}
+  table.stack td.num{white-space:normal;overflow-wrap:normal}
+}
+
+/* 補足（注意・ヒントを1種類にまとめた控えめな書き方） */
+.aside{font-size:15.5px;line-height:1.85;color:var(--ink);background:var(--sunken);border-left:3px solid var(--accent);padding:12px 16px;margin:0 0 20px}
+.aside ul{margin-bottom:0}
+.small{font-size:14px;color:var(--muted)}
+
+/* 小さな例 */
+.demo{font-family:var(--f-mono);font-size:14px;line-height:1.7;margin:-8px 0 20px;padding-left:14px;white-space:pre;overflow-x:auto;color:var(--ink)}
+
+/* 演習 */
+details.exr{border-top:1px solid var(--line)}
+details.exr:last-of-type,details.exr:has(+h4.exg){border-bottom:1px solid var(--line)}
+details.exr>summary{list-style:none;cursor:pointer;padding:14px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:baseline}
+details.exr>summary::-webkit-details-marker{display:none}
+details.exr>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.exr>summary:hover{background:var(--sunken)}
+.exr .no{font-family:var(--f-head);font-weight:700;font-size:16px;color:var(--accent);white-space:nowrap;min-width:4.2em}
+.exr .tt{font-family:var(--f-head);font-weight:700;font-size:16px;line-height:1.55}
+.exr .tt small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
+.exr .tt{text-wrap:balance}
+.exr .done{align-self:center}
+/* 開いている演習の見出し行は、読み進めても上に残す */
+details.exr[open]>summary{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+details.exr[open]>summary:hover{background:var(--sunken)}
+@media (max-width:640px){
+  details.exr>summary{grid-template-columns:minmax(0,1fr) auto auto;gap:0 10px;padding:10px 4px 12px}
+  .exr .no{grid-column:1;grid-row:1;font-size:13.5px;min-width:0;line-height:1.5}
+  .exr .tt{grid-column:1;grid-row:2}
+  .exr .done{grid-column:2;grid-row:1/3}
+  .exr .chev{grid-column:3;grid-row:1/3}
+}
+/* 大問の見出し（3a・4a・5a・6a の前に1回だけ） */
+h4.exg{font-size:17px;margin:48px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;scroll-margin-top:16px}
+h4.exg span{font-size:12.5px;font-weight:400;color:var(--muted)}
+p.rel{margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+p.rel a{color:var(--muted);text-underline-offset:3px}
+p.rel a:hover,p.rel a:focus-visible{color:var(--ink)}
+@media (pointer:coarse){p.rel a{display:inline-block;padding:12px 0;margin:-12px 0}}
+/* 演習の最後の「閉じる」（JS が入れる） */
+.exr-close{display:inline-flex;align-items:center;min-height:44px;margin:20px 0 -12px;padding:0 4px;font-family:var(--f-head);font-size:13.5px;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.exr-close:hover{color:var(--ink)}
+.exr-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.exr .chev{width:16px;height:16px;transition:transform .2s;color:var(--muted);align-self:center}
+details.exr[open] .chev{transform:rotate(180deg)}
+.exr .body{padding:4px 8px 32px}
+.lbl{font-family:var(--f-head);font-weight:700;font-size:14.5px;margin:30px 0 10px;padding-left:8px;border-left:3px solid var(--ink);line-height:1.3}
+.kaisetsu,.kousatsu{font-size:16px}
+/* 字下げ: 演習の中は「コード例」「解説」などのラベルを左端に置き、その中身を1段下げる */
+:root{--ind:18px}
+@media (max-width:640px){:root{--ind:10px}}
+.exr .body>:is(pre,.codewrap,.pic,.kaisetsu,.tbl,.aside,.try,.demo,ul,ol,p:not(.cond):not(.rel)),
+.exr .body>details.ks>.kousatsu{margin-left:var(--ind)}
+.kaisetsu ul,.kaisetsu ol,.kousatsu ul,.kousatsu ol{padding-left:1.3em}
+.kousatsu{background:var(--sunken);padding:16px 18px}
+/* 考察は畳んでおく（.lbl と同じ格の小見出し。開くと .kousatsu） */
+details.ks{margin:30px 0 0}
+details.ks>summary{list-style:none;cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;min-height:44px;padding:4px 0 4px 11px;font-family:var(--f-head);font-weight:700;font-size:14.5px;line-height:1.3;background:linear-gradient(var(--ink),var(--ink)) left center/3px 1.3em no-repeat}
+details.ks>summary::-webkit-details-marker{display:none}
+details.ks>summary span{font-weight:400;font-size:12.5px;color:var(--muted)}
+details.ks>summary::after{content:"";width:6px;height:6px;margin-left:2px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+details.ks[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+details.ks>summary:hover span{color:var(--ink)}
+details.ks>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.ks>.kousatsu{margin-top:6px}
+.kousatsu p:last-child{margin-bottom:0}
+.kousatsu .tbl{background-color:var(--bg)}
+.kaisetsu h4{font-size:15px}
+.mondai{border:1px solid var(--line);border-left:3px solid var(--ink);padding:14px 18px;margin:8px 0 6px;font-size:15.5px;line-height:1.9}
+.mondai .mh{font-family:var(--f-head);font-weight:700;font-size:13px;margin-bottom:2px}
+.mondai .mh span{font-weight:400;color:var(--muted);margin-left:8px}
+.mondai p{margin:0 0 6px}.mondai p:last-child{margin:0}
+.mondai .stem{font-size:14px}
+/* 小問の文は「a.」をぶら下げて、折り返しても本文の頭がそろうようにする */
+.mondai p.item{padding-left:2.5em;text-indent:-1.5em}
+.mondai .fn{font-size:13px;color:var(--muted)}
+.mondai .mpre{font-family:var(--f-mono);font-size:13px;background:none;border:0;color:var(--ink);padding:4px 0 0 1em;margin:0;white-space:pre;overflow-x:auto}
+.cond{font-size:14px;color:var(--muted);margin:10px 0 0}
+
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.nw{white-space:nowrap}
+/* 用語 */
+.term{border-bottom:1px dotted var(--muted);cursor:help}
+.term:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gpop{position:absolute;z-index:20;max-width:min(320px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--ink);font-size:13.5px;line-height:1.7;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.gpop b{display:block;font-family:var(--f-head);font-size:13.5px;margin-bottom:2px}
+
+/* 済 */
+.done{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-head);font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none}
+.done input{width:14px;height:14px;margin:0;accent-color:var(--accent);cursor:pointer}
+.done:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+details.exr.is-done>summary .tt{color:var(--muted)}
+.prog{display:flex;align-items:center;gap:12px;margin:4px 0 16px;font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.prog .bar{flex:1 1 auto;height:6px;background:var(--line);overflow:hidden;max-width:240px}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.prog b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums}
+
+/* 印刷 */
+@media print{
+  html:root:not([data-theme="none"]){--bg:#fff;--surface:#fff;--sunken:#F2F2F2;--ink:#000;--muted:#333;--line:#BBB;--accent:#23406B;--err:#9B2D2D;--code-bg:#fff;--code-fg:#000;--code-dim:#555;--code-acc:#000;--code-str:#000;--code-num:#000;--code-line:#BBB;--bit-s:#EADCDC;--bit-e:#DCE3EE;--bit-m:#E2EADF;color-scheme:light}
+  body{font-size:10.5pt;line-height:1.7}
+  .wrap{display:block;padding:0;max-width:none}
+  main{max-width:none}
+  #s-rounds,.rounds-wrap,.toplink{display:none!important}
+  nav.toc,nav.toc-m,.hero .quick,.copybtn,.try,.done,.prog,.fx-chips,.gpop,.exr-close,.kbd-hint,.screen-only{display:none!important}
+  pre{white-space:pre-wrap;word-break:break-all}
+  pre,.tbl{background-image:none}
+  .try-out{max-height:none;overflow:visible}
+  /* 1ページ目が白紙にならないよう、大きな塊は途中で分けてよい。行と小さな枠だけ分けない */
+  .mondai,pre,tr{break-inside:avoid}
+  h2,h3,h4,.lbl,.mondai .mh,details.exr>summary,details.ks>summary{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  details.exr>summary .chev{display:none}
+  details.exr[open]>summary{position:static;border-bottom:0}
+  details.ks>summary{min-height:0;padding:0 0 0 8px;margin-bottom:10px;background:none;border-left:3px solid var(--ink)}
+  details.ks>summary span,details.ks>summary::after{display:none}
+  .term{border-bottom:0}
+  #tasks.part-head{break-before:page}
+}
+/* beforeprint が来ない経路でも、印刷では演習と考察の中身を出す（対応ブラウザのみ） */
+@media print{details.exr::details-content,details.ks::details-content{content-visibility:visible}}
+
+/* ===== 見やすさの調整（Version 22。refactoring-ui の考え方: 見出しの段差、余白の段階、ラベルは控えめ、値ははっきり） ===== */
+/* 見出しの段差をはっきりさせる（28 / 21 / 18 / 本文16.5） */
+h2{font-size:28px;letter-spacing:.01em}
+h3{font-size:21px;margin-top:72px;margin-bottom:20px;padding-bottom:8px}
+h4{font-size:18px;margin-top:40px;margin-bottom:8px}
+.kaisetsu h4{font-size:16px;margin-top:28px}
+@media (max-width:640px){h2{font-size:24px}h3{font-size:19.5px;margin-top:56px}h4{font-size:17px;margin-top:32px}}
+/* 部の扉は前とのあいだを広く取る */
+.part-head{margin-top:96px;padding-top:20px}
+.part-head p{color:var(--muted);font-size:15.5px}
+@media (max-width:640px){.part-head{margin-top:72px}}
+/* 表題まわり: 区切りは薄い線にし、導入文は本文に近い濃さで読めるように */
+header.hero{border-bottom-color:var(--line);padding-bottom:24px;margin-bottom:28px}
+.lead{font-size:15px;color:var(--ink);line-height:1.9}
+/* 本文中のコード（code）は薄い地色で本文と区別する */
+:where(p,li,td,dd,.aside,.mondai,.cond) code{background:var(--sunken);border-radius:3px;padding:.08em .38em;font-size:.92em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.aside code,.kousatsu code,th code,tr:has(>th) code{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+/* 表: 見出しは小さく薄く、値ははっきり。行の文字の高さをそろえる */
+th{color:var(--muted);font-size:12.5px;letter-spacing:.04em;padding-block:8px}
+th,td{vertical-align:baseline}
+td{padding-block:10px}
+/* コード欄: 行間を少し詰めて1行ずつ追いやすく */
+pre{line-height:1.7;padding:16px 18px}
+@media (max-width:640px){pre{padding:14px 14px;font-size:13.5px}}
+/* 演習の一覧: 番号と題名のすき間を詰め、開いた演習の中身との間をあける */
+details.exr>summary{gap:12px;padding-block:16px}
+.exr .body{padding-top:8px;padding-bottom:40px}
+.lbl{margin-top:36px}
+details.ks{margin-top:36px}
+/* 目次: いま読んでいる節を示す */
+nav.toc a{border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+nav.toc a.is-cur{color:var(--ink);border-left-color:var(--accent);font-weight:700}
+nav.toc li.sub a{padding-left:10px}
+/* スマホで縦に積んだ表は、1件ごとの区切りをはっきり */
+@media (max-width:640px){table.stack tr{padding:14px 12px}table.stack td::before{color:var(--muted)}}
+
+/* ===== 用語と説明（Version 23）=====
+   用語は左の欄に太字で置き、説明は右の欄にまとめる（用語集の「ぶら下げ」の組み方）。
+   1語ごとに罫線で区切り、説明の左には縦の線を引いて、どこまでがその用語の説明かを目で追えるようにする。 */
+.tdefs{margin:8px 0 28px;border-top:1px solid var(--line)}
+.tdef{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:0 24px;padding:20px 0 6px;border-bottom:1px solid var(--line)}
+.tdef-h{margin:0;font-size:17px;line-height:1.5;color:var(--accent);padding-top:2px}
+.tdef-h span{display:block;margin-top:2px;font-family:var(--f-body);font-weight:400;font-size:12.5px;letter-spacing:.02em;color:var(--muted)}
+.tdef-d{min-width:0;border-left:2px solid var(--line);padding-left:18px}
+.tdef-d>:last-child{margin-bottom:14px}
+.tdef-d .demo{margin-top:-6px}
+@media (max-width:640px){
+  .tdef{grid-template-columns:minmax(0,1fr);padding-top:16px}
+  .tdef-h{margin-bottom:8px}
+  .tdef-h span{display:inline;margin-left:.6em}
+  .tdef-d{padding-left:12px}
+}
+
+/* ===== 見分けやすさ（Version 24） ===== */
+/* コード例の行番号（解説の「1行目」と対応） */
+pre.lnum{counter-reset:ln;padding-left:12px}
+pre.lnum .ln{counter-increment:ln}
+pre.lnum .ln::before{content:counter(ln);display:inline-block;width:1.6em;margin-right:14px;text-align:right;color:var(--code-dim);opacity:.75;user-select:none;-webkit-user-select:none}
+/* 実行例: 自分で打つ行は濃く、返ってきた行は一段下げる */
+pre.io .io-in{font-weight:700}
+pre.io .io-in .p{font-weight:400}
+pre.io .io-out{display:inline-block;padding-left:2ch;color:var(--code-fg)}
+pre.io .io-out .c{font-weight:400}
+@media (max-width:640px){pre.io .io-out{display:inline;padding-left:0}pre.io .io-out::before{content:"  "}}
+/* 本文で初めて出る用語 */
+strong.def{font-weight:700;color:var(--ink)}
+/* 用語欄の詰めた形（記号や短い説明用） */
+.tdefs.compact .tdef{grid-template-columns:7em minmax(0,1fr);padding:14px 0 2px}
+.tdefs.compact .tdef-h{font-size:15.5px}
+.tdefs.compact .tdef-h code{background:none;padding:0;font-size:16px;color:var(--accent)}
+.tdefs.compact .tdef-d>:last-child{margin-bottom:12px}
+@media (max-width:640px){.tdefs.compact .tdef{grid-template-columns:minmax(0,1fr)}.tdefs.compact .tdef-h br{display:none}}
+/* 提出物の中の小見出し（書くこと・アンケート） */
+.tdef-d .sub-h{font-family:var(--f-head);font-weight:700;font-size:13.5px;color:var(--muted);margin:16px 0 4px;letter-spacing:.04em}
+.tdef-d ul,.tdef-d ol{margin-bottom:8px}
+.tdef-d li{margin-bottom:2px}
+.prog small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.prog b{white-space:nowrap}
+pre.io .io-in .c{font-weight:400}
+@media (max-width:640px){.prog{flex-wrap:wrap;row-gap:6px}.prog>span:first-child{flex-basis:100%}.prog .bar{max-width:none}}
+/* ===== 見出し番号と演算子の表（Version 25） ===== */
+h4 .hn{color:var(--accent);margin-right:.65em;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+table.op td{vertical-align:middle;padding-block:12px}
+table.op td:first-child{width:2.2em;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+table.op td:nth-child(2) code{font-size:16px;font-weight:700;padding:2px 8px;margin-right:6px}
+table.op td small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);font-family:var(--f-body)}
+table.op td:nth-child(3){white-space:nowrap}
+table.op .op-s{display:block;color:var(--muted)}
+@media (max-width:640px){table.op th,table.op td{padding-inline:6px}table.op td:nth-child(2) code{font-size:15px;padding:1px 6px;margin-right:4px}table.op td.mono{font-size:14px}table.op td:first-child{width:1.4em;padding-inline:4px}table.op .op-s{white-space:nowrap;font-size:13px}}
+.exr .body>:is(.codewrap,.pic){margin-left:var(--ind)}
+
+/* ===== 離散数学ノートで追加 ===== */
+:root{--def:#23406B;--thm:#8A2E2E;--exm:#2F5D3A;--note:#7A5212;--def-bg:#EEF2F8;--thm-bg:#F8EFEE;--exm-bg:#EEF4EF;--note-bg:#F7F2E8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--def:#9FB8DC;--thm:#E3A3A3;--exm:#A6CFAE;--note:#E2BE8C;--def-bg:#1E2530;--thm-bg:#2A1F1F;--exm-bg:#1D2820;--note-bg:#29241B}}
+:root[data-theme="dark"]{--def:#9FB8DC;--thm:#E3A3A3;--exm:#A6CFAE;--note:#E2BE8C;--def-bg:#1E2530;--thm-bg:#2A1F1F;--exm-bg:#1D2820;--note-bg:#29241B}
+.wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+@media (max-width:860px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+/* 定義・定理・例題・注意の枠（教科書の色分けにそろえる） */
+.box{border-left:3px solid var(--k);background:var(--kb);padding:12px 16px;margin:0 0 20px}
+.box>:last-child{margin-bottom:0}
+.box .bh{font-family:var(--f-head);font-weight:700;color:var(--k);margin-right:.6em}
+.box.def{--k:var(--def);--kb:var(--def-bg)}
+.box.thm{--k:var(--thm);--kb:var(--thm-bg)}
+.box.exm{--k:var(--exm);--kb:var(--exm-bg)}
+.box.note{--k:var(--note);--kb:var(--note-bg)}
+.ans{margin:0 0 20px}
+.ans .ah{font-family:var(--f-head);font-weight:700;margin-right:.6em}
+.proof{margin:0 0 20px}
+.proof .ph{font-family:var(--f-head);font-weight:700;margin-right:.6em}
+.qed{float:right;margin-left:1em}
+.goal{margin:0 0 20px;padding:12px 16px;border:1px solid var(--line)}
+.goal .gh{font-family:var(--f-head);font-weight:700;font-size:14px;color:var(--muted);margin-bottom:4px}
+.goal ol{margin:0}
+/* 数式 */
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+mjx-container[display="true"]{margin:8px 0 18px!important;padding:2px 0}
+.mondai mjx-container[display="true"]{margin:4px 0 8px!important}
+/* 図 */
+figure.fig{margin:4px 0 22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end}
+figure.fig svg{flex:none;max-width:100%;height:auto}
+figure.fig figcaption{flex:1 1 220px;min-width:0;font-size:14px;color:var(--muted);line-height:1.7}
+.fig .stroke{stroke:var(--ink)}
+.fig .fillc{fill:var(--def-bg)}
+.fig text{fill:var(--ink);font-family:"Times New Roman",serif;font-style:italic;font-size:15px}
+/* ホームページへ */
+.homebar{font-family:var(--f-head);font-size:1.25em;font-weight:bold;padding:0 0 12px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.homebar a{text-decoration:none}.homebar a:hover{text-decoration:underline}
+/* 解答・解説ラベルの中の段落 */
+.exr .body>.ansbox{margin-left:var(--ind)}
+.ansbox{font-size:16px}
+.ansbox p:last-child{margin-bottom:0}
+@media (max-width:640px),(pointer:coarse){.done{padding:12px 10px;margin:-12px -10px}.done input{width:18px;height:18px}}
+@media print{.homebar{display:none!important}.box{break-inside:avoid}}
+/* 第2章以降：ベン図の塗り */
+.fig .shd{fill:var(--def);fill-opacity:.3}
+.fig .lab{font-size:13px}
+.fig .rm{font-style:normal;font-family:inherit;font-size:13px}
+.figrow{display:flex;flex-wrap:wrap;gap:10px 18px;margin:4px 0 6px}
+.figrow>div{text-align:center;font-size:14px;color:var(--muted)}
+.tbl table.tt{width:auto;min-width:0}.tbl table.tt th,.tbl table.tt td{text-align:center;padding-left:14px;padding-right:14px}
+.tttwo{display:flex;flex-wrap:wrap;gap:0 28px}.tttwo>.tbl{flex:0 1 auto}
+.fig .fillink{fill:var(--ink)}
+
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false,ignoreHtmlClass:'nomath'}};
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<div class="wrap">
+<nav class="toc" aria-label="目次">
+  <div class="label">目次</div>
+  <ol>
+    <li><a class="part" href="#lesson">第1部　授業内容</a></li>
+    <li><a href="#s-goal">0. この章の目標</a></li>
+    <li><a href="#s7-1">7.1 全称命題の証明</a></li>
+    <li><a href="#s7-2">7.2 存在命題の証明</a></li>
+    <li><a href="#s7-3">7.3 背理法</a></li>
+    <li><a href="#s7-4">7.4 含意型命題の証明</a></li>
+    <li><a href="#s7-5">7.5 場合分けによる証明</a></li>
+    <li><a href="#s7-6">7.6 含意型命題の否定の証明</a></li>
+    <li><a href="#s7-7">7.7 対偶命題の証明</a></li>
+    <li><a href="#s7-8">7.8 集合の包含関係の証明</a></li>
+    <li><a href="#s7-9">7.9 2変数以上の述語</a></li>
+    <li><a href="#s7-10">7.10 量化子が入れ子になった命題</a></li>
+    <li><a href="#s7-11">7.11 良い証明のためのヒント</a></li>
+    <li><a href="#s-sum">この章のまとめ</a></li>
+    <li><a class="part" href="#terms">第2部　記号と用語</a></li>
+    <li><a href="#s-t-sym">1. 第7章の記号</a></li>
+    <li><a href="#s-t-new">2. 第7章の用語</a></li>
+    <li><a class="part" href="#tasks">第3部　演習問題</a></li>
+    <li class="sub"><a href="#ex-g1">問題 7.1</a></li>
+    <li class="sub"><a href="#ex-g2">問題 7.2</a></li>
+    <li class="sub"><a href="#ex-g3">問題 7.3</a></li>
+    <li class="sub"><a href="#ex-g4">問題 7.4</a></li>
+    <li class="sub"><a href="#ex-g5">問題 7.5</a></li>
+    <li class="sub"><a href="#ex-g6">問題 7.6</a></li>
+    <li class="sub"><a href="#ex-g7">問題 7.7</a></li>
+    <li class="sub"><a href="#ex-g8">問題 7.8</a></li>
+    <li class="sub"><a href="#ex-g9">問題 7.9</a></li>
+  </ol>
+</nav>
+
+<main>
+<p class="homebar-x" style="font-size:1.25em;font-weight:700;margin:0 0 16px;line-height:1.5"><a href="index.html">ホームページへ</a></p>
+<header class="hero">
+  <div class="course">離散数学　第7章</div>
+  <h1>様々な証明法</h1>
+  <p class="src">教科書：第7章 p.49–58、解答 p.105–107。</p>
+  <p class="quick"><a href="#terms">記号と用語</a>　<a href="#tasks">演習問題</a></p>
+</header>
+
+<nav class="toc-m" aria-label="目次"><details><summary>目次</summary><ol>
+    <li><a class="part" href="#lesson">第1部　授業内容</a></li>
+    <li><a href="#s-goal">0. この章の目標</a></li>
+    <li><a href="#s7-1">7.1 全称命題の証明</a></li>
+    <li><a href="#s7-2">7.2 存在命題の証明</a></li>
+    <li><a href="#s7-3">7.3 背理法</a></li>
+    <li><a href="#s7-4">7.4 含意型命題の証明</a></li>
+    <li><a href="#s7-5">7.5 場合分けによる証明</a></li>
+    <li><a href="#s7-6">7.6 含意型命題の否定の証明</a></li>
+    <li><a href="#s7-7">7.7 対偶命題の証明</a></li>
+    <li><a href="#s7-8">7.8 集合の包含関係の証明</a></li>
+    <li><a href="#s7-9">7.9 2変数以上の述語</a></li>
+    <li><a href="#s7-10">7.10 量化子が入れ子になった命題</a></li>
+    <li><a href="#s7-11">7.11 良い証明のためのヒント</a></li>
+    <li><a href="#s-sum">この章のまとめ</a></li>
+    <li><a class="part" href="#terms">第2部　記号と用語</a></li>
+    <li><a href="#s-t-sym">1. 第7章の記号</a></li>
+    <li><a href="#s-t-new">2. 第7章の用語</a></li>
+    <li><a class="part" href="#tasks">第3部　演習問題</a></li>
+    <li class="sub"><a href="#ex-g1">問題 7.1</a></li>
+    <li class="sub"><a href="#ex-g2">問題 7.2</a></li>
+    <li class="sub"><a href="#ex-g3">問題 7.3</a></li>
+    <li class="sub"><a href="#ex-g4">問題 7.4</a></li>
+    <li class="sub"><a href="#ex-g5">問題 7.5</a></li>
+    <li class="sub"><a href="#ex-g6">問題 7.6</a></li>
+    <li class="sub"><a href="#ex-g7">問題 7.7</a></li>
+    <li class="sub"><a href="#ex-g8">問題 7.8</a></li>
+    <li class="sub"><a href="#ex-g9">問題 7.9</a></li>
+</ol></details></nav>
+
+<p class="lead">第1部は教科書の本文を節ごとにまとめたもの、第2部はこの章で初めて出てきた用語と記号の一覧、第3部は章末の演習問題の解答と解説です。<span class="screen-only">点線の下線が付いた用語は、触れると説明が出ます。演習問題は1問ずつ開閉でき、「済」に印を付けると進み具合が記録されます（このブラウザの中だけ）。</span></p>
+
+<!-- ======================= 第1部 ======================= -->
+<section class="part-head" id="lesson">
+  <h2>第1部　授業内容</h2>
+  <p>教科書 7.1〜7.11 の順に進めます。第1章で予告した証明のパターンを、命題の形ごとに「手順」としてまとめ、例題で練習する章です。証明を書くときは、まず命題の形（全称、存在、含意、否定、包含、入れ子）を見て、どの手順を使うかを決めます。</p>
+</section>
+
+<h3 id="s-goal">0. この章の目標 <span class="sec">p.49</span></h3>
+<div class="goal"><div class="gh">教科書が挙げる目標</div>
+<p>第1章で予告した、次の証明のパターンを身につける。① 全称命題　② 存在命題　③ 背理法　④ 含意型命題　⑤ 場合分け　⑥ 含意命題の否定　⑦ 集合の包含関係　⑧ 複数の量化子を含む命題</p></div>
+<p>本章の議論の土台は、第1章で学んだ証明の定義「公理の集まりから命題を導く論理的推論の連鎖」と、第3〜5章で学んだ論理です。各節では、証明の<strong>手順</strong>を示し、それに従って例題を解きます。手順どおりに書けば、読み手にとって分かりやすい証明になります。</p>
+
+<h3 id="s7-1">7.1 全称命題の証明 <span class="sec">p.49</span></h3>
+<div class="box def"><p><span class="bh">定義 7.1（全称命題 \(\forall x \in U\, P(x)\) の証明の手順）</span></p>
+<p>(1)「\(x \in U\) とする」と書く。これは「\(U\) の不特定の要素が与えられたとし、それを \(x\) で表す」という意味である（数学の慣例で、全称命題の束縛変数の文字をそのまま使う）。</p>
+<p>(2) \(P(x)\) が真であることを示す。</p></div>
+<p>手順 (1) で重要なのは、この時点で \(x\) には（何であるかは特定されないが）値が与えられ、もはや自由変数ではなくなっている、という点です。自由変数のままでは述語は命題になりません。</p>
+<p>「不特定の要素」とは、具体的な値（たとえば 3）を選ぶのではなく、「どの要素が来ても通用する議論をする」という意味です。証明の中で \(x\) の個別の性質（\(x = 3\) など）を使わなければ、その議論は \(U\) のすべての要素に当てはまるので、全称命題が示せたことになります。</p>
+<div class="box exm"><p><span class="bh">例題 7.2</span>\(\forall x \in \mathbb{R}\,[x^2 + 2x + 4 \gt 0]\) を証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>\(x \in \mathbb{R}\) とする。\(x^2 + 2x + 4 = (x+1)^2 + 3\) であり、\(x\) は実数なので \((x+1)^2 \ge 0\)。したがって \(x^2 + 2x + 4 \ge 3 \gt 0\)。以上より \(\forall x \in \mathbb{R}\,[x^2 + 2x + 4 \gt 0]\)。<span class="qed">■</span></p></div>
+<p>手順どおり、1 文目で「\(x \in \mathbb{R}\) とする」と書き、そのあとは \(x\) が実数であることだけを使っています。平方完成で \((x+1)^2 + 3\) の形にするのは、「実数の 2 乗は 0 以上」という性質を使うためです。</p>
+<div class="box note"><p><span class="bh">注意</span>自然数 \(n\) についての全称命題 \(\forall n \in \mathbb{N}^{+}\, P(n)\) には、<strong>数学的帰納法</strong>という強力な証明法がある。(1) \(P(1)\) が真であり、(2) \(\forall n \in \mathbb{N}^{+}\,[P(n) \rightarrow P(n+1)]\) が真ならば、\(\forall n \in \mathbb{N}^{+}\, P(n)\) が真である。詳しくは第8章で学ぶ。</p></div>
+
+<h3 id="s7-2">7.2 存在命題の証明 <span class="sec">p.50</span></h3>
+<div class="box def"><p><span class="bh">定義 7.3（存在命題 \(\exists x \in U\, P(x)\) の証明の手順）</span></p>
+<p>(1) 条件 \(P(x)\) を満たす \(U\) の要素 \(a\) を<strong>具体的に</strong>見つける。</p>
+<p>(2) \(P(a)\) が真であることを示す。</p></div>
+<div class="box exm"><p><span class="bh">例題 7.4</span>\(\exists x \in \mathbb{R}\,[x^2 - 5x + 6 \lt 0]\) を証明せよ。</p></div>
+<div class="box note"><p><span class="bh">よくある誤り</span>「\(x^2 - 5x + 6 = (x-2)(x-3)\) なので、\(2 \lt x \lt 3\) を満たす \(\mathbb{R}\) の要素は \(x^2 - 5x + 6 \lt 0\) を満たす。したがって \(\exists x \in \mathbb{R}\,[x^2 - 5x + 6 \lt 0]\)。」これは<strong>証明になっていない</strong>。「\(\mathbb{R}\) の要素が \(2 \lt x \lt 3\) を満たせば \(x^2 - 5x + 6 \lt 0\) を満たす」と述べているだけで、そのような要素が<strong>存在するかどうか</strong>については何も示していないからである。</p>
+<p>実際、同じ論法で \(\exists x \in \mathbb{N}\,[x^2 - 5x + 6 \lt 0]\) を「証明」できてしまう。しかし \(2 \lt x \lt 3\) を満たす自然数は存在しないので、これは誤った結論である。</p></div>
+<div class="proof"><p><span class="ph">証明</span>\(x = 2.5 \in \mathbb{R}\) について、\(x^2 - 5x + 6\) \(= 6.25 - 12.5 + 6 = -0.25 \lt 0\)。したがって \(\exists x \in \mathbb{R}\,[x^2 - 5x + 6 \lt 0]\)。<span class="qed">■</span></p></div>
+<p>\(x = 2.5\) がどこから出てきたかを説明する必要はありません。見つけた要素が条件を満たすことさえ示せばよいのです。</p>
+<p>誤った解答が述べているのは含意 \(\forall x\,[2 \lt x \lt 3 \rightarrow x^2 - 5x + 6 \lt 0]\) です。含意は仮定を満たす要素がなくても（空ゆえに）真になるので、それだけでは存在は示せません。\(\mathbb{N}\) の例はまさに、仮定 \(2 \lt x \lt 3\) を満たす要素がない場合です。</p>
+<div class="box exm"><p><span class="bh">例題 7.5</span>\(\exists x \in \mathbb{R}\,[x^2 - 4x + 1 \lt 0]\) を証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>\(\mathbb{R}\) の要素 1 について、\(1^2 - 4 \times 1 + 1 = -2 \lt 0\)。したがって \(\exists x \in \mathbb{R}\,[x^2 - 4x + 1 \lt 0]\)。<span class="qed">■</span></p></div>
+<p>\(x^2 - 4x + 1 = 0\) の解は \(2 \pm \sqrt{3}\)（約 0.27 と 3.73）で、その間の値ならどれでも条件を満たします。証明には、計算しやすい 1 を選べば十分です。</p>
+
+<h3 id="s7-3">7.3 背理法 <span class="sec">p.50–51</span></h3>
+<p>存在命題では「\(P(x)\) を満たす \(x\) を見つける」のが正攻法です。しかし、そのような \(x\) を見つけるのが難しい場合や、示したいことが「〜でない」という形の場合には、<strong>背理法</strong>が有効です。</p>
+<div class="box def"><p><span class="bh">定義 7.6（背理法の手順）</span></p>
+<p>(1)「\(P\) を背理法で証明する」と書く。</p>
+<p>(2)「\(\neg P\) を仮定する」と書く。</p>
+<p>(3) その仮定から矛盾を導く。</p>
+<p>(4)「これは矛盾である。ゆえに \(P\) が証明された」と書く。</p></div>
+<p>背理法が正しいのは、\(\neg P \rightarrow \mathrm{F}\) が真であるとき、含意の真理値表（表 3.2）から \(\neg P\) が偽、すなわち \(P\) が真でなければならないからです。</p>
+<p>表 3.2 で結論が F の行を見ると、含意が T になるのは仮定も F の行だけです。「\(\neg P\) を仮定すると矛盾（F）が出る」が正しい推論なら、仮定 \(\neg P\) は F、つまり \(P\) は T です。</p>
+<div class="box thm"><p><span class="bh">定理 7.7（素数の無限性）</span>素数は無限に存在する。</p></div>
+<div class="proof"><p><span class="ph">証明</span>背理法で証明する。素数が有限個しかないと仮定し、すべての素数を \(p_1, p_2, \dots, p_n\) とする。このとき</p>
+\[Q = p_1 \times p_2 \times \cdots \times p_n + 1\]
+<p>という数を考える。\(Q \ge 2\) なので、\(Q\) は少なくとも一つの素因数 \(p\) をもつ。仮定より \(p\) は \(p_1, \dots, p_n\) のどれかである。ところが \(Q\) をどの \(p_i\) で割っても 1 余るので、\(p_i\) は \(Q\) を割り切らない。これは矛盾である。ゆえに、素数は無限に存在する。<span class="qed">■</span></p></div>
+<div class="box note"><p><span class="bh">注意</span>「\(Q\) はどの素数で割っても 1 余るから \(Q\) は素数である」と書いてしまう誤りが多い。たとえば \(2 \times 3 \times 5 \times 7 \times 11 \times 13 + 1 = 30031\) \(= 59 \times 509\) は素数ではない。正しくは「\(Q\) の素因数が \(p_1, \dots, p_n\) の中にない」ことが矛盾である。</p></div>
+<p>30031 の素因数 59 と 509 は、どちらも 2, 3, 5, 7, 11, 13 以外の素数です。つまり \(Q\) 自体は素数とは限りませんが、「リストにない素数」が必ず現れる、というのがこの証明の要点です。</p>
+<div class="box def"><p><span class="bh">定義 7.8（有理数）</span>互いに素な \(n \in \mathbb{Z}\) と \(m \in \mathbb{Z}\)（\(m \ne 0\)）を用いて \(\dfrac{n}{m}\) と書ける数を<strong>有理数</strong>という。有理数でない実数を<strong>無理数</strong>という。</p></div>
+<div class="box thm"><p><span class="bh">定理 7.9</span>\(\sqrt{2}\) は無理数である。</p></div>
+<div class="proof"><p><span class="ph">証明</span>背理法で証明する。\(\sqrt{2}\) が有理数であると仮定すると、</p>
+\[\sqrt{2} = \frac{n}{m}\qquad\cdots\text{①}\]
+<p>と書ける。ただし \(\sqrt{2} \gt 0\) より、\(n, m\) は互いに素な 1 以上の自然数である。①の両辺を 2 乗すると \(2 = \frac{n^2}{m^2}\)、すなわち</p>
+\[2m^2 = n^2\qquad\cdots\text{②}\]
+<p>となる。よって \(n^2\) は偶数であり、したがって \(n\) も偶数である（\(n\) が奇数なら \(n^2\) も奇数だから）。\(n = 2k\)（\(k \in \mathbb{N}^{+}\)）と書いて②に代入すると \(2m^2 = 4k^2\)、すなわち \(m^2 = 2k^2\)。同様に \(m\) も偶数である。\(n\) と \(m\) がともに偶数となり、互いに素であるという仮定に矛盾する。ゆえに \(\sqrt{2}\) は無理数である。<span class="qed">■</span></p></div>
+<p>「\(n^2\) が偶数なら \(n\) も偶数」の部分は、対偶「\(n\) が奇数なら \(n^2\) も奇数」を使っています（7.7 節）。\(n = 2j + 1\) なら \(n^2 = 4j^2 + 4j + 1\) で奇数です。「互いに素」は「1 以外に公約数をもたない」ことで、\(n, m\) がともに偶数なら公約数 2 をもつので矛盾します。</p>
+
+<h3 id="s7-4">7.4 含意型命題の証明 <span class="sec">p.51–52</span></h3>
+<div class="box def"><p><span class="bh">定義 7.10（含意型命題 \(\forall x \in U\,[P(x) \rightarrow Q(x)]\) の証明の手順）</span>これは全称命題の一つなので、</p>
+<p>(1) \(U\) の要素 \(x\) が \(P(x)\) を満たすと仮定する。</p>
+<p>(2) \(Q(x)\) が真であることを示す。</p></div>
+<div class="box exm"><p><span class="bh">例題 7.11</span>\(\forall x \in \mathbb{R}\,[x \gt 4 \rightarrow x^2 \gt 3]\) を証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>実数 \(x\) が \(x \gt 4\) を満たすと仮定する。\(4 \gt 0\) と実数の性質より \(x^2 \gt 16\) である。\(16 \gt 3\) より \(x^2 \gt 3\)。したがって \(\forall x \in \mathbb{R}\,[x \gt 4 \rightarrow x^2 \gt 3]\)。<span class="qed">■</span></p></div>
+<p>「\(4 \gt 0\) と実数の性質」とは、両辺が正の不等式 \(x \gt 4 \gt 0\) は 2 乗しても向きが変わらない、ということです。仮定が成り立たない \(x\)（\(x \le 4\)）は考えなくてよいのが含意型の手順のポイントで、その理由は 7.5 節で説明されます。</p>
+<div class="box exm"><p><span class="bh">例題 7.12</span>\(\forall x \in \mathbb{R}\,[x^2 - 5x + 6 = 0 \rightarrow x = 2 \vee x = 3]\) を証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>実数 \(x\) が \(x^2 - 5x + 6 = 0\) を満たすと仮定する。\(x^2 - 5x + 6 = (x-2)(x-3) = 0\) であり、\(x\) は実数なので \(x - 2 = 0\) または \(x - 3 = 0\)。したがって \(x = 2\) または \(x = 3\)。<span class="qed">■</span></p></div>
+<p>「積が 0 なら、どちらかの因数が 0」という実数の性質を使っています。この命題は「方程式を解く」ことを論理の形で書いたものです。</p>
+
+<h3 id="s7-5">7.5 場合分けによる証明 <span class="sec">p.52</span></h3>
+<p>\(\forall x\,[P(x) \rightarrow Q(x)]\) は \(\forall x\,[\neg P(x) \vee Q(x)]\) と論理同値なので、後者を直接証明してもよいのです。</p>
+<div class="box def"><p><span class="bh">定義 7.13（\(\forall x \in U\,[\neg P(x) \vee Q(x)]\) の証明の手順）</span></p>
+<p>(1) \(U\) の要素 \(x\) が \(P(x)\) を満たす場合と満たさない場合に分ける。</p>
+<p>(2) それぞれの場合で \(\neg P(x) \vee Q(x)\) が真であることを示す。</p></div>
+<div class="box exm"><p><span class="bh">例題 7.14</span>\(\forall x \in \mathbb{R}\,[\neg(x \gt 3) \vee (x^2 \gt 3)]\) を証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>\(x \in \mathbb{R}\) とし、場合分けする。(1) \(x \le 3\) のとき、\(\neg(x \gt 3)\) が真なので、\(\neg(x \gt 3) \vee (x^2 \gt 3)\) は真。(2) \(x \gt 3\) のとき、\(3 \gt 0\) と実数の性質より \(x^2 \gt 9 \gt 3\)。よって \(x^2 \gt 3\) が真なので、\(\neg(x \gt 3) \vee (x^2 \gt 3)\) は真。以上より \(\forall x \in \mathbb{R}\,[\neg(x \gt 3) \vee (x^2 \gt 3)]\)。<span class="qed">■</span></p></div>
+<div class="box note"><p><span class="bh">二つの証明法の関係</span>\(P(x)\) が偽の場合、\(\neg P(x)\) が真なので \(\neg P(x) \vee Q(x)\) は自動的に真になる。含意型命題の証明法は、この自明な場合の証明を省略して、\(P(x)\) が真の場合だけを扱っているのである。ふつうは含意型の手順のほうが簡潔だが、含意の否定を考えるときには \(\neg P(x) \vee Q(x)\) の形が便利である。</p></div>
+<p>例題 7.14 は「\(x \gt 3 \rightarrow x^2 \gt 3\)」を \(\vee\) の形に直したものです。場合 (1) が、含意型の手順では書かずに済ませていた「仮定が偽の場合」にあたります。</p>
+
+<h3 id="s7-6">7.6 含意型命題の否定の証明 <span class="sec">p.52</span></h3>
+<p>第4章の定理 4.14 より、</p>
+\[\begin{aligned}
+\neg\forall x \in U\,[P(x) \rightarrow Q(x)] &\iff \neg\forall x \in U\,[\neg P(x) \vee Q(x)]\\
+&\iff \exists x \in U\,[P(x) \wedge \neg Q(x)]
+\end{aligned}\]
+<p>です。つまり「\(P(x)\) を満たし、かつ \(Q(x)\) を満たさない \(x \in U\) が存在すること」を示せばよく、結局は存在命題の証明に帰着します。</p>
+<div class="box def"><p><span class="bh">定義 7.15（\(\forall x \in U\,[P(x) \rightarrow Q(x)]\) の否定の証明の手順）</span></p>
+<p>(1) \(P(x)\) を満たし、かつ \(Q(x)\) を満たさない \(U\) の要素（反例）を見つける。</p>
+<p>(2) その要素について \(P(x) \wedge \neg Q(x)\) が真であることを示す。</p></div>
+<div class="box exm"><p><span class="bh">例題 7.16</span>\(\neg\forall x \in \mathbb{R}\,[x^2 \gt 9 \rightarrow x \gt 3]\) を証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>\(\neg\forall x \in \mathbb{R}\,[x^2 \gt 9 \rightarrow x \gt 3]\) \(\equiv \exists x \in \mathbb{R}\,[x^2 \gt 9 \wedge x \le 3]\) を示せばよい。\(\mathbb{R}\) の要素 \(-4\) は、\((-4)^2 = 16 \gt 9\) であるが \(-4 \le 3\) である。よって \(\exists x \in \mathbb{R}\,[x^2 \gt 9 \wedge x \le 3]\) が成り立ち、\(\forall x \in \mathbb{R}\,[x^2 \gt 9 \rightarrow x \gt 3]\) は偽である。<span class="qed">■</span></p></div>
+<p>\(x^2 \gt 9\) の真理集合は \(x \lt -3\) または \(x \gt 3\) なので、\(x \lt -3\) の側が反例の候補です。\(-4\) はその一つで、ほかに \(-3.5\) や \(-100\) でもかまいません。反例は一つ示せば十分です。</p>
+
+<h3 id="s7-7">7.7 対偶命題の証明 <span class="sec">p.53</span></h3>
+<p>含意型命題 \(\forall x\,[P(x) \rightarrow Q(x)]\) はその対偶 \(\forall x\,[\neg Q(x) \rightarrow \neg P(x)]\) と同値です（定理 3.19）。もとの命題よりも対偶のほうが証明しやすい場合があります。</p>
+<div class="box def"><p><span class="bh">定義 7.17（対偶による証明の手順）</span></p>
+<p>(1)「対偶を証明する」と書き、命題の対偶を書く。</p>
+<p>(2) 含意型命題の手順に従う。\(U\) の要素 \(x\) が \(\neg Q(x)\) を満たすと仮定し、\(\neg P(x)\) が真であることを示す。</p></div>
+<div class="box exm"><p><span class="bh">例題 7.18</span>\(\mathbb{R}^{+} = \{\, x \in \mathbb{R} \mid x \gt 0 \,\}\) とする。\(\forall r \in \mathbb{R}^{+}\,[r \notin \mathbb{Q} \rightarrow \sqrt{r} \notin \mathbb{Q}]\) を証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>対偶 \(\forall r \in \mathbb{R}^{+}\,[\sqrt{r} \in \mathbb{Q} \rightarrow r \in \mathbb{Q}]\) を証明する。\(r \in \mathbb{R}^{+}\) が \(\sqrt{r} \in \mathbb{Q}\) を満たすと仮定する。このとき \(\sqrt{r} = \frac{n}{m}\) を満たす整数 \(n\) と 0 でない整数 \(m\) が存在する。両辺を 2 乗すると \(r = \frac{n^2}{m^2}\) であり、\(n^2 \in \mathbb{Z}\)、\(m^2 \in \mathbb{Z}\)、\(m^2 \ne 0\) なので \(r \in \mathbb{Q}\)。したがって、対偶が示され、もとの命題も成り立つ。<span class="qed">■</span></p></div>
+<p>もとの命題は「無理数である」という否定の形の条件から出発するので、直接扱いにくいです。対偶にすると「有理数である」、つまり \(\frac{n}{m}\) と書けるという具体的な形から出発でき、2 乗するだけで済みます。\(\frac{n^2}{m^2}\) は約分すると互いに素な形に直せるので、定義 7.8 の意味でも有理数です。</p>
+
+<h3 id="s7-8">7.8 集合の包含関係の証明 <span class="sec">p.53–54</span></h3>
+<p>\(A \subseteq B\) は \(\forall x \in U\,[x \in A \rightarrow x \in B]\) と同値なので、含意型命題と同じ手順で証明します。</p>
+<div class="box def"><p><span class="bh">定義 7.19（\(A \subseteq B\) の証明の手順）</span></p>
+<p>(1) \(U\) の要素 \(x\) が \(x \in A\) を満たすと仮定する。</p>
+<p>(2) \(x \in B\) が真であることを示す。</p>
+<p>集合の相等 \(A = B\) を示すには、\(A \subseteq B\) と \(B \subseteq A\) の両方をこの手順で示す。</p></div>
+<div class="box exm"><p><span class="bh">例題 7.20</span>\(S = \{\, x \in \mathbb{R} \mid x \gt \sqrt{2} \,\}\)、\(T = \{\, x \in \mathbb{R} \mid x^2 \gt 2 \,\}\) とする。\(S \subseteq T\) を証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>\(x \in \mathbb{R}\) が \(x \gt \sqrt{2}\) を満たすと仮定する。\(x\) は正の実数なので、両辺を 2 乗して \(x^2 \gt 2\)。よって \(x \in T\)。したがって \(\forall x \in \mathbb{R}\,[x \in S \rightarrow x \in T]\)、すなわち \(S \subseteq T\)。<span class="qed">■</span></p></div>
+<p>逆向きの \(T \subseteq S\) は成り立ちません。\(T\) には \(x \lt -\sqrt{2}\) の数（たとえば \(-2\)）も入るからです。</p>
+<div class="box exm"><p><span class="bh">例題 7.21</span>\(n \in \mathbb{N}^{+}\) に対し \(A_n = \{\, x \in \mathbb{R} \mid x + 1 \lt \frac{1}{n} \,\}\) とし、集合系 \(\{A_n\}_{n \in \mathbb{N}^{+}}\) を考える。\(\bigcup_{n=1}^{\infty} A_n \subseteq \{\, x \mid x \lt 0 \,\}\) を証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>\(x \in \mathbb{R}\) が \(x \in \bigcup_{n=1}^{\infty} A_n\) を満たすと仮定する。和集合の定義より、ある \(n \in \mathbb{N}^{+}\) について \(x + 1 \lt \frac{1}{n}\) である。\(\frac{1}{n} \le 1\) だから \(x + 1 \lt 1\)、すなわち \(x \lt 0\)。したがって \(\bigcup_{n=1}^{\infty} A_n \subseteq \{\, x \mid x \lt 0 \,\}\)。<span class="qed">■</span></p></div>
+<p>和集合に入ることは「ある \(n\) について \(A_n\) に入る」という存在の形です（定義 6.9）。その \(n\) が何であっても \(\frac{1}{n} \le 1\) なので、結論が出ます。実際には \(A_n \subseteq A_1\) なので、和集合は \(A_1 = \{\, x \mid x \lt 0 \,\}\) と一致します。</p>
+<div class="box exm"><p><span class="bh">例題 7.22</span>\(n \in \mathbb{N}^{+}\) に対し \(A_n = \{\, x \in \mathbb{Z} \mid -5 \lt x + 1 \lt \frac{1}{n} \,\}\) とする。\(\bigcup_{n=1}^{\infty} A_n = \{-5, -4, -3, -2, -1\}\) を証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>集合の相等の定義に戻り、両方向の包含を示す。</p>
+<p>(1) \(x \in \bigcup_n A_n\) と仮定する。ある \(n\) について \(-5 \lt x + 1 \lt \frac{1}{n} \le 1\) なので \(-6 \lt x \lt 0\)。\(x\) は整数なので \(x \in \{-5, -4, -3, -2, -1\}\)。</p>
+<p>(2) \(x \in \{-5, -4, -3, -2, -1\}\) と仮定する。このとき \(-4 \le x + 1 \le 0 \lt 1\) なので、\(n = 1\) について \(-5 \lt x + 1 \lt \frac{1}{1}\) が成り立ち、\(x \in A_1 \subseteq \bigcup_n A_n\)。</p>
+<p>(1)(2) より \(\bigcup_{n=1}^{\infty} A_n = \{-5, -4, -3, -2, -1\}\)。<span class="qed">■</span></p></div>
+<p>(1) は「\(\subseteq\)」、(2) は「\(\supseteq\)」の証明です。(2) では和集合の要素であることを示すために、存在命題の手順どおり具体的な \(n = 1\) を挙げています。</p>
+<div class="box exm"><p><span class="bh">例題 7.23</span>\(S = \{\, x \in \mathbb{R} \mid x \gt 3 \,\}\)、\(T = \{\, x \in \mathbb{R} \mid x^2 \gt 3 \,\}\) とする。\(T \not\subseteq S\) を証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>定義に戻ると</p>
+\[\begin{aligned}T \not\subseteq S &\iff \neg\forall x\,[x \in T \rightarrow x \in S]\\ &\iff \exists x\,[x \in T \wedge x \notin S]\end{aligned}\]
+<p>なので、これを示せばよい。\(\mathbb{R}\) の要素 \(x = 3\) は \(3^2 = 9 \gt 3\) なので \(x \in T\)。しかし \(3 \le 3\) なので \(x \notin S\)。したがって \(\exists x\,[x \in T \wedge x \notin S]\) であり、\(T \not\subseteq S\)。<span class="qed">■</span></p></div>
+<p>包含関係の否定は、含意の否定（7.6 節）と同じく反例を一つ挙げる証明です。第5章の例題 5.2 で導いた \(A \not\subseteq B \iff \exists x\,[x \in A \wedge x \notin B]\) をそのまま使っています。</p>
+
+<h3 id="s7-9">7.9 2変数以上の述語 <span class="sec">p.54</span></h3>
+<p>\((x, y) \in U \times V\) のとき、2 変数の述語 \(P(x, y)\) の真理集合 \(\{\, (x, y) \mid P(x, y) \,\}\) は \(U \times V\) の部分集合になります。</p>
+<div class="box exm"><p><span class="bh">例題 7.24</span>\(x, y \in \mathbb{N}\) についての述語「\(x + y \lt 5\)」を \(P(x, y)\) とする。\(P(x, y)\) の真理集合を求めよ。</p></div>
+<div class="ans"><p><span class="ah">解答</span>真理集合は \(\mathbb{N}^2\) の部分集合で、</p>
+\[\begin{aligned}\{\, (x, y) \mid x + y \lt 5 \,\} = \{&(0, 0), (0, 1), (0, 2), (0, 3), (0, 4),\\ &(1, 0), (1, 1), (1, 2), (1, 3),\\ &(2, 0), (2, 1), (2, 2),\\ &(3, 0), (3, 1),\\ &(4, 0)\}.\end{aligned}\]</div>
+<p>\(x\) の値ごとに並べると数えやすくなります。\(x = 0\) なら \(y = 0, \dots, 4\) の 5 個、\(x = 1\) なら 4 個、… と減っていき、合計 \(5 + 4 + 3 + 2 + 1 = 15\) 個です。\(\mathbb{N}\) は 0 を含むので、\((0, 0)\) なども入ります。</p>
+<div class="box exm"><p><span class="bh">例題 7.25</span>\(x, y \in \mathbb{R}\) についての述語「\(2x - y = 0\)」を \(Q(x, y)\) とする。\(Q(x, y)\) の真理集合を、\(t \in \mathbb{R}\) を用いて表せ。</p></div>
+<div class="ans"><p><span class="ah">解答</span>\(\{\, (x, y) \mid Q(x, y) \,\}\) \(= \{\, (x, y) \mid \exists t \in \mathbb{R}\,[(x, y) = t(1, 2)] \,\}\) \(= \{\, t(1, 2) \mid t \in \mathbb{R} \,\}\)。原点を通る傾き 2 の直線である。</p></div>
+<p>\(2x - y = 0\) は \(y = 2x\) なので、\(x = t\) とおくと点は \((t, 2t) = t(1, 2)\) と書けます。最後の形は第5章のもう一つの内包的記法 \(\{\, F(t) \mid t \in U \,\}\) です。</p>
+<div class="box exm"><p><span class="bh">例題 7.26</span>\(x, y \in \mathbb{R}\) について、\(P(x, y)\)：「\(x + y - 1 = 0\)」、\(Q(x, y)\)：「\(x^2 + y^2 - 1 = 0\)」とする。\(P(x, y) \wedge Q(x, y)\) の真理集合を求めよ。</p></div>
+<div class="ans"><p><span class="ah">解答</span>連立方程式を解けばよい。\(y = 1 - x\) を代入すると \(2x^2 - 2x = 0\)、すなわち \(x(x - 1) = 0\) なので \(x = 0, 1\)。よって \(\{\, (x, y) \mid P(x, y) \wedge Q(x, y) \,\} = \{(0, 1), (1, 0)\}\)。</p></div>
+<p>\(\wedge\) の真理集合は共通部分（定理 4.8）なので、直線 \(x + y = 1\) と単位円 \(x^2 + y^2 = 1\) の交点を求めることになります。「連立方程式を解く」とは、真理集合の共通部分を求めることだったわけです。</p>
+
+<h3 id="s7-10">7.10 量化子が入れ子になった命題 <span class="sec">p.55–56</span></h3>
+<h4 id="s7-10-1">7.10.1 量化子の順序 <span class="sec">p.55</span></h4>
+<div class="box thm"><p><span class="bh">定理 7.27（同じ量化子は入れ替えてよい）</span>次の命題はそれぞれ互いに同値である。</p>
+\[\begin{aligned}
+&\forall x \in U\, \forall y \in V\, P(x, y)\\
+\equiv\ &\forall y \in V\, \forall x \in U\, P(x, y)\\
+\equiv\ &\forall (x, y) \in U \times V\, P(x, y)
+\end{aligned}\]
+\[\begin{aligned}
+&\exists x \in U\, \exists y \in V\, P(x, y)\\
+\equiv\ &\exists y \in V\, \exists x \in U\, P(x, y)\\
+\equiv\ &\exists (x, y) \in U \times V\, P(x, y)
+\end{aligned}\]</div>
+<p>\(\forall\) どうしなら「すべての組 \((x, y)\) で成り立つ」、\(\exists\) どうしなら「ある組 \((x, y)\) で成り立つ」という意味になり、どちらの文字から選んでも同じです。</p>
+<div class="box note"><p><span class="bh">\(\forall\) と \(\exists\) の入れ子は順序で意味が変わる</span>全称量化子と存在量化子が入れ子になっているときは、順序を入れ替えると意味が変わるので注意が必要である。</p></div>
+<div class="box exm"><p><span class="bh">例題 7.28</span>\(x, y \in \mathbb{R}\) についての述語「\(x \le y\)」を \(P(x, y)\) とする。次の命題は真か。(1) \(\forall x\, \exists y\, P(x, y)\)　(2) \(\exists y\, \forall x\, P(x, y)\)</p></div>
+<div class="ans"><p><span class="ah">解答</span>(1) 真。「どんな \(x\) に対しても、それ以上の \(y\) がある」という意味である。</p></div>
+<div class="proof"><p><span class="ph">証明</span>\(x \in \mathbb{R}\) とする。\(y = x + 1\) とすると \(x \le y\) を満たす。したがって \(\forall x\, \exists y\, P(x, y)\)。<span class="qed">■</span></p></div>
+<div class="ans"><p>(2) 偽。「ある \(y\) が存在して、<strong>すべての</strong> \(x\) がその \(y\) 以下である」、つまり最大の実数が存在するという意味である。</p></div>
+<div class="proof"><p><span class="ph">証明</span>否定 \(\neg\exists y\, \forall x\, P(x, y)\) \(\equiv \forall y\, \exists x\, \neg P(x, y)\) \(\equiv \forall y\, \exists x\,[x \gt y]\) を証明する。\(y \in \mathbb{R}\) とする。\(x = y + 1\) とすると \(x \gt y\) を満たす。よって否定が真なので、(2) は偽である。<span class="qed">■</span></p></div>
+<p>(1) では \(y\) を \(x\) を見てから選べる（\(y = x + 1\) のように \(x\) に応じて変えてよい）のに対し、(2) では \(y\) を先に一つ決め、その \(y\) がすべての \(x\) に通用しなければなりません。量化子は左から順に読み、「後ろの変数は前の変数に応じて選んでよい」と覚えておくと区別できます。</p>
+
+<h4 id="s7-10-2">7.10.2 入れ子になった量化子の証明 <span class="sec">p.55–56</span></h4>
+<div class="box def"><p><span class="bh">定義 7.29（量化子が入れ子になった命題の証明の手順）</span></p>
+<ul>
+  <li>命題の<strong>最も先頭</strong>の量化子に注目し、全称命題・存在命題の証明法に従う。</li>
+  <li>先頭が全称量化子なら、「\(x \in U\) とする」として不特定の値が与えられたとし、内側の述語に進む。</li>
+  <li>先頭が存在量化子なら、存在するとされる値を見つけ出し、束縛変数にその値を代入してから内側に進む。</li>
+  <li>次の段階に移るときには、先頭の量化子が外れ、その束縛変数には値が代入された状態になっている。</li>
+</ul></div>
+<div class="box exm"><p><span class="bh">例題 7.30</span>\(x, y \in \mathbb{R}\) についての述語「\(x^2 + 2x + 1 \ge y\)」を \(P(x, y)\) とする。\(\forall x\, \exists y\, P(x, y)\) を証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>\(x \in \mathbb{R}\) とする。\(y = 0\) とすると、\(x^2 + 2x + 1 = (x+1)^2 \ge 0 = y\)。したがって \(\forall x\, \exists y\, P(x, y)\)。<span class="qed">■</span></p></div>
+<div class="box exm"><p><span class="bh">例題 7.31</span>\(x, y \in \mathbb{R}\) についての述語「\(x^2 + 2x + 1 \le y\)」を \(P(x, y)\) とする。\(\forall x\, \exists y\, P(x, y)\) を証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>\(x \in \mathbb{R}\) とする。\(y = x^2 + 2x + 2\) とすると、\(x^2 + 2x + 1 \lt y\) なので \(x^2 + 2x + 1 \le y\)。したがって \(\forall x\, \exists y\, P(x, y)\)。<span class="qed">■</span></p></div>
+<p>この例のように、\(y\) を数値ではなく \(x\) の式として選ぶ方法は数学でよく使われます。\(\forall x\, \exists y\) の形では、\(y\) は \(x\) に依存して選んでよいのです。</p>
+<div class="box exm"><p><span class="bh">例題 7.32</span>\(x, y \in \mathbb{R}\) についての述語「\(y \le x^2 + 2x + 1\)」を \(Q(x, y)\) とする。\(\exists y\, \forall x\, Q(x, y)\) を証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>\(y = -1\) とする（なぜ \(-1\) かは説明する必要はない）。\(x \in \mathbb{R}\) とする。\(x^2 + 2x + 1 = (x+1)^2 \ge 0 \gt -1 = y\)。したがって \(\exists y\, \forall x\, Q(x, y)\)。<span class="qed">■</span></p></div>
+<p>\(\exists y\, \forall x\) の形では、\(y\) は \(x\) <strong>より先に</strong>、\(x\) に依存しない値として選ばなければなりません。</p>
+<p>3 つの例題で、手順の書き出しを比べておきます。\(\forall x\, \exists y\) なら「\(x \in \mathbb{R}\) とする」→「\(y = \cdots\) とする」の順、\(\exists y\, \forall x\) なら「\(y = \cdots\) とする」→「\(x \in \mathbb{R}\) とする」の順です。量化子の並び順どおりに文を書けば、依存関係の誤りを防げます。例題 7.32 で \(y\) に \(x\) の式を使うと、\(x\) がまだ与えられていないので誤りになります。</p>
+
+<h4 id="s7-10-3">7.10.3 入れ子になった量化子の否定 <span class="sec">p.56</span></h4>
+<div class="box def"><p><span class="bh">定義 7.33（否定の手順）</span></p>
+<p>(1) 全体の外側に \(\neg\) をつける。</p>
+<p>(2) \(\neg\) を量化子の内側に入れていく。このとき、存在量化子を全称量化子に、全称量化子を存在量化子に変える。</p></div>
+<div class="box exm"><p><span class="bh">例</span></p>
+\[\begin{aligned}\neg\bigl(\forall x\, \exists y\, P(x, y)\bigr) &\equiv \exists x\, \neg\bigl(\exists y\, P(x, y)\bigr)\\ &\equiv \exists x\, \forall y\, \neg P(x, y).\end{aligned}\]</div>
+<div class="box exm"><p><span class="bh">例題 7.34</span>\(x, y \in \mathbb{R}\) についての述語「\(y \gt x^2 + 2x + 1\)」を \(Q(x, y)\) とする。\(\neg\bigl(\forall y\, \exists x\, Q(x, y)\bigr)\) を証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span></p>
+\[\begin{aligned}\neg\bigl(\forall y\, \exists x\, Q(x, y)\bigr) &\equiv \exists y\, \forall x\, \neg Q(x, y)\\ &\equiv \exists y\, \forall x\,[y \le x^2 + 2x + 1]\end{aligned}\]
+<p>を示せばよい。\(y = 0\) とする。\(x \in \mathbb{R}\) とすると、\(x^2 + 2x + 1 = (x+1)^2 \ge 0 = y\)。よって示された。<span class="qed">■</span></p></div>
+<p>否定をとると \(\exists y\, \forall x\) の形になったので、例題 7.32 と同じ手順で、先に \(y\) を決めてから \(x\) を任意にとります。\(y \le 0\) ならどの値を選んでもかまいません。もとの命題「どんな \(y\) に対しても \(y \gt (x+1)^2\) となる \(x\) がある」は、\(y\) が負だと成り立たない、というのが証明の中身です。</p>
+
+<h3 id="s7-11">7.11 良い証明のためのヒント <span class="sec">p.56–57</span></h3>
+<ol>
+  <li>最初に証明の方針を宣言する。（例：「背理法を用いる」「次の場合に分ける」「数学的帰納法を用いる」）</li>
+  <li>独立した数式や理由をばらばらにつなぎ合わせない。次の式や文をステップごとに導くように構成する。</li>
+  <li>証明は文章である。計算は結果だけでよいので、その理由やあらすじを文章で書く。初心者ほど説明が少なく計算が長くなりがちである。</li>
+  <li>よく推敲し、なるべくシンプルに書く。</li>
+  <li>長い証明は構造化する。定理・補題・系に分解するのもよい。</li>
+  <li>「〜は明らか」はよく使われるが、読者にとって本当に明らかかを考える。</li>
+  <li>分からないのは読者のせいではない。読者が「確かに！」と納得できる書き方を考える。</li>
+  <li>読者は上のような作法に慣れていると考えて書く。</li>
+</ol>
+
+<h3 id="s-sum">この章のまとめ <span class="sec">p.57</span></h3>
+<p>教科書の章末のまとめをそのまま載せます。</p>
+<ul>
+  <li>全称命題：「\(x \in U\) とする」から始めて \(P(x)\) を示す。</li>
+  <li>存在命題：条件を満たす要素を具体的に一つ挙げて確かめる。</li>
+  <li>背理法：否定を仮定して矛盾を導く。</li>
+  <li>含意型：仮定 \(P(x)\) を置いて \(Q(x)\) を導く。対偶を示してもよい。</li>
+  <li>含意の否定：反例（\(P(x) \wedge \neg Q(x)\) を満たす要素）を一つ示す。</li>
+  <li>包含関係 \(A \subseteq B\)：\(x \in A\) を仮定して \(x \in B\) を導く。</li>
+  <li>量化子の入れ子：先頭から順に処理する。\(\forall x\, \exists y\) と \(\exists y\, \forall x\) は意味が異なる。</li>
+</ul>
+
+<!-- ======================= 第2部 ======================= -->
+<section class="part-head" id="terms">
+  <h2>第2部　新しく出てきた記号と用語</h2>
+  <p>第7章で初めて出てきた記号と用語です。この章は証明の「手順」が主役なので、用語の表には手順の名前も入れました。「節」の列から、説明している場所に戻れます。</p>
+</section>
+<h3 id="s-t-sym">1. 第7章の記号</h3>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>用語・記号</th><th>意味</th><th>節</th></tr></thead>
+  <tbody>
+    <tr><td>\(\mathbb{Q}\)</td><td>有理数全体の集合</td><td><a href="#s7-7">7.7</a></td></tr>
+    <tr><td>\(\mathbb{R}^{+}\)</td><td>正の実数全体 \(\{\, x \in \mathbb{R} \mid x \gt 0 \,\}\)</td><td><a href="#s7-7">7.7</a></td></tr>
+    <tr><td>\(P(x, y)\)</td><td>2 変数の述語。真理集合は \(U \times V\) の部分集合</td><td><a href="#s7-9">7.9</a></td></tr>
+    <tr><td>\(\forall x\, \exists y\, P(x, y)\)</td><td>どんな \(x\) に対しても、（\(x\) に応じて）\(P(x, y)\) を満たす \(y\) がある</td><td><a href="#s7-10-1">7.10.1</a></td></tr>
+    <tr><td>\(\exists y\, \forall x\, P(x, y)\)</td><td>ある一つの \(y\) が、すべての \(x\) について \(P(x, y)\) を満たす</td><td><a href="#s7-10-1">7.10.1</a></td></tr>
+  </tbody>
+</table></div>
+<h3 id="s-t-new">2. 第7章の用語</h3>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>用語・記号</th><th>意味</th><th>節</th></tr></thead>
+  <tbody>
+    <tr><td>全称命題の証明</td><td>「\(x \in U\) とする」と書き、\(P(x)\) を示す（定義 7.1）</td><td><a href="#s7-1">7.1</a></td></tr>
+    <tr><td>存在命題の証明</td><td>条件を満たす要素を具体的に見つけて確かめる（定義 7.3）</td><td><a href="#s7-2">7.2</a></td></tr>
+    <tr><td>背理法</td><td>否定を仮定して矛盾を導く証明法（定義 7.6）</td><td><a href="#s7-3">7.3</a></td></tr>
+    <tr><td>素数の無限性</td><td>素数は無限に存在する（定理 7.7）</td><td><a href="#s7-3">7.3</a></td></tr>
+    <tr><td>有理数・無理数</td><td>互いに素な整数 \(n, m\)（\(m \ne 0\)）で \(\frac{n}{m}\) と書ける数／有理数でない実数（定義 7.8）</td><td><a href="#s7-3">7.3</a></td></tr>
+    <tr><td>互いに素</td><td>1 以外に公約数をもたないこと</td><td><a href="#s7-3">7.3</a></td></tr>
+    <tr><td>含意型命題の証明</td><td>仮定 \(P(x)\) を置いて \(Q(x)\) を示す（定義 7.10）</td><td><a href="#s7-4">7.4</a></td></tr>
+    <tr><td>場合分け</td><td>\(P(x)\) を満たす場合と満たさない場合に分けて \(\neg P(x) \vee Q(x)\) を示す（定義 7.13）</td><td><a href="#s7-5">7.5</a></td></tr>
+    <tr><td>反例</td><td>\(P(x) \wedge \neg Q(x)\) を満たす要素。含意の否定はこれを一つ示す（定義 7.15）</td><td><a href="#s7-6">7.6</a></td></tr>
+    <tr><td>対偶による証明</td><td>\(\neg Q(x)\) を仮定して \(\neg P(x)\) を示す（定義 7.17）</td><td><a href="#s7-7">7.7</a></td></tr>
+    <tr><td>包含関係の証明</td><td>\(x \in A\) を仮定して \(x \in B\) を示す（定義 7.19）</td><td><a href="#s7-8">7.8</a></td></tr>
+    <tr><td>量化子の入れ子</td><td>複数の量化子を含む命題。先頭から順に処理する（定義 7.29）</td><td><a href="#s7-10-2">7.10.2</a></td></tr>
+    <tr><td>上界・上に有界・上限</td><td>問題 7.7、7.8 で定義される用語</td><td><a href="#ex-g7">問題 7.7</a></td></tr>
+    <tr><td>正の無限大に発散する</td><td>問題 7.9 で定義される用語</td><td><a href="#ex-g9">問題 7.9</a></td></tr>
+  </tbody>
+</table></div>
+
+<!-- ======================= 第3部 ======================= -->
+<section class="part-head" id="tasks">
+  <h2>第3部　演習問題</h2>
+  <p>教科書 p.57–58 の演習問題です。小問ごとに、問題文、解答（教科書の付録A p.105–107 にもとづく）、解説、補足を載せました。</p>
+</section>
+<div class="prog" id="prog"><span>取り組んだ問題</span><span class="bar"><i></i></span><b>0 / 0</b></div>
+
+<h4 class="exg" id="ex-g1">問題 7.1 <span>全称命題・存在命題の真偽（p.57）</span></h4>
+<details class="exr" id="ex-7-1-1">
+<summary><span class="no">7.1 (1)</span><span class="tt">\(\forall x \in \mathbb{R}\,[x^2 - 2x + 1 = 0]\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.1 (1)<span>p.57</span></div>
+<p>\(x \in \mathbb{R}\) についての次の命題が真であればそれを証明し、偽であればその否定を証明せよ。</p><p>(1) \(\forall x \in \mathbb{R}\,[x^2 - 2x + 1 = 0]\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>偽。否定 \(\exists x \in \mathbb{R}\,[x^2 - 2x + 1 \ne 0]\) を示す。\(x = 0\) のとき \(1 \ne 0\)。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(x^2 - 2x + 1 = (x-1)^2\) は \(x = 1\) のときだけ 0 です。全称命題の否定は存在命題（定理 4.12）なので、0 にならない \(x\) を一つ挙げれば十分です。計算しやすい \(x = 0\) を選んでいます。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-7-1-2">
+<summary><span class="no">7.1 (2)</span><span class="tt">\(\forall x \in \mathbb{R}\,[x^2 - 4x + 4 \gt 0]\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.1 (2)<span>p.57</span></div>
+<p>\(x \in \mathbb{R}\) についての次の命題が真であればそれを証明し、偽であればその否定を証明せよ。</p><p>(2) \(\forall x \in \mathbb{R}\,[x^2 - 4x + 4 \gt 0]\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>偽。否定 \(\exists x \in \mathbb{R}\,[x^2 - 4x + 4 \le 0]\) を示す。\(x = 2\) のとき \(0 \le 0\)。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(x^2 - 4x + 4 = (x-2)^2 \ge 0\) で、等号は \(x = 2\) のときです。「\(\gt 0\)」の否定は「\(\le 0\)」なので、ちょうど 0 になる \(x = 2\) が反例です。例題 7.2 の \(x^2 + 2x + 4\) との違いは、平方完成したときの定数項が 0 か正かです。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-7-1-3">
+<summary><span class="no">7.1 (3)</span><span class="tt">\(\exists x \in \mathbb{R}\,[x^2 - 4x + 4 \lt 0]\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.1 (3)<span>p.57</span></div>
+<p>\(x \in \mathbb{R}\) についての次の命題が真であればそれを証明し、偽であればその否定を証明せよ。</p><p>(3) \(\exists x \in \mathbb{R}\,[x^2 - 4x + 4 \lt 0]\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>偽。否定 \(\forall x \in \mathbb{R}\,[x^2 - 4x + 4 \ge 0]\) を示す。\(x \in \mathbb{R}\) とすると \(x^2 - 4x + 4 = (x-2)^2 \ge 0\)。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>存在命題の否定は全称命題なので、全称命題の手順「\(x \in \mathbb{R}\) とする」で書き始めます。(2) と同じ式ですが、(2) は「すべての \(x\) で正」が偽、(3) は「負になる \(x\) がある」が偽で、どちらも \((x-2)^2\) が 0 以上で、0 にもなることから分かります。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-7-1-4">
+<summary><span class="no">7.1 (4)</span><span class="tt">\(\exists x \in \mathbb{R}\,[x \ne 1 \wedge x^2 = 1]\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.1 (4)<span>p.57</span></div>
+<p>\(x \in \mathbb{R}\) についての次の命題が真であればそれを証明し、偽であればその否定を証明せよ。</p><p>(4) \(\exists x \in \mathbb{R}\,[x \ne 1 \wedge x^2 = 1]\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>真。\(x = -1\) は \(-1 \ne 1\) かつ \((-1)^2 = 1\)。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(x^2 = 1\) の解は \(x = \pm 1\) で、そのうち \(x \ne 1\) を満たすのは \(-1\) です。存在命題なので、\(-1\) を挙げて 2 つの条件を両方確かめれば証明になります。</p>
+</div>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g2">問題 7.2 <span>含意型の命題の真偽（p.57）</span></h4>
+<details class="exr" id="ex-7-2-1">
+<summary><span class="no">7.2 (1)</span><span class="tt">\(n\) が 3 以上の奇数ならば、\(n\) は二つの素数の和で表される</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.2 (1)<span>p.57</span></div>
+<p>次の命題の真偽を答え、証明せよ。</p><p>(1) \(n\) が 3 以上の奇数ならば、\(n\) は二つの素数の和で表される。</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>偽。否定「3 以上の奇数で、二つの素数の和で表せないものが存在する」を示す。\(n = 3\) とする。素数は 2 以上なので二つの素数の和は 4 以上であり、3 は二つの素数の和で表せない。（他にも \(11 = 2 + 9\) など。奇数が二つの素数の和になるには一方が 2 でなければならない。）</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>含意型の命題の否定は反例を一つ示すこと（定義 7.15）です。反例は「3 以上の奇数」で「二つの素数の和で表せない」数で、一番小さい 3 がそれにあたります。</p><p>括弧書きの補足について。奇数を二つの整数の和に分けると、一方は偶数、他方は奇数です。偶数の素数は 2 だけなので、奇数 \(n\) が二つの素数の和になるのは \(n - 2\) が素数のときに限ります。11 なら \(11 - 2 = 9\) が素数でないので表せません。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-7-2-2">
+<summary><span class="no">7.2 (2)</span><span class="tt">\(0 \le x \le 2\) ならば \(-x^3 + 4x + 1 \gt 0\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.2 (2)<span>p.57</span></div>
+<p>次の命題の真偽を答え、証明せよ。</p><p>(2) \(0 \le x \le 2\) ならば \(-x^3 + 4x + 1 \gt 0\)。</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>真。</p><div class="proof"><p><span class="ph">証明</span>\(0 \le x \le 2\) と仮定する。\(-x^3 + 4x + 1 = x(4 - x^2) + 1\) で、\(x \ge 0\) かつ \(4 - x^2 \ge 0\) なので \(x(4 - x^2) \ge 0\)。よって \(-x^3 + 4x + 1 \ge 1 \gt 0\)。<span class="qed">■</span></p></div></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>含意型の手順（定義 7.10）どおり、仮定を置いてから結論を示しています。式を \(x(4 - x^2) + 1\) と変形するのがポイントで、\(0 \le x \le 2\) なら \(x \ge 0\)、\(x^2 \le 4\) なので、積 \(x(4 - x^2)\) は 0 以上になります。残りの \(+1\) で正が確定します。</p>
+</div>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g3">問題 7.3 <span>量化子が入れ子になった命題（p.57）</span></h4>
+<details class="exr" id="ex-7-3-1">
+<summary><span class="no">7.3 (1)</span><span class="tt">\(\exists x \in \mathbb{R}\, \forall y \in \mathbb{R}\,[xy = 0]\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.3 (1)<span>p.57</span></div>
+<p>次の命題が真であればそれを証明し、偽であればその否定を証明せよ。</p><p>(1) \(\exists x \in \mathbb{R}\, \forall y \in \mathbb{R}\,[xy = 0]\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>真。\(x = 0\) とする。\(y \in \mathbb{R}\) とすると \(xy = 0\)。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(\exists x\, \forall y\) の形なので、先に \(x\) を一つ決め、そのあと \(y\) を任意にとります（例題 7.32 と同じ）。\(x = 0\) なら、どんな \(y\) を掛けても 0 です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-7-3-2">
+<summary><span class="no">7.3 (2)</span><span class="tt">\(\exists a, b \in \mathbb{Z}\, \forall c, d \in \mathbb{Z}\,[a^2 - b^2 = cd]\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.3 (2)<span>p.57</span></div>
+<p>次の命題が真であればそれを証明し、偽であればその否定を証明せよ。</p><p>(2) \(\exists a, b \in \mathbb{Z}\, \forall c, d \in \mathbb{Z}\,[a^2 - b^2 = cd]\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>偽。否定 \(\forall a, b \in \mathbb{Z}\, \exists c, d \in \mathbb{Z}\,[a^2 - b^2 \ne cd]\) を示す。\(a, b \in \mathbb{Z}\) とし、\(c = 1\)、\(d = a^2 - b^2 + 1\) とすると \(cd = a^2 - b^2 + 1 \ne a^2 - b^2\)。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>もとの命題は「ある整数 \(a, b\) について、\(a^2 - b^2\) が<strong>すべての</strong>積 \(cd\) と等しい」という意味で、\(cd\) はいろいろな値をとるので明らかに偽です。否定は定義 7.33 の手順で \(\exists \to \forall\)、\(\forall \to \exists\) と入れ替え、\(=\) を \(\ne\) にします。</p><p>否定は \(\forall a, b\, \exists c, d\) の形なので、\(a, b\) を任意にとってから、それに応じて \(c, d\) を選べます。\(d\) を \(a, b\) の式にしてよいのはこのためです。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-7-3-3">
+<summary><span class="no">7.3 (3)</span><span class="tt">\(\forall c, d \in \mathbb{Z}\, \exists a, b \in \mathbb{Z}\,[a^2 - b^2 = cd]\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.3 (3)<span>p.57</span></div>
+<p>次の命題が真であればそれを証明し、偽であればその否定を証明せよ。</p><p>(3) \(\forall c, d \in \mathbb{Z}\, \exists a, b \in \mathbb{Z}\,[a^2 - b^2 = cd]\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>偽。否定 \(\exists c, d \in \mathbb{Z}\, \forall a, b \in \mathbb{Z}\,[a^2 - b^2 \ne cd]\) を示す。\(c = 1\)、\(d = 2\) とする。\(a, b \in \mathbb{Z}\) とすると \(a^2 - b^2 = (a - b)(a + b)\) であり、\(a - b\) と \(a + b\) の差 \(2b\) は偶数なので、二つは偶奇が等しい。ともに偶数なら積は 4 の倍数、ともに奇数なら積は奇数であり、いずれも 2 にはならない。よって \(a^2 - b^2 \ne 2\)。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>もとの命題は「どんな整数 \(cd\) も二つの平方数の差で表せる」という意味です。否定は「平方数の差で表せない整数 \(cd\) がある」で、その例として \(cd = 2\) を挙げています。</p><p>鍵は「\(a - b\) と \(a + b\) は偶奇が同じ」ことです。和が \(2a\)（差が \(2b\)）で偶数だからです。両方偶数なら積は \(2 \times 2 = 4\) の倍数、両方奇数なら積は奇数なので、「4 で割ると 2 余る数」（2, 6, 10, …）は平方数の差になりません。</p>
+</div>
+<details class="ks"><summary>補足 <span>(2) と (3) の違い</span></summary><div class="kousatsu">
+<p>(2) と (3) は量化子の順序が違います。(3) は (2) より弱い主張（\(cd\) ごとに \(a, b\) を選び直してよい）ですが、それでも偽です。たとえば \(cd = 3\) なら \(a = 2, b = 1\)、\(cd = 4\) なら \(a = 2, b = 0\) で表せますが、\(cd = 2\) だけはどう選んでも表せません。</p>
+</div></details>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g4">問題 7.4 <span>直積を含む集合の等式（p.57）</span></h4>
+<details class="exr" id="ex-7-4">
+<summary><span class="no">7.4</span><span class="tt">\(\bigl(A \cap (C - B)\bigr) \times \bigl(B \cap (C - A)\bigr)\) \(= (A \times B) \cap \bigl((C - B) \times (C - A)\bigr)\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.4<span>p.57</span></div>
+<p>任意の集合 \(A, B, C\) に対して次を証明せよ。</p>\[\begin{aligned}&\bigl(A \cap (C - B)\bigr) \times \bigl(B \cap (C - A)\bigr)\\ &= (A \times B) \cap \bigl((C - B) \times (C - A)\bigr)\end{aligned}\]</div>
+<div class="lbl">解答</div>
+<div class="ansbox"><div class="proof"><p><span class="ph">証明</span>任意の順序対 \((x, y)\) について、</p>
+\[\begin{aligned}
+&(x, y) \in \bigl(A \cap (C - B)\bigr) \times \bigl(B \cap (C - A)\bigr)\\
+\iff\ &(x \in A \wedge x \in C - B) \wedge (y \in B \wedge y \in C - A)\\
+\iff\ &(x \in A \wedge y \in B) \wedge (x \in C - B \wedge y \in C - A)\\
+\iff\ &(x, y) \in A \times B\ \wedge\ (x, y) \in (C - B) \times (C - A)\\
+\iff\ &(x, y) \in (A \times B) \cap \bigl((C - B) \times (C - A)\bigr).
+\end{aligned}\]
+<p>2 行目は \(\wedge\) の交換律・結合律による。<span class="qed">■</span></p></div></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>定理 6.4 と同じく、直積の定義「\((x, y) \in P \times Q \iff x \in P \wedge y \in Q\)」で論理式に直し、並べ替えてから集合に戻します。</p><p>1 行目では、左の直積の 1 番目の成分 \(A \cap (C - B)\) を \(x \in A \wedge x \in C - B\) に、2 番目の成分 \(B \cap (C - A)\) を \(y \in B \wedge y \in C - A\) に直しています。4 つの条件がすべて \(\wedge\) でつながっているので、順番を自由に入れ替えられます。\(C - B\) や \(C - A\) を中身まで展開する必要はありません。</p>
+</div>
+<details class="ks"><summary>補足 <span>一般化すると</span></summary><div class="kousatsu">
+<p>同じ計算で、任意の集合 \(P, Q, R, S\) について \((P \cap R) \times (Q \cap S) = (P \times Q) \cap (R \times S)\) が示せます。この問題は \(P = A\)、\(Q = B\)、\(R = C - B\)、\(S = C - A\) とした場合です。</p>
+</div></details>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g5">問題 7.5 <span>命題か述語か、真偽と真になる条件（p.57）</span></h4>
+<p class="aside">\(x, y \in \mathbb{R}\) について「\(x \le y\)」を \(P(x, y)\)、「\(x^2 - y = 0\)」を \(Q(x, y)\) と書く。命題であれば真偽を答え、命題でなければ（自由変数が残る述語であれば）どのような値のとき真になるかを答える。</p>
+<details class="exr" id="ex-7-5-1">
+<summary><span class="no">7.5 (1)</span><span class="tt">\(P(1, y)\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.5 (1)<span>p.57</span></div>
+<p>\(x, y \in \mathbb{R}\) について「\(x \le y\)」を \(P(x, y)\)、「\(x^2 - y = 0\)」を \(Q(x, y)\) と書く。次のそれぞれについて、命題であれば真偽を答え、命題でなければ（自由変数が残る述語であれば）どのような値のとき真になるかを答えよ。</p><p>(1) \(P(1, y)\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>命題ではない（\(y\) が自由変数）。\(y \ge 1\) のとき真。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(P(1, y)\) は「\(1 \le y\)」で、\(y\) に値が入っていないので真偽が決まりません。\(y\) についての述語で、真理集合は \(\{\, y \mid y \ge 1 \,\}\) です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-7-5-2">
+<summary><span class="no">7.5 (2)</span><span class="tt">\(P(x, 3)\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.5 (2)<span>p.57</span></div>
+<p>\(x, y \in \mathbb{R}\) について「\(x \le y\)」を \(P(x, y)\)、「\(x^2 - y = 0\)」を \(Q(x, y)\) と書く。次のそれぞれについて、命題であれば真偽を答え、命題でなければ（自由変数が残る述語であれば）どのような値のとき真になるかを答えよ。</p><p>(2) \(P(x, 3)\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>命題ではない。\(x \le 3\) のとき真。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>「\(x \le 3\)」で、\(x\) が自由変数です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-7-5-3">
+<summary><span class="no">7.5 (3)</span><span class="tt">\(Q(-2, 4)\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.5 (3)<span>p.57</span></div>
+<p>\(x, y \in \mathbb{R}\) について「\(x \le y\)」を \(P(x, y)\)、「\(x^2 - y = 0\)」を \(Q(x, y)\) と書く。次のそれぞれについて、命題であれば真偽を答え、命題でなければ（自由変数が残る述語であれば）どのような値のとき真になるかを答えよ。</p><p>(3) \(Q(-2, 4)\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>命題で真（\(4 - 4 = 0\)）。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>両方の変数に値が入っているので命題です。\((-2)^2 - 4 = 0\) なので真です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-7-5-4">
+<summary><span class="no">7.5 (4)</span><span class="tt">\(Q(x, 2)\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.5 (4)<span>p.57</span></div>
+<p>\(x, y \in \mathbb{R}\) について「\(x \le y\)」を \(P(x, y)\)、「\(x^2 - y = 0\)」を \(Q(x, y)\) と書く。次のそれぞれについて、命題であれば真偽を答え、命題でなければ（自由変数が残る述語であれば）どのような値のとき真になるかを答えよ。</p><p>(4) \(Q(x, 2)\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>命題ではない。\(x = \pm\sqrt{2}\) のとき真。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>「\(x^2 - 2 = 0\)」で \(x\) が自由変数です。解は \(x = \pm\sqrt{2}\) です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-7-5-5">
+<summary><span class="no">7.5 (5)</span><span class="tt">\(\exists x\, Q(x, y)\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.5 (5)<span>p.57</span></div>
+<p>\(x, y \in \mathbb{R}\) について「\(x \le y\)」を \(P(x, y)\)、「\(x^2 - y = 0\)」を \(Q(x, y)\) と書く。次のそれぞれについて、命題であれば真偽を答え、命題でなければ（自由変数が残る述語であれば）どのような値のとき真になるかを答えよ。</p><p>(5) \(\exists x\, Q(x, y)\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(y\) の述語。\(y \ge 0\) のとき真。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(x\) は \(\exists\) で束縛されていますが、\(y\) は自由変数のままです。「\(x^2 = y\) となる実数 \(x\) がある」は、\(y \ge 0\) なら \(x = \sqrt{y}\) で成り立ち、\(y \lt 0\) なら実数の 2 乗は負にならないので成り立ちません。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-7-5-6">
+<summary><span class="no">7.5 (6)</span><span class="tt">\(\exists y\, Q(x, y)\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.5 (6)<span>p.57</span></div>
+<p>\(x, y \in \mathbb{R}\) について「\(x \le y\)」を \(P(x, y)\)、「\(x^2 - y = 0\)」を \(Q(x, y)\) と書く。次のそれぞれについて、命題であれば真偽を答え、命題でなければ（自由変数が残る述語であれば）どのような値のとき真になるかを答えよ。</p><p>(6) \(\exists y\, Q(x, y)\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(x\) の述語だが、\(y = x^2\) とすればよいのですべての \(x\) で真。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>自由変数は \(x\) です。どんな \(x\) に対しても \(y = x^2\) を選べば \(x^2 - y = 0\) なので、\(x\) の値によらず真です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-7-5-7">
+<summary><span class="no">7.5 (7)</span><span class="tt">\(\forall x\, P(x, y)\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.5 (7)<span>p.57</span></div>
+<p>\(x, y \in \mathbb{R}\) について「\(x \le y\)」を \(P(x, y)\)、「\(x^2 - y = 0\)」を \(Q(x, y)\) と書く。次のそれぞれについて、命題であれば真偽を答え、命題でなければ（自由変数が残る述語であれば）どのような値のとき真になるかを答えよ。</p><p>(7) \(\forall x\, P(x, y)\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(y\) の述語だが、\(x = y + 1\) が反例になるのでどの \(y\) でも偽。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>「すべての実数 \(x\) が \(y\) 以下」は、\(y\) より大きい実数がいつでもあるので、どんな \(y\) でも成り立ちません。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-7-5-8">
+<summary><span class="no">7.5 (8)</span><span class="tt">\(\exists x\, P(x, y)\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.5 (8)<span>p.57</span></div>
+<p>\(x, y \in \mathbb{R}\) について「\(x \le y\)」を \(P(x, y)\)、「\(x^2 - y = 0\)」を \(Q(x, y)\) と書く。次のそれぞれについて、命題であれば真偽を答え、命題でなければ（自由変数が残る述語であれば）どのような値のとき真になるかを答えよ。</p><p>(8) \(\exists x\, P(x, y)\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(y\) の述語で、\(x = y\) とすればよいのですべての \(y\) で真。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>「\(y\) 以下の実数 \(x\) がある」は、\(x = y\)（あるいは \(y - 1\) など）でいつでも成り立ちます。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-7-5-9">
+<summary><span class="no">7.5 (9)</span><span class="tt">\(\forall y\, \exists x\, Q(x, y)\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.5 (9)<span>p.57</span></div>
+<p>\(x, y \in \mathbb{R}\) について「\(x \le y\)」を \(P(x, y)\)、「\(x^2 - y = 0\)」を \(Q(x, y)\) と書く。次のそれぞれについて、命題であれば真偽を答え、命題でなければ（自由変数が残る述語であれば）どのような値のとき真になるかを答えよ。</p><p>(9) \(\forall y\, \exists x\, Q(x, y)\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>命題で偽（\(y = -1\) に対して \(x^2 = -1\) となる \(x\) はない）。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>両方の変数が束縛されているので命題です。(5) の結果から、\(\exists x\, Q(x, y)\) は \(y \ge 0\) のときしか真でないので、「すべての \(y\)」では偽です。反例は負の \(y\) なら何でもよいです。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-7-5-10">
+<summary><span class="no">7.5 (10)</span><span class="tt">\(\forall x\, \exists y\, Q(x, y)\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.5 (10)<span>p.57</span></div>
+<p>\(x, y \in \mathbb{R}\) について「\(x \le y\)」を \(P(x, y)\)、「\(x^2 - y = 0\)」を \(Q(x, y)\) と書く。次のそれぞれについて、命題であれば真偽を答え、命題でなければ（自由変数が残る述語であれば）どのような値のとき真になるかを答えよ。</p><p>(10) \(\forall x\, \exists y\, Q(x, y)\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>命題で真（\(y = x^2\)）。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>(6) の結果をすべての \(x\) についてまとめたものです。\(\forall x\, \exists y\) の形なので、\(y\) を \(x\) に応じて \(y = x^2\) と選べます。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-7-5-11">
+<summary><span class="no">7.5 (11)</span><span class="tt">\(\exists y\, \forall x\, P(x, y)\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.5 (11)<span>p.57</span></div>
+<p>\(x, y \in \mathbb{R}\) について「\(x \le y\)」を \(P(x, y)\)、「\(x^2 - y = 0\)」を \(Q(x, y)\) と書く。次のそれぞれについて、命題であれば真偽を答え、命題でなければ（自由変数が残る述語であれば）どのような値のとき真になるかを答えよ。</p><p>(11) \(\exists y\, \forall x\, P(x, y)\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>命題で偽（最大の実数は存在しない。本文の例題）。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>例題 7.28 (2) そのものです。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-7-5-12">
+<summary><span class="no">7.5 (12)</span><span class="tt">\(\forall y\, \exists x\, P(x, y)\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.5 (12)<span>p.57</span></div>
+<p>\(x, y \in \mathbb{R}\) について「\(x \le y\)」を \(P(x, y)\)、「\(x^2 - y = 0\)」を \(Q(x, y)\) と書く。次のそれぞれについて、命題であれば真偽を答え、命題でなければ（自由変数が残る述語であれば）どのような値のとき真になるかを答えよ。</p><p>(12) \(\forall y\, \exists x\, P(x, y)\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>命題で真（\(x = y\)）。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>(8) の結果をすべての \(y\) についてまとめたものです。例題 7.28 (1) とは変数の役割が入れ替わっていますが、同じく真です。</p>
+</div>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g6">問題 7.6 <span>入れ子の量化子を含む命題の証明（p.57）</span></h4>
+<details class="exr" id="ex-7-6-1">
+<summary><span class="no">7.6 (1)</span><span class="tt">\(\forall x\, \forall z\, \exists y\,\bigl[x \ge y \rightarrow \sqrt[3]{x} \gt z\bigr]\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.6 (1)<span>p.57</span></div>
+<p>\(x, y, z \in \mathbb{R}\) について次を証明せよ。</p><p>(1) \(\forall x\, \forall z\, \exists y\,\bigl[x \ge y \rightarrow \sqrt[3]{x} \gt z\bigr]\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><div class="proof"><p><span class="ph">証明</span>\(x, z \in \mathbb{R}\) とする。\(y = x + 1\) とすると \(x \ge y\) は偽なので、含意 \(x \ge y \rightarrow \sqrt[3]{x} \gt z\) は（空ゆえに）真である。<span class="qed">■</span></p></div></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>先頭の \(\forall x\, \forall z\) で \(x, z\) を任意にとり、次の \(\exists y\) で \(y\) を選びます。結論 \(\sqrt[3]{x} \gt z\) は \(x, z\) によっては偽なので、仮定 \(x \ge y\) のほうを偽にするのが近道です。\(y\) を \(x\) より大きくとれば、含意は仮定が偽なので真になります。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-7-6-2">
+<summary><span class="no">7.6 (2)</span><span class="tt">\(\forall y\,\bigl[y \gt 0 \rightarrow \exists x\,[(x \lt y) \wedge (2x \gt y)]\bigr]\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.6 (2)<span>p.57</span></div>
+<p>\(x, y, z \in \mathbb{R}\) について次を証明せよ。</p><p>(2) \(\forall y\,\bigl[y \gt 0 \rightarrow \exists x\,[(x \lt y) \wedge (2x \gt y)]\bigr]\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><div class="proof"><p><span class="ph">証明</span>\(y \in \mathbb{R}\) とし、\(y \gt 0\) と仮定する。\(x = \frac{3}{4}y\) とすると、\(y \gt 0\) より \(x \lt y\)、また \(2x = \frac{3}{2}y \gt y\)。よって \(\exists x\,[(x \lt y) \wedge (2x \gt y)]\)。<span class="qed">■</span></p></div></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>全称命題の手順で \(y\) をとり、含意型の手順で \(y \gt 0\) を仮定し、最後に存在命題の手順で \(x\) を具体的に選ぶ、という 3 段階です。</p><p>条件 \(x \lt y\) と \(2x \gt y\) を合わせると \(\frac{y}{2} \lt x \lt y\) なので、\(\frac{y}{2}\) と \(y\) の間の数を選べばよく、\(\frac{3}{4}y\) はその一つです。\(y \gt 0\) でないとこの範囲は空になるので、仮定が必要です。</p>
+</div>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g7">問題 7.7 <span>上界（p.58）</span></h4>
+<details class="exr" id="ex-7-7">
+<summary><span class="no">7.7</span><span class="tt">「2 は \(B\) の上界である」</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.7<span>p.58</span></div>
+<p>集合 \(A \subseteq \mathbb{R}\) と \(r \in \mathbb{R}\) について、「\(\forall x\,[x \in A \rightarrow x \le r]\)」が成り立つとき、\(r\) は \(A\) の<strong>上界</strong>であるという（\(A\) が上界をもつとき、\(A\) は<strong>上に有界</strong>であるという）。\(B = \{\, x \in \mathbb{R} \mid x \lt 2 \,\}\) について、「2 は \(B\) の上界である」ことを証明せよ。（\(B\) は最大値をもたないが、上界はもつ。）</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><div class="proof"><p><span class="ph">証明</span>\(x \in \mathbb{R}\) が \(x \in B\) を満たすと仮定する。\(x \lt 2\) なので \(x \le 2\)。したがって \(\forall x\,[x \in B \rightarrow x \le 2]\) であり、2 は \(B\) の上界である。<span class="qed">■</span></p></div></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>上界の定義 \(\forall x\,[x \in A \rightarrow x \le r]\) は含意型の全称命題なので、定義 7.10 の手順で証明します。\(x \lt 2\) ならもちろん \(x \le 2\) です。</p><p>\(B\) には 2 自身は入らず、どんな \(x \in B\) にも \(x \lt x^{\prime} \lt 2\) となる \(x^{\prime} \in B\) があるので、\(B\) には最大値がありません。それでも 2（や 3、100 など）は上界です。</p>
+</div>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g8">問題 7.8 <span>上限（p.58）</span></h4>
+<details class="exr" id="ex-7-8">
+<summary><span class="no">7.8</span><span class="tt">「2 は \(B\) の上限である」</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.8<span>p.58</span></div>
+<p>「\(r\) が \(A\) の上界であり、かつ、\(y\) が \(A\) の上界ならば \(y \ge r\) である」とき、\(r\) は \(A\) の<strong>上限</strong>であるという（\(A\) の最小の上界）。\(B = \{\, x \in \mathbb{R} \mid x \lt 2 \,\}\) について、「2 は \(B\) の上限である」ことを証明せよ。</p><p>（ヒント：対偶「\(y \lt 2\) ならば \(y\) は \(B\) の上界でない」、すなわち「\(y \lt 2 \rightarrow \exists x\,[x \in B \wedge x \gt y]\)」を示す。\(x = \frac{y+2}{2}\) とおけ。）</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><div class="proof"><p><span class="ph">証明</span>問題 7.7 より 2 は \(B\) の上界である。あとは「\(y\) が \(B\) の上界ならば \(y \ge 2\)」を示せばよい。対偶「\(y \lt 2\) ならば \(y\) は \(B\) の上界でない」、すなわち \(y \lt 2 \rightarrow \exists x\,[x \in B \wedge x \gt y]\) を示す。\(y \lt 2\) と仮定し、\(x = \frac{y+2}{2}\) とおく。\(x - 2 = \frac{y-2}{2} \lt 0\) なので \(x \in B\)、また \(x - y = \frac{2-y}{2} \gt 0\) なので \(x \gt y\)。よって \(y\) は \(B\) の上界でない。以上より 2 は \(B\) の上限である。<span class="qed">■</span></p></div></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>上限の定義は「上界であり、かつ、どの上界よりも小さいか等しい」の 2 つの条件なので、両方を示します。1 つ目は問題 7.7 で済んでいます。</p><p>2 つ目は対偶で示します（7.7 節）。「\(y\) は上界でない」は上界の定義の否定で、含意の否定の形（7.6 節）から \(\exists x\,[x \in B \wedge x \gt y]\)、つまり「\(y\) を超える \(B\) の要素がある」です。その \(x\) として \(y\) と 2 の中点 \(\frac{y+2}{2}\) をとると、\(y\) より大きく 2 より小さい数になります。</p>
+</div>
+<details class="ks"><summary>補足 <span>最大値と上限</span></summary><div class="kousatsu">
+<p>集合に最大値があれば、それが上限です。\(B\) のように最大値がない集合でも、上に有界な実数の部分集合には必ず上限がある、というのが実数の性質（実数の連続性）で、解析学の出発点になります。</p>
+</div></details>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g9">問題 7.9 <span>正の無限大に発散する（p.58）</span></h4>
+<details class="exr" id="ex-7-9-a">
+<summary><span class="no">7.9 (a)</span><span class="tt">\(f\) は正の無限大に発散する</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.9 (a)<span>p.58</span></div>
+<p>関数 \(f : \mathbb{N} \to \mathbb{R}\) について、\(\forall r \in \mathbb{R}\, \exists n \in \mathbb{N}\)\(\, \forall m \in \mathbb{N}\,[m \gt n \rightarrow f(m) \gt r]\) が成り立つとき、「\(f\) は正の無限大に発散する」という。\(f(n) = n\)、\(g(n) = (-1)^n n\) とする。</p><p>(a) \(f\) は正の無限大に発散することを証明せよ。</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><div class="proof"><p><span class="ph">証明</span>\(r \in \mathbb{R}\) とする。\(n\) として \(|r|\) 以上の自然数をとる。\(m \in \mathbb{N}\) が \(m \gt n\) を満たすと仮定すると、\(f(m) = m \gt n \ge |r| \ge r\)。よって \(f\) は正の無限大に発散する。<span class="qed">■</span></p></div></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>量化子が \(\forall r\, \exists n\, \forall m\) と 3 つ並んでいるので、定義 7.29 の手順で先頭から順に処理します。(1) \(\forall r\)：\(r\) を任意にとる。(2) \(\exists n\)：\(r\) に応じて \(n\) を選ぶ。(3) \(\forall m\)：\(m\) を任意にとり、含意型の手順で \(m \gt n\) を仮定して \(f(m) \gt r\) を示す。</p><p>\(r\) は負の数かもしれないので、自然数 \(n\) を選ぶために \(|r|\) を使っています。「どんな高さ \(r\) を指定されても、ある番号 \(n\) から先はずっと \(r\) を超える」というのが発散の意味です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-7-9-b">
+<summary><span class="no">7.9 (b)</span><span class="tt">\(g\) は正の無限大に発散しない</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 7.9 (b)<span>p.58</span></div>
+<p>関数 \(f : \mathbb{N} \to \mathbb{R}\) について、\(\forall r \in \mathbb{R}\, \exists n \in \mathbb{N}\)\(\, \forall m \in \mathbb{N}\,[m \gt n \rightarrow f(m) \gt r]\) が成り立つとき、「\(f\) は正の無限大に発散する」という。\(f(n) = n\)、\(g(n) = (-1)^n n\) とする。</p><p>(b) \(g\) は正の無限大に発散しないことを証明せよ。</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><div class="proof"><p><span class="ph">証明</span>否定 \(\exists r \in \mathbb{R}\, \forall n \in \mathbb{N}\, \exists m \in \mathbb{N}\,[m \gt n \wedge g(m) \le r]\) を示す。\(r = 0\) とする。\(n \in \mathbb{N}\) とし、\(m\) として \(n\) より大きい奇数（\(n + 1\) か \(n + 2\) のうち奇数のほう）をとると、\(g(m) = -m \lt 0 = r\)。よって \(g\) は正の無限大に発散しない。<span class="qed">■</span></p></div></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>否定は定義 7.33 の手順で、量化子を \(\exists r\, \forall n\, \exists m\) に入れ替え、最後の含意 \(m \gt n \rightarrow g(m) \gt r\) を \(m \gt n \wedge g(m) \le r\)（含意の否定）にします。</p><p>\(g(n) = (-1)^n n\) は \(0, -1, 2, -3, 4, -5, \dots\) と、偶数番目は大きくなりますが、奇数番目は負になります。どんなに先（\(n\) より後）にも奇数番目があり、そこで \(g(m) \lt 0\) なので、高さ \(r = 0\) を「ずっと超える」ことはありません。</p>
+</div>
+</div>
+</details>
+
+<footer>教科書「離散数学 命題・集合・論理から証明へ」（講義資料「離散数学」植野真臣 にもとづく教科書版）第7章と付録Aにもとづいて作成。</footer>
+</main>
+
+</div>
+<script>
+(function(){
+"use strict";
+var main=document.querySelector('main');
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+var GLOSS={
+"全称命題": "「すべての x について P(x)」という命題。",
+"存在命題": "「P(x) を満たす x が存在する」という命題。",
+"束縛変数": "量化子 ∀、∃ がついた変数。値を代入しなくても命題になる。",
+"自由変数": "値の決まっていない、自由に値を代入できる変数。量化子で束縛されていない変数。",
+"背理法": "結論の否定を仮定して矛盾を導き、もとの命題が正しいと結論する証明法。",
+"対偶": "「p ならば q」に対する「¬q ならば ¬p」。もとの命題と同値。",
+"反例": "「P(x) ならば Q(x)」に対し、P(x) かつ ¬Q(x) を満たす要素。",
+"真理集合": "述語を真にする変域の要素をすべて集めた集合。",
+"空ゆえに真": "仮定を満たす要素がないとき、含意が結論に関係なく真になること。",
+"互いに素": "1 以外に公約数をもたないこと。",
+"素因数": "その数を割り切る素数。",
+"上界": "集合のどの要素よりも大きいか等しい数。",
+"上限": "上界のうち最小のもの。"
+};
+(function(){
+  var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
+  var re=new RegExp(keys.join('|'),'g');
+  var SKIP={'MJX-CONTAINER':1,PRE:1,CODE:1,H1:1,H2:1,H3:1,H4:1,SUMMARY:1,BUTTON:1,LABEL:1,TEXTAREA:1,A:1,NAV:1,FOOTER:1,TH:1,SCRIPT:1,STYLE:1,DT:1,DD:1};
+  var SKIPCLS=['bh','ah','ph','rounds-wrap','rv','mondai','term','fx','jump','tag','lbl','badge','nm','en','try','hero','codewrap','sec','k','h'];
+  var scope='top',used={},items=[];
+  function exrScope(d){var no=d.querySelector('.no');return 'det:'+(d.id||(no?no.textContent:'')||Math.random());}
+  var w=document.createTreeWalker(main,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    if(n.nodeType===1){
+      if(n.tagName==='H3'){scope='h3:'+(n.id||Math.random());return NodeFilter.FILTER_REJECT;}
+      /* 約束10: scope を切り替えるのは演習（details.exr）だけ。考察の details.ks などには .no がない */
+      if(n.tagName==='DETAILS'&&n.classList.contains('exr'))scope=exrScope(n);
+      if(SKIP[n.tagName])return NodeFilter.FILTER_REJECT;
+      for(var i=0;i<SKIPCLS.length;i++)if(n.classList.contains(SKIPCLS[i]))return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_SKIP;
+    }
+    var d=n.parentElement&&n.parentElement.closest('details.exr');
+    items.push({node:n,scope:d?exrScope(d):scope});
+    return NodeFilter.FILTER_ACCEPT;
+  }});
+  while(w.nextNode()){}
+  items.forEach(function(it){
+    var t=it.node.nodeValue;if(!re.test(t)){re.lastIndex=0;return;}re.lastIndex=0;
+    var u=used[it.scope]||(used[it.scope]={}),frag=document.createDocumentFragment(),last=0,m,any=false;
+    while((m=re.exec(t))){
+      if(u[m[0]])continue;u[m[0]]=1;any=true;
+      frag.appendChild(document.createTextNode(t.slice(last,m.index)));
+      var s=el('span','term',m[0]);s.tabIndex=0;s.setAttribute('data-term',m[0]);s.setAttribute('role','button');s.setAttribute('aria-label',m[0]+'（用語の説明を表示）');
+      frag.appendChild(s);last=m.index+m[0].length;
+    }
+    if(!any)return;
+    frag.appendChild(document.createTextNode(t.slice(last)));
+    it.node.parentNode.replaceChild(frag,it.node);
+  });
+  var pop=el('div','gpop');pop.hidden=true;pop.setAttribute('role','tooltip');pop.id='gpop';document.body.appendChild(pop);
+  var cur=null;
+  var hideTimer=0;
+  function showT(t){
+    clearTimeout(hideTimer);
+    if(cur&&cur!==t)hideT();
+    cur=t;t.setAttribute('aria-expanded','true');var k=t.getAttribute('data-term');
+    pop.innerHTML='';pop.append(el('b',null,k),document.createTextNode(GLOSS[k]));pop.hidden=false;
+    t.setAttribute('aria-describedby','gpop');
+    var r=t.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+    var left=Math.min(Math.max(16,r.left+window.scrollX),window.scrollX+document.documentElement.clientWidth-pw-16);
+    var top=r.bottom+window.scrollY+6;
+    if(r.bottom+ph+12>window.innerHeight&&r.top>ph+12)top=r.top+window.scrollY-ph-6;
+    pop.style.left=left+'px';pop.style.top=top+'px';
+  }
+  function hideT(){clearTimeout(hideTimer);if(cur){cur.removeAttribute('aria-describedby');cur.setAttribute('aria-expanded','false');}cur=null;pop.hidden=true;}
+  function isOpen(t){return cur===t&&!pop.hidden;}
+  function termOf(e){return e.target&&e.target.closest?e.target.closest('.term'):null;}
+  main.querySelectorAll('.term').forEach(function(t){t.setAttribute('aria-expanded','false');});
+  /* マウスは乗せると出て、外すと消える。タッチやペンでは hover 系に反応せず、タップ（click）で開閉する */
+  var down=null; // 直前の pointerdown: {t: 押した用語, type: pointerType, was: 押す前に開いていたか}
+  document.addEventListener('pointerdown',function(e){var t=termOf(e);down=t?{t:t,type:e.pointerType,was:isOpen(t),at:Date.now()}:null;},true);
+  main.addEventListener('pointerover',function(e){if(e.pointerType!=='mouse')return;var t=termOf(e);if(t){if(isOpen(t))clearTimeout(hideTimer);else showT(t);}});
+  pop.addEventListener('pointerover',function(e){if(e.pointerType==='mouse')clearTimeout(hideTimer);});
+  function leave(e){
+    if(e.pointerType!=='mouse'||!cur)return;
+    var to=e.relatedTarget;
+    if(to&&(pop.contains(to)||cur.contains(to)))return; // 用語から説明の上へ、またはその逆へ動かしたときは消さない
+    if(cur===document.activeElement)return; // キーボードで開いているときは残す
+    clearTimeout(hideTimer);hideTimer=setTimeout(hideT,250); // 用語と説明のあいだのすき間を通るあいだは待つ
+  }
+  main.addEventListener('pointerout',function(e){if(termOf(e))leave(e);});
+  pop.addEventListener('pointerout',function(e){if(!pop.contains(e.relatedTarget))leave(e);});
+  main.addEventListener('focusin',function(e){
+    var t=e.target;if(!t.classList||!t.classList.contains('term'))return;
+    if(down&&down.t===t&&Date.now()-down.at<1500)return; // 押したことによる focus は click 側で扱う（二重に開閉しないように）
+    showT(t);
+  });
+  main.addEventListener('focusout',function(e){if(e.target.classList&&e.target.classList.contains('term')&&!pop.contains(e.relatedTarget))hideT();});
+  main.addEventListener('click',function(e){
+    var t=termOf(e);if(!t)return;
+    var d=down;down=null;
+    if(d&&d.t===t&&d.type!=='mouse'){if(d.was)hideT();else showT(t);} // タッチ・ペン: 押す前の状態で開閉を切り替える
+    else showT(t); // マウス: 乗せた時点で開いているので、押しても閉じない
+  });
+  main.addEventListener('keydown',function(e){
+    var t=termOf(e);if(!t||e.target!==t)return;
+    if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();if(isOpen(t))hideT();else showT(t);}
+  });
+  document.addEventListener('click',function(e){if(!termOf(e)&&!pop.contains(e.target))hideT();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hideT();});
+  window.addEventListener('resize',hideT);
+})();
+
+/* ---------- 5. 取り組み済みの印 ---------- */
+(function(){
+  var KEY='dm07-done',done={};
+  try{done=JSON.parse(store(KEY)||'{}')||{};}catch(e){done={};}
+  var all=[].slice.call(document.querySelectorAll('details.exr'));
+  var prog=document.getElementById('prog');
+  function update(){
+    var n=all.filter(function(d){return d.classList.contains('is-done');}).length;
+    if(prog){prog.querySelector('b').textContent=n+' / '+all.length;prog.querySelector('.bar i').style.width=(100*n/all.length)+'%';}
+  }
+  all.forEach(function(d){
+    var id=d.querySelector('.no').textContent.trim();
+    var lab=el('label','done'),cb=el('input');cb.type='checkbox';cb.id='done-'+id;
+    cb.setAttribute('aria-label',id+' に取り組んだ');
+    lab.append(cb,el('span',null,'済'));
+    var chev=d.querySelector('summary .chev');chev.parentNode.insertBefore(lab,chev);
+    if(done[id]){cb.checked=true;d.classList.add('is-done');}
+    lab.addEventListener('click',function(e){e.stopPropagation();});
+    cb.addEventListener('change',function(){
+      d.classList.toggle('is-done',cb.checked);
+      if(cb.checked)done[id]=1;else delete done[id];
+      store(KEY,JSON.stringify(done));update();
+    });
+  });
+  update();
+})();
+
+/* ---------- 6. 印刷のときは演習と考察を全部開く（印刷後は元に戻す。元から開いていたものは開いたまま） ---------- */
+(function(){
+  var opened=[];
+  window.addEventListener('beforeprint',function(){
+    opened=[];
+    document.querySelectorAll('details.exr, details.ks').forEach(function(d){if(!d.open){d.open=true;opened.push(d);}});
+  });
+  window.addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false;});opened=[];});
+})();
+
+/* ---------- 7. スマホで縦に積む表: 各 td に列名（data-th）を入れる（約束4） ---------- */
+document.querySelectorAll('table.stack').forEach(function(tb){
+  var hr=tb.querySelector('thead tr')||tb.querySelector('tr');if(!hr)return;
+  var names=[];
+  [].forEach.call(hr.children,function(c){var n=+(c.getAttribute('colspan')||1);for(var k=0;k<n;k++)names.push(c.textContent.replace(/\s+/g,' ').trim());});
+  tb.querySelectorAll('tr').forEach(function(tr){
+    if(tr===hr)return;
+    var col=0;
+    [].forEach.call(tr.children,function(c){
+      if(c.tagName==='TD'&&!c.hasAttribute('data-th')&&names[col])c.setAttribute('data-th',names[col]);
+      col+=+(c.getAttribute('colspan')||1);
+    });
+  });
+});
+
+/* ---------- 8. 各演習の末尾に「この問題を閉じる」（約束8） ---------- */
+var REDUCE=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+document.querySelectorAll('details.exr').forEach(function(d){
+  var sum=d.querySelector('summary');
+  var b=el('button','exr-close','この問題を閉じる');b.type='button';
+  var no=d.querySelector('.no');if(no)b.setAttribute('aria-label',no.textContent.trim()+' を閉じる');
+  b.addEventListener('click',function(){
+    d.open=false;
+    if(!sum)return;
+    var r=sum.getBoundingClientRect();
+    if(r.top<0||r.top>window.innerHeight)sum.scrollIntoView({block:'start',behavior:REDUCE?'auto':'smooth'});
+    try{sum.focus({preventScroll:true});}catch(e){sum.focus();}
+  });
+  (d.querySelector(':scope > .body')||d).appendChild(b);
+});
+
+/* ---------- 9. URL の #ex-… で演習を開く（約束2）。大問の見出し（#ex-g3 など）は何もしない ---------- */
+(function(){
+  function openFromHash(scroll){
+    var h=location.hash;if(!/^#ex-/.test(h))return;
+    var id;try{id=decodeURIComponent(h.slice(1));}catch(e){id=h.slice(1);}
+    var d=document.getElementById(id);
+    if(!d||!d.matches('details.exr'))return;
+    d.open=true;
+    if(scroll)requestAnimationFrame(function(){d.scrollIntoView({block:'start'});});
+  }
+  openFromHash(true);
+  window.addEventListener('hashchange',function(){openFromHash(true);});
+  /* 同じ # のリンクをもう一度押したときは hashchange が来ないので、ここでも開く */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#ex-"]');
+    if(!a||a.getAttribute('href')!==location.hash)return;
+    var d=document.getElementById(a.getAttribute('href').slice(1));
+    if(d&&d.matches('details.exr'))d.open=true;
+  });
+})();
+})();
+
+/* 目次で、いま読んでいる節に印を付ける */
+(function(){
+  var toc=document.querySelector('nav.toc');if(!toc||!('IntersectionObserver' in window))return;
+  var links={};toc.querySelectorAll('a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var heads=[].slice.call(document.querySelectorAll('h3[id],h4.exg[id],.part-head[id],details.exr[id]')).filter(function(h){return links[h.id];});
+  var cur=null;
+  function pick(){
+    var y=window.innerHeight*0.25,best=null;
+    heads.forEach(function(h){if(h.getBoundingClientRect().top<=y)best=h;});
+    var a=best?links[best.id]:null;if(a===cur)return;
+    if(cur)cur.classList.remove('is-cur'),cur.removeAttribute('aria-current');
+    cur=a;if(cur){cur.classList.add('is-cur');cur.setAttribute('aria-current','location');}
+  }
+  var io=new IntersectionObserver(pick,{rootMargin:'0px 0px -60% 0px'});heads.forEach(function(h){io.observe(h);});
+  window.addEventListener('scroll',function(){window.requestAnimationFrame(pick);},{passive:true});pick();
+})();
+
+</script>
+</body></html>

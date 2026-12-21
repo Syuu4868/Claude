@@ -1,0 +1,1424 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>離散数学 第2章 集合の基礎と全称記号・存在記号</title>
+<meta name="claude:search" content="離散数学の教科書第2章（集合の基礎と全称記号・存在記号）の講義ノート。外延的記法と内包的記法、全称記号と存在記号、部分集合、集合の演算、ド・モルガンの法則、要素の個数を、定義・定理・例題・証明・ベン図つきでまとめ、章末演習問題の解答と解説を小問ごとに開閉できる。白地に紺の落ち着いた授業ノート風の見た目。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* 講義ノート型。白地に黒、差し色は紺だけ。読みやすさのための区切り（薄い地色、罫線）は残す。 */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --sunken:#F2F4F7; --ink:#1B1F27; --muted:#535B67; --line:#D7DBE2;
+  --accent:#23406B; --err:#9B2D2D;
+  --code-bg:#F6F7F9; --code-fg:#1B1F27; --code-dim:#646B76; --code-acc:#23406B; --code-str:#3E6B3A; --code-num:#7A4A12; --code-line:#DDE1E7;
+  
+  --f-head:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --f-mono:"BIZ UDGothic","Menlo","Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16181C; --surface:#16181C; --sunken:#22252B; --ink:#E4E6EA; --muted:#A6ACB6; --line:#383C44;
+  --accent:#9FB8DC; --err:#E39A9A;
+  --code-bg:#1D2025; --code-fg:#E4E6EA; --code-dim:#979DA8; --code-acc:#A9C0E2; --code-str:#AFCFA6; --code-num:#E2BE8C; --code-line:#31353C;
+  
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.95;letter-spacing:.02em;margin:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px;padding-block:32px 80px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:56px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-inline:16px}}
+@media (max-width:640px){body{font-size:16px;line-height:1.9}h3{margin-top:52px}}
+main{min-width:0;max-width:720px}
+
+/* 目次 */
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 28px);align-self:start;font-family:var(--f-head);font-size:13px;line-height:1.6}
+nav.toc .label{font-weight:700;color:var(--muted);margin-bottom:8px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{color:var(--muted);text-decoration:none;display:block;padding:3px 0}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);text-decoration:underline}
+nav.toc .part{color:var(--ink);font-weight:700;margin-top:12px}
+@media (max-width:860px){nav.toc{display:none}}
+/* スマホ用の目次（860px 以下だけ） */
+nav.toc-m{display:none}
+@media (max-width:860px){nav.toc-m{display:block;margin:-8px 0 20px;border-bottom:1px solid var(--line);font-family:var(--f-head)}}
+nav.toc-m summary{list-style:none;cursor:pointer;font-size:14.5px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:10px}
+nav.toc-m summary::-webkit-details-marker{display:none}
+nav.toc-m summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+nav.toc-m details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+nav.toc-m summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.toc-m ol{list-style:none;margin:0 0 12px;padding:0;font-size:14.5px;line-height:1.5}
+nav.toc-m li{margin:0}
+nav.toc-m a{display:block;padding:8px 0;color:var(--ink);text-decoration:none}
+nav.toc-m a.part{font-weight:700;margin-top:6px}
+nav.toc-m a:not(.part){color:var(--muted)}
+nav.toc li.sub,nav.toc-m li.sub{padding-left:1em}
+nav.toc-m a:hover,nav.toc-m a:focus-visible{color:var(--ink);text-decoration:underline}
+
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.45;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:26px}
+@media (max-width:640px){h2{font-size:23px}}
+p{text-wrap:pretty}
+h3{font-size:20px;margin-top:64px;margin-bottom:18px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;scroll-margin-top:16px}
+h3 .sec{font-family:var(--f-head);font-size:12px;color:var(--muted);font-weight:400;margin-left:auto}
+h4{font-size:17px;margin-top:34px;margin-bottom:10px;scroll-margin-top:16px}
+p{margin:0 0 18px}
+ul,ol{margin:0 0 18px;padding-left:1.5em}
+li{margin-bottom:6px}
+a{color:var(--accent)}
+strong{font-weight:700}
+sup{line-height:0}
+code{font-family:var(--f-mono);font-size:.95em}
+.ex{display:inline-block;font-family:var(--f-mono);font-size:11px;font-weight:400;color:var(--muted);border:1px solid var(--muted);border-radius:2px;padding:0 4px;line-height:1.5;vertical-align:2px}
+
+/* 表題 */
+header.hero{padding-bottom:20px;border-bottom:1px solid var(--ink);margin-bottom:24px}
+.hero .course{font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.hero h1{font-size:clamp(24px,4vw,30px);margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
+/* 冒頭の近道（文字リンクだけ） */
+.hero .quick{margin:8px 0 0;font-family:var(--f-head);font-size:14px;line-height:1.6}
+.hero .quick a{display:inline-block;padding:9px 0;margin-right:.6em;text-underline-offset:3px}
+.hero .quick~.toplink{display:none}
+.hero .src{margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+.lead{font-size:14.5px;color:var(--muted)}
+
+/* 部の扉 */
+.part-head{margin-top:64px;padding-top:14px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.part-head p{margin-top:8px}
+
+/* コード */
+pre{font-family:var(--f-mono);font-size:14px;line-height:1.75;letter-spacing:0;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);border-radius:3px;padding:14px 16px;margin:0 0 20px;overflow-x:auto;tab-size:2}
+pre .c{color:var(--code-dim)} pre .k{color:var(--code-acc)} pre .s{color:var(--code-str)} pre .n{color:var(--code-num)} pre .p{color:var(--code-dim);user-select:none}
+pre .o{color:var(--code-fg)} pre .er{color:var(--code-fg)}
+/* 横にスクロールできるときだけ、右端（左端）に薄い影を出す。端まで送ると消える。 */
+pre,.tbl{background-repeat:no-repeat;background-size:28px 100%,28px 100%,12px 100%,12px 100%;background-position:left center,right center,left center,right center;background-attachment:local,local,scroll,scroll}
+pre{background-image:linear-gradient(to right,var(--code-bg) 40%,transparent),linear-gradient(to left,var(--code-bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 16%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 16%,transparent),transparent)}
+.tbl{background-color:var(--bg);background-image:linear-gradient(to right,var(--bg) 40%,transparent),linear-gradient(to left,var(--bg) 40%,transparent),linear-gradient(to right,color-mix(in srgb,var(--ink) 14%,transparent),transparent),linear-gradient(to left,color-mix(in srgb,var(--ink) 14%,transparent),transparent)}
+/* スマホでは irb の実行例と実行結果だけ折り返して、エラー名や値が画面の外に出ないようにする */
+@media (max-width:640px){pre:has(.p),.try-out{white-space:pre-wrap;overflow-wrap:break-word}}
+/* スマホでは実行例の行末コメントを次の行に回し、字下げして読む */
+@media (max-width:640px){pre:has(.p) .c{display:inline-block;width:100%;box-sizing:border-box;padding-left:2em}}
+
+/* 表 */
+.tbl{overflow-x:auto;margin-bottom:22px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7;letter-spacing:0}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--f-head);font-weight:700;font-size:13px;white-space:nowrap;border-bottom:1px solid var(--ink);background:var(--sunken)}
+td.mono,td code{font-family:var(--f-mono)}
+@media (min-width:641px){td.mono{white-space:nowrap}}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--f-mono);white-space:nowrap}
+.bad{color:var(--err);font-weight:700;text-decoration:underline 1px;text-underline-offset:3px}
+.good{color:inherit}
+td code{white-space:nowrap}
+td:first-child{min-width:4.5em}
+/* スマホでは table.stack を1行ずつ縦に積む（JS が各 td に data-th を入れる） */
+@media (max-width:640px){
+  table.stack thead,table.stack tr:has(>th){display:none}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:auto}
+  table.stack tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{border:0;padding:1px 0;min-width:0}
+  table.stack td::before{content:attr(data-th);display:block;font-family:var(--f-head);font-size:12px;font-weight:400;color:var(--muted);line-height:1.5;margin-top:4px;letter-spacing:.02em}
+  table.stack td:first-child::before{margin-top:0}
+  table.stack td:not([data-th])::before,table.stack td[data-th=""]::before{content:none}
+  table.stack td:first-child:not([data-th]){font-family:var(--f-head);font-weight:700}
+  table.stack td.num{white-space:normal;overflow-wrap:normal}
+}
+
+/* 補足（注意・ヒントを1種類にまとめた控えめな書き方） */
+.aside{font-size:15.5px;line-height:1.85;color:var(--ink);background:var(--sunken);border-left:3px solid var(--accent);padding:12px 16px;margin:0 0 20px}
+.aside ul{margin-bottom:0}
+.small{font-size:14px;color:var(--muted)}
+
+/* 小さな例 */
+.demo{font-family:var(--f-mono);font-size:14px;line-height:1.7;margin:-8px 0 20px;padding-left:14px;white-space:pre;overflow-x:auto;color:var(--ink)}
+
+/* 演習 */
+details.exr{border-top:1px solid var(--line)}
+details.exr:last-of-type,details.exr:has(+h4.exg){border-bottom:1px solid var(--line)}
+details.exr>summary{list-style:none;cursor:pointer;padding:14px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:baseline}
+details.exr>summary::-webkit-details-marker{display:none}
+details.exr>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.exr>summary:hover{background:var(--sunken)}
+.exr .no{font-family:var(--f-head);font-weight:700;font-size:16px;color:var(--accent);white-space:nowrap;min-width:4.2em}
+.exr .tt{font-family:var(--f-head);font-weight:700;font-size:16px;line-height:1.55}
+.exr .tt small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
+.exr .tt{text-wrap:balance}
+.exr .done{align-self:center}
+/* 開いている演習の見出し行は、読み進めても上に残す */
+details.exr[open]>summary{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+details.exr[open]>summary:hover{background:var(--sunken)}
+@media (max-width:640px){
+  details.exr>summary{grid-template-columns:minmax(0,1fr) auto auto;gap:0 10px;padding:10px 4px 12px}
+  .exr .no{grid-column:1;grid-row:1;font-size:13.5px;min-width:0;line-height:1.5}
+  .exr .tt{grid-column:1;grid-row:2}
+  .exr .done{grid-column:2;grid-row:1/3}
+  .exr .chev{grid-column:3;grid-row:1/3}
+}
+/* 大問の見出し（3a・4a・5a・6a の前に1回だけ） */
+h4.exg{font-size:17px;margin:48px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;scroll-margin-top:16px}
+h4.exg span{font-size:12.5px;font-weight:400;color:var(--muted)}
+p.rel{margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+p.rel a{color:var(--muted);text-underline-offset:3px}
+p.rel a:hover,p.rel a:focus-visible{color:var(--ink)}
+@media (pointer:coarse){p.rel a{display:inline-block;padding:12px 0;margin:-12px 0}}
+/* 演習の最後の「閉じる」（JS が入れる） */
+.exr-close{display:inline-flex;align-items:center;min-height:44px;margin:20px 0 -12px;padding:0 4px;font-family:var(--f-head);font-size:13.5px;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.exr-close:hover{color:var(--ink)}
+.exr-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.exr .chev{width:16px;height:16px;transition:transform .2s;color:var(--muted);align-self:center}
+details.exr[open] .chev{transform:rotate(180deg)}
+.exr .body{padding:4px 8px 32px}
+.lbl{font-family:var(--f-head);font-weight:700;font-size:14.5px;margin:30px 0 10px;padding-left:8px;border-left:3px solid var(--ink);line-height:1.3}
+.kaisetsu,.kousatsu{font-size:16px}
+/* 字下げ: 演習の中は「コード例」「解説」などのラベルを左端に置き、その中身を1段下げる */
+:root{--ind:18px}
+@media (max-width:640px){:root{--ind:10px}}
+.exr .body>:is(pre,.codewrap,.pic,.kaisetsu,.tbl,.aside,.try,.demo,ul,ol,p:not(.cond):not(.rel)),
+.exr .body>details.ks>.kousatsu{margin-left:var(--ind)}
+.kaisetsu ul,.kaisetsu ol,.kousatsu ul,.kousatsu ol{padding-left:1.3em}
+.kousatsu{background:var(--sunken);padding:16px 18px}
+/* 考察は畳んでおく（.lbl と同じ格の小見出し。開くと .kousatsu） */
+details.ks{margin:30px 0 0}
+details.ks>summary{list-style:none;cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;min-height:44px;padding:4px 0 4px 11px;font-family:var(--f-head);font-weight:700;font-size:14.5px;line-height:1.3;background:linear-gradient(var(--ink),var(--ink)) left center/3px 1.3em no-repeat}
+details.ks>summary::-webkit-details-marker{display:none}
+details.ks>summary span{font-weight:400;font-size:12.5px;color:var(--muted)}
+details.ks>summary::after{content:"";width:6px;height:6px;margin-left:2px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+details.ks[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+details.ks>summary:hover span{color:var(--ink)}
+details.ks>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.ks>.kousatsu{margin-top:6px}
+.kousatsu p:last-child{margin-bottom:0}
+.kousatsu .tbl{background-color:var(--bg)}
+.kaisetsu h4{font-size:15px}
+.mondai{border:1px solid var(--line);border-left:3px solid var(--ink);padding:14px 18px;margin:8px 0 6px;font-size:15.5px;line-height:1.9}
+.mondai .mh{font-family:var(--f-head);font-weight:700;font-size:13px;margin-bottom:2px}
+.mondai .mh span{font-weight:400;color:var(--muted);margin-left:8px}
+.mondai p{margin:0 0 6px}.mondai p:last-child{margin:0}
+.mondai .stem{font-size:14px}
+/* 小問の文は「a.」をぶら下げて、折り返しても本文の頭がそろうようにする */
+.mondai p.item{padding-left:2.5em;text-indent:-1.5em}
+.mondai .fn{font-size:13px;color:var(--muted)}
+.mondai .mpre{font-family:var(--f-mono);font-size:13px;background:none;border:0;color:var(--ink);padding:4px 0 0 1em;margin:0;white-space:pre;overflow-x:auto}
+.cond{font-size:14px;color:var(--muted);margin:10px 0 0}
+
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.nw{white-space:nowrap}
+/* 用語 */
+.term{border-bottom:1px dotted var(--muted);cursor:help}
+.term:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gpop{position:absolute;z-index:20;max-width:min(320px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--ink);font-size:13.5px;line-height:1.7;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.gpop b{display:block;font-family:var(--f-head);font-size:13.5px;margin-bottom:2px}
+
+/* 済 */
+.done{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-head);font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none}
+.done input{width:14px;height:14px;margin:0;accent-color:var(--accent);cursor:pointer}
+.done:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+details.exr.is-done>summary .tt{color:var(--muted)}
+.prog{display:flex;align-items:center;gap:12px;margin:4px 0 16px;font-family:var(--f-head);font-size:13px;color:var(--muted)}
+.prog .bar{flex:1 1 auto;height:6px;background:var(--line);overflow:hidden;max-width:240px}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.prog b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums}
+
+/* 印刷 */
+@media print{
+  html:root:not([data-theme="none"]){--bg:#fff;--surface:#fff;--sunken:#F2F2F2;--ink:#000;--muted:#333;--line:#BBB;--accent:#23406B;--err:#9B2D2D;--code-bg:#fff;--code-fg:#000;--code-dim:#555;--code-acc:#000;--code-str:#000;--code-num:#000;--code-line:#BBB;--bit-s:#EADCDC;--bit-e:#DCE3EE;--bit-m:#E2EADF;color-scheme:light}
+  body{font-size:10.5pt;line-height:1.7}
+  .wrap{display:block;padding:0;max-width:none}
+  main{max-width:none}
+  #s-rounds,.rounds-wrap,.toplink{display:none!important}
+  nav.toc,nav.toc-m,.hero .quick,.copybtn,.try,.done,.prog,.fx-chips,.gpop,.exr-close,.kbd-hint,.screen-only{display:none!important}
+  pre{white-space:pre-wrap;word-break:break-all}
+  pre,.tbl{background-image:none}
+  .try-out{max-height:none;overflow:visible}
+  /* 1ページ目が白紙にならないよう、大きな塊は途中で分けてよい。行と小さな枠だけ分けない */
+  .mondai,pre,tr{break-inside:avoid}
+  h2,h3,h4,.lbl,.mondai .mh,details.exr>summary,details.ks>summary{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  details.exr>summary .chev{display:none}
+  details.exr[open]>summary{position:static;border-bottom:0}
+  details.ks>summary{min-height:0;padding:0 0 0 8px;margin-bottom:10px;background:none;border-left:3px solid var(--ink)}
+  details.ks>summary span,details.ks>summary::after{display:none}
+  .term{border-bottom:0}
+  #tasks.part-head{break-before:page}
+}
+/* beforeprint が来ない経路でも、印刷では演習と考察の中身を出す（対応ブラウザのみ） */
+@media print{details.exr::details-content,details.ks::details-content{content-visibility:visible}}
+
+/* ===== 見やすさの調整（Version 22。refactoring-ui の考え方: 見出しの段差、余白の段階、ラベルは控えめ、値ははっきり） ===== */
+/* 見出しの段差をはっきりさせる（28 / 21 / 18 / 本文16.5） */
+h2{font-size:28px;letter-spacing:.01em}
+h3{font-size:21px;margin-top:72px;margin-bottom:20px;padding-bottom:8px}
+h4{font-size:18px;margin-top:40px;margin-bottom:8px}
+.kaisetsu h4{font-size:16px;margin-top:28px}
+@media (max-width:640px){h2{font-size:24px}h3{font-size:19.5px;margin-top:56px}h4{font-size:17px;margin-top:32px}}
+/* 部の扉は前とのあいだを広く取る */
+.part-head{margin-top:96px;padding-top:20px}
+.part-head p{color:var(--muted);font-size:15.5px}
+@media (max-width:640px){.part-head{margin-top:72px}}
+/* 表題まわり: 区切りは薄い線にし、導入文は本文に近い濃さで読めるように */
+header.hero{border-bottom-color:var(--line);padding-bottom:24px;margin-bottom:28px}
+.lead{font-size:15px;color:var(--ink);line-height:1.9}
+/* 本文中のコード（code）は薄い地色で本文と区別する */
+:where(p,li,td,dd,.aside,.mondai,.cond) code{background:var(--sunken);border-radius:3px;padding:.08em .38em;font-size:.92em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.aside code,.kousatsu code,th code,tr:has(>th) code{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+/* 表: 見出しは小さく薄く、値ははっきり。行の文字の高さをそろえる */
+th{color:var(--muted);font-size:12.5px;letter-spacing:.04em;padding-block:8px}
+th,td{vertical-align:baseline}
+td{padding-block:10px}
+/* コード欄: 行間を少し詰めて1行ずつ追いやすく */
+pre{line-height:1.7;padding:16px 18px}
+@media (max-width:640px){pre{padding:14px 14px;font-size:13.5px}}
+/* 演習の一覧: 番号と題名のすき間を詰め、開いた演習の中身との間をあける */
+details.exr>summary{gap:12px;padding-block:16px}
+.exr .body{padding-top:8px;padding-bottom:40px}
+.lbl{margin-top:36px}
+details.ks{margin-top:36px}
+/* 目次: いま読んでいる節を示す */
+nav.toc a{border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+nav.toc a.is-cur{color:var(--ink);border-left-color:var(--accent);font-weight:700}
+nav.toc li.sub a{padding-left:10px}
+/* スマホで縦に積んだ表は、1件ごとの区切りをはっきり */
+@media (max-width:640px){table.stack tr{padding:14px 12px}table.stack td::before{color:var(--muted)}}
+
+/* ===== 用語と説明（Version 23）=====
+   用語は左の欄に太字で置き、説明は右の欄にまとめる（用語集の「ぶら下げ」の組み方）。
+   1語ごとに罫線で区切り、説明の左には縦の線を引いて、どこまでがその用語の説明かを目で追えるようにする。 */
+.tdefs{margin:8px 0 28px;border-top:1px solid var(--line)}
+.tdef{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:0 24px;padding:20px 0 6px;border-bottom:1px solid var(--line)}
+.tdef-h{margin:0;font-size:17px;line-height:1.5;color:var(--accent);padding-top:2px}
+.tdef-h span{display:block;margin-top:2px;font-family:var(--f-body);font-weight:400;font-size:12.5px;letter-spacing:.02em;color:var(--muted)}
+.tdef-d{min-width:0;border-left:2px solid var(--line);padding-left:18px}
+.tdef-d>:last-child{margin-bottom:14px}
+.tdef-d .demo{margin-top:-6px}
+@media (max-width:640px){
+  .tdef{grid-template-columns:minmax(0,1fr);padding-top:16px}
+  .tdef-h{margin-bottom:8px}
+  .tdef-h span{display:inline;margin-left:.6em}
+  .tdef-d{padding-left:12px}
+}
+
+/* ===== 見分けやすさ（Version 24） ===== */
+/* コード例の行番号（解説の「1行目」と対応） */
+pre.lnum{counter-reset:ln;padding-left:12px}
+pre.lnum .ln{counter-increment:ln}
+pre.lnum .ln::before{content:counter(ln);display:inline-block;width:1.6em;margin-right:14px;text-align:right;color:var(--code-dim);opacity:.75;user-select:none;-webkit-user-select:none}
+/* 実行例: 自分で打つ行は濃く、返ってきた行は一段下げる */
+pre.io .io-in{font-weight:700}
+pre.io .io-in .p{font-weight:400}
+pre.io .io-out{display:inline-block;padding-left:2ch;color:var(--code-fg)}
+pre.io .io-out .c{font-weight:400}
+@media (max-width:640px){pre.io .io-out{display:inline;padding-left:0}pre.io .io-out::before{content:"  "}}
+/* 本文で初めて出る用語 */
+strong.def{font-weight:700;color:var(--ink)}
+/* 用語欄の詰めた形（記号や短い説明用） */
+.tdefs.compact .tdef{grid-template-columns:7em minmax(0,1fr);padding:14px 0 2px}
+.tdefs.compact .tdef-h{font-size:15.5px}
+.tdefs.compact .tdef-h code{background:none;padding:0;font-size:16px;color:var(--accent)}
+.tdefs.compact .tdef-d>:last-child{margin-bottom:12px}
+@media (max-width:640px){.tdefs.compact .tdef{grid-template-columns:minmax(0,1fr)}.tdefs.compact .tdef-h br{display:none}}
+/* 提出物の中の小見出し（書くこと・アンケート） */
+.tdef-d .sub-h{font-family:var(--f-head);font-weight:700;font-size:13.5px;color:var(--muted);margin:16px 0 4px;letter-spacing:.04em}
+.tdef-d ul,.tdef-d ol{margin-bottom:8px}
+.tdef-d li{margin-bottom:2px}
+.prog small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.prog b{white-space:nowrap}
+pre.io .io-in .c{font-weight:400}
+@media (max-width:640px){.prog{flex-wrap:wrap;row-gap:6px}.prog>span:first-child{flex-basis:100%}.prog .bar{max-width:none}}
+/* ===== 見出し番号と演算子の表（Version 25） ===== */
+h4 .hn{color:var(--accent);margin-right:.65em;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+table.op td{vertical-align:middle;padding-block:12px}
+table.op td:first-child{width:2.2em;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+table.op td:nth-child(2) code{font-size:16px;font-weight:700;padding:2px 8px;margin-right:6px}
+table.op td small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);font-family:var(--f-body)}
+table.op td:nth-child(3){white-space:nowrap}
+table.op .op-s{display:block;color:var(--muted)}
+@media (max-width:640px){table.op th,table.op td{padding-inline:6px}table.op td:nth-child(2) code{font-size:15px;padding:1px 6px;margin-right:4px}table.op td.mono{font-size:14px}table.op td:first-child{width:1.4em;padding-inline:4px}table.op .op-s{white-space:nowrap;font-size:13px}}
+.exr .body>:is(.codewrap,.pic){margin-left:var(--ind)}
+
+/* ===== 離散数学ノートで追加 ===== */
+:root{--def:#23406B;--thm:#8A2E2E;--exm:#2F5D3A;--note:#7A5212;--def-bg:#EEF2F8;--thm-bg:#F8EFEE;--exm-bg:#EEF4EF;--note-bg:#F7F2E8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--def:#9FB8DC;--thm:#E3A3A3;--exm:#A6CFAE;--note:#E2BE8C;--def-bg:#1E2530;--thm-bg:#2A1F1F;--exm-bg:#1D2820;--note-bg:#29241B}}
+:root[data-theme="dark"]{--def:#9FB8DC;--thm:#E3A3A3;--exm:#A6CFAE;--note:#E2BE8C;--def-bg:#1E2530;--thm-bg:#2A1F1F;--exm-bg:#1D2820;--note-bg:#29241B}
+.wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+@media (max-width:860px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+/* 定義・定理・例題・注意の枠（教科書の色分けにそろえる） */
+.box{border-left:3px solid var(--k);background:var(--kb);padding:12px 16px;margin:0 0 20px}
+.box>:last-child{margin-bottom:0}
+.box .bh{font-family:var(--f-head);font-weight:700;color:var(--k);margin-right:.6em}
+.box.def{--k:var(--def);--kb:var(--def-bg)}
+.box.thm{--k:var(--thm);--kb:var(--thm-bg)}
+.box.exm{--k:var(--exm);--kb:var(--exm-bg)}
+.box.note{--k:var(--note);--kb:var(--note-bg)}
+.ans{margin:0 0 20px}
+.ans .ah{font-family:var(--f-head);font-weight:700;margin-right:.6em}
+.proof{margin:0 0 20px}
+.proof .ph{font-family:var(--f-head);font-weight:700;margin-right:.6em}
+.qed{float:right;margin-left:1em}
+.goal{margin:0 0 20px;padding:12px 16px;border:1px solid var(--line)}
+.goal .gh{font-family:var(--f-head);font-weight:700;font-size:14px;color:var(--muted);margin-bottom:4px}
+.goal ol{margin:0}
+/* 数式 */
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+mjx-container[display="true"]{margin:8px 0 18px!important;padding:2px 0}
+.mondai mjx-container[display="true"]{margin:4px 0 8px!important}
+/* 図 */
+figure.fig{margin:4px 0 22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end}
+figure.fig svg{flex:none;max-width:100%;height:auto}
+figure.fig figcaption{flex:1 1 220px;min-width:0;font-size:14px;color:var(--muted);line-height:1.7}
+.fig .stroke{stroke:var(--ink)}
+.fig .fillc{fill:var(--def-bg)}
+.fig text{fill:var(--ink);font-family:"Times New Roman",serif;font-style:italic;font-size:15px}
+/* ホームページへ */
+.homebar{font-family:var(--f-head);font-size:1.25em;font-weight:bold;padding:0 0 12px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.homebar a{text-decoration:none}.homebar a:hover{text-decoration:underline}
+/* 解答・解説ラベルの中の段落 */
+.exr .body>.ansbox{margin-left:var(--ind)}
+.ansbox{font-size:16px}
+.ansbox p:last-child{margin-bottom:0}
+@media (max-width:640px),(pointer:coarse){.done{padding:12px 10px;margin:-12px -10px}.done input{width:18px;height:18px}}
+@media print{.homebar{display:none!important}.box{break-inside:avoid}}
+/* 第2章以降：ベン図の塗り */
+.fig .shd{fill:var(--def);fill-opacity:.3}
+.fig .lab{font-size:13px}
+.fig .rm{font-style:normal;font-family:inherit;font-size:13px}
+.figrow{display:flex;flex-wrap:wrap;gap:10px 18px;margin:4px 0 6px}
+.figrow>div{text-align:center;font-size:14px;color:var(--muted)}
+
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false,ignoreHtmlClass:'nomath'}};
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<div class="wrap">
+<nav class="toc" aria-label="目次">
+  <div class="label">目次</div>
+  <ol>
+    <li><a class="part" href="#lesson">第1部　授業内容</a></li>
+    <li><a href="#s-goal">0. この章の目標</a></li>
+    <li><a href="#s2-1">2.1 重要な集合</a></li>
+    <li><a href="#s2-2">2.2 集合の要素と記法</a></li>
+    <li><a href="#s2-3">2.3 全称記号</a></li>
+    <li><a href="#s2-4">2.4 存在記号</a></li>
+    <li><a href="#s2-5">2.5 部分集合</a></li>
+    <li><a href="#s2-6">2.6 集合の相等と真部分集合</a></li>
+    <li><a href="#s2-7">2.7 集合の演算</a></li>
+    <li><a href="#s2-8">2.8 ド・モルガンの法則</a></li>
+    <li><a href="#s2-9">2.9 要素の個数</a></li>
+    <li><a href="#s-sum">この章のまとめ</a></li>
+    <li><a class="part" href="#terms">第2部　記号と用語</a></li>
+    <li><a href="#s-t-sym">1. 第2章の記号</a></li>
+    <li><a href="#s-t-new">2. 第2章の用語</a></li>
+    <li><a class="part" href="#tasks">第3部　演習問題</a></li>
+    <li class="sub"><a href="#ex-g1">問題 2.1</a></li>
+    <li class="sub"><a href="#ex-g2">問題 2.2</a></li>
+    <li class="sub"><a href="#ex-g3">問題 2.3</a></li>
+    <li class="sub"><a href="#ex-g4">問題 2.4</a></li>
+    <li class="sub"><a href="#ex-g5">問題 2.5</a></li>
+    <li class="sub"><a href="#ex-g6">問題 2.6</a></li>
+    <li class="sub"><a href="#ex-g7">問題 2.7</a></li>
+    <li class="sub"><a href="#ex-g8">問題 2.8</a></li>
+    <li class="sub"><a href="#ex-g9">問題 2.9</a></li>
+    <li class="sub"><a href="#ex-g10">問題 2.10</a></li>
+    <li class="sub"><a href="#ex-g11">問題 2.11</a></li>
+    <li class="sub"><a href="#ex-g12">問題 2.12</a></li>
+  </ol>
+</nav>
+
+<main>
+<p class="homebar-x" style="font-size:1.25em;font-weight:700;margin:0 0 16px;line-height:1.5"><a href="index.html">ホームページへ</a></p>
+<header class="hero">
+  <div class="course">離散数学　第2章（授業 第2回 10月12日）</div>
+  <h1>集合の基礎と全称記号・存在記号</h1>
+  <p class="src">教科書：第2章 p.7–15、解答 p.100–102。授業スライド「離散数学 第2回 集合の基礎、全称記号、存在記号」。</p>
+  <p class="quick"><a href="#terms">記号と用語</a>　<a href="#tasks">演習問題</a></p>
+</header>
+
+<nav class="toc-m" aria-label="目次"><details><summary>目次</summary><ol>
+    <li><a class="part" href="#lesson">第1部　授業内容</a></li>
+    <li><a href="#s-goal">0. この章の目標</a></li>
+    <li><a href="#s2-1">2.1 重要な集合</a></li>
+    <li><a href="#s2-2">2.2 集合の要素と記法</a></li>
+    <li><a href="#s2-3">2.3 全称記号</a></li>
+    <li><a href="#s2-4">2.4 存在記号</a></li>
+    <li><a href="#s2-5">2.5 部分集合</a></li>
+    <li><a href="#s2-6">2.6 集合の相等と真部分集合</a></li>
+    <li><a href="#s2-7">2.7 集合の演算</a></li>
+    <li><a href="#s2-8">2.8 ド・モルガンの法則</a></li>
+    <li><a href="#s2-9">2.9 要素の個数</a></li>
+    <li><a href="#s-sum">この章のまとめ</a></li>
+    <li><a class="part" href="#terms">第2部　記号と用語</a></li>
+    <li><a href="#s-t-sym">1. 第2章の記号</a></li>
+    <li><a href="#s-t-new">2. 第2章の用語</a></li>
+    <li><a class="part" href="#tasks">第3部　演習問題</a></li>
+    <li class="sub"><a href="#ex-g1">問題 2.1</a></li>
+    <li class="sub"><a href="#ex-g2">問題 2.2</a></li>
+    <li class="sub"><a href="#ex-g3">問題 2.3</a></li>
+    <li class="sub"><a href="#ex-g4">問題 2.4</a></li>
+    <li class="sub"><a href="#ex-g5">問題 2.5</a></li>
+    <li class="sub"><a href="#ex-g6">問題 2.6</a></li>
+    <li class="sub"><a href="#ex-g7">問題 2.7</a></li>
+    <li class="sub"><a href="#ex-g8">問題 2.8</a></li>
+    <li class="sub"><a href="#ex-g9">問題 2.9</a></li>
+    <li class="sub"><a href="#ex-g10">問題 2.10</a></li>
+    <li class="sub"><a href="#ex-g11">問題 2.11</a></li>
+    <li class="sub"><a href="#ex-g12">問題 2.12</a></li>
+</ol></details></nav>
+
+<p class="lead">第1部は教科書の本文を節ごとにまとめたもの、第2部はこの章で初めて出てきた用語と記号の一覧、第3部は章末の演習問題の解答と解説です。<span class="screen-only">点線の下線が付いた用語は、触れると説明が出ます。演習問題は1問ずつ開閉でき、「済」に印を付けると進み具合が記録されます（このブラウザの中だけ）。</span></p>
+
+<!-- ======================= 第1部 ======================= -->
+<section class="part-head" id="lesson">
+  <h2>第1部　授業内容</h2>
+  <p>教科書 2.1〜2.9 の順に進めます。集合の書き方、全称記号 \(\forall\) と存在記号 \(\exists\)、部分集合、集合の演算、要素の個数を扱います。ここで出てくる記号は、このあとのすべての章で使います。</p>
+</section>
+
+<h3 id="s-goal">0. この章の目標 <span class="sec">p.7</span></h3>
+<div class="goal"><div class="gh">教科書が挙げる目標</div><ol>
+  <li>集合の記述法（外延的記法、内包的記法）を正しく使える。</li>
+  <li>全称記号 \(\forall\)、存在記号 \(\exists\) を使って命題を書ける。</li>
+  <li>部分集合と包含関係を理解し、定義に基づいて証明できる。</li>
+  <li>集合の演算（和、積、補、差、素、要素の個数）を理解する。</li>
+</ol></div>
+
+<h3 id="s2-1">2.1 重要な集合 <span class="sec">p.7</span></h3>
+<p>本書で何度も使う集合の記号です。黒板太字（白抜きの文字）で書きます。</p>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>記号</th><th>意味</th><th>読み・由来</th></tr></thead>
+  <tbody>
+    <tr><td>\(\emptyset\)</td><td>空集合（empty set）。要素を一つも持たない集合</td><td>ギリシャ文字 \(\phi\)（ファイ）とは別の記号</td></tr>
+    <tr><td>\(\mathbb{N}\)</td><td>自然数全体の集合（<strong>0 を含む</strong>）</td><td>Natural number</td></tr>
+    <tr><td>\(\mathbb{N}^{+}\)</td><td>1 以上の自然数全体の集合</td><td>高校の「自然数」はこちら</td></tr>
+    <tr><td>\(\mathbb{Z}\)</td><td>整数全体の集合</td><td>ドイツ語 Zahlen（数）</td></tr>
+    <tr><td>\(\mathbb{Q}\)</td><td>有理数全体の集合</td><td>Quotient（商）</td></tr>
+    <tr><td>\(\mathbb{R}\)</td><td>実数全体の集合</td><td>Real number</td></tr>
+    <tr><td>\(\mathbb{C}\)</td><td>複素数全体の集合</td><td>Complex number</td></tr>
+  </tbody>
+</table></div>
+<p>これらの間には \(\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R} \subset \mathbb{C}\) という包含関係があります（\(\subset\) は 2.6 で定義します）。由来の列は教科書にはなく、覚えるための補足です。</p>
+<p>要素の個数が有限である集合を<strong class="def">有限集合</strong>（finite set）、無限である集合を<strong class="def">無限集合</strong>（infinite set）と呼びます。</p>
+<div class="box def"><p><span class="bh">定義 2.1（普遍集合）</span>議論の対象とするもの全体の集合を<strong>普遍集合</strong>（全体集合）といい、\(U\) で表す。</p></div>
+<p>たとえば「普遍集合を \(\mathbb{N}\) とする」とは、自然数全体を議論の対象とする、という意味です。2.7 の補集合や 2.9 の例題 2.21 で見るように、普遍集合を何にとるかで答えが変わることがあります。</p>
+
+<h3 id="s2-2">2.2 集合の要素と記法 <span class="sec">p.8</span></h3>
+<p>ある対象 \(a\) が集合 \(A\) の要素であるとき \(a \in A\) と書き、要素でないとき \(a \notin A\) と書きます。\(\in\) は「属する」と読みます。集合の書き表し方には次の2つがあります。</p>
+<div class="box def"><p><span class="bh">定義 2.2（外延的記法と内包的記法）</span></p>
+<ul>
+<li><strong>外延的記法</strong>：集合の要素を具体的に列挙する。
+\[A = \{1,2,3,4,5\} = \{3,2,5,1,4\}\]（有限集合の例）
+\[A = \{1,3,5,7,\dots\}\]（無限集合の例）
+要素を並べる順序は問わない。</li>
+<li><strong>内包的記法</strong>：集合の要素が共通にもつ性質（条件）によって表す。
+\[A = \{\, n \mid 1 \le n \le 5,\ n \in \mathbb{N} \,\}\]
+\[A = \{\, n \mid 1 \le n \le 5,\ n \in \mathbb{N},\ n \text{ は奇数} \,\}\]
+条件を「かつ」で結ぶときはカンマで区切る。</li>
+</ul></div>
+<p>内包的記法 \(\{\, n \mid \text{条件} \,\}\) は「条件を満たす \(n\) 全体の集合」と読みます。縦棒の左に要素の形、右に条件を書きます。外延的記法では順序を問わないので、\(\{1,2,3,4,5\}\) と \(\{3,2,5,1,4\}\) は同じ集合です。</p>
+<div class="box exm"><p><span class="bh">例題 2.3</span>\(A = \{\, n \mid n \in \mathbb{N},\ 1 \le n \le 5 \,\}\) を外延的記法で表せ。</p></div>
+<div class="ans"><p><span class="ah">解答</span>\(A = \{1,2,3,4,5\}\)。</p></div>
+<div class="box exm"><p><span class="bh">例題 2.4</span>\(A = \{2,4\}\) を、内包的記法 \(\{\, n \mid n \in \mathbb{N},\ 1 \le n \le 5 \,\}\) に条件を付け加えて表せ。</p></div>
+<div class="ans"><p><span class="ah">解答</span>\(A = \{\, n \mid 1 \le n \le 5,\ n \in \mathbb{N},\ n \text{ は偶数} \,\}\)。</p></div>
+<p>1 から 5 までの自然数のうち偶数は 2 と 4 だけなので、「\(n\) は偶数」を付け加えればちょうど \(\{2,4\}\) になります。</p>
+
+<h3 id="s2-3">2.3 全称記号 <span class="sec">p.8</span></h3>
+<p>命題「すべての自然数は 0 以上の値をとる」は、次のように言い換えられます。</p>
+<div class="box note"><p>「すべての自然数は 0 以上の値をとる」<br>⇓<br>「任意の自然数 \(n\) について、\(n \ge 0\) が成り立つ」<br>⇓<br>\(\forall n \in \mathbb{N},\ n \ge 0\)</p></div>
+<div class="box def"><p><span class="bh">定義 2.5（全称記号）</span>記号 \(\forall\) を<strong>全称記号</strong>といい、「すべての」（all, any）を意味する。<strong>for all</strong> と読む。\(\forall n \in \mathbb{N},\ n \ge 0\) は「\(\mathbb{N}\) に属するすべての \(n\) について \(n \ge 0\) が成り立つ」と読む。</p></div>
+<p>\(\forall\) は All の A を上下逆にした形です。「任意の」「すべての」「どんな〜についても」はどれも \(\forall\) で表します。</p>
+<div class="box exm"><p><span class="bh">例題 2.6</span>「すべての実数 \(x\) について \(x^2 \ge 0\)」を全称記号を用いて表せ。</p></div>
+<div class="ans"><p><span class="ah">解答</span>\(\forall x \in \mathbb{R},\ x^2 \ge 0\)。</p></div>
+
+<h3 id="s2-4">2.4 存在記号 <span class="sec">p.9</span></h3>
+<p>命題「実数 \(x\) について \(x^2 + 7x \lt 0\) となる場合がある」は、次のように言い換えられます。</p>
+<div class="box note"><p>「実数 \(x\) について \(x^2 + 7x \lt 0\) となる場合がある」<br>⇓<br>「\(x^2 + 7x \lt 0\) となる実数 \(x\) が存在する」<br>⇓<br>\(\exists x \in \mathbb{R},\ x^2 + 7x \lt 0\)</p></div>
+<div class="box def"><p><span class="bh">定義 2.7（存在記号）</span>記号 \(\exists\) を<strong>存在記号</strong>といい、「存在する」（exist）を意味する。<strong>there exists</strong> と読む。</p></div>
+<p>\(\exists\) は Exist の E を左右逆にした形です。「ある〜について」「〜となる場合がある」「少なくとも一つ存在する」はどれも \(\exists\) で表します。たとえば \(x = -1\) とすると \(1 - 7 = -6 \lt 0\) なので、上の命題は真です。存在命題は、例を一つ示せば真だと言えます。</p>
+<div class="box exm"><p><span class="bh">例題 2.8</span>「実数 \(x\) について \(x^2 \gt 0\) かつ \(x \lt 0\) となる場合がある」を存在記号を用いて表せ。</p></div>
+<div class="ans"><p><span class="ah">解答</span>\(\exists x \in \mathbb{R},\ x^2 \gt 0,\ x \lt 0\)。</p></div>
+<p>2.2 と同じく、カンマは「かつ」の意味です。\(x = -1\) がこの条件を満たすので、真の命題です。</p>
+
+<h3 id="s2-5">2.5 部分集合 <span class="sec">p.9–10</span></h3>
+<div class="box def"><p><span class="bh">定義 2.9（部分集合）</span>集合 \(A\) の要素がすべて集合 \(B\) の要素でもあるとき、\(A\) は \(B\) の<strong>部分集合</strong>であるといい、\(A \subseteq B\) または \(B \supseteq A\) と書く。論理記号を使えば</p>
+\[A \subseteq B \iff \forall x\,[\,x \in A \rightarrow x \in B\,]\]
+<p>である。ここで \(\rightarrow\) は「ならば」を表す（第3章で詳しく学ぶ）。すなわち「\(x\) が \(A\) に含まれているならば、その \(x\) は \(B\) に含まれる」がすべての \(x\) について成り立つ、という意味である。</p></div>
+<p>\(\iff\) は「左右が同じ意味（同値）である」ことを表す記号です。定義の右辺は「\(A\) に入っているものは、どれも \(B\) にも入っている」と読みます。</p>
+<figure class="fig">
+<svg width="230" height="140" viewBox="0 0 230 140" role="img" aria-label="図2.1 普遍集合 U の中に楕円 B があり、その中に楕円 A がある図">
+  <rect x="4" y="4" width="222" height="132" fill="none" class="stroke" stroke-width="1.2"/>
+  <ellipse cx="112" cy="74" rx="86" ry="50" class="fillc stroke" stroke-width="1.2"/>
+  <ellipse cx="96" cy="80" rx="38" ry="26" class="shd stroke" stroke-width="1.2"/>
+  <text x="90" y="86">A</text><text x="168" y="50">B</text><text x="206" y="24">U</text>
+</svg>
+<figcaption>図 2.1　\(A \subseteq B\) のベン図。\(A\) の円が \(B\) の円の内側にすっぽり入っています。</figcaption>
+</figure>
+<div class="box note"><p><span class="bh">注意</span>この定義によれば、\(B\) 自身も \(B\) の部分集合である（\(B \subseteq B\)）。</p></div>
+<p>\(B\) の要素はもちろんすべて \(B\) の要素なので、定義の条件を満たします。\(\subseteq\) の下の横線は「等しい場合も含む」という意味で、\(\le\) の横線と同じ感覚です。</p>
+<div class="box exm"><p><span class="bh">例題 2.10</span>次の命題の真偽を答え、証明せよ。</p>
+<p>(1) \(A = \{1,2,3\}\)、\(B = \{1,2,3,4\}\) に対して \(A \subseteq B\)。<br>(2) \(A = \{1,2,3\}\)、\(B = \{2,3,4\}\) に対して \(A \subseteq B\)。</p></div>
+<div class="box note"><p><span class="bh">証明の鉄則</span><strong>まず定義に帰れ！</strong>　何を示せばよいのか分からなくなったら、用語の定義を書き出すこと。</p></div>
+<div class="ans"><p><span class="ah">解答</span>(1) 真。</p></div>
+<div class="proof"><p><span class="ph">証明</span>\(A\) の要素 1, 2, 3 はすべて \(B\) の要素である。したがって \(\forall x\,[\,x \in \{1,2,3\} \rightarrow x \in \{1,2,3,4\}\,]\) が成り立つ。部分集合の定義より \(A \subseteq B\)。<span class="qed">■</span></p></div>
+<div class="ans"><p><span class="ah">解答</span>(2) 偽。</p></div>
+<div class="proof"><p><span class="ph">証明</span>\(A\) の要素 1 は \(B\) の要素でない。したがって \(\exists x \in A,\ x \notin B\) であり、これは \(\neg\forall x\,[\,x \in A \rightarrow x \in B\,]\) と同じことである。定義より、\(\forall x\,[\,x \in A \rightarrow x \in B\,]\) が成り立たないので \(A \subseteq B\) は成り立たない。<span class="qed">■</span></p></div>
+<p>\(\neg\) は「〜でない」（否定）を表す記号です（第3章で詳しく扱います）。(1) は「すべての要素を確かめる」証明、(2) は「成り立たない要素を一つ見つける」証明で、形が違うことに注意してください。</p>
+<div class="box note"><p><span class="bh">全称記号の否定には存在記号が現れる</span></p>
+\[\neg\forall x\,[\,x \in A \rightarrow x \in B\,]\]
+<p>は「\(A\) のすべての要素が \(B\) の要素である」の否定であり、「\(A\) の要素の中に \(B\) の要素でないものがある」、すなわち</p>
+\[\exists x \in A,\ x \notin B\]
+<p>を意味する。「〜ならば〜である」がすべてについて成り立つことを否定するには、<strong>反例を一つ示せばよい</strong>。</p></div>
+<div class="box note"><p><span class="bh">よくある疑問</span>\(\neg\forall x\,[x \in A \rightarrow x \in B] \iff \exists x \in A,\ x \notin B\) ならば、\(\forall x\,[x \in A \rightarrow x \in B] \iff \forall x \in A,\ x \in B\) も成り立つのではないか？</p>
+<p>実は、この二つを同じ形の式として扱うには注意が要る。\(\forall x \in A,\ x \in B\) という書き方では \(x \notin A\) の場合が何も記述されていないからである。この点は第3章（含意）と第4章（空ゆえに真）で明らかになる。</p></div>
+<p>左の \(\forall x\,[\,x \in A \rightarrow x \in B\,]\) は、\(A\) に入っていない \(x\) も含めて「すべての \(x\)」について述べています。一方、右の \(\forall x \in A,\ x \in B\) は \(A\) の中の \(x\) についてしか述べていません。\(x \notin A\) のときに「\(x \in A \rightarrow x \in B\)」が真になるのか偽になるのかが、第3章の含意の真理値表で決まります。</p>
+
+<h3 id="s2-6">2.6 集合の相等と真部分集合 <span class="sec">p.10–11</span></h3>
+<div class="box def"><p><span class="bh">定義 2.11（集合の相等）</span>\(A \subseteq B\) かつ \(B \subseteq A\) のとき、\(A\) と \(B\) は<strong>等しい</strong>といい、\(A = B\) と書く。</p>
+\[A = B \iff A \subseteq B \text{ かつ } B \subseteq A\]</div>
+<p>集合が等しいことを示すには、<strong>両方向の包含を示す</strong>のが基本です。要素を全部書き出せない無限集合でも、この方法なら証明できます。</p>
+<div class="box exm"><p><span class="bh">例題 2.12</span>\(A = \{\, 4n+3 \mid n \in \mathbb{Z} \,\}\)、\(B = \{\, 4m-1 \mid m \in \mathbb{Z} \,\}\) のとき、\(A = B\) を証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>(1) \(A \subseteq B\) を示す。\(x \in A\) を任意にとると、ある \(n \in \mathbb{Z}\) を用いて \(x = 4n+3\) と書ける。\(x = 4(n+1) - 1\) であり、\(m = n+1\) とおくと \(m \in \mathbb{Z}\) だから \(x = 4m - 1 \in B\)。よって \(\forall x\,[x \in A \rightarrow x \in B]\)、すなわち \(A \subseteq B\)。</p>
+<p>(2) \(B \subseteq A\) を示す。\(x \in B\) を任意にとると、ある \(m \in \mathbb{Z}\) を用いて \(x = 4m-1\) と書ける。\(x = 4(m-1) + 3\) であり、\(n = m-1\) とおくと \(n \in \mathbb{Z}\) だから \(x = 4n+3 \in A\)。よって \(B \subseteq A\)。</p>
+<p>(1)(2) より \(A \subseteq B\) かつ \(B \subseteq A\)。したがって \(A = B\)。<span class="qed">■</span></p></div>
+<p>どちらも「4 で割ると 3 余る整数」の集合です。具体的に並べると \(A = \{\dots, -5, -1, 3, 7, 11, \dots\}\)、\(B\) も同じ並びになります。証明の流れは「\(x \in A\) を任意にとる → 定義から \(x\) の形を書く → \(B\) の形に変形する → \(x \in B\)」で、これが包含関係を示すときの決まった型です。</p>
+<div class="box def"><p><span class="bh">定義 2.13（真部分集合）</span>\(A \subseteq B\) かつ \(A \ne B\) のとき、\(A\) は \(B\) の<strong>真部分集合</strong>であるといい、\(A \subset B\) と書く。論理記号で書けば</p>
+\[\begin{aligned}A \subset B \iff{} &\forall x\,[\,x \in A \rightarrow x \in B\,]\\ &\text{かつ } \exists y \in B,\ y \notin A\end{aligned}\]
+<p>である。真部分集合は \(A \subsetneq B\) と書くこともある。本書では \(\subset\) を用いる。</p></div>
+<p>「\(B\) には入っているが \(A\) には入っていないもの \(y\) が少なくとも一つある」が、\(A \ne B\) を論理記号で書いた部分です。高校では \(\subset\) を「部分集合」の意味で使うことが多いので、この授業では \(\subset\) が「真部分集合」（等しい場合を含まない）であることに注意してください。</p>
+<div class="box exm"><p><span class="bh">例題 2.14</span>\(\mathbb{N} \subset \mathbb{Z}\) を証明せよ。</p></div>
+<div class="proof"><p><span class="ph">証明</span>① 自然数はすべて整数であるから、\(\forall x\,[x \in \mathbb{N} \rightarrow x \in \mathbb{Z}]\) が成り立つ。<br>② \(y = -1\) について、\(y \in \mathbb{Z}\) であるが \(y \notin \mathbb{N}\)。したがって \(\exists y \in \mathbb{Z},\ y \notin \mathbb{N}\)。<br>①② より \(\mathbb{N} \subset \mathbb{Z}\)。<span class="qed">■</span></p></div>
+<p>定義 2.13 の右辺の2つの条件を、①と②で一つずつ示しています。②は存在命題なので、例（\(y = -1\)）を一つ挙げれば十分です。</p>
+
+<h3 id="s2-7">2.7 集合の演算 <span class="sec">p.11</span></h3>
+<p>以下、\(U\) を普遍集合とし、\(A, B\) を \(U\) の部分集合とします。</p>
+<div class="box def"><p><span class="bh">定義 2.15（集合の演算）</span></p>
+<p>(1) <strong>和集合</strong>：\(A \cup B = \{\, x \mid x \in A \text{ または } x \in B \,\}\)。\(A\) と \(B\) の要素をすべて併せた集合。<br>
+(2) <strong>積集合</strong>（共通部分）：\(A \cap B = \{\, x \mid x \in A \text{ かつ } x \in B \,\}\)。\(A\) と \(B\) の共通の要素のみからなる集合。<br>
+(3) <strong>補集合</strong>：\(\overline{A} = \{\, x \mid x \in U \text{ かつ } x \notin A \,\}\)。\(U\) のうち \(A\) に含まれない要素の集合。<br>
+(4) <strong>差集合</strong>：\(A - B = \{\, x \mid x \in A \text{ かつ } x \notin B \,\}\)。\(A\) から \(B\) の要素を除いた集合。\(A \setminus B\) とも書き、\(A - B = A \cap \overline{B}\) である。<br>
+(5) <strong>素</strong>：\(A \cap B = \emptyset\) のとき、\(A\) と \(B\) は<strong>素</strong>である（互いに素である）という。</p></div>
+<figure class="fig" style="display:block">
+<div class="figrow">
+<div><svg width="170" height="110" viewBox="0 0 170 110" role="img" aria-label="A∪B を塗ったベン図"><defs><mask id="v1m"><rect x="0" y="0" width="170" height="110" fill="white"/><path d="M32,58 a34,34 0 1,0 68,0 a34,34 0 1,0 -68,0 Z" fill="black"/></mask></defs><path class="shd" d="M32,58 a34,34 0 1,0 68,0 a34,34 0 1,0 -68,0 Z"/><path class="shd" d="M70,58 a34,34 0 1,0 68,0 a34,34 0 1,0 -68,0 Z" mask="url(#v1m)"/><path d="M4,4 H166 V106 H4 Z" fill="none" class="stroke" stroke-width="1.2"/><path d="M32,58 a34,34 0 1,0 68,0 a34,34 0 1,0 -68,0 Z" fill="none" class="stroke" stroke-width="1.2"/><path d="M70,58 a34,34 0 1,0 68,0 a34,34 0 1,0 -68,0 Z" fill="none" class="stroke" stroke-width="1.2"/><text x="30" y="28">A</text><text x="130" y="28">B</text><text x="150" y="20">U</text></svg><br>\(A \cup B\)</div>
+<div><svg width="170" height="110" viewBox="0 0 170 110" role="img" aria-label="A∩B を塗ったベン図"><defs><clipPath id="v2c"><path d="M32,58 a34,34 0 1,0 68,0 a34,34 0 1,0 -68,0 Z"/></clipPath></defs><path class="shd" d="M70,58 a34,34 0 1,0 68,0 a34,34 0 1,0 -68,0 Z" clip-path="url(#v2c)"/><path d="M4,4 H166 V106 H4 Z" fill="none" class="stroke" stroke-width="1.2"/><path d="M32,58 a34,34 0 1,0 68,0 a34,34 0 1,0 -68,0 Z" fill="none" class="stroke" stroke-width="1.2"/><path d="M70,58 a34,34 0 1,0 68,0 a34,34 0 1,0 -68,0 Z" fill="none" class="stroke" stroke-width="1.2"/><text x="30" y="28">A</text><text x="130" y="28">B</text><text x="150" y="20">U</text></svg><br>\(A \cap B\)</div>
+<div><svg width="170" height="110" viewBox="0 0 170 110" role="img" aria-label="A の補集合を塗ったベン図"><path class="shd" d="M4,4 H166 V106 H4 Z M32,58 a34,34 0 1,0 68,0 a34,34 0 1,0 -68,0 Z" fill-rule="evenodd"/><path d="M4,4 H166 V106 H4 Z" fill="none" class="stroke" stroke-width="1.2"/><path d="M32,58 a34,34 0 1,0 68,0 a34,34 0 1,0 -68,0 Z" fill="none" class="stroke" stroke-width="1.2"/><path d="M70,58 a34,34 0 1,0 68,0 a34,34 0 1,0 -68,0 Z" fill="none" class="stroke" stroke-width="1.2"/><text x="30" y="28">A</text><text x="130" y="28">B</text><text x="150" y="20">U</text></svg><br>\(\overline{A}\)</div>
+<div><svg width="170" height="110" viewBox="0 0 170 110" role="img" aria-label="A−B を塗ったベン図"><defs><mask id="v4m"><rect x="0" y="0" width="170" height="110" fill="white"/><path d="M70,58 a34,34 0 1,0 68,0 a34,34 0 1,0 -68,0 Z" fill="black"/></mask></defs><path class="shd" d="M32,58 a34,34 0 1,0 68,0 a34,34 0 1,0 -68,0 Z" mask="url(#v4m)"/><path d="M4,4 H166 V106 H4 Z" fill="none" class="stroke" stroke-width="1.2"/><path d="M32,58 a34,34 0 1,0 68,0 a34,34 0 1,0 -68,0 Z" fill="none" class="stroke" stroke-width="1.2"/><path d="M70,58 a34,34 0 1,0 68,0 a34,34 0 1,0 -68,0 Z" fill="none" class="stroke" stroke-width="1.2"/><text x="30" y="28">A</text><text x="130" y="28">B</text><text x="150" y="20">U</text></svg><br>\(A - B\)</div>
+</div>
+<figcaption>図 2.2　集合の演算のベン図（色の部分）</figcaption>
+</figure>
+<p>「または」は「少なくとも一方」で、両方に入っている要素も \(A \cup B\) に入ります。補集合は普遍集合 \(U\) を基準にして決まるので、\(U\) が変わると \(\overline{A}\) も変わります。差集合 \(A - B\) は「\(A\) に入っていて、かつ \(B\) に入っていない」なので、\(A \cap \overline{B}\) と同じです。</p>
+<div class="box exm"><p><span class="bh">例題 2.16</span>普遍集合 \(U = \{1,2,3,4,5\}\)、\(A = \{1,2,4\}\)、\(B = \{4,5\}\) について、次を求めよ。(1) \(A \cup B\)　(2) \(A \cap B\)　(3) \(\overline{A}\)、\(\overline{B}\)　(4) \(A - B\)　(5) \(\overline{A} \cap \overline{B}\)</p></div>
+<div class="ans"><p><span class="ah">解答</span>(1) \(\{1,2,4,5\}\)　(2) \(\{4\}\)　(3) \(\overline{A} = \{3,5\}\)、\(\overline{B} = \{1,2,3\}\)　(4) \(\{1,2\}\)　(5) \(\overline{A} \cap \overline{B} = \{3\}\)。これは \(\overline{A \cup B}\) に等しい（次の定理を参照）。</p></div>
+<p>(5) は (3) の2つの集合の共通部分で、\(\{3,5\} \cap \{1,2,3\} = \{3\}\) です。一方 (1) より \(A \cup B = \{1,2,4,5\}\) なので、\(\overline{A \cup B} = \{3\}\) となり、確かに一致します。</p>
+
+<h3 id="s2-8">2.8 ド・モルガンの法則 <span class="sec">p.12</span></h3>
+<div class="box thm"><p><span class="bh">定理 2.17（ド・モルガンの法則）</span>普遍集合 \(U\) の部分集合 \(A, B\) について、次が成り立つ。</p>
+\[(1)\ \ \overline{A \cup B} = \overline{A} \cap \overline{B} \qquad\qquad (2)\ \ \overline{A \cap B} = \overline{A} \cup \overline{B}\]</div>
+<div class="proof"><p><span class="ph">証明</span>(1) 定義に帰る。\(A \cup B = \{\, x \mid x \in A \text{ または } x \in B \,\}\) であるから、</p>
+\[\begin{aligned}\overline{A \cup B} &= \{\, x \mid x \in U \text{ かつ } x \notin A \cup B \,\}\\ &= \{\, x \mid x \in U \text{ かつ } x \notin A \text{ かつ } x \notin B \,\}\\ &= \overline{A} \cap \overline{B}.\end{aligned}\]
+<p>2行目は「\(A \cup B\) に含まれないので、\(A\) にも \(B\) にも含まれない」ことによる。</p>
+<p>(2) 同様に、</p>
+\[\begin{aligned}\overline{A \cap B} &= \{\, x \mid x \in U \text{ かつ } x \notin A \cap B \,\}\\ &= \{\, x \mid x \in U \text{ かつ } (x \notin A \text{ または } x \notin B) \,\}\\ &= \overline{A} \cup \overline{B}.\end{aligned}\]
+<p>2行目は「\(A\) かつ \(B\) に含まれるわけではないので、\(A\) に含まれないか \(B\) に含まれない」ことによる。<span class="qed">■</span></p></div>
+<p>覚え方は「バーを分けると、\(\cup\) と \(\cap\) が入れ替わる」です。ベン図で確かめると、\(\overline{A \cup B}\) は2つの円の外側全体、\(\overline{A} \cap \overline{B}\) は「\(A\) の外」と「\(B\) の外」の重なりで、どちらも同じ部分になります。</p>
+<div class="box note"><p><span class="bh">注意</span>この証明では「または」「かつ」の否定を日本語の意味で処理した。第5章では、これを命題論理の法則として厳密に扱い、集合の等式を論理の計算で証明する方法を学ぶ。</p></div>
+
+<h3 id="s2-9">2.9 要素の個数 <span class="sec">p.12–13</span></h3>
+<p>集合 \(A\) が有限集合のとき、その要素の個数を \(n(A)\) または \(|A|\) で表します。</p>
+<div class="box thm"><p><span class="bh">定理 2.18</span>\(U\) を有限な普遍集合とする。集合 \(A, B\) について次が成り立つ。</p>
+\[n(A \cup B) = n(A) + n(B) - n(A \cap B)\]</div>
+<figure class="fig">
+<svg width="230" height="130" viewBox="0 0 230 130" role="img" aria-label="A∪B を A−B、A∩B、B−A の3つに分けたベン図">
+  <rect x="4" y="4" width="222" height="122" fill="none" class="stroke" stroke-width="1.2"/>
+  <circle cx="90" cy="68" r="48" fill="none" class="stroke" stroke-width="1.2"/>
+  <circle cx="140" cy="68" r="48" fill="none" class="stroke" stroke-width="1.2"/>
+  <text x="56" y="73" class="lab">A−B</text><text x="99" y="73" class="lab">A∩B</text><text x="148" y="73" class="lab">B−A</text>
+  <text x="48" y="26">A</text><text x="176" y="26">B</text><text x="208" y="24">U</text>
+</svg>
+<figcaption>\(A \cup B\) は、重ならない3つの部分 \(A - B\)、\(A \cap B\)、\(B - A\) に分けられます。</figcaption>
+</figure>
+<div class="proof"><p><span class="ph">証明</span>\(A \cup B\) は互いに素な3つの集合 \(A - B\)、\(B - A\)、\(A \cap B\) に分けられるから、</p>
+\[n(A \cup B) = n(A - B) + n(B - A) + n(A \cap B).\]
+<p>ここで \(n(A - B) = n(A) - n(A \cap B)\)、\(n(B - A) = n(B) - n(A \cap B)\) であるから、</p>
+\[n(A \cup B) = \{n(A) - n(A \cap B)\} + \{n(B) - n(A \cap B)\} + n(A \cap B) = n(A) + n(B) - n(A \cap B).\]
+<p><span class="qed">■</span></p></div>
+<p>\(n(A) + n(B)\) と単純に足すと、\(A \cap B\) の要素を2回数えてしまいます。その重複を1回分引くのがこの公式です。</p>
+<div class="box thm"><p><span class="bh">系 2.19</span>\(U\) を有限な普遍集合とする。\(U\) の部分集合 \(A\) について \(n(\overline{A}) = n(U) - n(A)\)。</p></div>
+<div class="proof"><p><span class="ph">証明</span>定理 2.18 を \(\overline{A}\) と \(A\) に適用すると、\(\overline{A} \cup A = U\) より \(n(U) = n(\overline{A}) + n(A) - n(\overline{A} \cap A)\)。\(\overline{A} \cap A = \emptyset\) より \(n(U) = n(\overline{A}) + n(A)\)。したがって \(n(\overline{A}) = n(U) - n(A)\)。<span class="qed">■</span></p></div>
+<p>系は第1章 1.5 で学んだとおり、定理からすぐに導かれる命題です。ここでは定理 2.18 に \(\overline{A}\) と \(A\) を入れるだけで出てきます。</p>
+<div class="box exm"><p><span class="bh">例題 2.20</span>普遍集合 \(U = \{\, m \mid 1 \le m \le 50,\ m \in \mathbb{N} \,\}\) について、\(A = \{\, 2k \mid k \in \mathbb{N} \,\}\)、\(B = \{\, 2k+1 \mid k \in \mathbb{N} \,\}\) とする（\(U\) の中で考える）。\(n(A)\)、\(n(B)\)、\(n(A \cap B)\)、\(n(A \cup B)\) を求めよ。</p></div>
+<div class="ans"><p><span class="ah">解答</span>\(U\) の中の偶数は \(2, 4, \dots, 50\) の 25 個、奇数は \(1, 3, \dots, 49\) の 25 個。よって \(n(A) = 25\)、\(n(B) = 25\)、\(n(A \cap B) = 0\)、\(n(A \cup B) = 25 + 25 - 0 = 50\)。</p></div>
+<div class="box exm"><p><span class="bh">例題 2.21</span>前の例で、普遍集合を \(U = \{\, m \mid 0 \le m \le 50,\ m \in \mathbb{N} \,\}\) に変えるとどうなるか。</p></div>
+<div class="ans"><p><span class="ah">解答</span>0 も偶数なので \(n(A) = 26\)（\(0, 2, \dots, 50\)）、\(n(B) = 25\)、\(n(A \cap B) = 0\)、\(n(A \cup B) = 51\)。普遍集合のとり方で答えが変わることに注意しよう。</p></div>
+<p>\(A = \{\, 2k \mid k \in \mathbb{N} \,\}\) は \(\mathbb{N}\) が 0 を含むので \(k = 0\) のとき 0 が入ります。例題 2.20 では \(U\) が 1 から始まるので 0 は除かれていましたが、例題 2.21 では \(U\) に 0 が入るので数えます。偶数と奇数は重ならないので、どちらも \(A\) と \(B\) は互いに素です。</p>
+
+<h3 id="s-sum">この章のまとめ <span class="sec">p.13</span></h3>
+<p>教科書の章末のまとめをそのまま載せます。</p>
+<ul>
+  <li>集合は外延的記法（列挙）と内包的記法（条件）で表せる。</li>
+  <li>\(\forall\) は「すべての」、\(\exists\) は「存在する」を表す。</li>
+  <li>\(A \subseteq B \iff \forall x\,[x \in A \rightarrow x \in B]\)。その否定は \(\exists x \in A,\ x \notin B\)（反例の存在）。</li>
+  <li>\(A = B\) を示すには \(A \subseteq B\) と \(B \subseteq A\) の両方を示す。</li>
+  <li>和・積・補・差の演算と、ド・モルガンの法則 \(\overline{A \cup B} = \overline{A} \cap \overline{B}\)、\(\overline{A \cap B} = \overline{A} \cup \overline{B}\)。</li>
+  <li>\(n(A \cup B) = n(A) + n(B) - n(A \cap B)\)。</li>
+</ul>
+
+<!-- ======================= 第2部 ======================= -->
+<section class="part-head" id="terms">
+  <h2>第2部　新しく出てきた記号と用語</h2>
+  <p>第2章で初めて出てきた記号と用語です。「節」の列から、説明している場所に戻れます。</p>
+</section>
+
+<h3 id="s-t-sym">1. 第2章の記号</h3>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>用語・記号</th><th>意味</th><th>節</th></tr></thead>
+  <tbody>
+    <tr><td>\(\emptyset\)</td><td>空集合。要素を一つも持たない集合</td><td><a href="#s2-1">2.1</a></td></tr>
+    <tr><td>\(\mathbb{N}\)、\(\mathbb{N}^{+}\)</td><td>自然数全体（0 を含む）、1 以上の自然数全体</td><td><a href="#s2-1">2.1</a></td></tr>
+    <tr><td>\(\mathbb{Z}\)、\(\mathbb{Q}\)、\(\mathbb{R}\)、\(\mathbb{C}\)</td><td>整数、有理数、実数、複素数の全体</td><td><a href="#s2-1">2.1</a></td></tr>
+    <tr><td>\(U\)</td><td>普遍集合（定義 2.1）</td><td><a href="#s2-1">2.1</a></td></tr>
+    <tr><td>\(a \in A\)、\(a \notin A\)</td><td>\(a\) は \(A\) の要素である／要素でない</td><td><a href="#s2-2">2.2</a></td></tr>
+    <tr><td>\(\{\, n \mid \text{条件} \,\}\)</td><td>条件を満たす \(n\) 全体の集合（内包的記法）</td><td><a href="#s2-2">2.2</a></td></tr>
+    <tr><td>\(\forall\)</td><td>全称記号。「すべての」。for all と読む（定義 2.5）</td><td><a href="#s2-3">2.3</a></td></tr>
+    <tr><td>\(\exists\)</td><td>存在記号。「存在する」。there exists と読む（定義 2.7）</td><td><a href="#s2-4">2.4</a></td></tr>
+    <tr><td>\(A \subseteq B\)、\(B \supseteq A\)</td><td>\(A\) は \(B\) の部分集合（定義 2.9）</td><td><a href="#s2-5">2.5</a></td></tr>
+    <tr><td>\(\rightarrow\)</td><td>「ならば」。第3章で詳しく扱う</td><td><a href="#s2-5">2.5</a></td></tr>
+    <tr><td>\(\iff\)</td><td>左右が同値（同じ意味）</td><td><a href="#s2-5">2.5</a></td></tr>
+    <tr><td>\(\neg\)</td><td>否定「〜でない」。第3章で詳しく扱う</td><td><a href="#s2-5">2.5</a></td></tr>
+    <tr><td>\(A = B\)</td><td>集合の相等。\(A \subseteq B\) かつ \(B \subseteq A\)（定義 2.11）</td><td><a href="#s2-6">2.6</a></td></tr>
+    <tr><td>\(A \subset B\)（\(A \subsetneq B\)）</td><td>\(A\) は \(B\) の真部分集合（定義 2.13）</td><td><a href="#s2-6">2.6</a></td></tr>
+    <tr><td>\(A \cup B\)</td><td>和集合（定義 2.15）</td><td><a href="#s2-7">2.7</a></td></tr>
+    <tr><td>\(A \cap B\)</td><td>積集合、共通部分（定義 2.15）</td><td><a href="#s2-7">2.7</a></td></tr>
+    <tr><td>\(\overline{A}\)</td><td>補集合（定義 2.15）</td><td><a href="#s2-7">2.7</a></td></tr>
+    <tr><td>\(A - B\)、\(A \setminus B\)</td><td>差集合。\(A \cap \overline{B}\) と同じ（定義 2.15）</td><td><a href="#s2-7">2.7</a></td></tr>
+    <tr><td>\(n(A)\)、\(|A|\)</td><td>有限集合 \(A\) の要素の個数</td><td><a href="#s2-9">2.9</a></td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="s-t-new">2. 第2章の用語</h3>
+<div class="tbl"><table class="stack">
+  <thead><tr><th>用語・記号</th><th>意味</th><th>節</th></tr></thead>
+  <tbody>
+    <tr><td>有限集合</td><td>要素の個数が有限である集合</td><td><a href="#s2-1">2.1</a></td></tr>
+    <tr><td>無限集合</td><td>要素の個数が無限である集合</td><td><a href="#s2-1">2.1</a></td></tr>
+    <tr><td>普遍集合（全体集合）</td><td>議論の対象とするもの全体の集合</td><td><a href="#s2-1">2.1</a></td></tr>
+    <tr><td>要素</td><td>集合を構成する一つ一つのもの</td><td><a href="#s2-2">2.2</a></td></tr>
+    <tr><td>外延的記法</td><td>要素を具体的に列挙する書き方。順序は問わない</td><td><a href="#s2-2">2.2</a></td></tr>
+    <tr><td>内包的記法</td><td>要素が共通にもつ条件で表す書き方。カンマは「かつ」</td><td><a href="#s2-2">2.2</a></td></tr>
+    <tr><td>全称記号</td><td>\(\forall\)。「すべての」を表す</td><td><a href="#s2-3">2.3</a></td></tr>
+    <tr><td>存在記号</td><td>\(\exists\)。「存在する」を表す</td><td><a href="#s2-4">2.4</a></td></tr>
+    <tr><td>部分集合</td><td>\(A\) の要素がすべて \(B\) の要素でもあるときの \(A\)</td><td><a href="#s2-5">2.5</a></td></tr>
+    <tr><td>真部分集合</td><td>部分集合のうち、もとの集合と等しくないもの</td><td><a href="#s2-6">2.6</a></td></tr>
+    <tr><td>和集合・積集合</td><td>「または」で併せた集合・「かつ」で共通部分をとった集合</td><td><a href="#s2-7">2.7</a></td></tr>
+    <tr><td>補集合</td><td>普遍集合のうち、その集合に含まれない要素の集合</td><td><a href="#s2-7">2.7</a></td></tr>
+    <tr><td>差集合</td><td>\(A\) から \(B\) の要素を除いた集合</td><td><a href="#s2-7">2.7</a></td></tr>
+    <tr><td>素（互いに素）</td><td>共通部分が空集合であること</td><td><a href="#s2-7">2.7</a></td></tr>
+    <tr><td>ド・モルガンの法則</td><td>\(\overline{A \cup B} = \overline{A} \cap \overline{B}\)、\(\overline{A \cap B} = \overline{A} \cup \overline{B}\)（定理 2.17）</td><td><a href="#s2-8">2.8</a></td></tr>
+  </tbody>
+</table></div>
+<p class="aside">\(\subset\) は高校では「部分集合」の意味で使うことが多いのですが、この教科書と授業では「真部分集合」です。等しい場合も含めるときは必ず \(\subseteq\) を使います。</p>
+
+<!-- ======================= 第3部 ======================= -->
+<section class="part-head" id="tasks">
+  <h2>第3部　演習問題</h2>
+  <p>教科書 p.13–15 の演習問題です。小問ごとに、問題文、解答（教科書の付録A p.100–102 にもとづく）、解説、補足を載せました。</p>
+</section>
+<div class="prog" id="prog"><span>取り組んだ問題</span><span class="bar"><i></i></span><b>0 / 0</b></div>
+
+<h4 class="exg" id="ex-g1">問題 2.1 <span>次の集合を外延的記法で書け。（p.13）</span></h4>
+<details class="exr" id="ex-2-1-1">
+<summary><span class="no">2.1 (1)</span><span class="tt">\(A = \{\, n \mid 1 \lt n \lt 10,\ n \in \mathbb{N},\ n \text{ は偶数} \,\}\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(A = \{2,4,6,8\}\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(1 \lt n \lt 10\) を満たす自然数は 2, 3, …, 9 です。両端の 1 と 10 は不等号に等号がないので入りません。このうち偶数は 2, 4, 6, 8 です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-2-1-2">
+<summary><span class="no">2.1 (2)</span><span class="tt">\(B = \{\, 4n - 1 \mid n \in \mathbb{N} \,\}\)<small>\(\mathbb{N}\) は 0 から</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(B = \{-1, 3, 7, 11, 15, \dots\}\)（\(\mathbb{N}\) は 0 を含むので \(n = 0\) のとき \(-1\)）</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(n = 0, 1, 2, 3, 4, \dots\) を順に代入すると \(4n - 1 = -1, 3, 7, 11, 15, \dots\) です。この教科書では \(\mathbb{N}\) が 0 を含むので、最初の要素は \(-1\) になります。高校の約束（自然数は 1 から）で考えると \(\{3, 7, 11, \dots\}\) になり、\(-1\) が抜けてしまいます。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-2-1-3">
+<summary><span class="no">2.1 (3)</span><span class="tt">\(C = \{\, x \mid x^2 - x - 6 \lt 0,\ x \in \mathbb{Z} \,\}\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(x^2 - x - 6 = (x-3)(x+2) \lt 0\) より \(-2 \lt x \lt 3\)。よって \(C = \{-1, 0, 1, 2\}\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>2次不等式 \((x-3)(x+2) \lt 0\) は、2つの解 \(-2\) と \(3\) の間で成り立ちます。\(x\) は整数なので、\(-2 \lt x \lt 3\) を満たす整数 \(-1, 0, 1, 2\) が答えです。端の \(-2\) と \(3\) は式の値が 0 になり、\(\lt 0\) を満たさないので入りません。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-2-1-4">
+<summary><span class="no">2.1 (4)</span><span class="tt">\(D = \{\, x \mid 2x^2 + 9x + 9 = 0,\ x \in \mathbb{N} \,\}\)<small>空集合</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(2x^2 + 9x + 9 = (2x+3)(x+3) = 0\) より \(x = -\dfrac{3}{2}, -3\)。どちらも自然数でないので \(D = \emptyset\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>方程式の解はありますが、条件 \(x \in \mathbb{N}\) を満たすものが一つもありません。条件を満たす要素がない集合は空集合 \(\emptyset\) です。\(\{\emptyset\}\) や \(\{0\}\) と書くのは誤りで、これらは要素を1個持つ集合です。</p>
+</div>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g2">問題 2.2 <span>次の集合を内包的記法で書け。（p.13）</span></h4>
+<details class="exr" id="ex-2-2-1">
+<summary><span class="no">2.2 (1)</span><span class="tt">\(A = \{4, 8, 12, 16, 20\}\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>（解答は一例）\(A = \{\, 4n \mid n \in \mathbb{N},\ 1 \le n \le 5 \,\}\)<br>述語による内包的記法で書けば \(\{\, x \in \mathbb{N} \mid 1 \le x \le 20,\ x \bmod 4 = 0 \,\}\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>要素はどれも 4 の倍数で、\(4 \times 1, 4 \times 2, \dots, 4 \times 5\) です。縦棒の左に要素の形 \(4n\) を書き、右に \(n\) の範囲を書きます。\(n\) の範囲を \(0 \le n \le 5\) にすると 0 が入ってしまうので、\(1 \le n\) とします。</p><p>2つ目の書き方は、縦棒の左に「どの集合から選ぶか」、右に「満たす条件」を書く形です。\(x \bmod 4\) は \(x\) を 4 で割った余りで、それが 0 なら 4 の倍数です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-2-2-2">
+<summary><span class="no">2.2 (2)</span><span class="tt">\(B = \{\dots, -14, -7, 0, 7, 14, \dots\}\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>（解答は一例）\(B = \{\, 7n \mid n \in \mathbb{Z} \,\}\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>7 の倍数が負の方向にも続いているので、\(n\) を自然数ではなく整数 \(\mathbb{Z}\) から選びます。\(n \in \mathbb{N}\) にすると負の数が入りません。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-2-2-3">
+<summary><span class="no">2.2 (3)</span><span class="tt">\(C = \{1, 8, 27, 64, 125, 216\}\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>（解答は一例）\(C = \{\, n^3 \mid n \in \mathbb{N},\ 1 \le n \le 6 \,\}\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(1 = 1^3\)、\(8 = 2^3\)、\(27 = 3^3\)、\(64 = 4^3\)、\(125 = 5^3\)、\(216 = 6^3\) なので、1 から 6 までの自然数の3乗です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-2-2-4">
+<summary><span class="no">2.2 (4)</span><span class="tt">\(D = \{0, 5, 10, 15, 20, \dots\}\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>（解答は一例）\(D = \{\, 5n \mid n \in \mathbb{N} \,\}\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>0 から始まる 5 の倍数です。\(\mathbb{N}\) が 0 を含むので、\(n = 0\) のとき 0 がちょうど入ります。もし \(\mathbb{N}^{+}\) を使うと 0 が抜けてしまいます。</p>
+</div>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g3">問題 2.3 <span>数の集合への所属を \(\in\)、\(\notin\) で表す（p.13）</span></h4>
+<details class="exr" id="ex-2-3">
+<summary><span class="no">2.3</span><span class="tt">\(\frac{2}{3}\)、\(\sqrt{2}\)、\(-5\)、\(2 - i\) が \(\mathbb{N}, \mathbb{Z}, \mathbb{Q}, \mathbb{R}, \mathbb{C}\) に属するか</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 2.3<span>p.13</span></div>
+<p>次の数が数の集合 \(\mathbb{N}, \mathbb{Z}, \mathbb{Q}, \mathbb{R}, \mathbb{C}\) のそれぞれに属するか属さないかを、\(\in\) か \(\notin\) を用いて表せ。(1) \(\frac{2}{3}\)　(2) \(\sqrt{2}\)　(3) \(-5\)　(4) \(2 - i\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><div class="tbl"><table>
+<thead><tr><th></th><th>\(\mathbb{N}\)</th><th>\(\mathbb{Z}\)</th><th>\(\mathbb{Q}\)</th><th>\(\mathbb{R}\)</th><th>\(\mathbb{C}\)</th></tr></thead>
+<tbody>
+<tr><td>\(\frac{2}{3}\)</td><td>\(\notin\)</td><td>\(\notin\)</td><td>\(\in\)</td><td>\(\in\)</td><td>\(\in\)</td></tr>
+<tr><td>\(\sqrt{2}\)</td><td>\(\notin\)</td><td>\(\notin\)</td><td>\(\notin\)</td><td>\(\in\)</td><td>\(\in\)</td></tr>
+<tr><td>\(-5\)</td><td>\(\notin\)</td><td>\(\in\)</td><td>\(\in\)</td><td>\(\in\)</td><td>\(\in\)</td></tr>
+<tr><td>\(2 - i\)</td><td>\(\notin\)</td><td>\(\notin\)</td><td>\(\notin\)</td><td>\(\notin\)</td><td>\(\in\)</td></tr>
+</tbody></table></div></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R} \subset \mathbb{C}\) なので、ある集合に属すれば、それより右の集合にもすべて属します。そのため各行は「どこから \(\in\) になるか」だけ考えれば決まります。</p><ul><li>\(\frac{2}{3}\) は整数ではないが、整数の比なので有理数。</li><li>\(\sqrt{2}\) は無理数（整数の比で書けない）なので、実数からはじめて属する。</li><li>\(-5\) は負なので自然数ではないが、整数。</li><li>\(2 - i\) は虚数単位 \(i\) を含むので、複素数にだけ属する。</li></ul>
+</div>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g4">問題 2.4 <span>次の式を日本語で表せ。また、その真偽も答えよ。（p.13–14）</span></h4>
+<details class="exr" id="ex-2-4-1">
+<summary><span class="no">2.4 (1)</span><span class="tt">\(\forall x \in \mathbb{R},\ x^2 \lt 0\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>すべての実数 \(x\) について \(x^2 \lt 0\) である。（偽：\(x = 0\)）</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>全称命題が偽であることを示すには、成り立たない例（反例）を一つ挙げれば十分です。\(x = 0\) のとき \(x^2 = 0\) で、\(0 \lt 0\) は成り立ちません。実は \(x^2 \lt 0\) となる実数は一つもないので、どの実数でも反例になります。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-2-4-2">
+<summary><span class="no">2.4 (2)</span><span class="tt">\(\exists x \in \mathbb{R},\ x + 1 \ge 0\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(x + 1 \ge 0\) となる実数 \(x\) が存在する。（真：\(x = 0\)）</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>存在命題が真であることを示すには、条件を満たす例を一つ挙げれば十分です。\(x = 0\) なら \(0 + 1 = 1 \ge 0\) です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-2-4-3">
+<summary><span class="no">2.4 (3)</span><span class="tt">\(\exists n \in \mathbb{C},\ n^2 \in \mathbb{N}\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>2乗すると自然数になる複素数 \(n\) が存在する。（真：\(n = 1\) なら \(n^2 = 1 \in \mathbb{N}\)。\(n = \sqrt{2}\,i\) のように \(n^2 \lt 0\) となる場合もあるが、一つ存在すれば十分）</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(1\) は実数ですが、実数は複素数の一部なので \(1 \in \mathbb{C}\) です。\(n^2 = 1 \in \mathbb{N}\) なので、この \(n\) が例になります。\(n = \sqrt{2}\,i\) では \(n^2 = -2 \notin \mathbb{N}\) ですが、存在命題は「成り立たない例」があっても偽にはなりません。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-2-4-4">
+<summary><span class="no">2.4 (4)</span><span class="tt">\(\forall x \in \mathbb{Q},\ \frac{1}{x} \in \mathbb{Q}\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>すべての有理数 \(x\) について、\(\frac{1}{x}\) は有理数である。（偽：\(x = 0\) のとき \(\frac{1}{x}\) が定義されない）</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(x \ne 0\) の有理数 \(x = \frac{p}{q}\) なら \(\frac{1}{x} = \frac{q}{p}\) も有理数なので、ほとんどの \(x\) では成り立ちます。しかし \(x = 0\) も有理数で、そのとき \(\frac{1}{x}\) は値がなく、有理数とは言えません。反例が一つあるので偽です。</p>
+</div>
+<details class="ks"><summary>補足 <span>ほかの範囲なら</span></summary><div class="kousatsu">
+<p>範囲を \(\mathbb{Q} - \{0\}\)（0 を除いた有理数）にすれば真になります。全称命題では、範囲の端や特別な値（0 など）が反例になっていないかを最初に確かめると効率的です。</p>
+</div></details>
+</div>
+</details>
+<details class="exr" id="ex-2-4-5">
+<summary><span class="no">2.4 (5)</span><span class="tt">\(\forall x \in \mathbb{Z},\ \exists y \in \mathbb{Z},\ x + y = 0\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>任意の整数 \(x\) に対して、\(x + y = 0\) となる整数 \(y\) が存在する。（真：\(y = -x\)）</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>前から順に読みます。「どんな整数 \(x\) を持ってきても、それに応じて \(x + y = 0\) となる整数 \(y\) が選べる」という意味です。\(y\) は \(x\) に応じて選んでよいので、\(y = -x\) とすれば常に成り立ちます。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-2-4-6">
+<summary><span class="no">2.4 (6)</span><span class="tt">\(\exists a \in \mathbb{Z},\ \exists x \in \mathbb{R},\ x^2 - 2x \ge a\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>ある整数 \(a\) とある実数 \(x\) が存在して、\(x^2 - 2x \ge a\) となる。（真：\(a = 0,\ x = 0\)）</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(\exists\) が2つ続くので、\(a\) と \(x\) の組を一つ見つければ真です。\(a = 0,\ x = 0\) とすると \(0 - 0 = 0 \ge 0\) です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-2-4-7">
+<summary><span class="no">2.4 (7)</span><span class="tt">\(\forall a \in \mathbb{R},\ \exists b \in \mathbb{R},\ \exists x \in \mathbb{R},\ ax + b = 0\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>任意の実数 \(a\) に対して、ある実数 \(b\) と \(x\) が存在して \(ax + b = 0\) となる。（真：\(b = 0,\ x = 0\)）</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(a\) がどんな値でも、\(b = 0,\ x = 0\) を選べば \(a \cdot 0 + 0 = 0\) です。\(a = 0\) のときも成り立つことに注意してください。もし「\(\forall a,\ \forall b,\ \exists x\)」だったら、\(a = 0,\ b = 1\) のとき \(0 \cdot x + 1 = 1 \ne 0\) となり偽です。量化子の種類と順番で真偽が変わります。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-2-4-8">
+<summary><span class="no">2.4 (8)</span><span class="tt">\(\exists a \in \mathbb{R},\ \forall x \in \mathbb{R},\ \cos x \lt a\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>ある実数 \(a\) が存在して、すべての実数 \(x\) について \(\cos x \lt a\) となる。（真：\(a = 2\)）</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(\exists a\) が先なので、\(a\) は \(x\) によらず一つに決めておく必要があります。\(\cos x \le 1\) なので、\(a = 2\) と決めればすべての \(x\) で \(\cos x \le 1 \lt 2\) です。\(a = 1\) では \(x = 0\) のとき \(\cos 0 = 1\) で \(1 \lt 1\) が成り立たないので、1 より大きい値を選びます。</p>
+</div>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g5">問題 2.5 <span>次の日本語を全称記号、存在記号を用いて表せ。（p.14）</span></h4>
+<details class="exr" id="ex-2-5-1">
+<summary><span class="no">2.5 (1)</span><span class="tt">実数の中には、有理数ではない数が存在する。</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(\exists x \in \mathbb{R},\ x \notin \mathbb{Q}\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>「存在する」なので \(\exists\)、範囲は実数、条件は「有理数でない」です。真の命題で、\(\sqrt{2}\) が例です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-2-5-2">
+<summary><span class="no">2.5 (2)</span><span class="tt">すべての実数 \(x\) について、\(2x^2 - x + 2 \gt 0\) が成り立つ。</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(\forall x \in \mathbb{R},\ 2x^2 - x + 2 \gt 0\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>「すべての」なので \(\forall\) です。真偽は問われていませんが、判別式 \(1 - 16 \lt 0\) で \(x^2\) の係数が正なので真です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-2-5-3">
+<summary><span class="no">2.5 (3)</span><span class="tt">0 と異なる任意の実数 \(x\) について、\(\frac{y}{x} = 1\) となる実数 \(y\) が存在する。</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(\forall x \in \mathbb{R} - \{0\},\ \exists y \in \mathbb{R},\ \frac{y}{x} = 1\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>「0 と異なる実数」は、実数全体から 0 を除いた差集合 \(\mathbb{R} - \{0\}\) で表せます。「任意の \(x\) について、\(y\) が存在する」なので \(\forall x\) が先、\(\exists y\) が後です。\(y = x\) とすれば成り立ちます。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-2-5-4">
+<summary><span class="no">2.5 (4)</span><span class="tt">任意の整数 \(n\) に対し \(\sin(2\pi n) = 0\) が成り立つ。</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(\forall n \in \mathbb{Z},\ \sin(2\pi n) = 0\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>「任意の」は「すべての」と同じく \(\forall\) です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-2-5-5">
+<summary><span class="no">2.5 (5)</span><span class="tt">整数の中には、2 で割り切れない数が存在する。</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(\exists n \in \mathbb{Z},\ n \bmod 2 \ne 0\)（\(\exists n \in \mathbb{Z},\ \frac{n}{2} \notin \mathbb{Z}\) でもよい）</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>「2 で割り切れない」は、「2 で割った余りが 0 でない」とも「2 で割った結果が整数でない」とも書けます。どちらでも同じ意味です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-2-5-6">
+<summary><span class="no">2.5 (6)</span><span class="tt">すべての実数 \(x\) について、\(2^x \gt 0\) である。</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(\forall x \in \mathbb{R},\ 2^x \gt 0\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>指数関数は常に正の値をとるので、真の命題です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-2-5-7">
+<summary><span class="no">2.5 (7)</span><span class="tt">任意の実数 \(x\) に対し、\(x^2 + 3x + 2 \gt a\) となる定数 \(a\) が自然数の中に存在する。<small>量化子の順序</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(\exists a \in \mathbb{N},\ \forall x \in \mathbb{R},\ x^2 + 3x + 2 \gt a\)<br>「定数 \(a\)」とあるので、\(a\) は \(x\) によらずに先に選ばれる。したがって \(\exists a\) が \(\forall x\) より前に来る。量化子の順序を入れ替えた \(\forall x \in \mathbb{R},\ \exists a \in \mathbb{N},\ x^2 + 3x + 2 \gt a\) とは意味が異なることに注意（第7章で詳しく扱う）。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>日本語では「任意の \(x\) に対し」が先に書かれていますが、記号の順番は日本語の語順ではなく、<strong>何に応じて何を選ぶか</strong>で決まります。</p><ul><li>\(\exists a,\ \forall x\)：先に \(a\) を一つ決め、その同じ \(a\) がすべての \(x\) で使える。</li><li>\(\forall x,\ \exists a\)：\(x\) ごとに別の \(a\) を選んでよい。</li></ul><p>「定数」は \(x\) が変わっても変わらない数なので、前者です。</p>
+</div>
+<details class="ks"><summary>補足 <span>真偽を考えると</span></summary><div class="kousatsu">
+<p>\(x^2 + 3x + 2 = \left(x + \frac{3}{2}\right)^2 - \frac{1}{4}\) の最小値は \(-\frac{1}{4}\) です。自然数 \(a\) は 0 以上なので、どの \(a\) を選んでも \(x = -\frac{3}{2}\) で \(-\frac{1}{4} \gt a\) が成り立ちません。したがって \(\exists a \in \mathbb{N},\ \forall x \in \mathbb{R},\ \dots\) は偽です。一方、順序を入れ替えた \(\forall x,\ \exists a\) のほうも、\(x = -\frac{3}{2}\) のとき \(-\frac{1}{4} \gt a\) となる自然数がないので偽です。問題は記号で表すことだけを求めていて、真偽は問われていません。</p>
+</div></details>
+</div>
+</details>
+<details class="exr" id="ex-2-5-8">
+<summary><span class="no">2.5 (8)</span><span class="tt">任意の整数 \(a\) に対し、\(x^2 + x + 2 \gt a\) となる有理数 \(x\) が存在する。</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(\forall a \in \mathbb{Z},\ \exists x \in \mathbb{Q},\ x^2 + x + 2 \gt a\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>(7) と違い、こちらは「\(a\) に対して \(x\) が存在する」なので、\(x\) は \(a\) に応じて選んでよく、\(\forall a\) が先です。真偽は問われていませんが、\(a\) が大きくても \(x\) を十分大きな整数にとれば成り立つので真です。</p>
+</div>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g6">問題 2.6 <span>部分集合（p.14）</span></h4>
+<details class="exr" id="ex-2-6-1">
+<summary><span class="no">2.6 (1)</span><span class="tt">\(A = \{a,b,c,d\}\) の部分集合をすべて挙げよ</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>次の 16 個。</p>\[\begin{aligned}&\emptyset,\quad \{a\},\ \{b\},\ \{c\},\ \{d\},\quad \{a,b\},\ \{a,c\},\ \{a,d\},\ \{b,c\},\ \{b,d\},\ \{c,d\},\\ &\{a,b,c\},\ \{a,b,d\},\ \{a,c,d\},\ \{b,c,d\},\quad \{a,b,c,d\}\end{aligned}\]</div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>要素の個数ごとに数えると、0 個が 1 通り、1 個が 4 通り、2 個が 6 通り、3 個が 4 通り、4 個が 1 通りで、合計 \(1 + 4 + 6 + 4 + 1 = 16\) 個です。</p><p>忘れやすいのは両端の2つです。\(\emptyset\) は「\(\emptyset\) の要素はすべて \(A\) の要素」が成り立つので（成り立たない要素がない）、どんな集合の部分集合でもあります。\(\{a,b,c,d\}\) は 2.5 の注意のとおり \(A\) 自身です。</p>
+</div>
+<details class="ks"><summary>補足 <span>16 = 2の4乗</span></summary><div class="kousatsu">
+<p>部分集合を作るとき、4 つの要素それぞれについて「入れる・入れない」の 2 通りを選ぶので、\(2^4 = 16\) 通りです。一般に要素が \(n\) 個の集合の部分集合は \(2^n\) 個あります。部分集合全体の集合（冪集合）は第6章で扱います。</p>
+</div></details>
+</div>
+</details>
+<details class="exr" id="ex-2-6-2">
+<summary><span class="no">2.6 (2)</span><span class="tt">\(A = \{2,3,5,6\}\)、\(B = \{2,3,5,7,8\}\) に対して \(A \subseteq B\) が成り立たないことの証明</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><div class="proof"><p><span class="ph">証明</span>\(6 \in A\) であるが \(6 \notin B\) である。したがって \(\exists x \in A,\ x \notin B\) が成り立ち、これは \(\neg\forall x\,[x \in A \rightarrow x \in B]\) と同値である。部分集合の定義より \(A \subseteq B\) は成り立たない。<span class="qed">■</span></p></div></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>例題 2.10 (2) と同じ型です。「部分集合である」は全称命題なので、それを否定するには反例を一つ挙げます。\(A\) の要素を順に \(B\) と照らし合わせると、2, 3, 5 は \(B\) に入っていますが、6 は入っていません。この 6 が反例です。</p>
+</div>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g7">問題 2.7 <span>集合の相等の証明（p.14）</span></h4>
+<details class="exr" id="ex-2-7">
+<summary><span class="no">2.7</span><span class="tt">\(A = \{\, 5n + 2m \mid n, m \in \mathbb{Z} \,\}\) のとき \(A = \mathbb{Z}\)<small>両方向の包含</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 2.7<span>p.14</span></div>
+<p>\(A = \{\, 5n + 2m \mid n, m \in \mathbb{Z} \,\}\) のとき、\(A = \mathbb{Z}\) を証明せよ。</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><div class="proof"><p><span class="ph">証明</span>（\(A \subseteq \mathbb{Z}\)）\(x \in A\) とすると、ある \(n, m \in \mathbb{Z}\) を用いて \(x = 5n + 2m\) と書ける。整数の和と積は整数なので \(x \in \mathbb{Z}\)。</p><p>（\(\mathbb{Z} \subseteq A\)）\(k \in \mathbb{Z}\) を任意にとる。\(n = k,\ m = -2k\) とおくと \(n, m \in \mathbb{Z}\) であり、\(5n + 2m = 5k - 4k = k\)。よって \(k \in A\)。</p><p>以上より \(A \subseteq \mathbb{Z}\) かつ \(\mathbb{Z} \subseteq A\) なので \(A = \mathbb{Z}\)。<span class="qed">■</span></p></div></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>定義 2.11 に従い、両方向の包含を示します。</p><p>\(A \subseteq \mathbb{Z}\) は簡単で、\(5n + 2m\) は整数を足したりかけたりしただけなので整数です。</p><p>難しいのは \(\mathbb{Z} \subseteq A\) で、「どんな整数 \(k\) も \(5n + 2m\) の形に書ける」ことを示す必要があります。鍵は \(5 \times 1 + 2 \times (-2) = 1\) です。1 が作れれば、両方を \(k\) 倍して \(5k + 2(-2k) = k\) となり、どんな整数も作れます。</p>
+</div>
+<details class="ks"><summary>補足 <span>n と m の見つけ方</span></summary><div class="kousatsu">
+<p>\(5n + 2m = 1\) となる整数を探すと、\(n = 1,\ m = -2\) が見つかります。ほかにも \(n = -1,\ m = 3\)（\(-5 + 6 = 1\)）などがあり、答えは一つではありません。5 と 2 の最大公約数が 1 なので、このような組が必ず存在します（ユークリッドの互除法で見つけられます）。もし \(\{\, 4n + 2m \,\}\) だったら偶数しか作れず、\(\mathbb{Z}\) とは等しくなりません。</p>
+</div></details>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g8">問題 2.8 <span>包含関係の推移律（p.14）</span></h4>
+<details class="exr" id="ex-2-8">
+<summary><span class="no">2.8</span><span class="tt">\(A \subseteq B\) かつ \(B \subseteq C\) のとき \(A \subseteq C\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 2.8<span>p.14</span></div>
+<p>普遍集合 \(U\) の部分集合 \(A, B, C\) について、\(A \subseteq B\) かつ \(B \subseteq C\) のとき \(A \subseteq C\) であることを証明せよ。</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><div class="proof"><p><span class="ph">証明</span>\(x \in A\) を任意にとる。\(A \subseteq B\) より \(x \in B\)。さらに \(B \subseteq C\) より \(x \in C\)。したがって \(\forall x\,[x \in A \rightarrow x \in C]\) が成り立ち、\(A \subseteq C\) である。<span class="qed">■</span></p></div></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>「まず定義に帰れ」の典型例です。示したい \(A \subseteq C\) を定義で書き直すと \(\forall x\,[x \in A \rightarrow x \in C]\) なので、「\(x \in A\) を任意にとって \(x \in C\) を言う」のが目標です。仮定の \(A \subseteq B\)、\(B \subseteq C\) も定義で書き直すと、それぞれ「\(A\) の要素なら \(B\) の要素」「\(B\) の要素なら \(C\) の要素」で、これを順につなぐだけです。</p><p>ベン図で描くと、\(A\) の円が \(B\) の円に入り、\(B\) の円が \(C\) の円に入っているので、\(A\) は \(C\) に入っている、という当たり前のことです。ただし図は証明にはならないので、定義から言葉で示します。</p>
+</div>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g9">問題 2.9 <span>集合の演算（p.14）</span></h4>
+<details class="exr" id="ex-2-9">
+<summary><span class="no">2.9</span><span class="tt">\(U = \{1,\dots,10\}\)、\(A = \{2,4,5,6,9\}\)、\(B = \{1,2,3,6,7\}\)</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 2.9<span>p.14</span></div>
+<p>\(U = \{1,2,\dots,10\}\)、\(A = \{2,4,5,6,9\}\)、\(B = \{1,2,3,6,7\}\) のとき、次を求めよ。(1) \(A \cup B\)　(2) \(A \cap B\)　(3) \(\overline{A}\)、\(\overline{B}\)　(4) \(A - B\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>(1) \(A \cup B = \{1,2,3,4,5,6,7,9\}\)　(2) \(A \cap B = \{2,6\}\)<br>(3) \(\overline{A} = \{1,3,7,8,10\}\)、\(\overline{B} = \{4,5,8,9,10\}\)　(4) \(A - B = \{4,5,9\}\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>1 から 10 まで、それぞれが \(A\)、\(B\) に入るかを表にすると確実です。</p><div class="tbl"><table><thead><tr><th>要素</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody><tr><td>\(A\)</td><td></td><td>○</td><td></td><td>○</td><td>○</td><td>○</td><td></td><td></td><td>○</td><td></td></tr><tr><td>\(B\)</td><td>○</td><td>○</td><td>○</td><td></td><td></td><td>○</td><td>○</td><td></td><td></td><td></td></tr></tbody></table></div><p>どちらかに○があれば \(A \cup B\)、両方に○なら \(A \cap B\)、\(A\) に○がなければ \(\overline{A}\)、\(A\) だけに○なら \(A - B\) です。8 と 10 はどちらにも入らないので、\(\overline{A}\) と \(\overline{B}\) の両方に入ります。</p>
+</div>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g10">問題 2.10 <span>偶数・奇数・4 の倍数の集合（p.14）</span></h4>
+<details class="exr" id="ex-2-10">
+<summary><span class="no">2.10</span><span class="tt">\(U = \{1,\dots,15\}\) と \(A\)（偶数）、\(B\)（奇数）、\(C\)（4 の倍数）</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 2.10<span>p.14</span></div>
+<p>\(U = \{\, n \mid 1 \le n \le 15,\ n \in \mathbb{Z} \,\}\) を全体集合とし、部分集合 \(A = \{\, a \mid a \text{ は偶数} \,\}\)、\(B = \{\, b \mid b \text{ は奇数} \,\}\)、\(C = \{\, c \mid c \text{ は 4 の倍数} \,\}\) を考える。次の集合の要素を列挙せよ。(1) \(A, B, C\)　(2) \(B \cup C\)　(3) \(B \cap C\)　(4) \(\overline{A}\)　(5) \(A \cup C\)　(6) \(\overline{B} \cap C\)　(7) \(\overline{A} \cap \overline{B} \cap \overline{C}\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>(1) \(A = \{2,4,6,8,10,12,14\}\)、\(B = \{1,3,5,7,9,11,13,15\}\)、\(C = \{4,8,12\}\)<br>
+(2) \(B \cup C = \{1,3,4,5,7,8,9,11,12,13,15\}\)　(3) \(B \cap C = \emptyset\)　(4) \(\overline{A} = B = \{1,3,5,\dots,15\}\)<br>
+(5) \(A \cup C = A = \{2,4,\dots,14\}\)（\(C \subseteq A\) のため）　(6) \(\overline{B} \cap C = A \cap C = C = \{4,8,12\}\)<br>
+(7) \(\overline{A} \cap \overline{B} = B \cap A = \emptyset\) なので \(\overline{A} \cap \overline{B} \cap \overline{C} = \emptyset\)</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>まず関係を整理すると、計算がほとんど不要になります。</p><ul><li>\(U\) の要素は偶数か奇数のどちらか一方なので、\(\overline{A} = B\)、\(\overline{B} = A\)、\(A \cap B = \emptyset\)。</li><li>4 の倍数はすべて偶数なので \(C \subseteq A\)。よって \(A \cup C = A\)、\(A \cap C = C\)、また \(C\) と \(B\) は互いに素なので \(B \cap C = \emptyset\)。</li></ul><p>(7) は \(\overline{A} \cap \overline{B} = B \cap A = \emptyset\) なので、さらに \(\overline{C}\) との共通部分をとっても空集合のままです。「偶数でも奇数でもない数」は \(U\) にないので当然です。</p>
+</div>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g11">問題 2.11 <span>次の命題の否定を答えよ。（p.14）</span></h4>
+<p class="aside">付録Aでは \(p\)：「私の視力は 1.0 未満」、\(q\)：「握力は 50 kg 以下」などとおいています。\(\wedge\) は「かつ」、\(\vee\) は「または」で、第3章で定義します。</p>
+<details class="exr" id="ex-2-11-1">
+<summary><span class="no">2.11 (1)</span><span class="tt">「私の視力は 1.0 未満であり、かつ握力は 50 kg 以下」ということはない。</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>もとの命題は \(\neg(p \wedge q)\)。その否定は \(p \wedge q\)：「私の視力は 1.0 未満であり、かつ握力は 50 kg 以下である」。（もとの命題自体は \(\neg p \vee \neg q\)、すなわち「視力が 1.0 以上であるか、または握力が 50 kg より大きい」と言い換えられる。）</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>もとの命題は「〜ということはない」で、すでに否定の形です。否定の否定はもとに戻るので、答えは括弧の中身そのものになります。</p><p>括弧内の言い換えは、ド・モルガンの法則の論理版 \(\neg(p \wedge q) \equiv \neg p \vee \neg q\) です。「1.0 未満」の否定は「1.0 以上」、「50 kg 以下」の否定は「50 kg より大きい」で、境界の値がどちらに入るかに注意します。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-2-11-2">
+<summary><span class="no">2.11 (2)</span><span class="tt">このリンゴは甘いか、または酸っぱくない。</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>もとの命題は \(p \vee \neg q\)（\(p\)：甘い、\(q\)：酸っぱい）。否定は \(\neg p \wedge q\)：「このリンゴは甘くなく、かつ酸っぱい」。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>「または」の否定は「かつ」になり、それぞれの部分が否定されます（ド・モルガンの法則）。\(\neg q\)（酸っぱくない）の否定は \(q\)（酸っぱい）に戻ります。「甘くないか、または酸っぱい」とするのはよくある誤りで、「または」を「かつ」に変え忘れています。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-2-11-3">
+<summary><span class="no">2.11 (3)</span><span class="tt">「すべての人が iPad を持っている」とは限らない。</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>否定は「すべての人が iPad を持っている」。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>「〜とは限らない」は全体の否定です。否定の否定でもとに戻るので、かぎ括弧の中身が答えです。もとの命題は「iPad を持っていない人がいる」と同じ意味です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-2-11-4">
+<summary><span class="no">2.11 (4)</span><span class="tt">「iPad Pro を持っていない人がいる」ということはない。</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>否定は「iPad Pro を持っていない人がいる」。</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>(3) と同じく、もとの命題は「〜ということはない」という否定の形なので、否定するとかぎ括弧の中身に戻ります。もとの命題は「すべての人が iPad Pro を持っている」と同じ意味です。</p>
+</div>
+</div>
+</details>
+<details class="exr" id="ex-2-11-5">
+<summary><span class="no">2.11 (5)</span><span class="tt">(3)(4) のもとの命題とその否定を、全称記号 ∀ と存在記号 ∃ を用いて書け。</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="lbl">解答</div>
+<div class="ansbox"><p>人全体の集合を \(H\)、\(P(x)\)：「\(x\) は iPad を持っている」、\(Q(x)\)：「\(x\) は iPad Pro を持っている」とすると、</p><ul><li>(3) のもとの命題：\(\neg\forall x \in H\ P(x) \equiv \exists x \in H\ \neg P(x)\)。否定：\(\forall x \in H\ P(x)\)。</li><li>(4) のもとの命題：\(\neg\exists x \in H\ \neg Q(x) \equiv \forall x \in H\ Q(x)\)。否定：\(\exists x \in H\ \neg Q(x)\)。</li></ul><p></p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>\(P(x)\) のように変数を含み、値を入れると命題になるものを述語といいます（第4章）。\(\equiv\) は「同値」を表します。</p><p>ここで使っているのは、全称と存在の否定の関係です。</p>\[\neg\forall x\ P(x) \equiv \exists x\ \neg P(x),\qquad \neg\exists x\ P(x) \equiv \forall x\ \neg P(x)\]<p>「全員が持っている、とは限らない」＝「持っていない人がいる」、「持っていない人がいる、ということはない」＝「全員が持っている」と、日本語でも確かめられます。2.5 の「全称記号の否定には存在記号が現れる」と同じ内容です。</p>
+</div>
+</div>
+</details>
+
+<h4 class="exg" id="ex-g12">問題 2.12 <span>要素の個数（p.15）</span></h4>
+<details class="exr" id="ex-2-12">
+<summary><span class="no">2.12</span><span class="tt">\(U = \{0,\dots,100\}\) の中の 3 の倍数と 5 の倍数<small>0 を数え忘れない</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<div class="body">
+<div class="mondai"><div class="mh">問題 2.12<span>p.15</span></div>
+<p>普遍集合 \(U = \{\, m \mid 0 \le m \le 100,\ m \in \mathbb{N} \,\}\) について、\(A = \{\, 3k \mid k \in \mathbb{N} \,\}\)、\(B = \{\, 5k \mid k \in \mathbb{N} \,\}\) とする（\(U\) の中で考える）。次を求めよ。\(n(A)\)、\(n(B)\)、\(n(A \cap B)\)、\(n(A \cup B)\)、\(n(\overline{A} \cap B)\)、\(n(\overline{A} \cup \overline{B})\)</p></div>
+<div class="lbl">解答</div>
+<div class="ansbox"><p>\(A = \{0,3,6,\dots,99\}\) より \(n(A) = 34\)。\(B = \{0,5,10,\dots,100\}\) より \(n(B) = 21\)。\(A \cap B\) は 15 の倍数 \(\{0,15,30,\dots,90\}\) なので \(n(A \cap B) = 7\)。\(n(A \cup B) = 34 + 21 - 7 = 48\)。</p>\[\begin{aligned}n(\overline{A} \cap B) &= n(B - A) = n(B) - n(A \cap B)\\ &= 21 - 7 = 14\end{aligned}\]\[\begin{aligned}n(\overline{A} \cup \overline{B}) &= n(\overline{A \cap B}) = n(U) - n(A \cap B)\\ &= 101 - 7 = 94\end{aligned}\]<p>（ド・モルガンの法則と系を使った）</p></div>
+<div class="lbl">解説</div>
+<div class="kaisetsu">
+<p>まず \(U\) の要素数は \(0\) から \(100\) までなので <strong>101 個</strong>です（100 個ではありません）。</p><ul><li>\(n(A)\)：\(3k \le 100\) となる \(k\) は \(0, 1, \dots, 33\) の 34 個。0 を数え忘れると 33 になります。</li><li>\(n(B)\)：\(5k \le 100\) となる \(k\) は \(0, 1, \dots, 20\) の 21 個。</li><li>\(n(A \cap B)\)：3 の倍数かつ 5 の倍数は 15 の倍数。\(15k \le 100\) となる \(k\) は \(0, \dots, 6\) の 7 個。</li></ul><p>\(\overline{A} \cap B\) は「3 の倍数でない 5 の倍数」で、差集合 \(B - A\) と同じです（定義 2.15 (4) で \(A\) と \(B\) を入れ替えたもの）。\(\overline{A} \cup \overline{B}\) はド・モルガンの法則で \(\overline{A \cap B}\) に直し、系 2.19 を使います。</p>
+</div>
+</div>
+</details>
+
+<footer>教科書「離散数学 命題・集合・論理から証明へ」（講義資料「離散数学」植野真臣 にもとづく教科書版）第2章と付録Aにもとづいて作成。</footer>
+</main>
+
+</div>
+<script>
+(function(){
+"use strict";
+var main=document.querySelector('main');
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+var GLOSS={
+"普遍集合": "議論の対象とするもの全体の集合。U で表す。全体集合ともいう。",
+"空集合": "要素を一つも持たない集合。∅ で表す。",
+"外延的記法": "集合の要素を具体的に列挙して表す書き方。並べる順序は問わない。",
+"内包的記法": "集合の要素が共通にもつ条件で表す書き方。{ n | 条件 } の形。",
+"全称記号": "∀。「すべての」を表し、for all と読む。",
+"存在記号": "∃。「存在する」を表し、there exists と読む。",
+"部分集合": "A の要素がすべて B の要素でもあるとき、A は B の部分集合（A ⊆ B）。",
+"真部分集合": "A ⊆ B かつ A ≠ B のとき、A は B の真部分集合（A ⊂ B）。",
+"補集合": "普遍集合 U のうち、A に含まれない要素の集合。A の上に横線を引いて表す。",
+"差集合": "A から B の要素を除いた集合 A − B。A ∩ (B の補集合) と同じ。",
+"反例": "「すべての〜について成り立つ」が成り立たないことを示す、具体的な例。",
+"有限集合": "要素の個数が有限である集合。",
+"無限集合": "要素の個数が無限である集合。",
+"ド・モルガンの法則": "(A∪B) の補集合 = A の補集合 ∩ B の補集合、(A∩B) の補集合 = A の補集合 ∪ B の補集合。",
+"述語": "変数を含み、値を代入すると命題になるもの。第4章で詳しく扱う。"
+};
+(function(){
+  var keys=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});
+  var re=new RegExp(keys.join('|'),'g');
+  var SKIP={'MJX-CONTAINER':1,PRE:1,CODE:1,H1:1,H2:1,H3:1,H4:1,SUMMARY:1,BUTTON:1,LABEL:1,TEXTAREA:1,A:1,NAV:1,FOOTER:1,TH:1,SCRIPT:1,STYLE:1,DT:1,DD:1};
+  var SKIPCLS=['bh','ah','ph','rounds-wrap','rv','mondai','term','fx','jump','tag','lbl','badge','nm','en','try','hero','codewrap','sec','k','h'];
+  var scope='top',used={},items=[];
+  function exrScope(d){var no=d.querySelector('.no');return 'det:'+(d.id||(no?no.textContent:'')||Math.random());}
+  var w=document.createTreeWalker(main,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    if(n.nodeType===1){
+      if(n.tagName==='H3'){scope='h3:'+(n.id||Math.random());return NodeFilter.FILTER_REJECT;}
+      /* 約束10: scope を切り替えるのは演習（details.exr）だけ。考察の details.ks などには .no がない */
+      if(n.tagName==='DETAILS'&&n.classList.contains('exr'))scope=exrScope(n);
+      if(SKIP[n.tagName])return NodeFilter.FILTER_REJECT;
+      for(var i=0;i<SKIPCLS.length;i++)if(n.classList.contains(SKIPCLS[i]))return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_SKIP;
+    }
+    var d=n.parentElement&&n.parentElement.closest('details.exr');
+    items.push({node:n,scope:d?exrScope(d):scope});
+    return NodeFilter.FILTER_ACCEPT;
+  }});
+  while(w.nextNode()){}
+  items.forEach(function(it){
+    var t=it.node.nodeValue;if(!re.test(t)){re.lastIndex=0;return;}re.lastIndex=0;
+    var u=used[it.scope]||(used[it.scope]={}),frag=document.createDocumentFragment(),last=0,m,any=false;
+    while((m=re.exec(t))){
+      if(u[m[0]])continue;u[m[0]]=1;any=true;
+      frag.appendChild(document.createTextNode(t.slice(last,m.index)));
+      var s=el('span','term',m[0]);s.tabIndex=0;s.setAttribute('data-term',m[0]);s.setAttribute('role','button');s.setAttribute('aria-label',m[0]+'（用語の説明を表示）');
+      frag.appendChild(s);last=m.index+m[0].length;
+    }
+    if(!any)return;
+    frag.appendChild(document.createTextNode(t.slice(last)));
+    it.node.parentNode.replaceChild(frag,it.node);
+  });
+  var pop=el('div','gpop');pop.hidden=true;pop.setAttribute('role','tooltip');pop.id='gpop';document.body.appendChild(pop);
+  var cur=null;
+  var hideTimer=0;
+  function showT(t){
+    clearTimeout(hideTimer);
+    if(cur&&cur!==t)hideT();
+    cur=t;t.setAttribute('aria-expanded','true');var k=t.getAttribute('data-term');
+    pop.innerHTML='';pop.append(el('b',null,k),document.createTextNode(GLOSS[k]));pop.hidden=false;
+    t.setAttribute('aria-describedby','gpop');
+    var r=t.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+    var left=Math.min(Math.max(16,r.left+window.scrollX),window.scrollX+document.documentElement.clientWidth-pw-16);
+    var top=r.bottom+window.scrollY+6;
+    if(r.bottom+ph+12>window.innerHeight&&r.top>ph+12)top=r.top+window.scrollY-ph-6;
+    pop.style.left=left+'px';pop.style.top=top+'px';
+  }
+  function hideT(){clearTimeout(hideTimer);if(cur){cur.removeAttribute('aria-describedby');cur.setAttribute('aria-expanded','false');}cur=null;pop.hidden=true;}
+  function isOpen(t){return cur===t&&!pop.hidden;}
+  function termOf(e){return e.target&&e.target.closest?e.target.closest('.term'):null;}
+  main.querySelectorAll('.term').forEach(function(t){t.setAttribute('aria-expanded','false');});
+  /* マウスは乗せると出て、外すと消える。タッチやペンでは hover 系に反応せず、タップ（click）で開閉する */
+  var down=null; // 直前の pointerdown: {t: 押した用語, type: pointerType, was: 押す前に開いていたか}
+  document.addEventListener('pointerdown',function(e){var t=termOf(e);down=t?{t:t,type:e.pointerType,was:isOpen(t),at:Date.now()}:null;},true);
+  main.addEventListener('pointerover',function(e){if(e.pointerType!=='mouse')return;var t=termOf(e);if(t){if(isOpen(t))clearTimeout(hideTimer);else showT(t);}});
+  pop.addEventListener('pointerover',function(e){if(e.pointerType==='mouse')clearTimeout(hideTimer);});
+  function leave(e){
+    if(e.pointerType!=='mouse'||!cur)return;
+    var to=e.relatedTarget;
+    if(to&&(pop.contains(to)||cur.contains(to)))return; // 用語から説明の上へ、またはその逆へ動かしたときは消さない
+    if(cur===document.activeElement)return; // キーボードで開いているときは残す
+    clearTimeout(hideTimer);hideTimer=setTimeout(hideT,250); // 用語と説明のあいだのすき間を通るあいだは待つ
+  }
+  main.addEventListener('pointerout',function(e){if(termOf(e))leave(e);});
+  pop.addEventListener('pointerout',function(e){if(!pop.contains(e.relatedTarget))leave(e);});
+  main.addEventListener('focusin',function(e){
+    var t=e.target;if(!t.classList||!t.classList.contains('term'))return;
+    if(down&&down.t===t&&Date.now()-down.at<1500)return; // 押したことによる focus は click 側で扱う（二重に開閉しないように）
+    showT(t);
+  });
+  main.addEventListener('focusout',function(e){if(e.target.classList&&e.target.classList.contains('term')&&!pop.contains(e.relatedTarget))hideT();});
+  main.addEventListener('click',function(e){
+    var t=termOf(e);if(!t)return;
+    var d=down;down=null;
+    if(d&&d.t===t&&d.type!=='mouse'){if(d.was)hideT();else showT(t);} // タッチ・ペン: 押す前の状態で開閉を切り替える
+    else showT(t); // マウス: 乗せた時点で開いているので、押しても閉じない
+  });
+  main.addEventListener('keydown',function(e){
+    var t=termOf(e);if(!t||e.target!==t)return;
+    if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();if(isOpen(t))hideT();else showT(t);}
+  });
+  document.addEventListener('click',function(e){if(!termOf(e)&&!pop.contains(e.target))hideT();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hideT();});
+  window.addEventListener('resize',hideT);
+})();
+
+/* ---------- 5. 取り組み済みの印 ---------- */
+(function(){
+  var KEY='dm02-done',done={};
+  try{done=JSON.parse(store(KEY)||'{}')||{};}catch(e){done={};}
+  var all=[].slice.call(document.querySelectorAll('details.exr'));
+  var prog=document.getElementById('prog');
+  function update(){
+    var n=all.filter(function(d){return d.classList.contains('is-done');}).length;
+    if(prog){prog.querySelector('b').textContent=n+' / '+all.length;prog.querySelector('.bar i').style.width=(100*n/all.length)+'%';}
+  }
+  all.forEach(function(d){
+    var id=d.querySelector('.no').textContent.trim();
+    var lab=el('label','done'),cb=el('input');cb.type='checkbox';cb.id='done-'+id;
+    cb.setAttribute('aria-label',id+' に取り組んだ');
+    lab.append(cb,el('span',null,'済'));
+    var chev=d.querySelector('summary .chev');chev.parentNode.insertBefore(lab,chev);
+    if(done[id]){cb.checked=true;d.classList.add('is-done');}
+    lab.addEventListener('click',function(e){e.stopPropagation();});
+    cb.addEventListener('change',function(){
+      d.classList.toggle('is-done',cb.checked);
+      if(cb.checked)done[id]=1;else delete done[id];
+      store(KEY,JSON.stringify(done));update();
+    });
+  });
+  update();
+})();
+
+/* ---------- 6. 印刷のときは演習と考察を全部開く（印刷後は元に戻す。元から開いていたものは開いたまま） ---------- */
+(function(){
+  var opened=[];
+  window.addEventListener('beforeprint',function(){
+    opened=[];
+    document.querySelectorAll('details.exr, details.ks').forEach(function(d){if(!d.open){d.open=true;opened.push(d);}});
+  });
+  window.addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false;});opened=[];});
+})();
+
+/* ---------- 7. スマホで縦に積む表: 各 td に列名（data-th）を入れる（約束4） ---------- */
+document.querySelectorAll('table.stack').forEach(function(tb){
+  var hr=tb.querySelector('thead tr')||tb.querySelector('tr');if(!hr)return;
+  var names=[];
+  [].forEach.call(hr.children,function(c){var n=+(c.getAttribute('colspan')||1);for(var k=0;k<n;k++)names.push(c.textContent.replace(/\s+/g,' ').trim());});
+  tb.querySelectorAll('tr').forEach(function(tr){
+    if(tr===hr)return;
+    var col=0;
+    [].forEach.call(tr.children,function(c){
+      if(c.tagName==='TD'&&!c.hasAttribute('data-th')&&names[col])c.setAttribute('data-th',names[col]);
+      col+=+(c.getAttribute('colspan')||1);
+    });
+  });
+});
+
+/* ---------- 8. 各演習の末尾に「この問題を閉じる」（約束8） ---------- */
+var REDUCE=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+document.querySelectorAll('details.exr').forEach(function(d){
+  var sum=d.querySelector('summary');
+  var b=el('button','exr-close','この問題を閉じる');b.type='button';
+  var no=d.querySelector('.no');if(no)b.setAttribute('aria-label',no.textContent.trim()+' を閉じる');
+  b.addEventListener('click',function(){
+    d.open=false;
+    if(!sum)return;
+    var r=sum.getBoundingClientRect();
+    if(r.top<0||r.top>window.innerHeight)sum.scrollIntoView({block:'start',behavior:REDUCE?'auto':'smooth'});
+    try{sum.focus({preventScroll:true});}catch(e){sum.focus();}
+  });
+  (d.querySelector(':scope > .body')||d).appendChild(b);
+});
+
+/* ---------- 9. URL の #ex-… で演習を開く（約束2）。大問の見出し（#ex-g3 など）は何もしない ---------- */
+(function(){
+  function openFromHash(scroll){
+    var h=location.hash;if(!/^#ex-/.test(h))return;
+    var id;try{id=decodeURIComponent(h.slice(1));}catch(e){id=h.slice(1);}
+    var d=document.getElementById(id);
+    if(!d||!d.matches('details.exr'))return;
+    d.open=true;
+    if(scroll)requestAnimationFrame(function(){d.scrollIntoView({block:'start'});});
+  }
+  openFromHash(true);
+  window.addEventListener('hashchange',function(){openFromHash(true);});
+  /* 同じ # のリンクをもう一度押したときは hashchange が来ないので、ここでも開く */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#ex-"]');
+    if(!a||a.getAttribute('href')!==location.hash)return;
+    var d=document.getElementById(a.getAttribute('href').slice(1));
+    if(d&&d.matches('details.exr'))d.open=true;
+  });
+})();
+})();
+
+/* 目次で、いま読んでいる節に印を付ける */
+(function(){
+  var toc=document.querySelector('nav.toc');if(!toc||!('IntersectionObserver' in window))return;
+  var links={};toc.querySelectorAll('a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var heads=[].slice.call(document.querySelectorAll('h3[id],h4.exg[id],.part-head[id],details.exr[id]')).filter(function(h){return links[h.id];});
+  var cur=null;
+  function pick(){
+    var y=window.innerHeight*0.25,best=null;
+    heads.forEach(function(h){if(h.getBoundingClientRect().top<=y)best=h;});
+    var a=best?links[best.id]:null;if(a===cur)return;
+    if(cur)cur.classList.remove('is-cur'),cur.removeAttribute('aria-current');
+    cur=a;if(cur){cur.classList.add('is-cur');cur.setAttribute('aria-current','location');}
+  }
+  var io=new IntersectionObserver(pick,{rootMargin:'0px 0px -60% 0px'});heads.forEach(function(h){io.observe(h);});
+  window.addEventListener('scroll',function(){window.requestAnimationFrame(pick);},{passive:true});pick();
+})();
+
+</script>
+</body></html>
