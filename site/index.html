@@ -69,6 +69,16 @@ details.part .sub{margin:14px 0 0;font-size:14px;color:var(--muted);line-height:
 
 h3.grp{font-size:17px;margin-top:36px;padding-bottom:6px;border-bottom:1px solid var(--ink);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 h3.grp small{font-family:var(--f-head);font-size:12.5px;font-weight:500;color:var(--muted)}
+details.grpd>summary{list-style:none;cursor:pointer;position:relative}
+details.grpd>summary h3.grp{padding-right:26px}
+details.grpd>summary::-webkit-details-marker{display:none}
+details.grpd>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.grpd>summary::after{content:"";position:absolute;right:8px;bottom:14px;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
+details.grpd[open]>summary::after{transform:translateY(4px) rotate(-135deg)}
+details.grpd>summary:hover h3.grp{color:var(--c)}
+details.grpd>summary h3.grp::after{content:"押すと開きます";margin-left:auto;font-family:var(--f-head);font-size:12px;font-weight:500;color:var(--muted)}
+details.grpd[open]>summary h3.grp::after{content:"押すと閉じます"}
+@media (prefers-reduced-motion:reduce){details.grpd>summary::after{transition:none}}
 ol.rounds{list-style:none;margin:0;padding:0}
 ol.rounds li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
 ol.rounds .no{font-family:var(--f-head);font-weight:700;font-size:14.5px;color:var(--c);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -107,14 +117,14 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
 <li><div class="no">4.3</div><div class="body"><a class="tt" href="biseki-4-3.html">高次の偏導関数とテイラーの定理</a><p>高次の偏導関数と偏微分の順序、2変数のテイラーの定理とマクローリン展開、極値の判定。章末問題（p.99）の全解答つき</p></div></li>
 <li><div class="no">4.4</div><div class="body"><a class="tt" href="biseki-4-4.html">陰関数の定理</a><p>陰関数の存在と微分、陰関数の極値、条件付き極値（ラグランジュの未定乗数法）。章末問題（p.106）の全解答つき</p></div></li>
 </ol>
-<h3 class="grp">中間テスト対策<small>4.1〜4.4</small></h3>
+<details class="grpd"><summary><h3 class="grp">中間テスト対策<small>4.1〜4.4</small></h3></summary>
 <ol class="rounds">
 <li><div class="no">対策</div><div class="body"><a class="tt" href="biseki-taisaku.html">偏微分 中間テスト対策</a><p>先生の範囲メモに合わせたまとめと章末問題リスト、節別演習31問、大問5題の模擬テスト</p></div></li>
 <li><div class="no">予想問題</div><div class="body"><a class="tt" href="biseki-yosou.html">偏微分 中間テスト予想問題 解説</a></div></li>
 <li><div class="no">2025年度</div><div class="body"><a class="tt" href="biseki-2025.html">2025年度 中間試験 解説</a><p>大問6題（偏導関数の計算、極座標、定義域とテイラーの公式、極値、レムニスケート）</p></div></li>
 <li><div class="no">2024年度</div><div class="body"><a class="tt" href="biseki-2024.html">2024年度 中間試験 解説</a><p>大問4題（合成関数の変数変換、テイラーの公式、極値、陰関数）</p></div></li>
 <li><div class="no">2021年度</div><div class="body"><a class="tt" href="biseki-2021.html">2021年度 中間試験（クラス4）解説</a><p>大問5題（作用素と調和関数、極座標変換、接平面とテイラー展開、極値と陰関数、方向微分）</p></div></li>
-</ol>
+</ol></details>
 </div>
 </details>
 
@@ -135,10 +145,10 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
 <li><div class="no">第5回</div><div class="body"><a class="tt" href="kaiseki1-05.html">整級数と収束半径</a><span class="pp">p.157 問題6.2</span><p>収束半径の定義、定理Ⅰ・Ⅱ、収束半径の求め方、項別積分・項別微分、レポート 1(1)〜(4) の解答</p></div></li>
 <li><div class="no">第6回</div><div class="body"><a class="tt" href="kaiseki1-06.html">整級数展開と2項展開</a><span class="pp">11/17</span><p>log(1+x)・Tan⁻¹x の展開、マクローリン展開、2項展開の一般化、レポート 問2・問5 の解答</p></div></li>
 </ol>
-<h3 class="grp">中間テスト対策<small>教科書 p.141〜158</small></h3>
+<details class="grpd"><summary><h3 class="grp">中間テスト対策<small>教科書 p.141〜158</small></h3></summary>
 <ol class="rounds">
 <li><div class="no">対策</div><div class="body"><a class="tt" href="kaiseki1-taisaku.html">解析学1 中間テスト対策</a><p>定義・判定法・収束半径・展開表の要点まとめと、過去問（問題1〜7）の模範解答と解説</p></div></li>
-</ol>
+</ol></details>
 </div>
 </details>
 
@@ -192,10 +202,10 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
 <li><div class="no">第12章</div><div class="body"><a class="tt" href="risan-ch12.html">同値関係</a><p>教科書 第12章 p.87–92 の授業内容、記号と用語、演習問題の解答と解説</p></div></li>
 <li><div class="no">第13章</div><div class="body"><a class="tt" href="risan-ch13.html">順序集合</a><p>教科書 第13章 p.93–99 の授業内容、記号と用語、演習問題の解答と解説</p></div></li>
 </ol>
-<h3 class="grp">期末テスト対策<small>第1〜13章</small></h3>
+<details class="grpd"><summary><h3 class="grp">期末テスト対策<small>第1〜13章</small></h3></summary>
 <ol class="rounds">
 <li><div class="no">まとめ</div><div class="body"><a class="tt" href="risan-matome.html">期末テスト用まとめ（第1〜13章）</a><p>章ごとの要点、記号一覧、証明の型、間違えやすい点、演習問題の解き方早見表</p></div></li>
-</ol>
+</ol></details>
 </div>
 </details>
 
@@ -215,10 +225,10 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
 <li><div class="no">第7回</div><div class="body"><a class="tt" href="suen-07.html">座標と、零空間・行空間・列空間</a><span class="pp">11/25</span><p>基底によるベクトルの座標、和空間・共通部分と次元公式、零空間・行空間・列空間の基底と次元、問題1〜5とレポート問題の解き方</p></div></li>
 <li><div class="no">第8回</div><div class="body"><a class="tt" href="suen-08.html">陰関数・ラグランジュの未定乗数法</a><span class="pp">12/16</span><p>陰関数定理、陰関数の導関数と接線・2次までの漸近展開・極値、条件付き極値（ラグランジュの未定乗数法）、問題1・2とレポート問題の解き方</p></div></li>
 </ol>
-<h3 class="grp">中間統一試験対策<small>全20問の番号ごとの型</small></h3>
+<details class="grpd"><summary><h3 class="grp">中間統一試験対策<small>全20問の番号ごとの型</small></h3></summary>
 <ol class="rounds">
 <li><div class="no">対策</div><div class="body"><a class="tt" href="suen-taisaku.html">数学演習第二 中間試験対策</a><p>番号ごとの出題の型と過去6年の対照表、最重要事項のまとめ、公式集、番号別演習40問、90分の模擬テスト</p></div></li>
-</ol>
+</ol></details>
 <h3 class="grp">中間統一試験の過去問解説<small>全20問：(1)〜(10) 微積、(11)〜(20) 線形</small></h3>
 <p class="sub">各年度とも、出題の一覧と答えの一覧、使う公式と手順、1問ずつの途中計算をまとめています。</p>
 <ol class="rounds">
