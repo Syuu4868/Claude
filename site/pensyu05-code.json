@@ -1,0 +1,22 @@
+[
+[
+"pensyu05/e1.rb",
+"def block_sum(mat, r1, c1, r2, c2)\n  s = 0\n  i = r1\n  while i <= r2\n    j = c1\n    while j <= c2\n      s = s + mat[i][j]\n      j = j + 1\n    end\n    i = i + 1\n  end\n  s\nend\n"
+],
+[
+"pensyu05/e2.rb",
+"def sweep(board)\n  m = board.length\n  n = board[0].length\n  ans = Array.new(m)\n  i = 0\n  while i < m\n    ans[i] = Array.new(n, 0)\n    j = 0\n    while j < n\n      if board[i][j] == 0\n        c = 0\n        di = -1\n        while di <= 1\n          dj = -1\n          while dj <= 1\n            y = i + di\n            x = j + dj\n            if 0 <= y && y < m && 0 <= x && x < n\n              c = c + board[y][x]\n            end\n            dj = dj + 1\n          end\n          di = di + 1\n        end\n        ans[i][j] = c\n      end\n      j = j + 1\n    end\n    i = i + 1\n  end\n  ans\nend\n"
+],
+[
+"pensyu05/e3.rb",
+"def laplacian(img1)\n  m = img1.length\n  n = img1[0].length\n  img2 = Array.new(m)\n  i = 0\n  while i < m\n    img2[i] = Array.new(n, 0)\n    j = 0\n    while j < n\n      if 0 < i && i < m - 1 && 0 < j && j < n - 1\n        v = img1[i-1][j] + img1[i+1][j] + img1[i][j-1] + img1[i][j+1] - 4 * img1[i][j]\n        if v < 0\n          v = -v\n        end\n        if v > 255\n          v = 255\n        end\n        img2[i][j] = v\n      end\n      j = j + 1\n    end\n    i = i + 1\n  end\n  img2\nend\n"
+],
+[
+"pensyu05/e4.rb",
+"def trans!(mat)\n  n = mat.length\n  i = 0\n  while i < n\n    j = i + 1\n    while j < n\n      t = mat[i][j]\n      mat[i][j] = mat[j][i]\n      mat[j][i] = t\n      j = j + 1\n    end\n    i = i + 1\n  end\n  mat\nend\n"
+],
+[
+"pensyu05/e5.rb",
+"$board = []\n\ndef initialize_othello\n  $board = Array.new(8)\n  i = 0\n  while i < 8\n    $board[i] = Array.new(8, 0)\n    i = i + 1\n  end\n  $board[3][3] = 2\n  $board[3][4] = 1\n  $board[4][3] = 1\n  $board[4][4] = 2\n  $board\nend\n\ndef move_othello(p, i, j)\n  if $board[i][j] == 0\n    q = 3 - p\n    placed = false\n    di = -1\n    while di <= 1\n      dj = -1\n      while dj <= 1\n        if di != 0 || dj != 0\n          y = i + di\n          x = j + dj\n          k = 0\n          while 0 <= y && y < 8 && 0 <= x && x < 8 && $board[y][x] == q\n            y = y + di\n            x = x + dj\n            k = k + 1\n          end\n          if k > 0 && 0 <= y && y < 8 && 0 <= x && x < 8 && $board[y][x] == p\n            t = 1\n            while t <= k\n              $board[i + di * t][j + dj * t] = p\n              t = t + 1\n            end\n            placed = true\n          end\n        end\n        dj = dj + 1\n      end\n      di = di + 1\n    end\n    if placed\n      $board[i][j] = p\n    end\n  end\n  $board\nend\n"
+]
+]

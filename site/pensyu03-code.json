@@ -1,0 +1,42 @@
+[
+[
+"pensyu03/c1.rb",
+"def vec_norm(arr)\n  s = 0\n  arr.each do |x|\n    s = s + x * x\n  end\n  Math.sqrt(s)\nend\n"
+],
+[
+"pensyu03/c1-betsu.rb",
+"def vec_norm(arr)\n  s = 0.0\n  i = 0\n  while i < arr.length do\n    s = s + arr[i] ** 2\n    i = i + 1\n  end\n  Math.sqrt(s)\nend\n"
+],
+[
+"pensyu03/c2.rb",
+"def prefix_sum(a)\n  b = []\n  s = 0\n  a.each do |x|\n    s = s + x\n    b.push(s)\n  end\n  b\nend\n"
+],
+[
+"pensyu03/c2-betsu.rb",
+"def prefix_sum(a)\n  n = a.length\n  b = Array.new(n, 0)\n  b[0] = a[0]\n  i = 1\n  while i < n do\n    b[i] = b[i - 1] + a[i]\n    i = i + 1\n  end\n  b\nend\n"
+],
+[
+"pensyu03/c3.rb",
+"def has_duplicates?(arr)\n  n = arr.length\n  i = 0\n  while i < n do\n    j = i + 1\n    while j < n do\n      if arr[i] + arr[j] == 0\n        return true\n      end\n      j = j + 1\n    end\n    i = i + 1\n  end\n  false\nend\n"
+],
+[
+"pensyu03/c3-betsu.rb",
+"def has_duplicates?(arr)\n  seen = Array.new(201, false)\n  arr.each do |x|\n    if seen[-x + 100]\n      return true\n    end\n    seen[x + 100] = true\n  end\n  false\nend\n"
+],
+[
+"pensyu03/c4.rb",
+"def regression(n, xarr, yarr)\n  sx = 0.0\n  sy = 0.0\n  sxx = 0.0\n  sxy = 0.0\n  i = 0\n  while i < n do\n    sx = sx + xarr[i]\n    sy = sy + yarr[i]\n    sxx = sxx + xarr[i] * xarr[i]\n    sxy = sxy + xarr[i] * yarr[i]\n    i = i + 1\n  end\n  d = n * sxx - sx * sx\n  a = (n * sxy - sx * sy) / d\n  b = (sxx * sy - sxy * sx) / d\n  printf(\"%.3f %.3f\\n\", a, b)\nend\n"
+],
+[
+"pensyu03/c4-betsu.rb",
+"def regression(n, xarr, yarr)\n  sx = 0.0\n  sy = 0.0\n  sxx = 0.0\n  sxy = 0.0\n  i = 0\n  while i < n do\n    sx = sx + xarr[i]\n    sy = sy + yarr[i]\n    sxx = sxx + xarr[i] * xarr[i]\n    sxy = sxy + xarr[i] * yarr[i]\n    i = i + 1\n  end\n  a = (n * sxy - sx * sy) / (n * sxx - sx * sx)\n  b = (sy - a * sx) / n\n  printf(\"%.3f %.3f\\n\", a, b)\nend\n"
+],
+[
+"pensyu03/c5.rb",
+"def janken(n, arr1, arr2)\n  win = 0\n  loss = 0\n  draw = 0\n  i = 0\n  while i < n do\n    d = (arr2[i] - arr1[i] + 3) % 3\n    if d == 0\n      draw = draw + 1\n    elsif d == 1\n      win = win + 1\n    else\n      loss = loss + 1\n    end\n    i = i + 1\n  end\n  printf(\"Total: %d, Win: %d, Loss: %d, Draw: %d\\n\", n, win, loss, draw)\nend\n"
+],
+[
+"pensyu03/c5-betsu.rb",
+"def janken(n, arr1, arr2)\n  win = 0\n  draw = 0\n  i = 0\n  while i < n do\n    p1 = arr1[i]\n    p2 = arr2[i]\n    if p1 == p2\n      draw = draw + 1\n    elsif (p1 == 0 && p2 == 1) || (p1 == 1 && p2 == 2) || (p1 == 2 && p2 == 0)\n      win = win + 1\n    end\n    i = i + 1\n  end\n  loss = n - win - draw\n  puts(\"Total: \" + n.to_s + \", Win: \" + win.to_s + \", Loss: \" + loss.to_s + \", Draw: \" + draw.to_s)\nend\n"
+]
+]

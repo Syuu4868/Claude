@@ -1,0 +1,38 @@
+<!-- copybtn -->
+<style>
+.cpw{position:relative}
+.cpw>pre.code{padding-right:4.2rem}
+.cpb{position:absolute;top:6px;right:6px;font:inherit;font-size:11.5px;line-height:1;padding:5px 8px;border-radius:3px;border:1px solid var(--rule);background:var(--bg);color:var(--muted);cursor:pointer}
+.cpb:hover,.cpb:focus-visible{color:var(--fg);border-color:var(--muted)}
+.cpb:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media (max-width:640px){.cpw{display:flex;flex-direction:column}.cpw>pre.code{padding-right:.9rem}.cpb{position:static;order:-1;align-self:flex-end;min-height:36px;padding:0 12px;margin:0 0 4px}}
+@media print{.cpb{display:none}}
+</style>
+<script>
+(function(){
+/* # から行末までのメモはコピーしない。文字列の中の # と #{ } は残す。メモだけの行は行ごと外す */
+function strip(l){var q=null,st=[];for(var i=0;i<l.length;i++){var c=l[i];
+ if(q){if(c==='\\'){i++;continue;}if(q==='"'&&c==='#'&&l[i+1]==='{'){st.push('"');q=null;i++;continue;}if(c===q)q=null;continue;}
+ if(c==='"'||c==="'"){q=c;continue;}if(c==='{'){st.push('{');continue;}if(c==='}'){if(st.pop()==='"')q='"';continue;}
+ if(c==='#')return{s:l.slice(0,i).replace(/\s+$/,''),c:true};}
+ return{s:l.replace(/\s+$/,''),c:false};}
+function clean(ls){var o=[];ls.forEach(function(l){var r=strip(l);if(r.c&&!r.s.trim())return;o.push(r.s);});return o.join('\n').replace(/^\n+|\s+$/g,'')+'\n';}
+function textOf(pre){
+ var ls=pre.textContent.split('\n');
+ if(ls.some(function(l){return /^irb[>*] /.test(l);}))return {t:clean(ls.filter(function(l){return /^irb[>*] /.test(l);}).map(function(l){return l.slice(5);})),irb:true};
+ if(ls.every(function(l){return !l.trim()||/^% /.test(l);}))return {t:ls.filter(function(l){return l.trim();}).map(function(l){return l.slice(2);}).join('\n')+'\n',irb:false};
+ return {t:clean(ls),irb:false};}
+document.querySelectorAll('pre.code').forEach(function(pre){
+ var w=document.createElement('div');w.className='cpw';pre.parentNode.insertBefore(w,pre);w.appendChild(pre);
+ var info=textOf(pre),label=info.irb?'入力をコピー':'コピー';
+ var b=document.createElement('button');b.type='button';b.className='cpb';b.textContent=label;
+ b.setAttribute('aria-label',info.irb?'irb に打ち込む行をコピー（メモなし）':'このコードをコピー（メモなし）');
+ b.addEventListener('click',function(){
+  var t=textOf(pre).t,ok=function(m){b.textContent=m;setTimeout(function(){b.textContent=label;},1600);};
+  var sel=function(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);ok('選択しました');};
+  try{navigator.clipboard.writeText(t).then(function(){ok('コピーしました');},sel);}catch(e){sel();}
+ });
+ w.appendChild(b);});
+})();
+</script>
+<!-- /copybtn -->

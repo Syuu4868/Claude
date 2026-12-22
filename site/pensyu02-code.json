@@ -1,0 +1,38 @@
+[
+[
+"pensyu02/b1.rb",
+"def is_triangle?(a, b, c)\n  c < a + b\nend\n"
+],
+[
+"pensyu02/b1-betsu.rb",
+"def is_triangle?(a, b, c)\n  if c < a + b\n    true\n  else\n    false\n  end\nend\n"
+],
+[
+"pensyu02/b2.rb",
+"def harmonic(n)\n  s = 0.0\n  k = 1\n  while k <= n\n    s = s + 1.0 / k\n    k = k + 1\n  end\n  s\nend\n"
+],
+[
+"pensyu02/b2-betsu.rb",
+"def harmonic(n)\n  s = 0.0\n  1.step(n) do |k|\n    s = s + 1.0 / k\n  end\n  s\nend\n"
+],
+[
+"pensyu02/b3.rb",
+"def newton(a, eps)\n  x = a\n  n = 1\n  while (x - Math.sqrt(2)).abs > eps\n    x = x / 2 + 1 / x\n    n = n + 1\n  end\n  n\nend\n"
+],
+[
+"pensyu02/b4.rb",
+"def coban(x, a1, a2, b1, b2, c1, c2)\n  count = 0\n  ans = \"D\"\n  if x < a1 || a2 < x\n    count = count + 1\n    ans = \"A\"\n  end\n  if x < b1 || b2 < x\n    count = count + 1\n    ans = \"B\"\n  end\n  if x < c1 || c2 < x\n    count = count + 1\n    ans = \"C\"\n  end\n  if count == 1\n    puts(ans)\n  else\n    puts(\"D\")\n  end\nend\n"
+],
+[
+"pensyu02/b4-betsu.rb",
+"def coban(x, a1, a2, b1, b2, c1, c2)\n  na = !(a1 <= x && x <= a2)\n  nb = !(b1 <= x && x <= b2)\n  nc = !(c1 <= x && x <= c2)\n  if na && !nb && !nc\n    puts(\"A\")\n  elsif !na && nb && !nc\n    puts(\"B\")\n  elsif !na && !nb && nc\n    puts(\"C\")\n  else\n    puts(\"D\")\n  end\nend\n"
+],
+[
+"pensyu02/b5.rb",
+"def rev(n)\n  r = 0\n  while n > 0\n    r = r * 10 + n % 10\n    n = n / 10\n  end\n  r\nend\n"
+],
+[
+"pensyu02/b5-betsu.rb",
+"def rev(n)\n  n.to_s.reverse.to_i\nend\n"
+]
+]
