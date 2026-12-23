@@ -106,7 +106,7 @@ mjx-container{color:var(--fg)}
 </div>
 
 <h2 id="s42">4.2　正項級数の収束判定法</h2>
-<h3>Ⅲ：ダランベールの判定法</h3>
+<h3 id="sx-1">Ⅲ：ダランベールの判定法</h3>
 <p style="color:var(--muted);font-size:.92rem">（判定法Ⅰ（比較原理）とⅡ（コーシーの判定法）は <a href="kaiseki1-03.html">第3回</a> にあります。）</p>
 <div class="box thm"><div class="lbl">定理</div>
 \(\forall n \in \mathbb{N}\) に対して \(a_n > 0\) とする。<br>
@@ -124,7 +124,7 @@ mjx-container{color:var(--fg)}
 (1)　\(\displaystyle\lim_{n\to\infty} \frac{a_{n+1}}{a_n} = \infty\) のとき、\(\sum a_n\) は発散する。<br>
 (2)　\(\displaystyle\lim_{n\to\infty} \frac{a_{n+1}}{a_n} = 1\) のときには、ダランベールの判定法では収束・発散を判定できない（収束する場合も発散する場合もありうる）。</div>
 
-<h3>問　次の級数の収束・発散を調べよ。</h3>
+<h3 id="sx-2">問　次の級数の収束・発散を調べよ。</h3>
 <div class="eq">\[ (1)\ \sum_{n=1}^{\infty} n^2 \left(\frac{2}{3}\right)^n \qquad (2)\ \sum_{n=1}^{\infty} \frac{n!}{2^n} \qquad (3)\ \sum_{n=1}^{\infty} \frac{1}{n} \qquad (4)\ \sum_{n=1}^{\infty} \frac{1}{n^2} \]</div>
 <p>どれも四角で囲んだ部分を \(a_n\) として、\(\dfrac{a_{n+1}}{a_n}\) の極限を求めます。</p>
 
@@ -159,7 +159,7 @@ mjx-container{color:var(--fg)}
 (2)　\(\displaystyle\sum_{n=1}^{\infty} a_n\) は絶対収束する \(\Longrightarrow\) \(\displaystyle\sum_{n=1}^{\infty} a_n\) の項の順序を入れかえても収束し、かつその和は \(\displaystyle\sum_{n=1}^{\infty} a_n\) に等しい。</div>
 <div class="box note"><div class="lbl">注</div>絶対収束する級数は、ほぼ正項級数と同じように扱えます（(2) は第2回の「正項級数は並べかえても和が変わらない」と同じ性質です）。</div>
 
-<h3>定理(1)の証明（(2)はテキスト）</h3>
+<h3 id="sx-3">定理(1)の証明（(2)はテキスト）</h3>
 <div class="stp">
 <p>\(\{a_n^+\},\ \{a_n^-\}\) を次で定めます（正の部分と負の部分に分けます）。</p>
 <div class="eq">\[ a_n^+ = \begin{cases} a_n & (a_n \ge 0) \\ 0 & (a_n < 0) \end{cases} \qquad a_n^- = \begin{cases} 0 & (a_n \ge 0) \\ |a_n| & (a_n < 0) \end{cases} \]</div>
@@ -179,7 +179,7 @@ mjx-container{color:var(--fg)}
 <div class="eq">\[ \sum_{n=1}^{\infty} \left|(-1)^{n+1}\frac{1}{n}\right| = \sum_{n=1}^{\infty} \frac{1}{n} = \infty \]</div>
 となる。</div>
 
-<h3>例　定理(1)を用いて、\(\displaystyle\sum_{n=1}^{\infty} \frac{\sin n}{n^2}\) が収束することを示せ</h3>
+<h3 id="sx-4">例　定理(1)を用いて、\(\displaystyle\sum_{n=1}^{\infty} \frac{\sin n}{n^2}\) が収束することを示せ</h3>
 <div class="stp">
 <p>\(\sin n\) は正にも負にもなるので正項級数ではありません。そこで \(\displaystyle\sum \left|\frac{\sin n}{n^2}\right|\) が収束すること（絶対収束）を示します。</p>
 <p>\(0 \le |\sin n| \le 1\) なので</p>
@@ -245,7 +245,9 @@ mjx-container{color:var(--fg)}
 </div>
 
 <footer>個人用のまとめです。答えや説明に間違いがあるかもしれません。</footer>
-</main>
+
+<!-- pgn --><nav class="pgn" aria-label="前後のノート"><button type="button" id="pg-done" hidden></button><div class="pg2"><a class="pv" href="kaiseki1-03.html"><small>前　第3回</small>交代級数と級数の比較</a><a class="nx" href="kaiseki1-05.html"><small>次　第5回</small>整級数と収束半径</a></div></nav><!-- /pgn --></main>
+<!-- site --><link rel="stylesheet" href="site.css"><script src="site.js"></script><!-- /site -->
 
 <script>
 window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};

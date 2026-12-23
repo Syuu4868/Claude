@@ -87,7 +87,7 @@ mjx-container{color:var(--fg)}
 <div class="box note"><div class="lbl">注（記号の2つの意味）</div>
 \(\displaystyle\sum_{n=1}^{\infty} a_n\) は、級数（つまり数列 \(\{A_n\}\)）を表すときと、級数の和（つまり極限 \(\lim A_n\)）を表すときがある。</div>
 
-<h3>問1</h3>
+<h3 id="sx-1">問1</h3>
 <div class="stp"><div class="sh">(1)　\(\displaystyle\sum_{n=1}^{\infty} \frac{2}{n(n+1)(n+2)}\) の第 \(n\) 部分和を求めよ。</div>
 <p>部分分数分解します。</p>
 <div class="eq">\[ \frac{2}{n(n+1)(n+2)} = \frac{A}{n(n+1)} - \frac{B}{(n+1)(n+2)} = \frac{A(n+2) - Bn}{n(n+1)(n+2)} \]</div>
@@ -104,7 +104,7 @@ mjx-container{color:var(--fg)}
 <div class="ans eq">\[ \sum_{n=1}^{\infty} \frac{2}{n(n+1)(n+2)} = \frac{1}{2} \]</div>
 </div>
 
-<h3>問2　\(\displaystyle\sum_{n=1}^{\infty} \frac{1}{n}\) が発散することを示せ。</h3>
+<h3 id="sx-2">問2　\(\displaystyle\sum_{n=1}^{\infty} \frac{1}{n}\) が発散することを示せ。</h3>
 <div class="stp">
 <p>\(y = \dfrac{1}{x}\) は減少関数なので、\(k \le x \le k+1\) では \(\dfrac{1}{x} \le \dfrac{1}{k}\) です。区間 \([k, k+1]\) で積分すると、面積の比較（曲線の下の面積 \(\le\) 高さ \(\frac{1}{k}\)・幅1 の長方形）から</p>
 <div class="eq">\[ \int_k^{k+1} \frac{dx}{x} \le \frac{1}{k} \qquad (k = 1, 2, \ldots, n) \qquad \cdots (ア) \]</div>
@@ -115,7 +115,7 @@ mjx-container{color:var(--fg)}
 <p>なので \(\log(n+1) \le A_n\) となります。\(\displaystyle\lim_{n\to\infty} \log(n+1) = \infty\) なので \(\displaystyle\lim_{n\to\infty} A_n = \infty\) となり、発散します。</p>
 </div>
 
-<h3>収束する級数の和と定数倍</h3>
+<h3 id="sx-3">収束する級数の和と定数倍</h3>
 <div class="box thm"><div class="lbl">定理 6.1.1（p.142）</div>
 \(\sum a_n,\ \sum b_n\) が収束していれば
 <div class="eq">\[ \sum (a_n \pm b_n) = \sum a_n \pm \sum b_n, \qquad \sum (c\,a_n) = c \sum a_n \]</div>
@@ -132,7 +132,7 @@ mjx-container{color:var(--fg)}
 　(A2)　\(\displaystyle\sum_{n=1}^{\infty} a_n\) は上に有界である（部分和の数列 \(\{A_n\}\) が上に有界）。<br>
 <b>結論</b>　\(\displaystyle\sum_{n=1}^{\infty} a_n\) は収束する。</div>
 
-<h3>定理の証明</h3>
+<h3 id="sx-4">定理の証明</h3>
 <div class="stp">
 <p>\(\displaystyle A_n = \sum_{k=1}^{n} a_k\) とおきます。\(\{A_n\}\) が収束することを示せばよいです。</p>
 <p>(A2) より \(\{A_n\}\) は上に有界です。次に \(\{A_n\}\) が単調増加であることを示します。</p>
@@ -141,7 +141,7 @@ mjx-container{color:var(--fg)}
 <p>よって \(\{A_n\}\) は上に有界かつ単調増加なので、収束します（第1回 p.3 の定理）。</p>
 </div>
 
-<h3>問3　いまの定理を使って \(\displaystyle\sum_{n=1}^{\infty} \frac{1}{n^2}\) が収束することを示せ。</h3>
+<h3 id="sx-5">問3　いまの定理を使って \(\displaystyle\sum_{n=1}^{\infty} \frac{1}{n^2}\) が収束することを示せ。</h3>
 <p style="color:var(--muted);font-size:.92rem">ヒント：(A1) は明らか。(A2) は \(\forall n \in \mathbb{N}\ [\, A_n \le M \,]\)（\(\displaystyle A_n = \sum_{k=1}^{n} \frac{1}{k^2}\)）となる \(M\) を求める。</p>
 <div class="stp">
 <p>\(y = \dfrac{1}{x^2}\) は減少関数なので、\(k \le x \le k+1\) では \(\dfrac{1}{(k+1)^2} \le \dfrac{1}{x^2}\) です。高さ \(\dfrac{1}{(k+1)^2}\)・幅1 の長方形は曲線の下に入るので</p>
@@ -155,7 +155,7 @@ mjx-container{color:var(--fg)}
 <p>よって \(\forall n \in \mathbb{N}\ [\, A_n \le 2 \,]\) が言えました（\(M = 2\)）。正項級数であることは明らかなので、\(\{A_n\}\) は定理の仮定 (A1) と (A2) をみたします。よって \(\displaystyle\sum \frac{1}{n^2}\) は収束します。</p>
 </div>
 
-<h3>項の並べかえ</h3>
+<h3 id="sx-6">項の並べかえ</h3>
 <p>\(\mathbb{N}\) から \(\mathbb{N}\) 全体への1対1対応 \(\sigma\)（シグマ）を次で定めます。</p>
 <div class="eq">\[ \sigma(n) = \begin{cases} 2k - 1 & (n = 2k,\ k \in \mathbb{N}) \\ 2k & (n = 2k - 1,\ k \in \mathbb{N}) \end{cases} \]</div>
 <p>つまり \(\sigma(1) = 2,\ \sigma(2) = 1\)、\(\sigma(3) = 4,\ \sigma(4) = 3\)、\(\sigma(5) = 6,\ \ldots\) です。このとき \(\displaystyle\sum_{n=1}^{\infty} a_n = a_1 + a_2 + a_3 + \cdots\) に対して、項の順序を入れかえた級数</p>
@@ -214,7 +214,9 @@ mjx-container{color:var(--fg)}
 </div>
 
 <footer>個人用のまとめです。答えや説明に間違いがあるかもしれません。</footer>
-</main>
+
+<!-- pgn --><nav class="pgn" aria-label="前後のノート"><button type="button" id="pg-done" hidden></button><div class="pg2"><a class="pv" href="kaiseki1-01.html"><small>前　第1回</small>上限・数列・ε論法</a><a class="nx" href="kaiseki1-03.html"><small>次　第3回</small>交代級数と級数の比較</a></div></nav><!-- /pgn --></main>
+<!-- site --><link rel="stylesheet" href="site.css"><script src="site.js"></script><!-- /site -->
 
 <script>
 window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};

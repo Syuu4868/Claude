@@ -169,10 +169,10 @@ mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
 </div>
 <script src="zipdl.js"></script>
 <!-- /zipdl -->
-<h2>課題E　Ruby: 2次元配列</h2>
+<h2 id="sx-1">課題E　Ruby: 2次元配列</h2>
 <p>課題ごとに、問題文、コード例とその解説、実行例、考察を載せています。実行例は Ruby 3.3 で実際に動かしたものです。課題Eはどれも2次元配列（配列の中に配列が入ったもの）を、二重の繰り返しで1マスずつたどる問題です。E5 だけは課題Dと同じく広域変数 $board に盤面を入れておきます。</p>
 
-<h2>1. 取り組み方と提出のしかた</h2>
+<h2 id="sx-2">1. 取り組み方と提出のしかた</h2>
 <p>課題ごとにファイル（例：e1.rb）を作ってメソッドを書き、irb で load "e1.rb" としてから、問題文の「例」と同じ呼び出しをして結果を見比べます。</p>
 <p>提出は CED で、プログラムを作ったディレクトリで次のように課題ごとのチェッカーを実行します（e1 を課題の番号に変える）。「Submission successfully completed.」と出れば提出完了です。</p>
 <pre class="code"><code>% /ced-home/staff/enshu1p/checker_e1.rb ファイル名</code></pre>
@@ -182,7 +182,7 @@ mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
 <p>そこでこのページでは、課題B・課題Dと同じく print も puts も使わず、答えの2次元配列をメソッドの最後の式に置いて戻り値として返す形にしました。課題Dはこの形でチェッカーに通っています。課題Eで通るかどうかは（未確認）です。通らなかったときは、チェッカーの Your output に出た文字を見てください。</p>
 
 </div>
-<h2>2. 2次元配列をたどる</h2>
+<h2 id="sx-3">2. 2次元配列をたどる</h2>
 <p>2次元配列 mat の i 行 j 列の要素は mat[i][j] です。行の数は mat.length、列の数は mat[0].length で分かります。全部のマスを1回ずつ見るには、行の番号 i の繰り返しの中に列の番号 j の繰り返しを入れます。</p>
 <pre class="code"><code>i = 0  # 行の番号
 while i &lt; m  # すべての行について
@@ -210,10 +210,10 @@ irb&gt; a
 <p>0 行目だけを書き換えたのに、1 行目も 5 になっています。上のように行ごとに Array.new(n, 0) を呼んで作れば、この問題は起きません。</p>
 
 </div>
-<h2>3. 課題E</h2>
+<h2 id="sx-4">3. 課題E</h2>
 <p>ここのコードは解き方の一例です。使っているのは while、if、&amp;&amp;・||、配列の a[i]・a.length・Array.new などの基本の書き方だけです。まず自分で書いてみて、提出するのは自分で打ち込んで動かしたプログラムにしてください。</p>
 
-<h3>E1　部分行列の和　block_sum(mat, r1, c1, r2, c2)</h3>
+<h3 id="sx-5">E1　部分行列の和　block_sum(mat, r1, c1, r2, c2)</h3>
 <div class="box ex"><div class="lbl">問題文（課題E1）</div>
 <p><b>問題</b></p>
 <p>整数を要素とする m × n の2次元配列 mat と，4つの整数 r1, c1, r2, c2 が与えられたとき， mat の第 r1 行から第 r2 行まで，かつ第 c1 列から第 c2 列までの部分（部分行列）にある要素をすべて足し合わせた結果を返すメソッド block_sum(mat, r1, c1, r2, c2) を作成せよ．</p>
@@ -299,7 +299,7 @@ irb&gt; block_sum [[1, -2, 3, -4, 5]], 0, 1, 0, 3
 <p>条件を i &lt; r2 と書くと、r2 行目が足されません。例の block_sum(mat, 1, 1, 2, 2) なら 1 行目の 5, 6 だけを足して 11 になり、28 になりません。問題文の「両端の行と列も含む」はこの &lt;= のことです。</p>
 <p>足す要素の数は (r2 − r1 + 1) × (c2 − c1 + 1) 個です。例の最後の block_sum [[1, -2, 3, -4, 5]], 0, 1, 0, 3 は 1 × 3 個で、−2 + 3 + (−4) = −3 になります。負の数が入っていても、足し算のやり方は変わりません。</p>
 
-<h3>E2　マインスイーパ　sweep(board)</h3>
+<h3 id="sx-6">E2　マインスイーパ　sweep(board)</h3>
 <div class="box ex"><div class="lbl">問題文（課題E2）</div>
 <p><b>問題</b></p>
 <p>マインスイーパというゲームでは，長方形状の盤面の上に隠された地雷をすべて見つけ出すことが目標である．盤面上のマスをクリックすると，そのマスに隣接するたてよこ斜めの位置にある8個のマスの中で地雷のあるマスの数が分かる．それを手がかりとしてすべての地雷を見つけ出すのである．地雷のあるマスをクリックするとゲームオーバーとなる．</p>
@@ -400,7 +400,7 @@ irb&gt; sweep [[0]]
 <p>範囲の確かめを抜くと、Ruby では困ったことが2つ起きます。左や上にはみ出すと y や x が −1 になり、board[-1] は「最後の行」を指すので、反対側の端の地雷を数えてしまいます。右や下にはみ出すと board[m] は nil になり、nil[x] でエラーになります。−1 がエラーにならずに別のマスを読むので、間違いに気づきにくい点に注意します。</p>
 <p>1行だけの盤面（例の [[1, 0, 1, 0]]）や1列だけの盤面（[[1], [0], [1], [0]]）も、同じ範囲の確かめで正しく数えられます。真ん中のマスの最大値は、周りが全部地雷の 8 です（例の [[1, 1, 1], [1, 0, 1], [1, 1, 1]]）。</p>
 
-<h3>E3　ラプラシアンフィルタ　laplacian(img1)</h3>
+<h3 id="sx-7">E3　ラプラシアンフィルタ　laplacian(img1)</h3>
 <div class="box ex"><div class="lbl">問題文（課題E3）</div>
 <p><b>問題</b></p>
 <p>画像の輪郭を抽出するための古典的な手法として，ラプラシアンフィルタというものがある．それは以下のようなものである．</p>
@@ -499,7 +499,7 @@ irb&gt; laplacian [[0, 0, 0], [0, 255, 0], [0, 0, 0]]
 <p>255 で抑えないとどうなるかを、min を外して試しました。例の [[255, 255, 255], [254, 0, 253], [255, 255, 255]] では中央が 255 + 255 + 254 + 253 − 0 = 1017 になり、[[0, 0, 0], [0, 1017, 0], [0, 0, 0]] が返りました。画素は 0〜255 なので、そろえる必要があります。</p>
 <p>m か n が 1 や 2 のときは、内側のマスが1つもありません。例の [[1], [2], [3]] のように全部 0 になります。0 &lt; i &amp;&amp; i &lt; m - 1 は m が 2 以下なら成り立たないので、範囲外を読むことも起きません。</p>
 
-<h3>E4　その場で転置　trans!(mat)</h3>
+<h3 id="sx-8">E4　その場で転置　trans!(mat)</h3>
 <div class="box ex"><div class="lbl">問題文（課題E4）</div>
 <p><b>問題</b></p>
 <p>整数を要素とする n × n の正方行列 mat が2次元配列として与えられたとき， mat を<b>その場で</b>転置するメソッド trans!(mat) を作成せよ．</p>
@@ -594,7 +594,7 @@ irb&gt; a[0].equal?(r)
 <p>ヒントの「すべての (i, j) の組について交換すると何が起こるか」を、内側の繰り返しを j = 0 から始めて試しました。[[1, 2, 3], [4, 5, 6], [7, 8, 9]] を渡すと、[[1, 2, 3], [4, 5, 6], [7, 8, 9]] と元のままの配列が返りました。(i, j) = (0, 1) で 2 と 4 を入れ替えたあと、(1, 0) でもう一度入れ替えて元に戻すからです。どの組も2回ずつ入れ替わるので、結局何も変わりません。だから j &gt; i の半分だけを入れ替えます。</p>
 <p>新しい配列 ans を作って ans[i][j] = mat[j][i] と書けば転置自体はできますが、それは「その場で」ではありません。mat に ans を代入し直しても、それはメソッドの中の変数 mat が別の配列を指すようになるだけで、呼んだ側の a は変わりません。</p>
 
-<h3>E5　オセロ　initialize_othello・move_othello(p, i, j)</h3>
+<h3 id="sx-9">E5　オセロ　initialize_othello・move_othello(p, i, j)</h3>
 <div class="box ex"><div class="lbl">問題文（課題E5）</div>
 <p><b>問題</b></p>
 <p>オセロの操作を模倣するプログラムを以下のように作成せよ．</p>
@@ -808,16 +808,9 @@ irb&gt; pp move_othello 2, 6, 6
 <p>もう1つは、裏返すのを数え終わってからにする点です。相手の石を見つけるたびにすぐ色を変えていくと、その先に自分の石がなかったとき、元に戻せません。このコードでは、まず k を数えるだけにして、挟めたと分かってから k 枚を変えています。</p>
 <p>盤面の外に出たかの確かめ（0 &lt;= y &amp;&amp; y &lt; 8 &amp;&amp; 0 &lt;= x &amp;&amp; x &lt; 8）は、E2 と同じ理由で必要です。−1 は反対側の端を読んでしまい、8 は nil になってエラーになります。&amp;&amp; は左から順に調べて、偽になった所で止まるので、範囲の確かめを $board[y][x] より前に書いておけば、範囲外を読むことはありません。</p>
 
-<h2>確認してほしい点</h2>
-<ul>
-<li>課題Eのチェッカーが値を返す形で通るか（特に「そのまま出力する」と書かれた E2・E3・E5）。</li>
-<li>課題Eのチェッカーが orange21 の /home3/staff/ca004966/enshu1p-checker/ にもあるか。</li>
-<li>授業日（A・B・Cクラス）。問題ページに書かれていないので、説明行に入れていません。</li>
-<li>使ってよい書き方の範囲。このページのコードは while・if・&amp;&amp;・||・Array.new・length だけで書き、return は使っていません。</li>
-</ul>
 
-
-</main>
+<!-- pgn --><nav class="pgn" aria-label="前後のノート"><button type="button" id="pg-done" hidden></button><div class="pg2"><a class="pv" href="pensyu-04.html"><small>前　第4回</small>課題D Ruby：広域変数</a></div></nav><!-- /pgn --></main>
+<!-- site --><link rel="stylesheet" href="site.css"><script src="site.js"></script><!-- /site -->
 <script>
 function fitMath(){document.querySelectorAll('p mjx-container:not([display]),li mjx-container:not([display]),.sh mjx-container:not([display]),td mjx-container:not([display])').forEach(function(m){m.classList.remove('wide');var s=m.firstElementChild,p=m.parentElement;if(s&&s.getBoundingClientRect().width>p.clientWidth)m.classList.add('wide');});}
 fitMath();addEventListener('resize',fitMath);

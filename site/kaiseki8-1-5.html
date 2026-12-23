@@ -91,7 +91,7 @@ svg.fig text{fill:var(--fg);font-size:13px}
 <div class="eq">\[ \frac{dz}{dx} = \frac{d}{dx}\,y^{1-n} = (1-n)\,y^{-n}\,\frac{dy}{dx} \]</div>
 なので、\(y^{-n}\dfrac{dy}{dx} = \dfrac{1}{1-n}\dfrac{dz}{dx}\) です。代入すると \(\dfrac{1}{1-n}\dfrac{dz}{dx} + f(x)\,z = g(x)\) となり、\(z\) について1階線形になります。</div>
 
-<h3>例題 1.5.4</h3>
+<h3 id="sx-1">例題 1.5.4</h3>
 <p>次の微分方程式を解け。　\(3y' + xy = \dfrac{x}{y^2}\)</p>
 
 <div class="stp"><div class="sh">準備</div>
@@ -127,7 +127,9 @@ svg.fig text{fill:var(--fg);font-size:13px}
 <div class="box note"><div class="lbl">検算</div>\(y^3 = 1 + Ce^{-\frac{1}{2}x^2}\) を微分すると \(3y^2y' = -Cx\,e^{-\frac{1}{2}x^2}\) です。\(3y^2y' + xy^3 = -Cxe^{-\frac{1}{2}x^2} + x + Cxe^{-\frac{1}{2}x^2} = x\) となり、(1) の式を満たします。</div>
 <div class="hw">課題：例題1.5.5をやる。</div>
 
-</main>
+
+<!-- pgn --><nav class="pgn" aria-label="前後のノート"><button type="button" id="pg-done" hidden></button><div class="pg2"><a class="pv" href="kaiseki8-1-4.html"><small>前　1.4</small>1階線形常微分方程式</a><a class="nx" href="kaiseki8-1-6.html"><small>次　1.6</small>線積分</a></div></nav><!-- /pgn --></main>
+<!-- site --><link rel="stylesheet" href="site.css"><script src="site.js"></script><!-- /site -->
 
 <script>
 window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};

@@ -76,7 +76,7 @@ mjx-container{color:var(--fg)}
 <h2 id="s61">6.1　項別微分の続き</h2>
 <p>等比級数の公式 \(\dfrac{1}{1-x} = \displaystyle\sum_{n=0}^{\infty} x^n\ (|x|<1)\) と項別積分を組み合わせると、いろいろな関数を整級数で表せます。</p>
 
-<h3>例　\(\log(1+x)\) を整級数で表せ（\(|x| < 1\)）</h3>
+<h3 id="sx-1">例　\(\log(1+x)\) を整級数で表せ（\(|x| < 1\)）</h3>
 <div class="stp">
 <p>\(|x| < 1\) のとき、等比級数の公式で \(x\) を \(-x\) に置きかえると</p>
 <div class="eq">\[ \frac{1}{1+x} = \frac{1}{1-(-x)} = \sum_{n=0}^{\infty} (-x)^n = \sum_{n=0}^{\infty} (-1)^n x^n \qquad (|x|<1) \]</div>
@@ -88,7 +88,7 @@ mjx-container{color:var(--fg)}
 <div class="ans eq">\[ \log(1+x) = \sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n}\,x^n = x - \frac{x^2}{2} + \frac{x^3}{3} - \cdots \qquad (|x|<1) \]</div>
 </div>
 
-<h3>問1　\(\mathrm{Tan}^{-1}x\)（\(|x| < 1\)）を整級数で表せ</h3>
+<h3 id="sx-2">問1　\(\mathrm{Tan}^{-1}x\)（\(|x| < 1\)）を整級数で表せ</h3>
 <div class="stp">
 <p><b>ヒント</b>　等比級数の公式で \(x\) を \(-x^2\) に置きかえると</p>
 <div class="eq">\[ \frac{1}{1+x^2} = \sum_{n=0}^{\infty} (-x^2)^n = \sum_{n=0}^{\infty} (-1)^n x^{2n} \qquad (|x|<1) \qquad \cdots ① \]</div>
@@ -98,7 +98,7 @@ mjx-container{color:var(--fg)}
 <div class="ans eq">\[ \mathrm{Tan}^{-1}x = \sum_{n=0}^{\infty} \frac{(-1)^n}{2n+1}\,x^{2n+1} = x - \frac{x^3}{3} + \frac{x^5}{5} - \cdots \qquad (|x|<1) \]</div>
 </div>
 
-<h3>問2（レポート）</h3>
+<h3 id="sx-3">問2（レポート）</h3>
 <div class="box"><div class="lbl">問2</div>
 \(\displaystyle f(x) = \sum_{n=0}^{\infty} a_n x^n\ (|x| < r)\) とする。このとき \(f'(x)\) の収束半径も \(r\) なので（p.157 の問題より）、\(f'(x)\) も \(|x| < r\) で項別微分できる。これを繰り返して
 <div class="eq">\[ f^{(k)}(0) = a_k \cdot k! \]</div>
@@ -118,7 +118,7 @@ mjx-container{color:var(--fg)}
 \(a = 0\) のときは<b>マクローリン展開</b>という。以下 \(a = 0\) の場合を考える。<br>
 （ノートでは中心の \(a\) と係数の \(a_n\) に同じ文字を使っています。別のものです。）</div>
 
-<h3>例　\(\log(2+x)\) のマクローリン展開を求めよ</h3>
+<h3 id="sx-4">例　\(\log(2+x)\) のマクローリン展開を求めよ</h3>
 <div class="stp">
 <p>\(2\) をくくり出して \(\log(1+t)\) の形にします。</p>
 <div class="eq">\[ \log(2+x) = \log\Bigl[2\Bigl(1+\frac{x}{2}\Bigr)\Bigr] = \log 2 + \log\Bigl(1+\frac{x}{2}\Bigr) \]</div>
@@ -142,7 +142,7 @@ mjx-container{color:var(--fg)}
 と定める。これを<b>2項係数</b>という。</div>
 <p>分子は \(\alpha\) から1ずつ減らした \(n\) 個の積で、\({}_m\mathrm{C}_n\) と同じ形です。</p>
 
-<h3>問3</h3>
+<h3 id="sx-5">問3</h3>
 <div class="stp"><div class="sh">(1)　\(\dbinom{3/2}{3}\) を求めよ</div>
 <div class="eq">\[ \binom{3/2}{3} = \frac{\frac{3}{2}\left(\frac{3}{2}-1\right)\left(\frac{3}{2}-2\right)}{3!} = \frac{\frac{3}{2}\cdot\frac{1}{2}\cdot\left(-\frac{1}{2}\right)}{6} = \frac{-\frac{3}{8}}{6} \]</div>
 <div class="ans eq">\[ \binom{3/2}{3} = -\frac{1}{16} \]</div>
@@ -167,7 +167,7 @@ mjx-container{color:var(--fg)}
 <div class="eq">\[ (1+x)^{m} = \sum_{n=0}^{\infty} \binom{m}{n} x^n \overset{\text{問3(3)}}{=} \sum_{n=0}^{m} \binom{m}{n} x^n \overset{\text{問3(3)}}{=} \sum_{n=0}^{m} {}_m\mathrm{C}_n\, x^n \]</div>
 1つ目の等号は「\(n > m\) なら \(\binom{m}{n} = 0\)」、2つ目は「\(0 \le n \le m\) なら \(\binom{m}{n} = {}_m\mathrm{C}_n\)」を使っている。</div>
 
-<h3>例　\(\sqrt{1+x}\) のマクローリン展開を求めよ</h3>
+<h3 id="sx-6">例　\(\sqrt{1+x}\) のマクローリン展開を求めよ</h3>
 <div class="stp">
 <p>\((\ast)\) で \(\alpha = \dfrac{1}{2}\) とすると</p>
 <div class="eq">\[ \sqrt{1+x} = \sum_{n=0}^{\infty} \binom{1/2}{n} x^n = 1 + \underbrace{\binom{1/2}{1}}_{=\,1/2} x + \sum_{n=2}^{\infty} \binom{1/2}{n} x^n \qquad (|x|<1) \]</div>
@@ -183,7 +183,7 @@ mjx-container{color:var(--fg)}
 <p style="color:var(--muted);font-size:.92rem">確認：\(n=2\) の係数は \(-\dfrac{1!!}{4!!} = -\dfrac{1}{8}\)、\(n=3\) は \(\dfrac{3!!}{6!!} = \dfrac{3}{48} = \dfrac{1}{16}\) で、\(\sqrt{1+x} = 1 + \frac{x}{2} - \frac{x^2}{8} + \frac{x^3}{16} - \cdots\) です。</p>
 </div>
 
-<h3>問4　(1) \(\sqrt{1+2x}\)、(2) \(\sqrt{2+x}\) のマクローリン展開を求めよ</h3>
+<h3 id="sx-7">問4　(1) \(\sqrt{1+2x}\)、(2) \(\sqrt{2+x}\) のマクローリン展開を求めよ</h3>
 <div class="stp"><div class="sh">(1)　\(\sqrt{1+2x}\)</div>
 <p>\(t = 2x\) とおくと、上の例より \(|t| < 1\) のとき</p>
 <div class="eq">\[ \sqrt{1+2x} = \sqrt{1+t} = 1 + \frac{1}{2}t + \sum_{n=2}^{\infty} (-1)^{n-1}\,\frac{(2n-3)!!}{(2n)!!}\,t^n \]</div>
@@ -228,7 +228,9 @@ mjx-container{color:var(--fg)}
 <footer>
 レポート：問2・問5（ノート No.23・No.25）。個人用のまとめです。答えや説明に間違いがあるかもしれません。
 </footer>
-</main>
+
+<!-- pgn --><nav class="pgn" aria-label="前後のノート"><button type="button" id="pg-done" hidden></button><div class="pg2"><a class="pv" href="kaiseki1-05.html"><small>前　第5回</small>整級数と収束半径</a><a class="nx" href="kaiseki1-taisaku.html"><small>次　対策</small>解析学1 中間テスト対策</a></div></nav><!-- /pgn --></main>
+<!-- site --><link rel="stylesheet" href="site.css"><script src="site.js"></script><!-- /site -->
 
 <script>
 window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};

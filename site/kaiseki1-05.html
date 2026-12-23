@@ -76,7 +76,7 @@ mjx-container{color:var(--fg)}
 
 <h2 id="s51">5.1　整級数と収束半径の続き</h2>
 
-<h3>例1　\(\displaystyle\sum_{n=0}^{\infty} x^n\) の収束半径</h3>
+<h3 id="sx-1">例1　\(\displaystyle\sum_{n=0}^{\infty} x^n\) の収束半径</h3>
 <div class="stp">
 <p>\(\displaystyle\sum_{n=0}^{\infty} x^n\) は公比 \(x\) の等比級数なので</p>
 <div class="eq">\[ \sum_{n=0}^{\infty} x^n \ \text{が収束する} \iff |x| < 1 \]</div>
@@ -86,7 +86,7 @@ mjx-container{color:var(--fg)}
 <div class="ans eq">\[ r = 1 \]</div>
 </div>
 
-<h3>例2　\(\displaystyle\sum_{n=0}^{\infty} e^{-2n^2} x^n\) の収束半径</h3>
+<h3 id="sx-2">例2　\(\displaystyle\sum_{n=0}^{\infty} e^{-2n^2} x^n\) の収束半径</h3>
 <div class="stp">
 <p>\(x \in \mathbb{R}\) を1つ固定します。\(e^{-n} \to 0\) なので、\(n\) が十分大きければ</p>
 <div class="eq">\[ |e^{-n} x| \le 1 \]</div>
@@ -99,7 +99,7 @@ mjx-container{color:var(--fg)}
 <div class="ans eq">\[ r = \infty \]</div>
 </div>
 
-<h3>問1　\(\displaystyle\sum_{n=0}^{\infty} e^{-n} x^n\) の収束半径</h3>
+<h3 id="sx-3">問1　\(\displaystyle\sum_{n=0}^{\infty} e^{-n} x^n\) の収束半径</h3>
 <div class="stp">
 <p>\(e^{-n} x^n = (e^{-1} x)^n\) なので、\(t = e^{-1} x\) と置くと \(\sum t^n\) になります。例1より</p>
 <div class="eq">\[ \sum_{n=0}^{\infty} e^{-n} x^n \ \text{が収束する} \iff |t| < 1 \iff |x| < e \]</div>
@@ -113,7 +113,7 @@ mjx-container{color:var(--fg)}
 <b>仮定</b>　\(\displaystyle\sum_{n=0}^{\infty} a_n u^n\) が収束する（\(u \neq 0\) とする）。<br>
 <b>結論</b>　\(|x| < |u|\) をみたす任意の \(x\) に対して、\(\displaystyle\sum_{n=0}^{\infty} a_n x^n\) は<b>絶対収束</b>する。</div>
 
-<h3>定理Ⅰの証明</h3>
+<h3 id="sx-4">定理Ⅰの証明</h3>
 <div class="stp">
 <p>仮定より \(\sum a_n u^n\) が収束するので、</p>
 <div class="eq">\[ \lim_{n\to\infty} a_n u^n = 0 \]</div>
@@ -143,7 +143,7 @@ mjx-container{color:var(--fg)}
 (1)　定理Ⅱは、収束半径が \(r\) であることの意味を説明している。「\(|x| < r\) なら絶対収束、\(|x| > r\) なら発散」が収束半径の中身である（\(|x| = r\) のときはどちらもありうる）。<br>
 (2)　\(r = \infty\) でも定理は成り立つ（このときは (b-1) が条件として空になり、すべての \(x\) で絶対収束する）。</div>
 
-<h3>定理Ⅱの証明</h3>
+<h3 id="sx-5">定理Ⅱの証明</h3>
 <div class="stp">
 <p><b>(a) ⇒ (b)</b></p>
 <p><b>(b-1) について</b>　\(|x| > r\) をみたす \(x\) で \(\sum a_n x^n\) が収束したとします。すると \(|x| \in A\) なので \(\sup A \ge |x| > r\) となり、(a) に矛盾します。よって発散します。</p>
@@ -165,7 +165,7 @@ mjx-container{color:var(--fg)}
 <div class="box note"><div class="lbl">注</div>
 \(\displaystyle\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right| = 0\) のとき \(r = \infty\)、\(\displaystyle\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right| = \infty\) のとき \(r = 0\) となる。\(\displaystyle\lim_{n\to\infty}\sqrt[n]{|a_n|}\) も同様。</div>
 
-<h3>定理(2)の証明（(1)はテキスト参照）</h3>
+<h3 id="sx-6">定理(2)の証明（(1)はテキスト参照）</h3>
 <div class="stp">
 <p>\(\displaystyle L = \lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|\) とおきます（\(0 < L < \infty\) の場合）。\(\sum |a_n x^n|\) に対してダランベールの判定法を用います。</p>
 <div class="eq">\[ \frac{|a_{n+1} x^{n+1}|}{|a_n x^n|} = \left|\frac{a_{n+1}}{a_n}\right| \cdot |x| \ \xrightarrow[n\to\infty]{}\ L\,|x| \]</div>
@@ -174,7 +174,7 @@ mjx-container{color:var(--fg)}
 <p>よって定理Ⅱより \(r = L^{-1}\) となります。以上で示せました。</p>
 </div>
 
-<h3>問2　次の整級数の収束半径を求めよ。</h3>
+<h3 id="sx-7">問2　次の整級数の収束半径を求めよ。</h3>
 
 <div class="stp"><div class="sh">(1)　\(\displaystyle\sum_{n=0}^{\infty} 2^n n\, x^n\)</div>
 <div class="eq">\[ \frac{|a_{n+1}|}{|a_n|} = \frac{2^{n+1}(n+1)}{2^n n} = 2\left(1 + \frac{1}{n}\right) \ \xrightarrow[n\to\infty]{}\ 2 \]</div>
@@ -208,13 +208,13 @@ mjx-container{color:var(--fg)}
 <p>(2)　\(f(x)\) は \(-r < x < r\) で微分可能であり、\(\displaystyle \frac{d}{dx} f(x) = \sum_{n=1}^{\infty} n a_n x^{n-1}\) が成り立つ。</p>
 </div>
 
-<h3>(1) の意味（項別積分）</h3>
+<h3 id="sx-8">(1) の意味（項別積分）</h3>
 <div class="stp">
 <div class="eq">\[ \int_0^x f(t)\,dt = \int_0^x \sum_{n=0}^{\infty} a_n t^n\,dt = \sum_{n=0}^{\infty} \underbrace{\int_0^x a_n t^n\,dt}_{\frac{a_n}{n+1} x^{n+1}} = \sum_{n=0}^{\infty} \frac{a_n}{n+1}\,x^{n+1} \]</div>
 <p>積分と \(\sum\) の順番を入れ替えて、整級数を各項ごとに積分しているので、<b>項別積分</b>（定理）といいます。</p>
 </div>
 
-<h3>(2) の意味（項別微分）</h3>
+<h3 id="sx-9">(2) の意味（項別微分）</h3>
 <div class="stp">
 <div class="eq">\[ \frac{d}{dx} f(x) = \frac{d}{dx} \sum_{n=0}^{\infty} a_n x^n = \frac{d}{dx} \sum_{n=1}^{\infty} a_n x^n = \sum_{n=1}^{\infty} \underbrace{\frac{d}{dx}\bigl(a_n x^n\bigr)}_{n a_n x^{n-1}} = \sum_{n=1}^{\infty} n a_n x^{n-1} \]</div>
 <p>\(\sum a_n x^n = a_0 + a_1 x + a_2 x^2 + \cdots\) の定数項 \(a_0\) は微分すると0になるので、2つ目の等号で \(n = 1\) からの和にしています。こちらは各項ごとに微分しているので<b>項別微分</b>といいます。</p>
@@ -263,7 +263,9 @@ mjx-container{color:var(--fg)}
 <footer>
 レポート：p.157 問題6.2 1(1)〜(4)
 </footer>
-</main>
+
+<!-- pgn --><nav class="pgn" aria-label="前後のノート"><button type="button" id="pg-done" hidden></button><div class="pg2"><a class="pv" href="kaiseki1-04.html"><small>前　第4回</small>コーシーとダランベールの判定法</a><a class="nx" href="kaiseki1-06.html"><small>次　第6回</small>整級数展開と2項展開</a></div></nav><!-- /pgn --></main>
+<!-- site --><link rel="stylesheet" href="site.css"><script src="site.js"></script><!-- /site -->
 
 <script>
 window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};

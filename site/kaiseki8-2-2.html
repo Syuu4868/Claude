@@ -69,7 +69,7 @@ mjx-container{color:var(--fg)}
 
 <div class="box note"><div class="lbl">解説 2.2.3</div>正項級数は単調増加になり、その極限は収束か \(\infty\) に発散のどちらかである。級数が有界ならば収束である。</div>
 
-<h2>(A) 2つの数列の大小関係</h2>
+<h2 id="sx-1">(A) 2つの数列の大小関係</h2>
 <div class="box thm"><div class="lbl">命題 2.2.4</div>
 ある \(N \in \mathbb{N}\) が存在し、\(n &gt; N\) において \(0 \leq a_n \leq b_n\) であるとする。このとき、つぎが成り立つ。
 <ol>
@@ -88,7 +88,7 @@ mjx-container{color:var(--fg)}
 <p>(2) は (1) の対偶である。\(\square\)</p>
 </div>
 
-<h2>(B) 2つの数列の比</h2>
+<h2 id="sx-2">(B) 2つの数列の比</h2>
 <div class="box thm"><div class="lbl">補題 2.2.5</div>
 ある \(N \in \mathbb{N}\) が存在し、すべての \(n &gt; N\) にたいして \(a_n \geq 0,\ b_n &gt; 0\) とする。ある \(\alpha \geq 0\) が存在し、\(\displaystyle\lim_{n\to\infty}\frac{a_n}{b_n} = \alpha\) とする。このとき、\(\displaystyle\sum_{n=1}^{\infty} b_n\) が収束すれば、\(\displaystyle\sum_{n=1}^{\infty} a_n\) も収束する。</div>
 <div class="stp"><div class="sh">証明</div>
@@ -109,7 +109,9 @@ mjx-container{color:var(--fg)}
 <div class="box note"><div class="lbl">補足（なぜ成り立つか）</div>
 <p>(1) は補題2.2.5そのものです。(2) は、\(\alpha &gt; 0\) なので \(\displaystyle\lim_{n\to\infty}\frac{b_n}{a_n} = \frac{1}{\alpha}\) となり、\(a_n\) と \(b_n\) の役割を入れかえて補題2.2.5を使うと「\(\sum a_n\) が収束すれば \(\sum b_n\) も収束する」が言えます。その対偶が (2) です。</p>
 <p>つまり \(\alpha &gt; 0\) のときは、\(\sum a_n\) と \(\sum b_n\) は「両方収束」か「両方発散」のどちらかです。使い方は 2.3 の例題2.3.4 (3)(4) を見てください。</p></div>
-</main>
+
+<!-- pgn --><nav class="pgn" aria-label="前後のノート"><button type="button" id="pg-done" hidden></button><div class="pg2"><a class="pv" href="kaiseki8-2-1.html"><small>前　2.1</small>級数</a><a class="nx" href="kaiseki8-2-3.html"><small>次　2.3</small>級数の収束性</a></div></nav><!-- /pgn --></main>
+<!-- site --><link rel="stylesheet" href="site.css"><script src="site.js"></script><!-- /site -->
 <script>
 window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};
 </script>
