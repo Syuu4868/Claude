@@ -163,72 +163,74 @@ mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
 <a class="home" href="index.html">ホームページへ</a>
 <header><div class="meta">基礎プログラミングおよび演習　期末試験対策（並べ替え問題）</div><h1>期末対策 模擬試験の問題集　C言語（第11〜15回）</h1>
 </header>
-<p>期末試験と同じ「並べ替え」形式の問題を、C言語（第11〜15回）の範囲から集めたものです。各題材ごとに選択肢（ア、イ、ウ…）が1組あり、その選択肢から行を選んで上から順に並べ、プログラムを完成させます。同じ行を何度使ってもよく、使わない行もあります。</p><p>正解は選んだ行の記号を上から順に並べたもので書いてあります。正解が複数ある問題は「または」でつないでいます。「ほかの並べ方」は、ページにするときに動かして確かめて足したもので、本番の正解の一覧に入っているかは分かりません。ここに載っていない並べ方でも、正しく動くことがあります。本番の採点では、正解に一致すれば2点、1か所の挿入・削除・変更・隣どうしの入れ替えで正解になる答えなら部分点1点です。［易］［中］［難］は難しさの目安です。</p><p>正解のコードはすべて実際に動かして確かめました（gcc 13、-std=c99 -Wall で警告なし）。字下げは見やすさのために付けたもので、選択肢の行には字下げがありません。</p><nav class="toc" aria-label="目次"><b>目次</b><ul><li><b>第11回</b><ul><li><a href="#d1">最初の C の関数</a><small>問題 1〜2</small></li><li><a href="#d2">main で入力して表示する</a><small>問題 3〜4</small></li><li><a href="#d3">if 文</a><small>問題 5〜8</small></li><li><a href="#d4">for 文</a><small>問題 9〜13</small></li><li><a href="#d5">while 文と Ruby からの書き換え</a><small>問題 14〜15</small></li><li><a href="#d6">演算子と型変換</a><small>問題 16〜18</small></li><li><a href="#d7">区間2分法</a><small>問題 19</small></li></ul></li><li><b>第12回</b><ul><li><a href="#d8">ポインタを渡す関数</a><small>問題 20〜22</small></li><li><a href="#d9">アドレスを渡して呼び出す</a><small>問題 23〜24</small></li><li><a href="#d10">配列を受け取る関数</a><small>問題 25〜30</small></li><li><a href="#d11">配列を並べ替える関数</a><small>問題 31〜32</small></li><li><a href="#d12">配列の入出力とポインタ演算</a><small>問題 33〜35</small></li><li><a href="#d13">配列で記録する（動的計画法）</a><small>問題 36</small></li></ul></li><li><b>第13回</b><ul><li><a href="#d14">構造体 color</a><small>問題 37〜39</small></li><li><a href="#d15">構造体 person</a><small>問題 40〜42</small></li><li><a href="#d16">ヘッダファイル</a><small>問題 43〜44</small></li></ul></li><li><b>第15回</b><ul><li><a href="#d17">文字列を1文字ずつ調べる</a><small>問題 45〜48</small></li><li><a href="#d18">文字列を作る・変換する</a><small>問題 49〜51</small></li><li><a href="#d19">文字列ライブラリを使う</a><small>問題 52〜55</small></li><li><a href="#d20">switch 文</a><small>問題 56〜57</small></li><li><a href="#d21">2次元配列</a><small>問題 58〜59</small></li></ul></li></ul></nav><div class="bar" role="group" aria-label="問題の絞り込み"><button type="button" data-f="" aria-pressed="true">全部</button><button type="button" data-f="易" aria-pressed="false">易</button><button type="button" data-f="中" aria-pressed="false">中</button><button type="button" data-f="難" aria-pressed="false">難</button><button type="button" class="rnd">ランダムに1問</button></div>
+<p>期末試験と同じ「並べ替え」形式の問題を、C言語（第11〜15回）の範囲から集めたものです。問題ごとに選択肢（ア、イ、ウ…）があり、そこから行を選んで上から順に並べ、プログラムを完成させます。同じ行を何度使ってもよく、使わない行もあります。</p><p>正解は選んだ行の記号を上から順に並べたもので書いてあります。正解が複数ある問題は「または」でつないでいます。「ほかの並べ方」は、ページにするときに動かして確かめて足したもので、本番の正解の一覧に入っているかは分かりません。ここに載っていない並べ方でも、正しく動くことがあります。本番の採点では、正解に一致すれば2点、1か所の挿入・削除・変更・隣どうしの入れ替えで正解になる答えなら部分点1点です。［易］［中］［難］は難しさの目安です。</p><p>正解のコードはすべて実際に動かして確かめました（gcc 13、-std=c99 -Wall で警告なし）。字下げは見やすさのために付けたもので、選択肢の行には字下げがありません。</p><nav class="toc" aria-label="目次"><b>目次</b><ul><li><b>第11回</b><ul><li><a href="#d1">最初の C の関数</a><small>問題 1〜2</small></li><li><a href="#d2">main で入力して表示する</a><small>問題 3〜4</small></li><li><a href="#d3">if 文</a><small>問題 5〜8</small></li><li><a href="#d4">for 文</a><small>問題 9〜13</small></li><li><a href="#d5">while 文と Ruby からの書き換え</a><small>問題 14〜15</small></li><li><a href="#d6">演算子と型変換</a><small>問題 16〜18</small></li><li><a href="#d7">区間2分法</a><small>問題 19</small></li></ul></li><li><b>第12回</b><ul><li><a href="#d8">ポインタを渡す関数</a><small>問題 20〜22</small></li><li><a href="#d9">アドレスを渡して呼び出す</a><small>問題 23〜24</small></li><li><a href="#d10">配列を受け取る関数</a><small>問題 25〜30</small></li><li><a href="#d11">配列を並べ替える関数</a><small>問題 31〜32</small></li><li><a href="#d12">配列の入出力とポインタ演算</a><small>問題 33〜35</small></li><li><a href="#d13">配列で記録する（動的計画法）</a><small>問題 36</small></li></ul></li><li><b>第13回</b><ul><li><a href="#d14">構造体 color</a><small>問題 37〜39</small></li><li><a href="#d15">構造体 person</a><small>問題 40〜42</small></li><li><a href="#d16">ヘッダファイル</a><small>問題 43〜44</small></li></ul></li><li><b>第15回</b><ul><li><a href="#d17">文字列を1文字ずつ調べる</a><small>問題 45〜48</small></li><li><a href="#d18">文字列を作る・変換する</a><small>問題 49〜51</small></li><li><a href="#d19">文字列ライブラリを使う</a><small>問題 52〜55</small></li><li><a href="#d20">switch 文</a><small>問題 56〜57</small></li><li><a href="#d21">2次元配列</a><small>問題 58〜59</small></li></ul></li></ul></nav><div class="bar" role="group" aria-label="問題の絞り込み"><button type="button" data-f="" aria-pressed="true">全部</button><button type="button" data-f="易" aria-pressed="false">易</button><button type="button" data-f="中" aria-pressed="false">中</button><button type="button" data-f="難" aria-pressed="false">難</button><button type="button" class="rnd">ランダムに1問</button></div>
 <h2 id="r1">第11回</h2>
-<section class="dz" id="d1"><h3 id="sx-1">最初の C の関数</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-1">第11回 最初の C プログラム</a></p><p class="ol">選択肢（同じ選択肢で下の問題をすべて解く）</p><ul class="opt"><li data-k="ア"><b>ア</b><code>double triarea(double w, double h) {</code></li><li data-k="イ"><b>イ</b><code>int triarea(int w, int h) {</code></li><li data-k="ウ"><b>ウ</b><code>return w * h / 2.0;</code></li><li data-k="エ"><b>エ</b><code>return w * h / 2;</code></li><li data-k="オ"><b>オ</b><code>double average(int a, int b) {</code></li><li data-k="カ"><b>カ</b><code>int average(int a, int b) {</code></li><li data-k="キ"><b>キ</b><code>return (a + b) / 2.0;</code></li><li data-k="ク"><b>ク</b><code>return (a + b) / 2;</code></li><li data-k="ケ"><b>ケ</b><code>}</code></li></ul>
-<article class="q" id="q1" data-lv="易" data-ans="アウケ アエケ"><h4>問題 1　最初の C の関数(A)　<span class="lv">［易］</span></h4>
-<p>底辺 w と高さ h（実数）を受け取り、三角形の面積を double で返す関数 triarea を書け。</p>
+<section class="dz" id="d1"><h3 id="sx-1">最初の C の関数</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-1">第11回 最初の C プログラム</a></p><details class="q" id="q1" data-lv="易" data-ans="アエカ アキカ"><summary><span class="lv lv0">易</span><span class="qn">問題 1（A）</span><b class="gy">底辺と高さから三角形の面積を返す</b></summary><div class="qb"><p>底辺 w と高さ h（実数）を受け取り、三角形の面積を double で返す関数 triarea を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アウケ</b>　または　<b class="kg">アエケ</b></p><pre class="code"><code>double triarea(double w, double h) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>double triarea(double w, double h) {</code></li><li data-k="イ"><b>イ</b><code>int triarea(int w, int h) {</code></li><li data-k="ウ"><b>ウ</b><code>return (a + b) / 2;</code></li><li data-k="エ"><b>エ</b><code>return w * h / 2.0;</code></li><li data-k="オ"><b>オ</b><code>return (a + b) / 2.0;</code></li><li data-k="カ"><b>カ</b><code>}</code></li><li data-k="キ"><b>キ</b><code>return w * h / 2;</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アエカ</b>　または　<b class="kg">アキカ</b></p><pre class="code"><code>double triarea(double w, double h) {
     return w * h / 2.0;
-}</code></pre><p>解説：w, h が double なので、w * h / 2 でも実数の割り算になる。int triarea にすると返り値が切り捨てられる。</p></details></article>
-<article class="q" id="q2" data-lv="易" data-ans="オキケ"><h4>問題 2　最初の C の関数(B)　<span class="lv">［易］</span></h4>
-<p>整数 a, b を受け取り、その平均を double で（切り捨てずに）返す関数 average を書け。</p>
+}</code></pre><p>解説：w, h が double なので、w * h / 2 でも実数の割り算になる。int triarea にすると返り値が切り捨てられる。</p></details></div></details>
+<details class="q" id="q2" data-lv="易" data-ans="イエカ"><summary><span class="lv lv0">易</span><span class="qn">問題 2（B）</span><b class="gy">2つの整数の平均を実数で返す</b></summary><div class="qb"><p>整数 a, b を受け取り、その平均を double で（切り捨てずに）返す関数 average を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">オキケ</b></p><pre class="code"><code>double average(int a, int b) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int average(int a, int b) {</code></li><li data-k="イ"><b>イ</b><code>double average(int a, int b) {</code></li><li data-k="ウ"><b>ウ</b><code>return (a + b) / 2;</code></li><li data-k="エ"><b>エ</b><code>return (a + b) / 2.0;</code></li><li data-k="オ"><b>オ</b><code>return w * h / 2.0;</code></li><li data-k="カ"><b>カ</b><code>}</code></li><li data-k="キ"><b>キ</b><code>return w * h / 2;</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">イエカ</b></p><pre class="code"><code>double average(int a, int b) {
     return (a + b) / 2.0;
-}</code></pre><p>解説：(a + b) / 2 は int どうしの割り算なので切り捨てになり、それを double で返しても 3 になる。</p></details></article></section>
-<section class="dz" id="d2"><h3 id="sx-2">main で入力して表示する</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-2">第11回 最初の C プログラム（scanf と printf）</a></p><p>与えられるコード（問題の前提として最初から書かれている）</p><pre class="code"><code>double triarea(double w, double h) {
+}</code></pre><p>解説：(a + b) / 2 は int どうしの割り算なので切り捨てになり、それを double で返しても 3 になる。</p></details></div></details></section>
+<section class="dz" id="d2"><h3 id="sx-2">main で入力して表示する</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-2">第11回 最初の C プログラム（scanf と printf）</a></p><details class="q" id="q3" data-lv="中" data-ans="アコキカイクエ"><summary><span class="lv lv1">中</span><span class="qn">問題 3（A）</span><b class="gy">実数を2つ読み込んで三角形の面積を表示する</b></summary><div class="qb"><p>与えられるコード（問題の前提として最初から書かれている）</p><pre class="code"><code>double triarea(double w, double h) {
     return w * h / 2.0;
 }
 double average(int a, int b) {
     return (a + b) / 2.0;
-}</code></pre><p class="ol">選択肢（同じ選択肢で下の問題をすべて解く）</p><ul class="opt"><li data-k="ア"><b>ア</b><code>int main(void) {</code></li><li data-k="イ"><b>イ</b><code>double w, h;</code></li><li data-k="ウ"><b>ウ</b><code>int w, h;</code></li><li data-k="エ"><b>エ</b><code>scanf("%lf", &amp;w);</code></li><li data-k="オ"><b>オ</b><code>scanf("%lf", &amp;h);</code></li><li data-k="カ"><b>カ</b><code>scanf("%lf", w);</code></li><li data-k="キ"><b>キ</b><code>scanf("%f", &amp;w);</code></li><li data-k="ク"><b>ク</b><code>printf("%g\n", triarea(w, h));</code></li><li data-k="ケ"><b>ケ</b><code>printf("%d\n", triarea(w, h));</code></li><li data-k="コ"><b>コ</b><code>int a, b;</code></li><li data-k="サ"><b>サ</b><code>scanf("%d", &amp;a);</code></li><li data-k="シ"><b>シ</b><code>scanf("%d", &amp;b);</code></li><li data-k="ス"><b>ス</b><code>scanf("%d", a);</code></li><li data-k="セ"><b>セ</b><code>printf("%g\n", average(a, b));</code></li><li data-k="ソ"><b>ソ</b><code>return 0;</code></li><li data-k="タ"><b>タ</b><code>}</code></li></ul>
-<article class="q" id="q3" data-lv="中" data-ans="アイエオクソタ"><h4>問題 3　main で入力して表示する(A)　<span class="lv">［中］</span></h4>
-<p>上の triarea を使い、w、h の順に実数を2つ読み込んで三角形の面積を表示する main を書け。</p>
+}</code></pre><p>上の triarea を使い、w、h の順に実数を2つ読み込んで三角形の面積を表示する main を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アイエオクソタ</b></p><pre class="code"><code>int main(void) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int main(void) {</code></li><li data-k="イ"><b>イ</b><code>printf("%g\n", triarea(w, h));</code></li><li data-k="ウ"><b>ウ</b><code>scanf("%d", &amp;a);</code></li><li data-k="エ"><b>エ</b><code>}</code></li><li data-k="オ"><b>オ</b><code>scanf("%lf", w);</code></li><li data-k="カ"><b>カ</b><code>scanf("%lf", &amp;h);</code></li><li data-k="キ"><b>キ</b><code>scanf("%lf", &amp;w);</code></li><li data-k="ク"><b>ク</b><code>return 0;</code></li><li data-k="ケ"><b>ケ</b><code>scanf("%f", &amp;w);</code></li><li data-k="コ"><b>コ</b><code>double w, h;</code></li><li data-k="サ"><b>サ</b><code>printf("%d\n", triarea(w, h));</code></li><li data-k="シ"><b>シ</b><code>scanf("%d", a);</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アコキカイクエ</b></p><pre class="code"><code>int main(void) {
     double w, h;
     scanf("%lf", &amp;w);
     scanf("%lf", &amp;h);
     printf("%g\n", triarea(w, h));
     return 0;
-}</code></pre><p>解説：double を読むときの書式は %lf。scanf には変数のアドレス（&amp;w）を渡す。</p></details></article>
-<article class="q" id="q4" data-lv="中" data-ans="アコサシセソタ"><h4>問題 4　main で入力して表示する(B)　<span class="lv">［中］</span></h4>
-<p>上の average を使い、a、b の順に整数を2つ読み込んで平均を表示する main を書け。</p>
+}</code></pre><p>解説：double を読むときの書式は %lf。scanf には変数のアドレス（&amp;w）を渡す。</p></details></div></details>
+<details class="q" id="q4" data-lv="中" data-ans="アケクキウイシ"><summary><span class="lv lv1">中</span><span class="qn">問題 4（B）</span><b class="gy">整数を2つ読み込んで平均を表示する</b></summary><div class="qb"><p>与えられるコード（問題の前提として最初から書かれている）</p><pre class="code"><code>double triarea(double w, double h) {
+    return w * h / 2.0;
+}
+double average(int a, int b) {
+    return (a + b) / 2.0;
+}</code></pre><p>上の average を使い、a、b の順に整数を2つ読み込んで平均を表示する main を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アコサシセソタ</b></p><pre class="code"><code>int main(void) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int main(void) {</code></li><li data-k="イ"><b>イ</b><code>return 0;</code></li><li data-k="ウ"><b>ウ</b><code>printf("%g\n", average(a, b));</code></li><li data-k="エ"><b>エ</b><code>printf("%d\n", triarea(w, h));</code></li><li data-k="オ"><b>オ</b><code>scanf("%d", a);</code></li><li data-k="カ"><b>カ</b><code>scanf("%lf", w);</code></li><li data-k="キ"><b>キ</b><code>scanf("%d", &amp;b);</code></li><li data-k="ク"><b>ク</b><code>scanf("%d", &amp;a);</code></li><li data-k="ケ"><b>ケ</b><code>int a, b;</code></li><li data-k="コ"><b>コ</b><code>int w, h;</code></li><li data-k="サ"><b>サ</b><code>scanf("%f", &amp;w);</code></li><li data-k="シ"><b>シ</b><code>}</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アケクキウイシ</b></p><pre class="code"><code>int main(void) {
     int a, b;
     scanf("%d", &amp;a);
     scanf("%d", &amp;b);
     printf("%g\n", average(a, b));
     return 0;
-}</code></pre></details></article></section>
-<section class="dz" id="d3"><h3 id="sx-3">if 文</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-3">第11回 最初の C プログラム（if 文）</a></p><p class="ol">選択肢（同じ選択肢で下の問題をすべて解く）</p><ul class="opt"><li data-k="ア"><b>ア</b><code>int iabs1(int a) {</code></li><li data-k="イ"><b>イ</b><code>int max2(int a, int b) {</code></li><li data-k="ウ"><b>ウ</b><code>int max3(int a, int b, int c) {</code></li><li data-k="エ"><b>エ</b><code>int sign(int a) {</code></li><li data-k="オ"><b>オ</b><code>if(a &lt; 0) {</code></li><li data-k="カ"><b>カ</b><code>if(a &gt; 0) {</code></li><li data-k="キ"><b>キ</b><code>if(a &gt; b) {</code></li><li data-k="ク"><b>ク</b><code>if(a &gt; b &amp;&amp; a &gt; c) {</code></li><li data-k="ケ"><b>ケ</b><code>if(a &gt; b || a &gt; c) {</code></li><li data-k="コ"><b>コ</b><code>} else if(b &gt; c) {</code></li><li data-k="サ"><b>サ</b><code>} else if(a &lt; 0) {</code></li><li data-k="シ"><b>シ</b><code>return -a;</code></li><li data-k="ス"><b>ス</b><code>return a;</code></li><li data-k="セ"><b>セ</b><code>return b;</code></li><li data-k="ソ"><b>ソ</b><code>return c;</code></li><li data-k="タ"><b>タ</b><code>return 1;</code></li><li data-k="チ"><b>チ</b><code>return -1;</code></li><li data-k="ツ"><b>ツ</b><code>return 0;</code></li><li data-k="テ"><b>テ</b><code>return (a &lt; 0) ? -a : a;</code></li><li data-k="ト"><b>ト</b><code>} else {</code></li><li data-k="ナ"><b>ナ</b><code>}</code></li></ul>
-<article class="q" id="q5" data-lv="易" data-ans="アオシトスナナ アテナ アオシナスナ アカストシナナ アカスナシナ"><h4>問題 5　if 文(A)　<span class="lv">［易］</span></h4>
-<p>整数 a の絶対値を返す関数 iabs1 を書け。</p>
+}</code></pre></details></div></details></section>
+<section class="dz" id="d3"><h3 id="sx-3">if 文</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-3">第11回 最初の C プログラム（if 文）</a></p><details class="q" id="q5" data-lv="易" data-ans="アキエケコシシ アクシ アキエシコシ アオコケエシシ アオコシエシ"><summary><span class="lv lv0">易</span><span class="qn">問題 5（A）</span><b class="gy">整数の絶対値を返す</b></summary><div class="qb"><p>整数 a の絶対値を返す関数 iabs1 を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アオシトスナナ</b>　または　<b class="kg">アテナ</b>　または　<b class="kg">アオシナスナ</b></p><p class="alt">ほかの並べ方：<b class="kg">アカストシナナ</b>　または　<b class="kg">アカスナシナ</b></p><pre class="code"><code>int iabs1(int a) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int iabs1(int a) {</code></li><li data-k="イ"><b>イ</b><code>if(a &gt; b || a &gt; c) {</code></li><li data-k="ウ"><b>ウ</b><code>return -1;</code></li><li data-k="エ"><b>エ</b><code>return -a;</code></li><li data-k="オ"><b>オ</b><code>if(a &gt; 0) {</code></li><li data-k="カ"><b>カ</b><code>return b;</code></li><li data-k="キ"><b>キ</b><code>if(a &lt; 0) {</code></li><li data-k="ク"><b>ク</b><code>return (a &lt; 0) ? -a : a;</code></li><li data-k="ケ"><b>ケ</b><code>} else {</code></li><li data-k="コ"><b>コ</b><code>return a;</code></li><li data-k="サ"><b>サ</b><code>return c;</code></li><li data-k="シ"><b>シ</b><code>}</code></li><li data-k="ス"><b>ス</b><code>if(a &gt; b) {</code></li><li data-k="セ"><b>セ</b><code>return 1;</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アキエケコシシ</b>　または　<b class="kg">アクシ</b>　または　<b class="kg">アキエシコシ</b></p><p class="alt">ほかの並べ方：<b class="kg">アオコケエシシ</b>　または　<b class="kg">アオコシエシ</b></p><pre class="code"><code>int iabs1(int a) {
     if(a &lt; 0) {
         return -a;
     } else {
         return a;
     }
-}</code></pre></details></article>
-<article class="q" id="q6" data-lv="易" data-ans="イキストセナナ イキスナセナ"><h4>問題 6　if 文(B)　<span class="lv">［易］</span></h4>
-<p>整数 a, b の大きい方を返す関数 max2 を書け。</p>
+}</code></pre></details></div></details>
+<details class="q" id="q6" data-lv="易" data-ans="アイキクカオオ アイキオカオ"><summary><span class="lv lv0">易</span><span class="qn">問題 6（B）</span><b class="gy">2つの整数の大きい方を返す</b></summary><div class="qb"><p>整数 a, b の大きい方を返す関数 max2 を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">イキストセナナ</b></p><p class="alt">ほかの並べ方：<b class="kg">イキスナセナ</b></p><pre class="code"><code>int max2(int a, int b) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int max2(int a, int b) {</code></li><li data-k="イ"><b>イ</b><code>if(a &gt; b) {</code></li><li data-k="ウ"><b>ウ</b><code>if(a &gt; 0) {</code></li><li data-k="エ"><b>エ</b><code>if(a &gt; b || a &gt; c) {</code></li><li data-k="オ"><b>オ</b><code>}</code></li><li data-k="カ"><b>カ</b><code>return b;</code></li><li data-k="キ"><b>キ</b><code>return a;</code></li><li data-k="ク"><b>ク</b><code>} else {</code></li><li data-k="ケ"><b>ケ</b><code>return c;</code></li><li data-k="コ"><b>コ</b><code>return -a;</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アイキクカオオ</b></p><p class="alt">ほかの並べ方：<b class="kg">アイキオカオ</b></p><pre class="code"><code>int max2(int a, int b) {
     if(a &gt; b) {
         return a;
     } else {
         return b;
     }
-}</code></pre></details></article>
-<article class="q" id="q7" data-lv="中" data-ans="ウクスコセトソナナ ウクスコセナソナ"><h4>問題 7　if 文(C)　<span class="lv">［中］</span></h4>
-<p>整数 a, b, c のうち最大のものを返す関数 max3 を書け。</p>
+}</code></pre></details></div></details>
+<details class="q" id="q7" data-lv="中" data-ans="アセウケスイクササ アセウケスサクサ"><summary><span class="lv lv1">中</span><span class="qn">問題 7（C）</span><b class="gy">3つの整数の最大のものを返す</b></summary><div class="qb"><p>整数 a, b, c のうち最大のものを返す関数 max3 を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">ウクスコセトソナナ</b></p><p class="alt">ほかの並べ方：<b class="kg">ウクスコセナソナ</b></p><pre class="code"><code>int max3(int a, int b, int c) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int max3(int a, int b, int c) {</code></li><li data-k="イ"><b>イ</b><code>} else {</code></li><li data-k="ウ"><b>ウ</b><code>return a;</code></li><li data-k="エ"><b>エ</b><code>if(a &gt; b || a &gt; c) {</code></li><li data-k="オ"><b>オ</b><code>return -a;</code></li><li data-k="カ"><b>カ</b><code>return -1;</code></li><li data-k="キ"><b>キ</b><code>} else if(a &lt; 0) {</code></li><li data-k="ク"><b>ク</b><code>return c;</code></li><li data-k="ケ"><b>ケ</b><code>} else if(b &gt; c) {</code></li><li data-k="コ"><b>コ</b><code>return 1;</code></li><li data-k="サ"><b>サ</b><code>}</code></li><li data-k="シ"><b>シ</b><code>return 0;</code></li><li data-k="ス"><b>ス</b><code>return b;</code></li><li data-k="セ"><b>セ</b><code>if(a &gt; b &amp;&amp; a &gt; c) {</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アセウケスイクササ</b></p><p class="alt">ほかの並べ方：<b class="kg">アセウケスサクサ</b></p><pre class="code"><code>int max3(int a, int b, int c) {
     if(a &gt; b &amp;&amp; a &gt; c) {
         return a;
     } else if(b &gt; c) {
@@ -236,11 +238,11 @@ double average(int a, int b) {
     } else {
         return c;
     }
-}</code></pre></details></article>
-<article class="q" id="q8" data-lv="易" data-ans="エカタサチトツナナ エカタサチナツナ"><h4>問題 8　if 文(D)　<span class="lv">［易］</span></h4>
-<p>整数 a が正なら 1、負なら -1、0 なら 0 を返す関数 sign を書け。</p>
+}</code></pre></details></div></details>
+<details class="q" id="q8" data-lv="易" data-ans="アクサキスウシエエ アクサキスエシエ"><summary><span class="lv lv0">易</span><span class="qn">問題 8（D）</span><b class="gy">正・負・0 を 1・-1・0 で返す</b></summary><div class="qb"><p>整数 a が正なら 1、負なら -1、0 なら 0 を返す関数 sign を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">エカタサチトツナナ</b></p><p class="alt">ほかの並べ方：<b class="kg">エカタサチナツナ</b></p><pre class="code"><code>int sign(int a) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int sign(int a) {</code></li><li data-k="イ"><b>イ</b><code>if(a &gt; b || a &gt; c) {</code></li><li data-k="ウ"><b>ウ</b><code>} else {</code></li><li data-k="エ"><b>エ</b><code>}</code></li><li data-k="オ"><b>オ</b><code>return b;</code></li><li data-k="カ"><b>カ</b><code>if(a &lt; 0) {</code></li><li data-k="キ"><b>キ</b><code>} else if(a &lt; 0) {</code></li><li data-k="ク"><b>ク</b><code>if(a &gt; 0) {</code></li><li data-k="ケ"><b>ケ</b><code>if(a &gt; b) {</code></li><li data-k="コ"><b>コ</b><code>return -a;</code></li><li data-k="サ"><b>サ</b><code>return 1;</code></li><li data-k="シ"><b>シ</b><code>return 0;</code></li><li data-k="ス"><b>ス</b><code>return -1;</code></li><li data-k="セ"><b>セ</b><code>return a;</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アクサキスウシエエ</b></p><p class="alt">ほかの並べ方：<b class="kg">アクサキスエシエ</b></p><pre class="code"><code>int sign(int a) {
     if(a &gt; 0) {
         return 1;
     } else if(a &lt; 0) {
@@ -248,63 +250,61 @@ double average(int a, int b) {
     } else {
         return 0;
     }
-}</code></pre></details></article></section>
-<section class="dz" id="d4"><h3 id="sx-4">for 文</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-4">第11回 繰り返しの構文</a></p><p class="ol">選択肢（同じ選択肢で下の問題をすべて解く）</p><ul class="opt"><li data-k="ア"><b>ア</b><code>int sum1(int n) {</code></li><li data-k="イ"><b>イ</b><code>int fact(int n) {</code></li><li data-k="ウ"><b>ウ</b><code>int sumsq(int n) {</code></li><li data-k="エ"><b>エ</b><code>int sumodd(int n) {</code></li><li data-k="オ"><b>オ</b><code>void times1(int n) {</code></li><li data-k="カ"><b>カ</b><code>int i, s = 0;</code></li><li data-k="キ"><b>キ</b><code>int i, s = 1;</code></li><li data-k="ク"><b>ク</b><code>int i;</code></li><li data-k="ケ"><b>ケ</b><code>for(i = 1; i &lt;= n; ++i) {</code></li><li data-k="コ"><b>コ</b><code>for(i = 1; i &lt; n; ++i) {</code></li><li data-k="サ"><b>サ</b><code>for(i = 1; i &lt;= n; i = i + 2) {</code></li><li data-k="シ"><b>シ</b><code>s = s + i;</code></li><li data-k="ス"><b>ス</b><code>s = s * i;</code></li><li data-k="セ"><b>セ</b><code>s = s + i * i;</code></li><li data-k="ソ"><b>ソ</b><code>s = s + i^2;</code></li><li data-k="タ"><b>タ</b><code>return s;</code></li><li data-k="チ"><b>チ</b><code>printf("%3d", i);</code></li><li data-k="ツ"><b>ツ</b><code>printf("%3d\n", i);</code></li><li data-k="テ"><b>テ</b><code>if(i % 20 == 0 || i == n) { printf("\n"); }</code></li><li data-k="ト"><b>ト</b><code>}</code></li></ul>
-<article class="q" id="q9" data-lv="易" data-ans="アカケシトタト"><h4>問題 9　for 文(A)　<span class="lv">［易］</span></h4>
-<p>正の整数 n を受け取り、1 から n までの和を返す関数 sum1 を for を使って書け。</p>
+}</code></pre></details></div></details></section>
+<section class="dz" id="d4"><h3 id="sx-4">for 文</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-4">第11回 繰り返しの構文</a></p><details class="q" id="q9" data-lv="易" data-ans="アクエカウオウ"><summary><span class="lv lv0">易</span><span class="qn">問題 9（A）</span><b class="gy">1 から n までの和を for で求める</b></summary><div class="qb"><p>正の整数 n を受け取り、1 から n までの和を返す関数 sum1 を for を使って書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アカケシトタト</b></p><pre class="code"><code>int sum1(int n) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int sum1(int n) {</code></li><li data-k="イ"><b>イ</b><code>for(i = 1; i &lt; n; ++i) {</code></li><li data-k="ウ"><b>ウ</b><code>}</code></li><li data-k="エ"><b>エ</b><code>for(i = 1; i &lt;= n; ++i) {</code></li><li data-k="オ"><b>オ</b><code>return s;</code></li><li data-k="カ"><b>カ</b><code>s = s + i;</code></li><li data-k="キ"><b>キ</b><code>int i, s = 1;</code></li><li data-k="ク"><b>ク</b><code>int i, s = 0;</code></li><li data-k="ケ"><b>ケ</b><code>s = s * i;</code></li><li data-k="コ"><b>コ</b><code>s = s + i^2;</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アクエカウオウ</b></p><pre class="code"><code>int sum1(int n) {
     int i, s = 0;
     for(i = 1; i &lt;= n; ++i) {
         s = s + i;
     }
     return s;
-}</code></pre></details></article>
-<article class="q" id="q10" data-lv="易" data-ans="イキケストタト"><h4>問題 10　for 文(B)　<span class="lv">［易］</span></h4>
-<p>0 以上の整数 n を受け取り、n の階乗を返す関数 fact を for を使って書け。</p>
+}</code></pre></details></div></details>
+<details class="q" id="q10" data-lv="易" data-ans="アケエコキカキ"><summary><span class="lv lv0">易</span><span class="qn">問題 10（B）</span><b class="gy">n の階乗を for で求める</b></summary><div class="qb"><p>0 以上の整数 n を受け取り、n の階乗を返す関数 fact を for を使って書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">イキケストタト</b></p><pre class="code"><code>int fact(int n) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int fact(int n) {</code></li><li data-k="イ"><b>イ</b><code>int i, s = 0;</code></li><li data-k="ウ"><b>ウ</b><code>s = s + i;</code></li><li data-k="エ"><b>エ</b><code>for(i = 1; i &lt;= n; ++i) {</code></li><li data-k="オ"><b>オ</b><code>for(i = 1; i &lt; n; ++i) {</code></li><li data-k="カ"><b>カ</b><code>return s;</code></li><li data-k="キ"><b>キ</b><code>}</code></li><li data-k="ク"><b>ク</b><code>s = s + i^2;</code></li><li data-k="ケ"><b>ケ</b><code>int i, s = 1;</code></li><li data-k="コ"><b>コ</b><code>s = s * i;</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アケエコキカキ</b></p><pre class="code"><code>int fact(int n) {
     int i, s = 1;
     for(i = 1; i &lt;= n; ++i) {
         s = s * i;
     }
     return s;
-}</code></pre></details></article>
-<article class="q" id="q11" data-lv="易" data-ans="ウカケセトタト"><h4>問題 11　for 文(C)　<span class="lv">［易］</span></h4>
-<p>正の整数 n を受け取り、<mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="17.532ex" height="2.072ex" role="img" focusable="false" viewBox="0 -833.9 7749 915.9" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mn"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use></g><g data-mml-node="mn" transform="translate(533,363) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g><g data-mml-node="mo" transform="translate(1158.8,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="msup" transform="translate(2159,0)"><g data-mml-node="mn"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g><g data-mml-node="mn" transform="translate(533,363) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g><g data-mml-node="mo" transform="translate(3317.8,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="mo" transform="translate(4318,0)"><use data-c="22EF" xlink:href="#MJX-TEX-N-22EF"></use></g><g data-mml-node="mo" transform="translate(5712.2,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="msup" transform="translate(6712.4,0)"><g data-mml-node="mi"><use data-c="1D45B" xlink:href="#MJX-TEX-I-1D45B"></use></g><g data-mml-node="mn" transform="translate(633,363) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g></g></g></svg></mjx-container> を返す関数 sumsq を書け。</p>
+}</code></pre></details></div></details>
+<details class="q" id="q11" data-lv="易" data-ans="アイエコクカク"><summary><span class="lv lv0">易</span><span class="qn">問題 11（C）</span><b class="gy">1 から n までの2乗の和を求める</b></summary><div class="qb"><p>正の整数 n を受け取り、<mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="17.532ex" height="2.072ex" role="img" focusable="false" viewBox="0 -833.9 7749 915.9" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mn"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use></g><g data-mml-node="mn" transform="translate(533,363) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g><g data-mml-node="mo" transform="translate(1158.8,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="msup" transform="translate(2159,0)"><g data-mml-node="mn"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g><g data-mml-node="mn" transform="translate(533,363) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g><g data-mml-node="mo" transform="translate(3317.8,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="mo" transform="translate(4318,0)"><use data-c="22EF" xlink:href="#MJX-TEX-N-22EF"></use></g><g data-mml-node="mo" transform="translate(5712.2,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="msup" transform="translate(6712.4,0)"><g data-mml-node="mi"><use data-c="1D45B" xlink:href="#MJX-TEX-I-1D45B"></use></g><g data-mml-node="mn" transform="translate(633,363) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g></g></g></svg></mjx-container> を返す関数 sumsq を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">ウカケセトタト</b></p><pre class="code"><code>int sumsq(int n) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int sumsq(int n) {</code></li><li data-k="イ"><b>イ</b><code>int i, s = 0;</code></li><li data-k="ウ"><b>ウ</b><code>s = s + i;</code></li><li data-k="エ"><b>エ</b><code>for(i = 1; i &lt;= n; ++i) {</code></li><li data-k="オ"><b>オ</b><code>s = s + i^2;</code></li><li data-k="カ"><b>カ</b><code>return s;</code></li><li data-k="キ"><b>キ</b><code>int i, s = 1;</code></li><li data-k="ク"><b>ク</b><code>}</code></li><li data-k="ケ"><b>ケ</b><code>for(i = 1; i &lt; n; ++i) {</code></li><li data-k="コ"><b>コ</b><code>s = s + i * i;</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アイエコクカク</b></p><pre class="code"><code>int sumsq(int n) {
     int i, s = 0;
     for(i = 1; i &lt;= n; ++i) {
         s = s + i * i;
     }
     return s;
-}</code></pre><p>解説：C の ^ はべき乗ではなく、ビットごとの排他的論理和。2乗は i * i と書く。</p></details></article>
-<article class="q" id="q12" data-lv="易" data-ans="エカサシトタト"><h4>問題 12　for 文(D)　<span class="lv">［易］</span></h4>
-<p>正の整数 n を受け取り、n 以下の正の奇数の和を返す関数 sumodd を書け。</p>
+}</code></pre><p>解説：C の ^ はべき乗ではなく、ビットごとの排他的論理和。2乗は i * i と書く。</p></details></div></details>
+<details class="q" id="q12" data-lv="易" data-ans="アオキコウエウ"><summary><span class="lv lv0">易</span><span class="qn">問題 12（D）</span><b class="gy">n 以下の正の奇数の和を求める</b></summary><div class="qb"><p>正の整数 n を受け取り、n 以下の正の奇数の和を返す関数 sumodd を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">エカサシトタト</b></p><pre class="code"><code>int sumodd(int n) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int sumodd(int n) {</code></li><li data-k="イ"><b>イ</b><code>s = s + i^2;</code></li><li data-k="ウ"><b>ウ</b><code>}</code></li><li data-k="エ"><b>エ</b><code>return s;</code></li><li data-k="オ"><b>オ</b><code>int i, s = 0;</code></li><li data-k="カ"><b>カ</b><code>s = s * i;</code></li><li data-k="キ"><b>キ</b><code>for(i = 1; i &lt;= n; i = i + 2) {</code></li><li data-k="ク"><b>ク</b><code>for(i = 1; i &lt; n; ++i) {</code></li><li data-k="ケ"><b>ケ</b><code>int i, s = 1;</code></li><li data-k="コ"><b>コ</b><code>s = s + i;</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アオキコウエウ</b></p><pre class="code"><code>int sumodd(int n) {
     int i, s = 0;
     for(i = 1; i &lt;= n; i = i + 2) {
         s = s + i;
     }
     return s;
-}</code></pre></details></article>
-<article class="q" id="q13" data-lv="中" data-ans="オクケチテトト"><h4>問題 13　for 文(E)　<span class="lv">［中］</span></h4>
-<p>1 から n までを3文字幅で横に並べて表示し、20個ごとと最後に改行する関数 times1 を書け（教科書の例題）。</p>
+}</code></pre></details></div></details>
+<details class="q" id="q13" data-lv="中" data-ans="アキウコイケケ"><summary><span class="lv lv1">中</span><span class="qn">問題 13（E）</span><b class="gy">1 から n までを20個ごとに改行して表示する</b></summary><div class="qb"><p>1 から n までを3文字幅で横に並べて表示し、20個ごとと最後に改行する関数 times1 を書け（教科書の例題）。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">オクケチテトト</b></p><pre class="code"><code>void times1(int n) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>void times1(int n) {</code></li><li data-k="イ"><b>イ</b><code>if(i % 20 == 0 || i == n) { printf("\n"); }</code></li><li data-k="ウ"><b>ウ</b><code>for(i = 1; i &lt;= n; ++i) {</code></li><li data-k="エ"><b>エ</b><code>for(i = 1; i &lt; n; ++i) {</code></li><li data-k="オ"><b>オ</b><code>for(i = 1; i &lt;= n; i = i + 2) {</code></li><li data-k="カ"><b>カ</b><code>int i, s = 0;</code></li><li data-k="キ"><b>キ</b><code>int i;</code></li><li data-k="ク"><b>ク</b><code>printf("%3d\n", i);</code></li><li data-k="ケ"><b>ケ</b><code>}</code></li><li data-k="コ"><b>コ</b><code>printf("%3d", i);</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アキウコイケケ</b></p><pre class="code"><code>void times1(int n) {
     int i;
     for(i = 1; i &lt;= n; ++i) {
         printf("%3d", i);
         if(i % 20 == 0 || i == n) { printf("\n"); }
     }
-}</code></pre></details></article></section>
-<section class="dz" id="d5"><h3 id="sx-5">while 文と Ruby からの書き換え</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-5">第11回 繰り返しの構文</a></p><p class="ol">選択肢（同じ選択肢で下の問題をすべて解く）</p><ul class="opt"><li data-k="ア"><b>ア</b><code>int gcd(int x, int y) {</code></li><li data-k="イ"><b>イ</b><code>void countdown(int n) {</code></li><li data-k="ウ"><b>ウ</b><code>while(x != y) {</code></li><li data-k="エ"><b>エ</b><code>while(x == y) {</code></li><li data-k="オ"><b>オ</b><code>while(n &gt; 0) {</code></li><li data-k="カ"><b>カ</b><code>if(x &gt; y) {</code></li><li data-k="キ"><b>キ</b><code>x = x - y;</code></li><li data-k="ク"><b>ク</b><code>y = y - x;</code></li><li data-k="ケ"><b>ケ</b><code>} else {</code></li><li data-k="コ"><b>コ</b><code>return x;</code></li><li data-k="サ"><b>サ</b><code>printf("%d\n", n);</code></li><li data-k="シ"><b>シ</b><code>n = n - 1;</code></li><li data-k="ス"><b>ス</b><code>n - 1;</code></li><li data-k="セ"><b>セ</b><code>}</code></li></ul>
-<article class="q" id="q14" data-lv="中" data-ans="アウカキケクセセコセ"><h4>問題 14　while 文と Ruby からの書き換え(A)　<span class="lv">［中］</span></h4>
-<p>正の整数 x, y を受け取り、「大きい方から小さい方を引く」ことを x と y が等しくなるまで繰り返して最大公約数を返す関数 gcd を書け（教科書 #4 の gcd を while にしたもの）。</p>
+}</code></pre></details></div></details></section>
+<section class="dz" id="d5"><h3 id="sx-5">while 文と Ruby からの書き換え</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-5">第11回 繰り返しの構文</a></p><details class="q" id="q14" data-lv="中" data-ans="アオエキカケススイス"><summary><span class="lv lv1">中</span><span class="qn">問題 14（A）</span><b class="gy">最大公約数を引き算のくり返しで求める</b></summary><div class="qb"><p>正の整数 x, y を受け取り、「大きい方から小さい方を引く」ことを x と y が等しくなるまで繰り返して最大公約数を返す関数 gcd を書け（教科書 #4 の gcd を while にしたもの）。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アウカキケクセセコセ</b></p><pre class="code"><code>int gcd(int x, int y) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int gcd(int x, int y) {</code></li><li data-k="イ"><b>イ</b><code>return x;</code></li><li data-k="ウ"><b>ウ</b><code>while(x == y) {</code></li><li data-k="エ"><b>エ</b><code>if(x &gt; y) {</code></li><li data-k="オ"><b>オ</b><code>while(x != y) {</code></li><li data-k="カ"><b>カ</b><code>} else {</code></li><li data-k="キ"><b>キ</b><code>x = x - y;</code></li><li data-k="ク"><b>ク</b><code>printf("%d\n", n);</code></li><li data-k="ケ"><b>ケ</b><code>y = y - x;</code></li><li data-k="コ"><b>コ</b><code>n = n - 1;</code></li><li data-k="サ"><b>サ</b><code>while(n &gt; 0) {</code></li><li data-k="シ"><b>シ</b><code>n - 1;</code></li><li data-k="ス"><b>ス</b><code>}</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アオエキカケススイス</b></p><pre class="code"><code>int gcd(int x, int y) {
     while(x != y) {
         if(x &gt; y) {
             x = x - y;
@@ -313,47 +313,45 @@ double average(int a, int b) {
         }
     }
     return x;
-}</code></pre></details></article>
-<article class="q" id="q15" data-lv="易" data-ans="イオサシセセ"><h4>問題 15　while 文と Ruby からの書き換え(B)　<span class="lv">［易］</span></h4>
-<p>正の整数 n を受け取り、n, n-1, …, 1 を1行ずつ表示する関数 countdown を書け（教科書 #2 の countdown の sleep を除いたもの）。</p>
+}</code></pre></details></div></details>
+<details class="q" id="q15" data-lv="易" data-ans="アイクエケケ"><summary><span class="lv lv0">易</span><span class="qn">問題 15（B）</span><b class="gy">n から 1 までを1行ずつ表示する</b></summary><div class="qb"><p>正の整数 n を受け取り、n, n-1, …, 1 を1行ずつ表示する関数 countdown を書け（教科書 #2 の countdown の sleep を除いたもの）。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">イオサシセセ</b></p><pre class="code"><code>void countdown(int n) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>void countdown(int n) {</code></li><li data-k="イ"><b>イ</b><code>while(n &gt; 0) {</code></li><li data-k="ウ"><b>ウ</b><code>while(x != y) {</code></li><li data-k="エ"><b>エ</b><code>n = n - 1;</code></li><li data-k="オ"><b>オ</b><code>n - 1;</code></li><li data-k="カ"><b>カ</b><code>x = x - y;</code></li><li data-k="キ"><b>キ</b><code>while(x == y) {</code></li><li data-k="ク"><b>ク</b><code>printf("%d\n", n);</code></li><li data-k="ケ"><b>ケ</b><code>}</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アイクエケケ</b></p><pre class="code"><code>void countdown(int n) {
     while(n &gt; 0) {
         printf("%d\n", n);
         n = n - 1;
     }
-}</code></pre><p>解説：n - 1; は計算するだけで n は変わらないので、繰り返しが終わらない。</p></details></article></section>
-<section class="dz" id="d6"><h3 id="sx-6">演算子と型変換</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-6">第11回 C 言語の演算子</a></p><p class="ol">選択肢（同じ選択肢で下の問題をすべて解く）</p><ul class="opt"><li data-k="ア"><b>ア</b><code>int digitsum(int n) {</code></li><li data-k="イ"><b>イ</b><code>double mean2(int s, int n) {</code></li><li data-k="ウ"><b>ウ</b><code>int iseven(int n) {</code></li><li data-k="エ"><b>エ</b><code>int s = 0;</code></li><li data-k="オ"><b>オ</b><code>while(n &gt; 0) {</code></li><li data-k="カ"><b>カ</b><code>while(n &gt;= 10) {</code></li><li data-k="キ"><b>キ</b><code>s = s + n % 10;</code></li><li data-k="ク"><b>ク</b><code>s = s + n / 10;</code></li><li data-k="ケ"><b>ケ</b><code>n = n / 10;</code></li><li data-k="コ"><b>コ</b><code>n = n % 10;</code></li><li data-k="サ"><b>サ</b><code>return s;</code></li><li data-k="シ"><b>シ</b><code>return (double)s / n;</code></li><li data-k="ス"><b>ス</b><code>return (double)(s / n);</code></li><li data-k="セ"><b>セ</b><code>return n % 2 == 0;</code></li><li data-k="ソ"><b>ソ</b><code>return n / 2 == 0;</code></li><li data-k="タ"><b>タ</b><code>}</code></li></ul>
-<article class="q" id="q16" data-lv="中" data-ans="アエオキケタサタ"><h4>問題 16　演算子と型変換(A)　<span class="lv">［中］</span></h4>
-<p>正の整数 n を受け取り、各けたの数字の和を返す関数 digitsum を書け（例: 1234 なら 10）。</p>
+}</code></pre><p>解説：n - 1; は計算するだけで n は変わらないので、繰り返しが終わらない。</p></details></div></details></section>
+<section class="dz" id="d6"><h3 id="sx-6">演算子と型変換</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-6">第11回 C 言語の演算子</a></p><details class="q" id="q16" data-lv="中" data-ans="アカクシウサケサ"><summary><span class="lv lv1">中</span><span class="qn">問題 16（A）</span><b class="gy">各けたの数字の和を返す</b></summary><div class="qb"><p>正の整数 n を受け取り、各けたの数字の和を返す関数 digitsum を書け（例: 1234 なら 10）。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アエオキケタサタ</b></p><pre class="code"><code>int digitsum(int n) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int digitsum(int n) {</code></li><li data-k="イ"><b>イ</b><code>n = n % 10;</code></li><li data-k="ウ"><b>ウ</b><code>n = n / 10;</code></li><li data-k="エ"><b>エ</b><code>return n / 2 == 0;</code></li><li data-k="オ"><b>オ</b><code>while(n &gt;= 10) {</code></li><li data-k="カ"><b>カ</b><code>int s = 0;</code></li><li data-k="キ"><b>キ</b><code>return (double)(s / n);</code></li><li data-k="ク"><b>ク</b><code>while(n &gt; 0) {</code></li><li data-k="ケ"><b>ケ</b><code>return s;</code></li><li data-k="コ"><b>コ</b><code>s = s + n / 10;</code></li><li data-k="サ"><b>サ</b><code>}</code></li><li data-k="シ"><b>シ</b><code>s = s + n % 10;</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アカクシウサケサ</b></p><pre class="code"><code>int digitsum(int n) {
     int s = 0;
     while(n &gt; 0) {
         s = s + n % 10;
         n = n / 10;
     }
     return s;
-}</code></pre><p>解説：n % 10 で一の位が取り出せ、n / 10（整数の割り算）で一の位を捨てられる。</p></details></article>
-<article class="q" id="q17" data-lv="易" data-ans="イシタ"><h4>問題 17　演算子と型変換(B)　<span class="lv">［易］</span></h4>
-<p>合計 s と個数 n（どちらも int）を受け取り、平均を切り捨てずに double で返す関数 mean2 を書け。</p>
+}</code></pre><p>解説：n % 10 で一の位が取り出せ、n / 10（整数の割り算）で一の位を捨てられる。</p></details></div></details>
+<details class="q" id="q17" data-lv="易" data-ans="アウカ"><summary><span class="lv lv0">易</span><span class="qn">問題 17（B）</span><b class="gy">合計と個数から平均を実数で返す</b></summary><div class="qb"><p>合計 s と個数 n（どちらも int）を受け取り、平均を切り捨てずに double で返す関数 mean2 を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">イシタ</b></p><pre class="code"><code>double mean2(int s, int n) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>double mean2(int s, int n) {</code></li><li data-k="イ"><b>イ</b><code>return (double)(s / n);</code></li><li data-k="ウ"><b>ウ</b><code>return (double)s / n;</code></li><li data-k="エ"><b>エ</b><code>return s;</code></li><li data-k="オ"><b>オ</b><code>return n / 2 == 0;</code></li><li data-k="カ"><b>カ</b><code>}</code></li><li data-k="キ"><b>キ</b><code>while(n &gt;= 10) {</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アウカ</b></p><pre class="code"><code>double mean2(int s, int n) {
     return (double)s / n;
-}</code></pre><p>解説：(double)s で s を実数にしてから割る。(double)(s / n) は切り捨てた後に実数にするだけ。</p></details></article>
-<article class="q" id="q18" data-lv="易" data-ans="ウセタ"><h4>問題 18　演算子と型変換(C)　<span class="lv">［易］</span></h4>
-<p>整数 n が偶数なら 1、奇数なら 0 を返す関数 iseven を書け。</p>
+}</code></pre><p>解説：(double)s で s を実数にしてから割る。(double)(s / n) は切り捨てた後に実数にするだけ。</p></details></div></details>
+<details class="q" id="q18" data-lv="易" data-ans="アエイ"><summary><span class="lv lv0">易</span><span class="qn">問題 18（C）</span><b class="gy">偶数なら 1、奇数なら 0 を返す</b></summary><div class="qb"><p>整数 n が偶数なら 1、奇数なら 0 を返す関数 iseven を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">ウセタ</b></p><pre class="code"><code>int iseven(int n) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int iseven(int n) {</code></li><li data-k="イ"><b>イ</b><code>}</code></li><li data-k="ウ"><b>ウ</b><code>while(n &gt;= 10) {</code></li><li data-k="エ"><b>エ</b><code>return n % 2 == 0;</code></li><li data-k="オ"><b>オ</b><code>return n / 2 == 0;</code></li><li data-k="カ"><b>カ</b><code>return (double)(s / n);</code></li><li data-k="キ"><b>キ</b><code>n = n % 10;</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アエイ</b></p><pre class="code"><code>int iseven(int n) {
     return n % 2 == 0;
-}</code></pre></details></article></section>
-<section class="dz" id="d7"><h3 id="sx-7">区間2分法</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-7">第11回 完全編 f(x)=0 の求解（区間2分法）</a></p><p>与えられるコード（問題の前提として最初から書かれている）</p><pre class="code"><code>double f(double x) {
+}</code></pre></details></div></details></section>
+<section class="dz" id="d7"><h3 id="sx-7">区間2分法</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-7">第11回 完全編 f(x)=0 の求解（区間2分法）</a></p><details class="q" id="q19" data-lv="難" data-ans="アウキカイシサコエエケエ アウキカクコサシエエケエ アキウカイシサコエエケエ アキウカクコサシエエケエ"><summary><span class="lv lv2">難</span><span class="qn">問題 19（A）</span><b class="gy">区間2分法で方程式の解を求める</b></summary><div class="qb"><p>与えられるコード（問題の前提として最初から書かれている）</p><pre class="code"><code>double f(double x) {
     return x * x - 2.0;
-}</code></pre><p class="ol">選択肢（同じ選択肢で下の問題をすべて解く）</p><ul class="opt"><li data-k="ア"><b>ア</b><code>double bisect(double a, double b) {</code></li><li data-k="イ"><b>イ</b><code>double c;</code></li><li data-k="ウ"><b>ウ</b><code>while(b - a &gt; 1e-10) {</code></li><li data-k="エ"><b>エ</b><code>while(b - a &lt; 1e-10) {</code></li><li data-k="オ"><b>オ</b><code>c = (a + b) / 2.0;</code></li><li data-k="カ"><b>カ</b><code>if(f(c) &lt; 0) {</code></li><li data-k="キ"><b>キ</b><code>if(f(c) &gt; 0) {</code></li><li data-k="ク"><b>ク</b><code>a = c;</code></li><li data-k="ケ"><b>ケ</b><code>b = c;</code></li><li data-k="コ"><b>コ</b><code>} else {</code></li><li data-k="サ"><b>サ</b><code>return (a + b) / 2.0;</code></li><li data-k="シ"><b>シ</b><code>}</code></li></ul>
-<article class="q" id="q19" data-lv="難" data-ans="アイウオカクコケシシサシ アイウオキケコクシシサシ アウイオカクコケシシサシ アウイオキケコクシシサシ"><h4>問題 19　区間2分法(A)　<span class="lv">［難］</span></h4>
-<p>関数 f は区間 [a, b] で単調増加、f(a) &lt; 0、f(b) &gt; 0 とする。区間2分法で f(x) = 0 の解を求めて返す関数 bisect を書け（区間の幅が <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.05ex;" xmlns="http://www.w3.org/2000/svg" width="5.295ex" height="2.005ex" role="img" focusable="false" viewBox="0 -864 2340.2 886" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mn"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use><use data-c="30" xlink:href="#MJX-TEX-N-30" transform="translate(500,0)"></use></g><g data-mml-node="TeXAtom" transform="translate(1033,393.1) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mo"><use data-c="2212" xlink:href="#MJX-TEX-N-2212"></use></g><g data-mml-node="mn" transform="translate(778,0)"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use><use data-c="30" xlink:href="#MJX-TEX-N-30" transform="translate(500,0)"></use></g></g></g></g></g></svg></mjx-container> 以下になったら止める）。</p>
+}</code></pre><p>関数 f は区間 [a, b] で単調増加、f(a) &lt; 0、f(b) &gt; 0 とする。区間2分法で f(x) = 0 の解を求めて返す関数 bisect を書け（区間の幅が <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.05ex;" xmlns="http://www.w3.org/2000/svg" width="5.295ex" height="2.005ex" role="img" focusable="false" viewBox="0 -864 2340.2 886" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mn"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use><use data-c="30" xlink:href="#MJX-TEX-N-30" transform="translate(500,0)"></use></g><g data-mml-node="TeXAtom" transform="translate(1033,393.1) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mo"><use data-c="2212" xlink:href="#MJX-TEX-N-2212"></use></g><g data-mml-node="mn" transform="translate(778,0)"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use><use data-c="30" xlink:href="#MJX-TEX-N-30" transform="translate(500,0)"></use></g></g></g></g></g></svg></mjx-container> 以下になったら止める）。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アイウオカクコケシシサシ</b>　または　<b class="kg">アイウオキケコクシシサシ</b></p><p class="alt">ほかの並べ方：<b class="kg">アウイオカクコケシシサシ</b>　または　<b class="kg">アウイオキケコクシシサシ</b></p><pre class="code"><code>double bisect(double a, double b) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>double bisect(double a, double b) {</code></li><li data-k="イ"><b>イ</b><code>if(f(c) &lt; 0) {</code></li><li data-k="ウ"><b>ウ</b><code>double c;</code></li><li data-k="エ"><b>エ</b><code>}</code></li><li data-k="オ"><b>オ</b><code>while(b - a &lt; 1e-10) {</code></li><li data-k="カ"><b>カ</b><code>c = (a + b) / 2.0;</code></li><li data-k="キ"><b>キ</b><code>while(b - a &gt; 1e-10) {</code></li><li data-k="ク"><b>ク</b><code>if(f(c) &gt; 0) {</code></li><li data-k="ケ"><b>ケ</b><code>return (a + b) / 2.0;</code></li><li data-k="コ"><b>コ</b><code>b = c;</code></li><li data-k="サ"><b>サ</b><code>} else {</code></li><li data-k="シ"><b>シ</b><code>a = c;</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アウキカイシサコエエケエ</b>　または　<b class="kg">アウキカクコサシエエケエ</b></p><p class="alt">ほかの並べ方：<b class="kg">アキウカイシサコエエケエ</b>　または　<b class="kg">アキウカクコサシエエケエ</b></p><pre class="code"><code>double bisect(double a, double b) {
     double c;
     while(b - a &gt; 1e-10) {
         c = (a + b) / 2.0;
@@ -364,21 +362,20 @@ double average(int a, int b) {
         }
     }
     return (a + b) / 2.0;
-}</code></pre><p>解説：f(c) &lt; 0 なら解は c より右にあるので a を c に、そうでなければ b を c に置き換える。</p></details></article></section>
+}</code></pre><p>解説：f(c) &lt; 0 なら解は c より右にあるので a を c に、そうでなければ b を c に置き換える。</p></details></div></details></section>
 <h2 id="r2">第12回</h2>
-<section class="dz" id="d8"><h3 id="sx-8">ポインタを渡す関数</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-8">第12回 アドレスとポインタ型</a></p><p class="ol">選択肢（同じ選択肢で下の問題をすべて解く）</p><ul class="opt"><li data-k="ア"><b>ア</b><code>void swap(int *p, int *q) {</code></li><li data-k="イ"><b>イ</b><code>void sort2(int a, int b, int *p, int *q) {</code></li><li data-k="ウ"><b>ウ</b><code>void divmod(int a, int b, int *q, int *r) {</code></li><li data-k="エ"><b>エ</b><code>int t = *p;</code></li><li data-k="オ"><b>オ</b><code>int t = p;</code></li><li data-k="カ"><b>カ</b><code>*p = *q;</code></li><li data-k="キ"><b>キ</b><code>p = q;</code></li><li data-k="ク"><b>ク</b><code>*q = t;</code></li><li data-k="ケ"><b>ケ</b><code>if(a &lt; b) {</code></li><li data-k="コ"><b>コ</b><code>*p = a;</code></li><li data-k="サ"><b>サ</b><code>*q = b;</code></li><li data-k="シ"><b>シ</b><code>*p = b;</code></li><li data-k="ス"><b>ス</b><code>*q = a;</code></li><li data-k="セ"><b>セ</b><code>} else {</code></li><li data-k="ソ"><b>ソ</b><code>*q = a / b;</code></li><li data-k="タ"><b>タ</b><code>*r = a % b;</code></li><li data-k="チ"><b>チ</b><code>q = a / b;</code></li><li data-k="ツ"><b>ツ</b><code>}</code></li></ul>
-<article class="q" id="q20" data-lv="易" data-ans="アエカクツ"><h4>問題 20　ポインタを渡す関数(A)　<span class="lv">［易］</span></h4>
-<p>2つの int 変数のアドレスを受け取り、その中身を入れ替える関数 swap を書け。</p>
+<section class="dz" id="d8"><h3 id="sx-8">ポインタを渡す関数</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-8">第12回 アドレスとポインタ型</a></p><details class="q" id="q20" data-lv="易" data-ans="アクオケカ"><summary><span class="lv lv0">易</span><span class="qn">問題 20（A）</span><b class="gy">2つの変数の中身をポインタで入れ替える</b></summary><div class="qb"><p>2つの int 変数のアドレスを受け取り、その中身を入れ替える関数 swap を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アエカクツ</b></p><pre class="code"><code>void swap(int *p, int *q) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>void swap(int *p, int *q) {</code></li><li data-k="イ"><b>イ</b><code>p = q;</code></li><li data-k="ウ"><b>ウ</b><code>*q = b;</code></li><li data-k="エ"><b>エ</b><code>int t = p;</code></li><li data-k="オ"><b>オ</b><code>*p = *q;</code></li><li data-k="カ"><b>カ</b><code>}</code></li><li data-k="キ"><b>キ</b><code>*q = a;</code></li><li data-k="ク"><b>ク</b><code>int t = *p;</code></li><li data-k="ケ"><b>ケ</b><code>*q = t;</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アクオケカ</b></p><pre class="code"><code>void swap(int *p, int *q) {
     int t = *p;
     *p = *q;
     *q = t;
-}</code></pre><p>解説：p = q; はポインタ（アドレス）を書き換えるだけで、呼び出し側の変数は変わらない。中身は *p で読み書きする。</p></details></article>
-<article class="q" id="q21" data-lv="中" data-ans="イケコサセシスツツ イケコサセスシツツ イケサコセシスツツ イケサコセスシツツ イコケサセシスツツ イコケサセスシツツ イサケコセシスツツ イサケコセスシツツ"><h4>問題 21　ポインタを渡す関数(B)　<span class="lv">［中］</span></h4>
-<p>整数 a, b と、結果を入れる変数のアドレス p, q を受け取り、小さい方を *p に、大きい方を *q に入れる関数 sort2 を書け（教科書の sort2 の int 版）。</p>
+}</code></pre><p>解説：p = q; はポインタ（アドレス）を書き換えるだけで、呼び出し側の変数は変わらない。中身は *p で読み書きする。</p></details></div></details>
+<details class="q" id="q21" data-lv="中" data-ans="アサカケシウオココ アサカケシオウココ アサケカシウオココ アサケカシオウココ アカサケシウオココ アカサケシオウココ アケサカシウオココ アケサカシオウココ"><summary><span class="lv lv1">中</span><span class="qn">問題 21（B）</span><b class="gy">小さい方と大きい方をポインタで返す</b></summary><div class="qb"><p>整数 a, b と、結果を入れる変数のアドレス p, q を受け取り、小さい方を *p に、大きい方を *q に入れる関数 sort2 を書け（教科書の sort2 の int 版）。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">イケコサセシスツツ</b>　または　<b class="kg">イケコサセスシツツ</b>　または　<b class="kg">イケサコセシスツツ</b>　または　<b class="kg">イケサコセスシツツ</b></p><p class="alt">ほかの並べ方：<b class="kg">イコケサセシスツツ</b>　または　<b class="kg">イコケサセスシツツ</b>　または　<b class="kg">イサケコセシスツツ</b>　または　<b class="kg">イサケコセスシツツ</b></p><pre class="code"><code>void sort2(int a, int b, int *p, int *q) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>void sort2(int a, int b, int *p, int *q) {</code></li><li data-k="イ"><b>イ</b><code>*q = t;</code></li><li data-k="ウ"><b>ウ</b><code>*p = b;</code></li><li data-k="エ"><b>エ</b><code>*q = a / b;</code></li><li data-k="オ"><b>オ</b><code>*q = a;</code></li><li data-k="カ"><b>カ</b><code>*p = a;</code></li><li data-k="キ"><b>キ</b><code>p = q;</code></li><li data-k="ク"><b>ク</b><code>q = a / b;</code></li><li data-k="ケ"><b>ケ</b><code>*q = b;</code></li><li data-k="コ"><b>コ</b><code>}</code></li><li data-k="サ"><b>サ</b><code>if(a &lt; b) {</code></li><li data-k="シ"><b>シ</b><code>} else {</code></li><li data-k="ス"><b>ス</b><code>*p = *q;</code></li><li data-k="セ"><b>セ</b><code>int t = p;</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アサカケシウオココ</b>　または　<b class="kg">アサカケシオウココ</b>　または　<b class="kg">アサケカシウオココ</b>　または　<b class="kg">アサケカシオウココ</b></p><p class="alt">ほかの並べ方：<b class="kg">アカサケシウオココ</b>　または　<b class="kg">アカサケシオウココ</b>　または　<b class="kg">アケサカシウオココ</b>　または　<b class="kg">アケサカシオウココ</b></p><pre class="code"><code>void sort2(int a, int b, int *p, int *q) {
     if(a &lt; b) {
         *p = a;
         *q = b;
@@ -386,15 +383,15 @@ double average(int a, int b) {
         *p = b;
         *q = a;
     }
-}</code></pre></details></article>
-<article class="q" id="q22" data-lv="易" data-ans="ウソタツ ウタソツ"><h4>問題 22　ポインタを渡す関数(C)　<span class="lv">［易］</span></h4>
-<p>整数 a, b を受け取り、商を *q に、余りを *r に入れる関数 divmod を書け。</p>
+}</code></pre></details></div></details>
+<details class="q" id="q22" data-lv="易" data-ans="アキオウ アオキウ"><summary><span class="lv lv0">易</span><span class="qn">問題 22（C）</span><b class="gy">商と余りをポインタで返す</b></summary><div class="qb"><p>整数 a, b を受け取り、商を *q に、余りを *r に入れる関数 divmod を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">ウソタツ</b>　または　<b class="kg">ウタソツ</b></p><pre class="code"><code>void divmod(int a, int b, int *q, int *r) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>void divmod(int a, int b, int *q, int *r) {</code></li><li data-k="イ"><b>イ</b><code>p = q;</code></li><li data-k="ウ"><b>ウ</b><code>}</code></li><li data-k="エ"><b>エ</b><code>q = a / b;</code></li><li data-k="オ"><b>オ</b><code>*r = a % b;</code></li><li data-k="カ"><b>カ</b><code>*q = a;</code></li><li data-k="キ"><b>キ</b><code>*q = a / b;</code></li><li data-k="ク"><b>ク</b><code>*q = b;</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アキオウ</b>　または　<b class="kg">アオキウ</b></p><pre class="code"><code>void divmod(int a, int b, int *q, int *r) {
     *q = a / b;
     *r = a % b;
-}</code></pre></details></article></section>
-<section class="dz" id="d9"><h3 id="sx-9">アドレスを渡して呼び出す</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-9">第12回 アドレスとポインタ型</a></p><p>与えられるコード（問題の前提として最初から書かれている）</p><pre class="code"><code>void swap(int *p, int *q) {
+}</code></pre></details></div></details></section>
+<section class="dz" id="d9"><h3 id="sx-9">アドレスを渡して呼び出す</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-9">第12回 アドレスとポインタ型</a></p><details class="q" id="q23" data-lv="易" data-ans="アカイオウコ"><summary><span class="lv lv0">易</span><span class="qn">問題 23（A）</span><b class="gy">swap を呼び出して結果を表示する</b></summary><div class="qb"><p>与えられるコード（問題の前提として最初から書かれている）</p><pre class="code"><code>void swap(int *p, int *q) {
     int t = *p;
     *p = *q;
     *q = t;
@@ -402,40 +399,46 @@ double average(int a, int b) {
 void divmod(int a, int b, int *q, int *r) {
     *q = a / b;
     *r = a % b;
-}</code></pre><p class="ol">選択肢（同じ選択肢で下の問題をすべて解く）</p><ul class="opt"><li data-k="ア"><b>ア</b><code>int main(void) {</code></li><li data-k="イ"><b>イ</b><code>int x = 3, y = 7;</code></li><li data-k="ウ"><b>ウ</b><code>swap(&amp;x, &amp;y);</code></li><li data-k="エ"><b>エ</b><code>swap(x, y);</code></li><li data-k="オ"><b>オ</b><code>swap(*x, *y);</code></li><li data-k="カ"><b>カ</b><code>printf("%d %d\n", x, y);</code></li><li data-k="キ"><b>キ</b><code>int q, r;</code></li><li data-k="ク"><b>ク</b><code>divmod(17, 5, &amp;q, &amp;r);</code></li><li data-k="ケ"><b>ケ</b><code>divmod(17, 5, q, r);</code></li><li data-k="コ"><b>コ</b><code>printf("%d %d\n", q, r);</code></li><li data-k="サ"><b>サ</b><code>return 0;</code></li><li data-k="シ"><b>シ</b><code>}</code></li></ul>
-<article class="q" id="q23" data-lv="易" data-ans="アイウカサシ"><h4>問題 23　アドレスを渡して呼び出す(A)　<span class="lv">［易］</span></h4>
-<p>上の swap を使い、x = 3、y = 7 を入れ替えてから「7 3」と表示する main を書け。</p>
+}</code></pre><p>上の swap を使い、x = 3、y = 7 を入れ替えてから「7 3」と表示する main を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アイウカサシ</b></p><pre class="code"><code>int main(void) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int main(void) {</code></li><li data-k="イ"><b>イ</b><code>swap(&amp;x, &amp;y);</code></li><li data-k="ウ"><b>ウ</b><code>return 0;</code></li><li data-k="エ"><b>エ</b><code>printf("%d %d\n", q, r);</code></li><li data-k="オ"><b>オ</b><code>printf("%d %d\n", x, y);</code></li><li data-k="カ"><b>カ</b><code>int x = 3, y = 7;</code></li><li data-k="キ"><b>キ</b><code>swap(x, y);</code></li><li data-k="ク"><b>ク</b><code>divmod(17, 5, q, r);</code></li><li data-k="ケ"><b>ケ</b><code>swap(*x, *y);</code></li><li data-k="コ"><b>コ</b><code>}</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アカイオウコ</b></p><pre class="code"><code>int main(void) {
     int x = 3, y = 7;
     swap(&amp;x, &amp;y);
     printf("%d %d\n", x, y);
     return 0;
-}</code></pre></details></article>
-<article class="q" id="q24" data-lv="易" data-ans="アキクコサシ"><h4>問題 24　アドレスを渡して呼び出す(B)　<span class="lv">［易］</span></h4>
-<p>上の divmod を使い、17 を 5 で割った商と余りを「3 2」と表示する main を書け。</p>
+}</code></pre></details></div></details>
+<details class="q" id="q24" data-lv="易" data-ans="アケコオクウ"><summary><span class="lv lv0">易</span><span class="qn">問題 24（B）</span><b class="gy">divmod を呼び出して商と余りを表示する</b></summary><div class="qb"><p>与えられるコード（問題の前提として最初から書かれている）</p><pre class="code"><code>void swap(int *p, int *q) {
+    int t = *p;
+    *p = *q;
+    *q = t;
+}
+void divmod(int a, int b, int *q, int *r) {
+    *q = a / b;
+    *r = a % b;
+}</code></pre><p>上の divmod を使い、17 を 5 で割った商と余りを「3 2」と表示する main を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アキクコサシ</b></p><pre class="code"><code>int main(void) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int main(void) {</code></li><li data-k="イ"><b>イ</b><code>swap(x, y);</code></li><li data-k="ウ"><b>ウ</b><code>}</code></li><li data-k="エ"><b>エ</b><code>divmod(17, 5, q, r);</code></li><li data-k="オ"><b>オ</b><code>printf("%d %d\n", q, r);</code></li><li data-k="カ"><b>カ</b><code>printf("%d %d\n", x, y);</code></li><li data-k="キ"><b>キ</b><code>swap(*x, *y);</code></li><li data-k="ク"><b>ク</b><code>return 0;</code></li><li data-k="ケ"><b>ケ</b><code>int q, r;</code></li><li data-k="コ"><b>コ</b><code>divmod(17, 5, &amp;q, &amp;r);</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アケコオクウ</b></p><pre class="code"><code>int main(void) {
     int q, r;
     divmod(17, 5, &amp;q, &amp;r);
     printf("%d %d\n", q, r);
     return 0;
-}</code></pre></details></article></section>
-<section class="dz" id="d10"><h3 id="sx-10">配列を受け取る関数</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-10">第12回 配列型とポインタ演算</a></p><p class="ol">選択肢（同じ選択肢で下の問題をすべて解く）</p><ul class="opt"><li data-k="ア"><b>ア</b><code>int iarraysum(int n, int a[]) {</code></li><li data-k="イ"><b>イ</b><code>int iarraymax(int n, int a[]) {</code></li><li data-k="ウ"><b>ウ</b><code>int iindex(int n, int a[], int x) {</code></li><li data-k="エ"><b>エ</b><code>int icount(int n, int a[], int x) {</code></li><li data-k="オ"><b>オ</b><code>double iarrayavg(int n, int a[]) {</code></li><li data-k="カ"><b>カ</b><code>void idouble(int n, int a[]) {</code></li><li data-k="キ"><b>キ</b><code>int i, s = 0;</code></li><li data-k="ク"><b>ク</b><code>int i, m = a[0];</code></li><li data-k="ケ"><b>ケ</b><code>int i, c = 0;</code></li><li data-k="コ"><b>コ</b><code>int i;</code></li><li data-k="サ"><b>サ</b><code>for(i = 0; i &lt; n; ++i) {</code></li><li data-k="シ"><b>シ</b><code>for(i = 0; i &lt;= n; ++i) {</code></li><li data-k="ス"><b>ス</b><code>for(i = 1; i &lt; n; ++i) {</code></li><li data-k="セ"><b>セ</b><code>s = s + a[i];</code></li><li data-k="ソ"><b>ソ</b><code>if(a[i] &gt; m) {</code></li><li data-k="タ"><b>タ</b><code>m = a[i];</code></li><li data-k="チ"><b>チ</b><code>if(a[i] == x) {</code></li><li data-k="ツ"><b>ツ</b><code>return i;</code></li><li data-k="テ"><b>テ</b><code>c = c + 1;</code></li><li data-k="ト"><b>ト</b><code>a[i] = a[i] * 2;</code></li><li data-k="ナ"><b>ナ</b><code>return s;</code></li><li data-k="ニ"><b>ニ</b><code>return m;</code></li><li data-k="ヌ"><b>ヌ</b><code>return c;</code></li><li data-k="ネ"><b>ネ</b><code>return -1;</code></li><li data-k="ノ"><b>ノ</b><code>return (double)s / n;</code></li><li data-k="ハ"><b>ハ</b><code>return s / n;</code></li><li data-k="ヒ"><b>ヒ</b><code>}</code></li></ul>
-<article class="q" id="q25" data-lv="易" data-ans="アキサセヒナヒ"><h4>問題 25　配列を受け取る関数(A)　<span class="lv">［易］</span></h4>
-<p>要素数 n と int の配列 a を受け取り、要素の合計を返す関数 iarraysum を書け。</p>
+}</code></pre></details></div></details></section>
+<section class="dz" id="d10"><h3 id="sx-10">配列を受け取る関数</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-10">第12回 配列型とポインタ演算</a></p><details class="q" id="q25" data-lv="易" data-ans="アカイエオウオ"><summary><span class="lv lv0">易</span><span class="qn">問題 25（A）</span><b class="gy">配列の要素の合計を返す</b></summary><div class="qb"><p>要素数 n と int の配列 a を受け取り、要素の合計を返す関数 iarraysum を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アキサセヒナヒ</b></p><pre class="code"><code>int iarraysum(int n, int a[]) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int iarraysum(int n, int a[]) {</code></li><li data-k="イ"><b>イ</b><code>for(i = 0; i &lt; n; ++i) {</code></li><li data-k="ウ"><b>ウ</b><code>return s;</code></li><li data-k="エ"><b>エ</b><code>s = s + a[i];</code></li><li data-k="オ"><b>オ</b><code>}</code></li><li data-k="カ"><b>カ</b><code>int i, s = 0;</code></li><li data-k="キ"><b>キ</b><code>for(i = 1; i &lt; n; ++i) {</code></li><li data-k="ク"><b>ク</b><code>int i, c = 0;</code></li><li data-k="ケ"><b>ケ</b><code>return s / n;</code></li><li data-k="コ"><b>コ</b><code>for(i = 0; i &lt;= n; ++i) {</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アカイエオウオ</b></p><pre class="code"><code>int iarraysum(int n, int a[]) {
     int i, s = 0;
     for(i = 0; i &lt; n; ++i) {
         s = s + a[i];
     }
     return s;
-}</code></pre><p>解説：C の配列は自分の長さを知らないので、要素数 n を一緒に渡す。添字は 0 から n-1 まで（i &lt;= n にすると配列の外を読む）。</p></details></article>
-<article class="q" id="q26" data-lv="中" data-ans="イクスソタヒヒニヒ イクサソタヒヒニヒ"><h4>問題 26　配列を受け取る関数(B)　<span class="lv">［中］</span></h4>
-<p>要素数 n（1 以上）と int の配列 a を受け取り、最大値を返す関数 iarraymax を書け。</p>
+}</code></pre><p>解説：C の配列は自分の長さを知らないので、要素数 n を一緒に渡す。添字は 0 から n-1 まで（i &lt;= n にすると配列の外を読む）。</p></details></div></details>
+<details class="q" id="q26" data-lv="中" data-ans="アケウコクカカキカ アケシコクカカキカ"><summary><span class="lv lv1">中</span><span class="qn">問題 26（B）</span><b class="gy">配列の最大値を返す</b></summary><div class="qb"><p>要素数 n（1 以上）と int の配列 a を受け取り、最大値を返す関数 iarraymax を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">イクスソタヒヒニヒ</b>　または　<b class="kg">イクサソタヒヒニヒ</b></p><pre class="code"><code>int iarraymax(int n, int a[]) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int iarraymax(int n, int a[]) {</code></li><li data-k="イ"><b>イ</b><code>return c;</code></li><li data-k="ウ"><b>ウ</b><code>for(i = 1; i &lt; n; ++i) {</code></li><li data-k="エ"><b>エ</b><code>return -1;</code></li><li data-k="オ"><b>オ</b><code>return s;</code></li><li data-k="カ"><b>カ</b><code>}</code></li><li data-k="キ"><b>キ</b><code>return m;</code></li><li data-k="ク"><b>ク</b><code>m = a[i];</code></li><li data-k="ケ"><b>ケ</b><code>int i, m = a[0];</code></li><li data-k="コ"><b>コ</b><code>if(a[i] &gt; m) {</code></li><li data-k="サ"><b>サ</b><code>return s / n;</code></li><li data-k="シ"><b>シ</b><code>for(i = 0; i &lt; n; ++i) {</code></li><li data-k="ス"><b>ス</b><code>return i;</code></li><li data-k="セ"><b>セ</b><code>for(i = 0; i &lt;= n; ++i) {</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アケウコクカカキカ</b>　または　<b class="kg">アケシコクカカキカ</b></p><pre class="code"><code>int iarraymax(int n, int a[]) {
     int i, m = a[0];
     for(i = 1; i &lt; n; ++i) {
         if(a[i] &gt; m) {
@@ -443,11 +446,11 @@ void divmod(int a, int b, int *q, int *r) {
         }
     }
     return m;
-}</code></pre></details></article>
-<article class="q" id="q27" data-lv="中" data-ans="ウコサチツヒヒネヒ"><h4>問題 27　配列を受け取る関数(C)　<span class="lv">［中］</span></h4>
-<p>配列 a の中で値 x が最初に現れる位置を返し、なければ -1 を返す関数 iindex を書け（教科書の演習）。</p>
+}</code></pre></details></div></details>
+<details class="q" id="q27" data-lv="中" data-ans="アエコシオカカイカ"><summary><span class="lv lv1">中</span><span class="qn">問題 27（C）</span><b class="gy">値 x が最初に現れる位置を返す（なければ -1）</b></summary><div class="qb"><p>配列 a の中で値 x が最初に現れる位置を返し、なければ -1 を返す関数 iindex を書け（教科書の演習）。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">ウコサチツヒヒネヒ</b></p><pre class="code"><code>int iindex(int n, int a[], int x) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int iindex(int n, int a[], int x) {</code></li><li data-k="イ"><b>イ</b><code>return -1;</code></li><li data-k="ウ"><b>ウ</b><code>for(i = 1; i &lt; n; ++i) {</code></li><li data-k="エ"><b>エ</b><code>int i;</code></li><li data-k="オ"><b>オ</b><code>return i;</code></li><li data-k="カ"><b>カ</b><code>}</code></li><li data-k="キ"><b>キ</b><code>return m;</code></li><li data-k="ク"><b>ク</b><code>return s / n;</code></li><li data-k="ケ"><b>ケ</b><code>for(i = 0; i &lt;= n; ++i) {</code></li><li data-k="コ"><b>コ</b><code>for(i = 0; i &lt; n; ++i) {</code></li><li data-k="サ"><b>サ</b><code>return s;</code></li><li data-k="シ"><b>シ</b><code>if(a[i] == x) {</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アエコシオカカイカ</b></p><pre class="code"><code>int iindex(int n, int a[], int x) {
     int i;
     for(i = 0; i &lt; n; ++i) {
         if(a[i] == x) {
@@ -455,11 +458,11 @@ void divmod(int a, int b, int *q, int *r) {
         }
     }
     return -1;
-}</code></pre></details></article>
-<article class="q" id="q28" data-lv="易" data-ans="エケサチテヒヒヌヒ"><h4>問題 28　配列を受け取る関数(D)　<span class="lv">［易］</span></h4>
-<p>配列 a の中に値 x がいくつあるかを返す関数 icount を書け。</p>
+}</code></pre></details></div></details>
+<details class="q" id="q28" data-lv="易" data-ans="アイエケカククシク"><summary><span class="lv lv0">易</span><span class="qn">問題 28（D）</span><b class="gy">値 x が配列にいくつあるかを返す</b></summary><div class="qb"><p>配列 a の中に値 x がいくつあるかを返す関数 icount を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">エケサチテヒヒヌヒ</b></p><pre class="code"><code>int icount(int n, int a[], int x) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int icount(int n, int a[], int x) {</code></li><li data-k="イ"><b>イ</b><code>int i, c = 0;</code></li><li data-k="ウ"><b>ウ</b><code>return s / n;</code></li><li data-k="エ"><b>エ</b><code>for(i = 0; i &lt; n; ++i) {</code></li><li data-k="オ"><b>オ</b><code>int i, s = 0;</code></li><li data-k="カ"><b>カ</b><code>c = c + 1;</code></li><li data-k="キ"><b>キ</b><code>for(i = 1; i &lt; n; ++i) {</code></li><li data-k="ク"><b>ク</b><code>}</code></li><li data-k="ケ"><b>ケ</b><code>if(a[i] == x) {</code></li><li data-k="コ"><b>コ</b><code>for(i = 0; i &lt;= n; ++i) {</code></li><li data-k="サ"><b>サ</b><code>return i;</code></li><li data-k="シ"><b>シ</b><code>return c;</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アイエケカククシク</b></p><pre class="code"><code>int icount(int n, int a[], int x) {
     int i, c = 0;
     for(i = 0; i &lt; n; ++i) {
         if(a[i] == x) {
@@ -467,42 +470,41 @@ void divmod(int a, int b, int *q, int *r) {
         }
     }
     return c;
-}</code></pre></details></article>
-<article class="q" id="q29" data-lv="中" data-ans="オキサセヒノヒ"><h4>問題 29　配列を受け取る関数(E)　<span class="lv">［中］</span></h4>
-<p>配列 a の要素の平均を double で返す関数 iarrayavg を書け。</p>
+}</code></pre></details></div></details>
+<details class="q" id="q29" data-lv="中" data-ans="アウコキクケク"><summary><span class="lv lv1">中</span><span class="qn">問題 29（E）</span><b class="gy">配列の要素の平均を実数で返す</b></summary><div class="qb"><p>配列 a の要素の平均を double で返す関数 iarrayavg を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">オキサセヒノヒ</b></p><pre class="code"><code>double iarrayavg(int n, int a[]) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>double iarrayavg(int n, int a[]) {</code></li><li data-k="イ"><b>イ</b><code>for(i = 1; i &lt; n; ++i) {</code></li><li data-k="ウ"><b>ウ</b><code>int i, s = 0;</code></li><li data-k="エ"><b>エ</b><code>int i, c = 0;</code></li><li data-k="オ"><b>オ</b><code>for(i = 0; i &lt;= n; ++i) {</code></li><li data-k="カ"><b>カ</b><code>return s / n;</code></li><li data-k="キ"><b>キ</b><code>s = s + a[i];</code></li><li data-k="ク"><b>ク</b><code>}</code></li><li data-k="ケ"><b>ケ</b><code>return (double)s / n;</code></li><li data-k="コ"><b>コ</b><code>for(i = 0; i &lt; n; ++i) {</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アウコキクケク</b></p><pre class="code"><code>double iarrayavg(int n, int a[]) {
     int i, s = 0;
     for(i = 0; i &lt; n; ++i) {
         s = s + a[i];
     }
     return (double)s / n;
-}</code></pre></details></article>
-<article class="q" id="q30" data-lv="易" data-ans="カコサトヒヒ"><h4>問題 30　配列を受け取る関数(F)　<span class="lv">［易］</span></h4>
-<p>配列 a の全要素を2倍に書き換える関数 idouble を書け。</p>
+}</code></pre></details></div></details>
+<details class="q" id="q30" data-lv="易" data-ans="アキクカイイ"><summary><span class="lv lv0">易</span><span class="qn">問題 30（F）</span><b class="gy">配列の全要素を2倍に書き換える</b></summary><div class="qb"><p>配列 a の全要素を2倍に書き換える関数 idouble を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">カコサトヒヒ</b></p><pre class="code"><code>void idouble(int n, int a[]) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>void idouble(int n, int a[]) {</code></li><li data-k="イ"><b>イ</b><code>}</code></li><li data-k="ウ"><b>ウ</b><code>for(i = 0; i &lt;= n; ++i) {</code></li><li data-k="エ"><b>エ</b><code>int i, s = 0;</code></li><li data-k="オ"><b>オ</b><code>for(i = 1; i &lt; n; ++i) {</code></li><li data-k="カ"><b>カ</b><code>a[i] = a[i] * 2;</code></li><li data-k="キ"><b>キ</b><code>int i;</code></li><li data-k="ク"><b>ク</b><code>for(i = 0; i &lt; n; ++i) {</code></li><li data-k="ケ"><b>ケ</b><code>m = a[i];</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アキクカイイ</b></p><pre class="code"><code>void idouble(int n, int a[]) {
     int i;
     for(i = 0; i &lt; n; ++i) {
         a[i] = a[i] * 2;
     }
-}</code></pre><p>解説：配列を渡すと先頭のアドレスが渡されるので、関数の中で書き換えると呼び出し側の配列が変わる。</p></details></article></section>
-<section class="dz" id="d11"><h3 id="sx-11">配列を並べ替える関数</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-11">第12回 配列型とポインタ演算</a></p><p class="ol">選択肢（同じ選択肢で下の問題をすべて解く）</p><ul class="opt"><li data-k="ア"><b>ア</b><code>void ireverse(int n, int a[]) {</code></li><li data-k="イ"><b>イ</b><code>int iminpos(int n, int a[]) {</code></li><li data-k="ウ"><b>ウ</b><code>int i, t;</code></li><li data-k="エ"><b>エ</b><code>int i, k = 0;</code></li><li data-k="オ"><b>オ</b><code>for(i = 0; i &lt; n / 2; ++i) {</code></li><li data-k="カ"><b>カ</b><code>for(i = 0; i &lt; n; ++i) {</code></li><li data-k="キ"><b>キ</b><code>t = a[i];</code></li><li data-k="ク"><b>ク</b><code>a[i] = a[n-1-i];</code></li><li data-k="ケ"><b>ケ</b><code>a[n-1-i] = t;</code></li><li data-k="コ"><b>コ</b><code>a[i] = a[n-i];</code></li><li data-k="サ"><b>サ</b><code>if(a[i] &lt; a[k]) {</code></li><li data-k="シ"><b>シ</b><code>k = i;</code></li><li data-k="ス"><b>ス</b><code>return k;</code></li><li data-k="セ"><b>セ</b><code>}</code></li></ul>
-<article class="q" id="q31" data-lv="難" data-ans="アウオキクケセセ"><h4>問題 31　配列を並べ替える関数(A)　<span class="lv">［難］</span></h4>
-<p>要素数 n の配列 a の並びを逆順に書き換える関数 ireverse を書け。</p>
+}</code></pre><p>解説：配列を渡すと先頭のアドレスが渡されるので、関数の中で書き換えると呼び出し側の配列が変わる。</p></details></div></details></section>
+<section class="dz" id="d11"><h3 id="sx-11">配列を並べ替える関数</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-11">第12回 配列型とポインタ演算</a></p><details class="q" id="q31" data-lv="難" data-ans="アクシケキコササ"><summary><span class="lv lv2">難</span><span class="qn">問題 31（A）</span><b class="gy">配列の並びを逆順に書き換える</b></summary><div class="qb"><p>要素数 n の配列 a の並びを逆順に書き換える関数 ireverse を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アウオキクケセセ</b></p><pre class="code"><code>void ireverse(int n, int a[]) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>void ireverse(int n, int a[]) {</code></li><li data-k="イ"><b>イ</b><code>if(a[i] &lt; a[k]) {</code></li><li data-k="ウ"><b>ウ</b><code>for(i = 0; i &lt; n; ++i) {</code></li><li data-k="エ"><b>エ</b><code>int i, k = 0;</code></li><li data-k="オ"><b>オ</b><code>a[i] = a[n-i];</code></li><li data-k="カ"><b>カ</b><code>k = i;</code></li><li data-k="キ"><b>キ</b><code>a[i] = a[n-1-i];</code></li><li data-k="ク"><b>ク</b><code>int i, t;</code></li><li data-k="ケ"><b>ケ</b><code>t = a[i];</code></li><li data-k="コ"><b>コ</b><code>a[n-1-i] = t;</code></li><li data-k="サ"><b>サ</b><code>}</code></li><li data-k="シ"><b>シ</b><code>for(i = 0; i &lt; n / 2; ++i) {</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アクシケキコササ</b></p><pre class="code"><code>void ireverse(int n, int a[]) {
     int i, t;
     for(i = 0; i &lt; n / 2; ++i) {
         t = a[i];
         a[i] = a[n-1-i];
         a[n-1-i] = t;
     }
-}</code></pre><p>解説：最後の要素の添字は n-1。入れ替えは半分（n / 2 回）だけ。</p></details></article>
-<article class="q" id="q32" data-lv="中" data-ans="イエカサシセセスセ"><h4>問題 32　配列を並べ替える関数(B)　<span class="lv">［中］</span></h4>
-<p>要素数 n（1 以上）の配列 a で、最小値が最初に現れる位置を返す関数 iminpos を書け。</p>
+}</code></pre><p>解説：最後の要素の添字は n-1。入れ替えは半分（n / 2 回）だけ。</p></details></div></details>
+<details class="q" id="q32" data-lv="中" data-ans="アサウエオココシコ"><summary><span class="lv lv1">中</span><span class="qn">問題 32（B）</span><b class="gy">最小値が最初に現れる位置を返す</b></summary><div class="qb"><p>要素数 n（1 以上）の配列 a で、最小値が最初に現れる位置を返す関数 iminpos を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">イエカサシセセスセ</b></p><pre class="code"><code>int iminpos(int n, int a[]) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int iminpos(int n, int a[]) {</code></li><li data-k="イ"><b>イ</b><code>a[i] = a[n-1-i];</code></li><li data-k="ウ"><b>ウ</b><code>for(i = 0; i &lt; n; ++i) {</code></li><li data-k="エ"><b>エ</b><code>if(a[i] &lt; a[k]) {</code></li><li data-k="オ"><b>オ</b><code>k = i;</code></li><li data-k="カ"><b>カ</b><code>int i, t;</code></li><li data-k="キ"><b>キ</b><code>for(i = 0; i &lt; n / 2; ++i) {</code></li><li data-k="ク"><b>ク</b><code>a[i] = a[n-i];</code></li><li data-k="ケ"><b>ケ</b><code>t = a[i];</code></li><li data-k="コ"><b>コ</b><code>}</code></li><li data-k="サ"><b>サ</b><code>int i, k = 0;</code></li><li data-k="シ"><b>シ</b><code>return k;</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アサウエオココシコ</b></p><pre class="code"><code>int iminpos(int n, int a[]) {
     int i, k = 0;
     for(i = 0; i &lt; n; ++i) {
         if(a[i] &lt; a[k]) {
@@ -510,127 +512,121 @@ void divmod(int a, int b, int *q, int *r) {
         }
     }
     return k;
-}</code></pre></details></article></section>
-<section class="dz" id="d12"><h3 id="sx-12">配列の入出力とポインタ演算</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-12">第12回 配列への入力、ポインタ演算</a></p><p class="ol">選択肢（同じ選択肢で下の問題をすべて解く）</p><ul class="opt"><li data-k="ア"><b>ア</b><code>void piarray(int n, int a[]) {</code></li><li data-k="イ"><b>イ</b><code>void riarray(int n, int a[]) {</code></li><li data-k="ウ"><b>ウ</b><code>int psum(int n, int *a) {</code></li><li data-k="エ"><b>エ</b><code>int i;</code></li><li data-k="オ"><b>オ</b><code>int i, s = 0;</code></li><li data-k="カ"><b>カ</b><code>for(i = 0; i &lt; n; ++i) {</code></li><li data-k="キ"><b>キ</b><code>printf(" %2d", a[i]);</code></li><li data-k="ク"><b>ク</b><code>printf(" %2d", &amp;a[i]);</code></li><li data-k="ケ"><b>ケ</b><code>if(i % 10 == 9 || i == n-1) { printf("\n"); }</code></li><li data-k="コ"><b>コ</b><code>printf("%d&gt; ", i+1);</code></li><li data-k="サ"><b>サ</b><code>scanf("%d", a+i);</code></li><li data-k="シ"><b>シ</b><code>scanf("%d", &amp;a[i]);</code></li><li data-k="ス"><b>ス</b><code>scanf("%d", a[i]);</code></li><li data-k="セ"><b>セ</b><code>s = s + *(a + i);</code></li><li data-k="ソ"><b>ソ</b><code>s = s + *a + i;</code></li><li data-k="タ"><b>タ</b><code>return s;</code></li><li data-k="チ"><b>チ</b><code>}</code></li></ul>
-<article class="q" id="q33" data-lv="中" data-ans="アエカキケチチ"><h4>問題 33　配列の入出力とポインタ演算(A)　<span class="lv">［中］</span></h4>
-<p>配列 a の n 個の要素を2文字幅（前に空白1つ）で横に並べ、10個ごとと最後に改行して表示する関数 piarray を書け（教科書の例題）。</p>
+}</code></pre></details></div></details></section>
+<section class="dz" id="d12"><h3 id="sx-12">配列の入出力とポインタ演算</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-12">第12回 配列への入力、ポインタ演算</a></p><details class="q" id="q33" data-lv="中" data-ans="アエオクイキキ"><summary><span class="lv lv1">中</span><span class="qn">問題 33（A）</span><b class="gy">配列を10個ごとに改行して表示する</b></summary><div class="qb"><p>配列 a の n 個の要素を2文字幅（前に空白1つ）で横に並べ、10個ごとと最後に改行して表示する関数 piarray を書け（教科書の例題）。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アエカキケチチ</b></p><pre class="code"><code>void piarray(int n, int a[]) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>void piarray(int n, int a[]) {</code></li><li data-k="イ"><b>イ</b><code>if(i % 10 == 9 || i == n-1) { printf("\n"); }</code></li><li data-k="ウ"><b>ウ</b><code>scanf("%d", &amp;a[i]);</code></li><li data-k="エ"><b>エ</b><code>int i;</code></li><li data-k="オ"><b>オ</b><code>for(i = 0; i &lt; n; ++i) {</code></li><li data-k="カ"><b>カ</b><code>printf("%d&gt; ", i+1);</code></li><li data-k="キ"><b>キ</b><code>}</code></li><li data-k="ク"><b>ク</b><code>printf(" %2d", a[i]);</code></li><li data-k="ケ"><b>ケ</b><code>scanf("%d", a[i]);</code></li><li data-k="コ"><b>コ</b><code>printf(" %2d", &amp;a[i]);</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アエオクイキキ</b></p><pre class="code"><code>void piarray(int n, int a[]) {
     int i;
     for(i = 0; i &lt; n; ++i) {
         printf(" %2d", a[i]);
         if(i % 10 == 9 || i == n-1) { printf("\n"); }
     }
-}</code></pre></details></article>
-<article class="q" id="q34" data-lv="中" data-ans="イエカコサチチ イエカコシチチ"><h4>問題 34　配列の入出力とポインタ演算(B)　<span class="lv">［中］</span></h4>
-<p>「番号&gt; 」と表示してから整数を1つ読み込むことを n 回くり返し、配列 a に入れる関数 riarray を書け（教科書の例題）。</p>
+}</code></pre></details></div></details>
+<details class="q" id="q34" data-lv="中" data-ans="アキオウクカカ アキオウシカカ"><summary><span class="lv lv1">中</span><span class="qn">問題 34（B）</span><b class="gy">整数を n 個読み込んで配列に入れる</b></summary><div class="qb"><p>「番号&gt; 」と表示してから整数を1つ読み込むことを n 回くり返し、配列 a に入れる関数 riarray を書け（教科書の例題）。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">イエカコサチチ</b>　または　<b class="kg">イエカコシチチ</b></p><pre class="code"><code>void riarray(int n, int a[]) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>void riarray(int n, int a[]) {</code></li><li data-k="イ"><b>イ</b><code>printf(" %2d", &amp;a[i]);</code></li><li data-k="ウ"><b>ウ</b><code>printf("%d&gt; ", i+1);</code></li><li data-k="エ"><b>エ</b><code>scanf("%d", a[i]);</code></li><li data-k="オ"><b>オ</b><code>for(i = 0; i &lt; n; ++i) {</code></li><li data-k="カ"><b>カ</b><code>}</code></li><li data-k="キ"><b>キ</b><code>int i;</code></li><li data-k="ク"><b>ク</b><code>scanf("%d", a+i);</code></li><li data-k="ケ"><b>ケ</b><code>int i, s = 0;</code></li><li data-k="コ"><b>コ</b><code>s = s + *a + i;</code></li><li data-k="サ"><b>サ</b><code>printf(" %2d", a[i]);</code></li><li data-k="シ"><b>シ</b><code>scanf("%d", &amp;a[i]);</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アキオウクカカ</b>　または　<b class="kg">アキオウシカカ</b></p><pre class="code"><code>void riarray(int n, int a[]) {
     int i;
     for(i = 0; i &lt; n; ++i) {
         printf("%d&gt; ", i+1);
         scanf("%d", a+i);
     }
-}</code></pre><p>解説：a+i は「a から i 個先の要素のアドレス」で、&amp;a[i] と同じ。scanf にはアドレスを渡す。</p></details></article>
-<article class="q" id="q35" data-lv="中" data-ans="ウオカセチタチ"><h4>問題 35　配列の入出力とポインタ演算(C)　<span class="lv">［中］</span></h4>
-<p>要素数 n と配列の先頭を指すポインタ a を受け取り、*(a + i) の形で要素を読んで合計を返す関数 psum を書け。</p>
+}</code></pre><p>解説：a+i は「a から i 個先の要素のアドレス」で、&amp;a[i] と同じ。scanf にはアドレスを渡す。</p></details></div></details>
+<details class="q" id="q35" data-lv="中" data-ans="アイカキコエコ"><summary><span class="lv lv1">中</span><span class="qn">問題 35（C）</span><b class="gy">ポインタ演算で配列の合計を求める</b></summary><div class="qb"><p>要素数 n と配列の先頭を指すポインタ a を受け取り、*(a + i) の形で要素を読んで合計を返す関数 psum を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">ウオカセチタチ</b></p><pre class="code"><code>int psum(int n, int *a) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int psum(int n, int *a) {</code></li><li data-k="イ"><b>イ</b><code>int i, s = 0;</code></li><li data-k="ウ"><b>ウ</b><code>printf(" %2d", &amp;a[i]);</code></li><li data-k="エ"><b>エ</b><code>return s;</code></li><li data-k="オ"><b>オ</b><code>scanf("%d", a[i]);</code></li><li data-k="カ"><b>カ</b><code>for(i = 0; i &lt; n; ++i) {</code></li><li data-k="キ"><b>キ</b><code>s = s + *(a + i);</code></li><li data-k="ク"><b>ク</b><code>s = s + *a + i;</code></li><li data-k="ケ"><b>ケ</b><code>int i;</code></li><li data-k="コ"><b>コ</b><code>}</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アイカキコエコ</b></p><pre class="code"><code>int psum(int n, int *a) {
     int i, s = 0;
     for(i = 0; i &lt; n; ++i) {
         s = s + *(a + i);
     }
     return s;
-}</code></pre><p>解説：*a + i は「a[0] に i を足したもの」になり、*(a + i)（＝a[i]）とは違う。</p></details></article></section>
-<section class="dz" id="d13"><h3 id="sx-13">配列で記録する（動的計画法）</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-13">第12回 完全編 動的計画法</a></p><p class="ol">選択肢（同じ選択肢で下の問題をすべて解く）</p><ul class="opt"><li data-k="ア"><b>ア</b><code>int main(void) {</code></li><li data-k="イ"><b>イ</b><code>int i, fib[31] = { 1, 1 };</code></li><li data-k="ウ"><b>ウ</b><code>int i, fib[30] = { 1, 1 };</code></li><li data-k="エ"><b>エ</b><code>for(i = 2; i &lt;= 30; ++i) {</code></li><li data-k="オ"><b>オ</b><code>for(i = 0; i &lt;= 30; ++i) {</code></li><li data-k="カ"><b>カ</b><code>fib[i] = fib[i-1] + fib[i-2];</code></li><li data-k="キ"><b>キ</b><code>fib[i] = fib[i+1] + fib[i+2];</code></li><li data-k="ク"><b>ク</b><code>printf("%d\n", fib[30]);</code></li><li data-k="ケ"><b>ケ</b><code>return 0;</code></li><li data-k="コ"><b>コ</b><code>}</code></li></ul>
-<article class="q" id="q36" data-lv="中" data-ans="アイエカコクケコ"><h4>問題 36　配列で記録する（動的計画法）(A)　<span class="lv">［中］</span></h4>
-<p>fib[0] = fib[1] = 1、fib[i] = fib[i-1] + fib[i-2] として fib[30] までを配列に順に計算し、fib[30] を表示する main を書け。</p>
+}</code></pre><p>解説：*a + i は「a[0] に i を足したもの」になり、*(a + i)（＝a[i]）とは違う。</p></details></div></details></section>
+<section class="dz" id="d13"><h3 id="sx-13">配列で記録する（動的計画法）</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-13">第12回 完全編 動的計画法</a></p><details class="q" id="q36" data-lv="中" data-ans="アイカキクエコク"><summary><span class="lv lv1">中</span><span class="qn">問題 36（A）</span><b class="gy">フィボナッチ数を配列に記録しながら求める</b></summary><div class="qb"><p>fib[0] = fib[1] = 1、fib[i] = fib[i-1] + fib[i-2] として fib[30] までを配列に順に計算し、fib[30] を表示する main を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アイエカコクケコ</b></p><pre class="code"><code>int main(void) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int main(void) {</code></li><li data-k="イ"><b>イ</b><code>int i, fib[31] = { 1, 1 };</code></li><li data-k="ウ"><b>ウ</b><code>int i, fib[30] = { 1, 1 };</code></li><li data-k="エ"><b>エ</b><code>printf("%d\n", fib[30]);</code></li><li data-k="オ"><b>オ</b><code>fib[i] = fib[i+1] + fib[i+2];</code></li><li data-k="カ"><b>カ</b><code>for(i = 2; i &lt;= 30; ++i) {</code></li><li data-k="キ"><b>キ</b><code>fib[i] = fib[i-1] + fib[i-2];</code></li><li data-k="ク"><b>ク</b><code>}</code></li><li data-k="ケ"><b>ケ</b><code>for(i = 0; i &lt;= 30; ++i) {</code></li><li data-k="コ"><b>コ</b><code>return 0;</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アイカキクエコク</b></p><pre class="code"><code>int main(void) {
     int i, fib[31] = { 1, 1 };
     for(i = 2; i &lt;= 30; ++i) {
         fib[i] = fib[i-1] + fib[i-2];
     }
     printf("%d\n", fib[30]);
     return 0;
-}</code></pre><p>解説：fib[30] まで使うので要素数は 31 必要。一度計算した値を配列に残しておくので、再帰と違って同じ計算をくり返さない。</p></details></article></section>
+}</code></pre><p>解説：fib[30] まで使うので要素数は 31 必要。一度計算した値を配列に残しておくので、再帰と違って同じ計算をくり返さない。</p></details></div></details></section>
 <h2 id="r3">第13回</h2>
-<section class="dz" id="d14"><h3 id="sx-14">構造体 color</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-14">第13回 構造体の概念と定義、構造体のポインタ</a></p><p>与えられるコード（問題の前提として最初から書かれている）</p><pre class="code"><code>struct color { unsigned char r, g, b; };</code></pre><p class="ol">選択肢（同じ選択肢で下の問題をすべて解く）</p><ul class="opt"><li data-k="ア"><b>ア</b><code>void showcolor(struct color c) {</code></li><li data-k="イ"><b>イ</b><code>struct color mixcolor(struct color c, struct color d) {</code></li><li data-k="ウ"><b>ウ</b><code>void makedarker(struct color *p) {</code></li><li data-k="エ"><b>エ</b><code>printf("%d %d %d\n", c.r, c.g, c.b);</code></li><li data-k="オ"><b>オ</b><code>printf("%d %d %d\n", c-&gt;r, c-&gt;g, c-&gt;b);</code></li><li data-k="カ"><b>カ</b><code>struct color ret = { (c.r+d.r)/2, (c.g+d.g)/2, (c.b+d.b)/2 };</code></li><li data-k="キ"><b>キ</b><code>return ret;</code></li><li data-k="ク"><b>ク</b><code>return c;</code></li><li data-k="ケ"><b>ケ</b><code>p-&gt;r = p-&gt;r / 2;</code></li><li data-k="コ"><b>コ</b><code>p-&gt;g = p-&gt;g / 2;</code></li><li data-k="サ"><b>サ</b><code>p-&gt;b = p-&gt;b / 2;</code></li><li data-k="シ"><b>シ</b><code>p.r = p.r / 2;</code></li><li data-k="ス"><b>ス</b><code>}</code></li></ul>
-<article class="q" id="q37" data-lv="易" data-ans="アエス"><h4>問題 37　構造体 color(A)　<span class="lv">［易］</span></h4>
-<p>struct color を受け取り、r, g, b の値を空白で区切って1行に表示する関数 showcolor を書け。</p>
+<section class="dz" id="d14"><h3 id="sx-14">構造体 color</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-14">第13回 構造体の概念と定義、構造体のポインタ</a></p><details class="q" id="q37" data-lv="易" data-ans="アエカ"><summary><span class="lv lv0">易</span><span class="qn">問題 37（A）</span><b class="gy">色の r, g, b を1行に表示する</b></summary><div class="qb"><p>与えられるコード（問題の前提として最初から書かれている）</p><pre class="code"><code>struct color { unsigned char r, g, b; };</code></pre><p>struct color を受け取り、r, g, b の値を空白で区切って1行に表示する関数 showcolor を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アエス</b></p><pre class="code"><code>void showcolor(struct color c) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>void showcolor(struct color c) {</code></li><li data-k="イ"><b>イ</b><code>p.r = p.r / 2;</code></li><li data-k="ウ"><b>ウ</b><code>return c;</code></li><li data-k="エ"><b>エ</b><code>printf("%d %d %d\n", c.r, c.g, c.b);</code></li><li data-k="オ"><b>オ</b><code>struct color ret = { (c.r+d.r)/2, (c.g+d.g)/2, (c.b+d.b)/2 };</code></li><li data-k="カ"><b>カ</b><code>}</code></li><li data-k="キ"><b>キ</b><code>printf("%d %d %d\n", c-&gt;r, c-&gt;g, c-&gt;b);</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アエカ</b></p><pre class="code"><code>void showcolor(struct color c) {
     printf("%d %d %d\n", c.r, c.g, c.b);
-}</code></pre></details></article>
-<article class="q" id="q38" data-lv="中" data-ans="イカキス"><h4>問題 38　構造体 color(B)　<span class="lv">［中］</span></h4>
-<p>2つの色を受け取り、r, g, b それぞれの平均（整数）を持つ色を返す関数 mixcolor を書け（教科書の例題）。</p>
+}</code></pre></details></div></details>
+<details class="q" id="q38" data-lv="中" data-ans="アオキカ"><summary><span class="lv lv1">中</span><span class="qn">問題 38（B）</span><b class="gy">2つの色の平均の色を返す</b></summary><div class="qb"><p>与えられるコード（問題の前提として最初から書かれている）</p><pre class="code"><code>struct color { unsigned char r, g, b; };</code></pre><p>2つの色を受け取り、r, g, b それぞれの平均（整数）を持つ色を返す関数 mixcolor を書け（教科書の例題）。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">イカキス</b></p><pre class="code"><code>struct color mixcolor(struct color c, struct color d) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>struct color mixcolor(struct color c, struct color d) {</code></li><li data-k="イ"><b>イ</b><code>printf("%d %d %d\n", c.r, c.g, c.b);</code></li><li data-k="ウ"><b>ウ</b><code>return c;</code></li><li data-k="エ"><b>エ</b><code>p.r = p.r / 2;</code></li><li data-k="オ"><b>オ</b><code>struct color ret = { (c.r+d.r)/2, (c.g+d.g)/2, (c.b+d.b)/2 };</code></li><li data-k="カ"><b>カ</b><code>}</code></li><li data-k="キ"><b>キ</b><code>return ret;</code></li><li data-k="ク"><b>ク</b><code>printf("%d %d %d\n", c-&gt;r, c-&gt;g, c-&gt;b);</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アオキカ</b></p><pre class="code"><code>struct color mixcolor(struct color c, struct color d) {
     struct color ret = { (c.r+d.r)/2, (c.g+d.g)/2, (c.b+d.b)/2 };
     return ret;
-}</code></pre></details></article>
-<article class="q" id="q39" data-lv="中" data-ans="ウケコサス ウケサコス ウコケサス ウコサケス ウサケコス ウサコケス"><h4>問題 39　構造体 color(C)　<span class="lv">［中］</span></h4>
-<p>色を指すポインタを受け取り、r, g, b をすべて半分（整数）にする関数 makedarker を書け（教科書の例題）。</p>
+}</code></pre></details></div></details>
+<details class="q" id="q39" data-lv="中" data-ans="アクキイオ アクイキオ アキクイオ アキイクオ アイクキオ アイキクオ"><summary><span class="lv lv1">中</span><span class="qn">問題 39（C）</span><b class="gy">ポインタで色を半分の明るさにする</b></summary><div class="qb"><p>与えられるコード（問題の前提として最初から書かれている）</p><pre class="code"><code>struct color { unsigned char r, g, b; };</code></pre><p>色を指すポインタを受け取り、r, g, b をすべて半分（整数）にする関数 makedarker を書け（教科書の例題）。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">ウケコサス</b>　または　<b class="kg">ウケサコス</b>　または　<b class="kg">ウコケサス</b>　または　<b class="kg">ウコサケス</b>　または　<b class="kg">ウサケコス</b>　または　<b class="kg">ウサコケス</b></p><pre class="code"><code>void makedarker(struct color *p) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>void makedarker(struct color *p) {</code></li><li data-k="イ"><b>イ</b><code>p-&gt;b = p-&gt;b / 2;</code></li><li data-k="ウ"><b>ウ</b><code>struct color ret = { (c.r+d.r)/2, (c.g+d.g)/2, (c.b+d.b)/2 };</code></li><li data-k="エ"><b>エ</b><code>printf("%d %d %d\n", c-&gt;r, c-&gt;g, c-&gt;b);</code></li><li data-k="オ"><b>オ</b><code>}</code></li><li data-k="カ"><b>カ</b><code>p.r = p.r / 2;</code></li><li data-k="キ"><b>キ</b><code>p-&gt;g = p-&gt;g / 2;</code></li><li data-k="ク"><b>ク</b><code>p-&gt;r = p-&gt;r / 2;</code></li><li data-k="ケ"><b>ケ</b><code>return c;</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アクキイオ</b>　または　<b class="kg">アクイキオ</b>　または　<b class="kg">アキクイオ</b>　または　<b class="kg">アキイクオ</b>　または　<b class="kg">アイクキオ</b>　または　<b class="kg">アイキクオ</b></p><pre class="code"><code>void makedarker(struct color *p) {
     p-&gt;r = p-&gt;r / 2;
     p-&gt;g = p-&gt;g / 2;
     p-&gt;b = p-&gt;b / 2;
-}</code></pre><p>解説：ポインタ p が指す構造体の欄は p-&gt;r と書く（(*p).r と同じ）。3行はどの順でもよい。</p></details></article></section>
-<section class="dz" id="d15"><h3 id="sx-15">構造体 person</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-15">第13回 構造体の概念と定義、構造体のポインタ</a></p><p>与えられるコード（問題の前提として最初から書かれている）</p><pre class="code"><code>struct person { char *name; int age; double weight, height; };</code></pre><p class="ol">選択肢（同じ選択肢で下の問題をすべて解く）</p><ul class="opt"><li data-k="ア"><b>ア</b><code>double bmi(struct person p) {</code></li><li data-k="イ"><b>イ</b><code>double bmip(struct person *p) {</code></li><li data-k="ウ"><b>ウ</b><code>void birthday(struct person *p) {</code></li><li data-k="エ"><b>エ</b><code>return p.weight / (p.height * p.height);</code></li><li data-k="オ"><b>オ</b><code>return p-&gt;weight / (p-&gt;height * p-&gt;height);</code></li><li data-k="カ"><b>カ</b><code>return p.weight / p.height * p.height;</code></li><li data-k="キ"><b>キ</b><code>p-&gt;age = p-&gt;age + 1;</code></li><li data-k="ク"><b>ク</b><code>p.age = p.age + 1;</code></li><li data-k="ケ"><b>ケ</b><code>}</code></li></ul>
-<article class="q" id="q40" data-lv="易" data-ans="アエケ"><h4>問題 40　構造体 person(A)　<span class="lv">［易］</span></h4>
-<p>struct person を値で受け取り、BMI（体重 ÷ 身長の2乗、身長はメートル）を返す関数 bmi を書け。</p>
+}</code></pre><p>解説：ポインタ p が指す構造体の欄は p-&gt;r と書く（(*p).r と同じ）。3行はどの順でもよい。</p></details></div></details></section>
+<section class="dz" id="d15"><h3 id="sx-15">構造体 person</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-15">第13回 構造体の概念と定義、構造体のポインタ</a></p><details class="q" id="q40" data-lv="易" data-ans="アオカ"><summary><span class="lv lv0">易</span><span class="qn">問題 40（A）</span><b class="gy">構造体を値で受け取って BMI を返す</b></summary><div class="qb"><p>与えられるコード（問題の前提として最初から書かれている）</p><pre class="code"><code>struct person { char *name; int age; double weight, height; };</code></pre><p>struct person を値で受け取り、BMI（体重 ÷ 身長の2乗、身長はメートル）を返す関数 bmi を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アエケ</b></p><pre class="code"><code>double bmi(struct person p) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>double bmi(struct person p) {</code></li><li data-k="イ"><b>イ</b><code>p.age = p.age + 1;</code></li><li data-k="ウ"><b>ウ</b><code>return p.weight / p.height * p.height;</code></li><li data-k="エ"><b>エ</b><code>return p-&gt;weight / (p-&gt;height * p-&gt;height);</code></li><li data-k="オ"><b>オ</b><code>return p.weight / (p.height * p.height);</code></li><li data-k="カ"><b>カ</b><code>}</code></li><li data-k="キ"><b>キ</b><code>p-&gt;age = p-&gt;age + 1;</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アオカ</b></p><pre class="code"><code>double bmi(struct person p) {
     return p.weight / (p.height * p.height);
-}</code></pre><p>解説：p.weight / p.height * p.height は左から計算されるので、体重 ÷ 身長 × 身長 になる。</p></details></article>
-<article class="q" id="q41" data-lv="易" data-ans="イオケ"><h4>問題 41　構造体 person(B)　<span class="lv">［易］</span></h4>
-<p>(A) と同じだが、struct person へのポインタを受け取る関数 bmip を書け。</p>
+}</code></pre><p>解説：p.weight / p.height * p.height は左から計算されるので、体重 ÷ 身長 × 身長 になる。</p></details></div></details>
+<details class="q" id="q41" data-lv="易" data-ans="アウキ"><summary><span class="lv lv0">易</span><span class="qn">問題 41（B）</span><b class="gy">構造体のポインタを受け取って BMI を返す</b></summary><div class="qb"><p>与えられるコード（問題の前提として最初から書かれている）</p><pre class="code"><code>struct person { char *name; int age; double weight, height; };</code></pre><p>(A) と同じだが、struct person へのポインタを受け取る関数 bmip を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">イオケ</b></p><pre class="code"><code>double bmip(struct person *p) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>double bmip(struct person *p) {</code></li><li data-k="イ"><b>イ</b><code>return p.weight / p.height * p.height;</code></li><li data-k="ウ"><b>ウ</b><code>return p-&gt;weight / (p-&gt;height * p-&gt;height);</code></li><li data-k="エ"><b>エ</b><code>return p.weight / (p.height * p.height);</code></li><li data-k="オ"><b>オ</b><code>p-&gt;age = p-&gt;age + 1;</code></li><li data-k="カ"><b>カ</b><code>p.age = p.age + 1;</code></li><li data-k="キ"><b>キ</b><code>}</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アウキ</b></p><pre class="code"><code>double bmip(struct person *p) {
     return p-&gt;weight / (p-&gt;height * p-&gt;height);
-}</code></pre></details></article>
-<article class="q" id="q42" data-lv="易" data-ans="ウキケ"><h4>問題 42　構造体 person(C)　<span class="lv">［易］</span></h4>
-<p>struct person へのポインタを受け取り、年齢 age を1増やす関数 birthday を書け。</p>
+}</code></pre></details></div></details>
+<details class="q" id="q42" data-lv="易" data-ans="アキエ"><summary><span class="lv lv0">易</span><span class="qn">問題 42（C）</span><b class="gy">ポインタで年齢を1増やす</b></summary><div class="qb"><p>与えられるコード（問題の前提として最初から書かれている）</p><pre class="code"><code>struct person { char *name; int age; double weight, height; };</code></pre><p>struct person へのポインタを受け取り、年齢 age を1増やす関数 birthday を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">ウキケ</b></p><pre class="code"><code>void birthday(struct person *p) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>void birthday(struct person *p) {</code></li><li data-k="イ"><b>イ</b><code>p.age = p.age + 1;</code></li><li data-k="ウ"><b>ウ</b><code>return p.weight / p.height * p.height;</code></li><li data-k="エ"><b>エ</b><code>}</code></li><li data-k="オ"><b>オ</b><code>return p.weight / (p.height * p.height);</code></li><li data-k="カ"><b>カ</b><code>return p-&gt;weight / (p-&gt;height * p-&gt;height);</code></li><li data-k="キ"><b>キ</b><code>p-&gt;age = p-&gt;age + 1;</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アキエ</b></p><pre class="code"><code>void birthday(struct person *p) {
     p-&gt;age = p-&gt;age + 1;
-}</code></pre><p>解説：値で受け取った構造体（struct person p）を書き換えても、呼び出し側には反映されない。</p></details></article></section>
-<section class="dz" id="d16"><h3 id="sx-16">ヘッダファイル</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-16">第13回 ファイルの分割とヘッダファイル</a></p><p class="ol">選択肢（同じ選択肢で下の問題をすべて解く）</p><ul class="opt"><li data-k="ア"><b>ア</b><code>struct color { unsigned char r, g, b; };</code></li><li data-k="イ"><b>イ</b><code>void showcolor(struct color c);</code></li><li data-k="ウ"><b>ウ</b><code>void makedarker(struct color *p);</code></li><li data-k="エ"><b>エ</b><code>struct color mixcolor(struct color c, struct color d);</code></li><li data-k="オ"><b>オ</b><code>void showcolor(struct color c) {</code></li><li data-k="カ"><b>カ</b><code>#include &lt;stdio.h&gt;</code></li><li data-k="キ"><b>キ</b><code>#include "color.h"</code></li><li data-k="ク"><b>ク</b><code>#include &lt;color.h&gt;</code></li><li data-k="ケ"><b>ケ</b><code>int main(void) {</code></li><li data-k="コ"><b>コ</b><code>struct color c1 = { 100, 200, 50 };</code></li><li data-k="サ"><b>サ</b><code>makedarker(&amp;c1);</code></li><li data-k="シ"><b>シ</b><code>makedarker(c1);</code></li><li data-k="ス"><b>ス</b><code>showcolor(c1);</code></li><li data-k="セ"><b>セ</b><code>return 0;</code></li><li data-k="ソ"><b>ソ</b><code>}</code></li></ul>
-<article class="q" id="q43" data-lv="中" data-ans="アイウエ アイエウ アウイエ アウエイ アエイウ アエウイ"><h4>問題 43　ヘッダファイル(A)　<span class="lv">［中］</span></h4>
-<p>関数の本体は color.c に書いてある。構造体 color の定義と、showcolor・makedarker・mixcolor の3つのプロトタイプ宣言だけを持つヘッダファイル color.h の中身を書け。</p>
+}</code></pre><p>解説：値で受け取った構造体（struct person p）を書き換えても、呼び出し側には反映されない。</p></details></div></details></section>
+<section class="dz" id="d16"><h3 id="sx-16">ヘッダファイル</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-16">第13回 ファイルの分割とヘッダファイル</a></p><details class="q" id="q43" data-lv="中" data-ans="クアオウ クアウオ クオアウ クオウア クウアオ クウオア"><summary><span class="lv lv1">中</span><span class="qn">問題 43（A）</span><b class="gy">ヘッダファイル color.h の中身を書く</b></summary><div class="qb"><p>関数の本体は color.c に書いてある。構造体 color の定義と、showcolor・makedarker・mixcolor の3つのプロトタイプ宣言だけを持つヘッダファイル color.h の中身を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アイウエ</b>　または　<b class="kg">アイエウ</b>　または　<b class="kg">アウイエ</b>　または　<b class="kg">アウエイ</b>　または　<b class="kg">アエイウ</b>　または　<b class="kg">アエウイ</b></p><pre class="code"><code>struct color { unsigned char r, g, b; };
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>void showcolor(struct color c);</code></li><li data-k="イ"><b>イ</b><code>makedarker(c1);</code></li><li data-k="ウ"><b>ウ</b><code>struct color mixcolor(struct color c, struct color d);</code></li><li data-k="エ"><b>エ</b><code>struct color c1 = { 100, 200, 50 };</code></li><li data-k="オ"><b>オ</b><code>void makedarker(struct color *p);</code></li><li data-k="カ"><b>カ</b><code>#include &lt;color.h&gt;</code></li><li data-k="キ"><b>キ</b><code>showcolor(c1);</code></li><li data-k="ク"><b>ク</b><code>struct color { unsigned char r, g, b; };</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">クアオウ</b>　または　<b class="kg">クアウオ</b>　または　<b class="kg">クオアウ</b>　または　<b class="kg">クオウア</b>　または　<b class="kg">クウアオ</b>　または　<b class="kg">クウオア</b></p><pre class="code"><code>struct color { unsigned char r, g, b; };
 void showcolor(struct color c);
 void makedarker(struct color *p);
-struct color mixcolor(struct color c, struct color d);</code></pre><p>解説：ヘッダには宣言（プロトタイプ）だけを書き、本体は書かない。プロトタイプの最後には ; が付く。並びは自由だが、struct color の定義は使う前に置く。</p></details></article>
-<article class="q" id="q44" data-lv="中" data-ans="カキケコサスセソ キカケコサスセソ"><h4>問題 44　ヘッダファイル(B)　<span class="lv">［中］</span></h4>
-<p>color.h と color.c はできているものとする。色 (100, 200, 50) を makedarker で暗くしてから showcolor で表示する main.c を書け（#include の行も含める）。</p>
+struct color mixcolor(struct color c, struct color d);</code></pre><p>解説：ヘッダには宣言（プロトタイプ）だけを書き、本体は書かない。プロトタイプの最後には ; が付く。並びは自由だが、struct color の定義は使う前に置く。</p></details></div></details>
+<details class="q" id="q44" data-lv="中" data-ans="ケシアカコキウイ シケアカコキウイ"><summary><span class="lv lv1">中</span><span class="qn">問題 44（B）</span><b class="gy">color.h を使う main.c を書く</b></summary><div class="qb"><p>color.h と color.c はできているものとする。色 (100, 200, 50) を makedarker で暗くしてから showcolor で表示する main.c を書け（#include の行も含める）。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">カキケコサスセソ</b>　または　<b class="kg">キカケコサスセソ</b></p><pre class="code"><code>#include &lt;stdio.h&gt;
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int main(void) {</code></li><li data-k="イ"><b>イ</b><code>}</code></li><li data-k="ウ"><b>ウ</b><code>return 0;</code></li><li data-k="エ"><b>エ</b><code>void makedarker(struct color *p);</code></li><li data-k="オ"><b>オ</b><code>struct color { unsigned char r, g, b; };</code></li><li data-k="カ"><b>カ</b><code>struct color c1 = { 100, 200, 50 };</code></li><li data-k="キ"><b>キ</b><code>showcolor(c1);</code></li><li data-k="ク"><b>ク</b><code>makedarker(c1);</code></li><li data-k="ケ"><b>ケ</b><code>#include &lt;stdio.h&gt;</code></li><li data-k="コ"><b>コ</b><code>makedarker(&amp;c1);</code></li><li data-k="サ"><b>サ</b><code>#include &lt;color.h&gt;</code></li><li data-k="シ"><b>シ</b><code>#include "color.h"</code></li><li data-k="ス"><b>ス</b><code>struct color mixcolor(struct color c, struct color d);</code></li><li data-k="セ"><b>セ</b><code>void showcolor(struct color c);</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">ケシアカコキウイ</b>　または　<b class="kg">シケアカコキウイ</b></p><pre class="code"><code>#include &lt;stdio.h&gt;
 #include "color.h"
 int main(void) {
     struct color c1 = { 100, 200, 50 };
     makedarker(&amp;c1);
     showcolor(c1);
     return 0;
-}</code></pre><p>解説：自分で作ったヘッダは "color.h"、標準ライブラリのヘッダは &lt;stdio.h&gt; と書く。</p></details></article></section>
+}</code></pre><p>解説：自分で作ったヘッダは "color.h"、標準ライブラリのヘッダは &lt;stdio.h&gt; と書く。</p></details></div></details></section>
 <h2 id="r4">第15回</h2>
-<section class="dz" id="d17"><h3 id="sx-17">文字列を1文字ずつ調べる</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-17">第15回 文字列の扱い（ナル文字）</a></p><p class="ol">選択肢（同じ選択肢で下の問題をすべて解く）</p><ul class="opt"><li data-k="ア"><b>ア</b><code>int mystrlen(char s[]) {</code></li><li data-k="イ"><b>イ</b><code>int countc(char s[], char c) {</code></li><li data-k="ウ"><b>ウ</b><code>void printtriangle(char s[]) {</code></li><li data-k="エ"><b>エ</b><code>void toupper2(char s[]) {</code></li><li data-k="オ"><b>オ</b><code>int i = 0;</code></li><li data-k="カ"><b>カ</b><code>int i, k = 0;</code></li><li data-k="キ"><b>キ</b><code>int i;</code></li><li data-k="ク"><b>ク</b><code>while(s[i] != '\0') {</code></li><li data-k="ケ"><b>ケ</b><code>while(s[i] != '0') {</code></li><li data-k="コ"><b>コ</b><code>for(i = 0; s[i] != '\0'; ++i) {</code></li><li data-k="サ"><b>サ</b><code>++i;</code></li><li data-k="シ"><b>シ</b><code>if(s[i] == c) {</code></li><li data-k="ス"><b>ス</b><code>if(s[i] = c) {</code></li><li data-k="セ"><b>セ</b><code>++k;</code></li><li data-k="ソ"><b>ソ</b><code>printf("%s\n", s+i);</code></li><li data-k="タ"><b>タ</b><code>printf("%s\n", s[i]);</code></li><li data-k="チ"><b>チ</b><code>if('a' &lt;= s[i] &amp;&amp; s[i] &lt;= 'z') {</code></li><li data-k="ツ"><b>ツ</b><code>s[i] = s[i] - 'a' + 'A';</code></li><li data-k="テ"><b>テ</b><code>s[i] = s[i] - 'A' + 'a';</code></li><li data-k="ト"><b>ト</b><code>return i;</code></li><li data-k="ナ"><b>ナ</b><code>return k;</code></li><li data-k="ニ"><b>ニ</b><code>}</code></li></ul>
-<article class="q" id="q45" data-lv="易" data-ans="アオクサニトニ"><h4>問題 45　文字列を1文字ずつ調べる(A)　<span class="lv">［易］</span></h4>
-<p>文字列 s を受け取り、その長さ（ナル文字の前までの文字数）を返す関数 mystrlen を書け。</p>
+<section class="dz" id="d17"><h3 id="sx-17">文字列を1文字ずつ調べる</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-17">第15回 文字列の扱い（ナル文字）</a></p><details class="q" id="q45" data-lv="易" data-ans="アエオコクカク"><summary><span class="lv lv0">易</span><span class="qn">問題 45（A）</span><b class="gy">文字列の長さを返す</b></summary><div class="qb"><p>文字列 s を受け取り、その長さ（ナル文字の前までの文字数）を返す関数 mystrlen を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アオクサニトニ</b></p><pre class="code"><code>int mystrlen(char s[]) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int mystrlen(char s[]) {</code></li><li data-k="イ"><b>イ</b><code>while(s[i] != '0') {</code></li><li data-k="ウ"><b>ウ</b><code>int i, k = 0;</code></li><li data-k="エ"><b>エ</b><code>int i = 0;</code></li><li data-k="オ"><b>オ</b><code>while(s[i] != '\0') {</code></li><li data-k="カ"><b>カ</b><code>return i;</code></li><li data-k="キ"><b>キ</b><code>return k;</code></li><li data-k="ク"><b>ク</b><code>}</code></li><li data-k="ケ"><b>ケ</b><code>if(s[i] = c) {</code></li><li data-k="コ"><b>コ</b><code>++i;</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アエオコクカク</b></p><pre class="code"><code>int mystrlen(char s[]) {
     int i = 0;
     while(s[i] != '\0') {
         ++i;
     }
     return i;
-}</code></pre><p>解説：'\0' はナル文字（文字コード 0）。'0' は数字のゼロの文字で、別物。</p></details></article>
-<article class="q" id="q46" data-lv="易" data-ans="イカコシセニニナニ"><h4>問題 46　文字列を1文字ずつ調べる(B)　<span class="lv">［易］</span></h4>
-<p>文字列 s と文字 c を受け取り、s の中に c が何個あるかを返す関数 countc を書け。</p>
+}</code></pre><p>解説：'\0' はナル文字（文字コード 0）。'0' は数字のゼロの文字で、別物。</p></details></div></details>
+<details class="q" id="q46" data-lv="易" data-ans="アコキカケシシクシ"><summary><span class="lv lv0">易</span><span class="qn">問題 46（B）</span><b class="gy">文字 c が文字列に何個あるかを返す</b></summary><div class="qb"><p>文字列 s と文字 c を受け取り、s の中に c が何個あるかを返す関数 countc を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">イカコシセニニナニ</b></p><pre class="code"><code>int countc(char s[], char c) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int countc(char s[], char c) {</code></li><li data-k="イ"><b>イ</b><code>while(s[i] != '0') {</code></li><li data-k="ウ"><b>ウ</b><code>return i;</code></li><li data-k="エ"><b>エ</b><code>int i = 0;</code></li><li data-k="オ"><b>オ</b><code>if(s[i] = c) {</code></li><li data-k="カ"><b>カ</b><code>if(s[i] == c) {</code></li><li data-k="キ"><b>キ</b><code>for(i = 0; s[i] != '\0'; ++i) {</code></li><li data-k="ク"><b>ク</b><code>return k;</code></li><li data-k="ケ"><b>ケ</b><code>++k;</code></li><li data-k="コ"><b>コ</b><code>int i, k = 0;</code></li><li data-k="サ"><b>サ</b><code>s[i] = s[i] - 'A' + 'a';</code></li><li data-k="シ"><b>シ</b><code>}</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アコキカケシシクシ</b></p><pre class="code"><code>int countc(char s[], char c) {
     int i, k = 0;
     for(i = 0; s[i] != '\0'; ++i) {
         if(s[i] == c) {
@@ -638,53 +634,52 @@ int main(void) {
         }
     }
     return k;
-}</code></pre></details></article>
-<article class="q" id="q47" data-lv="中" data-ans="ウオクソサニニ"><h4>問題 47　文字列を1文字ずつ調べる(C)　<span class="lv">［中］</span></h4>
-<p>文字列を「先頭から」「1つ先から」「2つ先から」…とナル文字に来るまで1行ずつ表示する関数 printtriangle を書け（教科書の例題）。</p>
+}</code></pre></details></div></details>
+<details class="q" id="q47" data-lv="中" data-ans="アイカエウケケ"><summary><span class="lv lv1">中</span><span class="qn">問題 47（C）</span><b class="gy">文字列を1文字ずつ短くしながら表示する</b></summary><div class="qb"><p>文字列を「先頭から」「1つ先から」「2つ先から」…とナル文字に来るまで1行ずつ表示する関数 printtriangle を書け（教科書の例題）。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">ウオクソサニニ</b></p><pre class="code"><code>void printtriangle(char s[]) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>void printtriangle(char s[]) {</code></li><li data-k="イ"><b>イ</b><code>int i = 0;</code></li><li data-k="ウ"><b>ウ</b><code>++i;</code></li><li data-k="エ"><b>エ</b><code>printf("%s\n", s+i);</code></li><li data-k="オ"><b>オ</b><code>while(s[i] != '0') {</code></li><li data-k="カ"><b>カ</b><code>while(s[i] != '\0') {</code></li><li data-k="キ"><b>キ</b><code>printf("%s\n", s[i]);</code></li><li data-k="ク"><b>ク</b><code>if(s[i] = c) {</code></li><li data-k="ケ"><b>ケ</b><code>}</code></li><li data-k="コ"><b>コ</b><code>int i, k = 0;</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アイカエウケケ</b></p><pre class="code"><code>void printtriangle(char s[]) {
     int i = 0;
     while(s[i] != '\0') {
         printf("%s\n", s+i);
         ++i;
     }
-}</code></pre><p>解説：s+i は i 文字先のアドレスで、そこから後ろが文字列として表示される。s[i] は1文字（char）なので %s には渡せない。</p></details></article>
-<article class="q" id="q48" data-lv="中" data-ans="エキコチツニニニ"><h4>問題 48　文字列を1文字ずつ調べる(D)　<span class="lv">［中］</span></h4>
-<p>文字列 s の中の英小文字をすべて大文字に書き換える関数 toupper2 を書け。</p>
+}</code></pre><p>解説：s+i は i 文字先のアドレスで、そこから後ろが文字列として表示される。s[i] は1文字（char）なので %s には渡せない。</p></details></div></details>
+<details class="q" id="q48" data-lv="中" data-ans="アオカコイキキキ"><summary><span class="lv lv1">中</span><span class="qn">問題 48（D）</span><b class="gy">英小文字を大文字に書き換える</b></summary><div class="qb"><p>文字列 s の中の英小文字をすべて大文字に書き換える関数 toupper2 を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">エキコチツニニニ</b></p><pre class="code"><code>void toupper2(char s[]) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>void toupper2(char s[]) {</code></li><li data-k="イ"><b>イ</b><code>s[i] = s[i] - 'a' + 'A';</code></li><li data-k="ウ"><b>ウ</b><code>while(s[i] != '0') {</code></li><li data-k="エ"><b>エ</b><code>if(s[i] = c) {</code></li><li data-k="オ"><b>オ</b><code>int i;</code></li><li data-k="カ"><b>カ</b><code>for(i = 0; s[i] != '\0'; ++i) {</code></li><li data-k="キ"><b>キ</b><code>}</code></li><li data-k="ク"><b>ク</b><code>s[i] = s[i] - 'A' + 'a';</code></li><li data-k="ケ"><b>ケ</b><code>int i = 0;</code></li><li data-k="コ"><b>コ</b><code>if('a' &lt;= s[i] &amp;&amp; s[i] &lt;= 'z') {</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アオカコイキキキ</b></p><pre class="code"><code>void toupper2(char s[]) {
     int i;
     for(i = 0; s[i] != '\0'; ++i) {
         if('a' &lt;= s[i] &amp;&amp; s[i] &lt;= 'z') {
             s[i] = s[i] - 'a' + 'A';
         }
     }
-}</code></pre><p>解説：文字は文字コードの数として計算できる。s[i] - 'a' でアルファベットの何番目かが分かり、それに 'A' を足すと大文字になる。</p></details></article></section>
-<section class="dz" id="d18"><h3 id="sx-18">文字列を作る・変換する</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-18">第15回 文字列の扱い、文字列から数値への変換</a></p><p class="ol">選択肢（同じ選択肢で下の問題をすべて解く）</p><ul class="opt"><li data-k="ア"><b>ア</b><code>void mystrcpy(char d[], char s[]) {</code></li><li data-k="イ"><b>イ</b><code>int myatoi(char s[]) {</code></li><li data-k="ウ"><b>ウ</b><code>void revstr(char s[]) {</code></li><li data-k="エ"><b>エ</b><code>int i;</code></li><li data-k="オ"><b>オ</b><code>int i, n = 0;</code></li><li data-k="カ"><b>カ</b><code>int i, n = strlen(s);</code></li><li data-k="キ"><b>キ</b><code>char t;</code></li><li data-k="ク"><b>ク</b><code>for(i = 0; s[i] != '\0'; ++i) {</code></li><li data-k="ケ"><b>ケ</b><code>for(i = 0; i &lt; n / 2; ++i) {</code></li><li data-k="コ"><b>コ</b><code>for(i = 0; i &lt; n; ++i) {</code></li><li data-k="サ"><b>サ</b><code>d[i] = s[i];</code></li><li data-k="シ"><b>シ</b><code>d[i] = '\0';</code></li><li data-k="ス"><b>ス</b><code>n = n * 10 + (s[i] - '0');</code></li><li data-k="セ"><b>セ</b><code>n = n * 10 + s[i];</code></li><li data-k="ソ"><b>ソ</b><code>t = s[i];</code></li><li data-k="タ"><b>タ</b><code>s[i] = s[n-1-i];</code></li><li data-k="チ"><b>チ</b><code>s[n-1-i] = t;</code></li><li data-k="ツ"><b>ツ</b><code>return n;</code></li><li data-k="テ"><b>テ</b><code>}</code></li></ul>
-<article class="q" id="q49" data-lv="中" data-ans="アエクサテシテ アエクサテサテ"><h4>問題 49　文字列を作る・変換する(A)　<span class="lv">［中］</span></h4>
-<p>文字列 s を配列 d にコピーする（最後にナル文字も入れる）関数 mystrcpy を書け。</p>
+}</code></pre><p>解説：文字は文字コードの数として計算できる。s[i] - 'a' でアルファベットの何番目かが分かり、それに 'A' を足すと大文字になる。</p></details></div></details></section>
+<section class="dz" id="d18"><h3 id="sx-18">文字列を作る・変換する</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-18">第15回 文字列の扱い、文字列から数値への変換</a></p><details class="q" id="q49" data-lv="中" data-ans="アキオイクカク アキオイクイク"><summary><span class="lv lv1">中</span><span class="qn">問題 49（A）</span><b class="gy">文字列を別の配列にコピーする</b></summary><div class="qb"><p>文字列 s を配列 d にコピーする（最後にナル文字も入れる）関数 mystrcpy を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アエクサテシテ</b>　または　<b class="kg">アエクサテサテ</b></p><pre class="code"><code>void mystrcpy(char d[], char s[]) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>void mystrcpy(char d[], char s[]) {</code></li><li data-k="イ"><b>イ</b><code>d[i] = s[i];</code></li><li data-k="ウ"><b>ウ</b><code>for(i = 0; i &lt; n; ++i) {</code></li><li data-k="エ"><b>エ</b><code>s[i] = s[n-1-i];</code></li><li data-k="オ"><b>オ</b><code>for(i = 0; s[i] != '\0'; ++i) {</code></li><li data-k="カ"><b>カ</b><code>d[i] = '\0';</code></li><li data-k="キ"><b>キ</b><code>int i;</code></li><li data-k="ク"><b>ク</b><code>}</code></li><li data-k="ケ"><b>ケ</b><code>t = s[i];</code></li><li data-k="コ"><b>コ</b><code>n = n * 10 + s[i];</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アキオイクカク</b>　または　<b class="kg">アキオイクイク</b></p><pre class="code"><code>void mystrcpy(char d[], char s[]) {
     int i;
     for(i = 0; s[i] != '\0'; ++i) {
         d[i] = s[i];
     }
     d[i] = '\0';
-}</code></pre><p>解説：ループは s[i] が '\0' になったところで止まるので、そのときの i の位置に '\0' を入れて文字列を終わらせる。</p></details></article>
-<article class="q" id="q50" data-lv="難" data-ans="イオクステツテ"><h4>問題 50　文字列を作る・変換する(B)　<span class="lv">［難］</span></h4>
-<p>数字だけから成る文字列 s を受け取り、それが表す整数を返す関数 myatoi を書け（atoi と同じ働き）。</p>
+}</code></pre><p>解説：ループは s[i] が '\0' になったところで止まるので、そのときの i の位置に '\0' を入れて文字列を終わらせる。</p></details></div></details>
+<details class="q" id="q50" data-lv="難" data-ans="アイウクコケコ"><summary><span class="lv lv2">難</span><span class="qn">問題 50（B）</span><b class="gy">数字の文字列を整数に変換する</b></summary><div class="qb"><p>数字だけから成る文字列 s を受け取り、それが表す整数を返す関数 myatoi を書け（atoi と同じ働き）。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">イオクステツテ</b></p><pre class="code"><code>int myatoi(char s[]) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int myatoi(char s[]) {</code></li><li data-k="イ"><b>イ</b><code>int i, n = 0;</code></li><li data-k="ウ"><b>ウ</b><code>for(i = 0; s[i] != '\0'; ++i) {</code></li><li data-k="エ"><b>エ</b><code>n = n * 10 + s[i];</code></li><li data-k="オ"><b>オ</b><code>for(i = 0; i &lt; n; ++i) {</code></li><li data-k="カ"><b>カ</b><code>int i, n = strlen(s);</code></li><li data-k="キ"><b>キ</b><code>for(i = 0; i &lt; n / 2; ++i) {</code></li><li data-k="ク"><b>ク</b><code>n = n * 10 + (s[i] - '0');</code></li><li data-k="ケ"><b>ケ</b><code>return n;</code></li><li data-k="コ"><b>コ</b><code>}</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アイウクコケコ</b></p><pre class="code"><code>int myatoi(char s[]) {
     int i, n = 0;
     for(i = 0; s[i] != '\0'; ++i) {
         n = n * 10 + (s[i] - '0');
     }
     return n;
-}</code></pre><p>解説：文字 '7' の文字コードは 7 ではない。'7' - '0' で数の 7 になる。</p></details></article>
-<article class="q" id="q51" data-lv="難" data-ans="ウカキケソタチテテ ウキカケソタチテテ ウカケキソタチテテ"><h4>問題 51　文字列を作る・変換する(C)　<span class="lv">［難］</span></h4>
-<p>文字列 s を逆順に書き換える関数 revstr を書け（strlen を使ってよい）。</p>
+}</code></pre><p>解説：文字 '7' の文字コードは 7 ではない。'7' - '0' で数の 7 になる。</p></details></div></details>
+<details class="q" id="q51" data-lv="難" data-ans="アエクオケキサココ アクエオケキサココ アエオクケキサココ"><summary><span class="lv lv2">難</span><span class="qn">問題 51（C）</span><b class="gy">文字列を逆順に書き換える</b></summary><div class="qb"><p>文字列 s を逆順に書き換える関数 revstr を書け（strlen を使ってよい）。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">ウカキケソタチテテ</b>　または　<b class="kg">ウキカケソタチテテ</b></p><p class="alt">ほかの並べ方：<b class="kg">ウカケキソタチテテ</b></p><pre class="code"><code>void revstr(char s[]) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>void revstr(char s[]) {</code></li><li data-k="イ"><b>イ</b><code>n = n * 10 + s[i];</code></li><li data-k="ウ"><b>ウ</b><code>d[i] = '\0';</code></li><li data-k="エ"><b>エ</b><code>int i, n = strlen(s);</code></li><li data-k="オ"><b>オ</b><code>for(i = 0; i &lt; n / 2; ++i) {</code></li><li data-k="カ"><b>カ</b><code>for(i = 0; i &lt; n; ++i) {</code></li><li data-k="キ"><b>キ</b><code>s[i] = s[n-1-i];</code></li><li data-k="ク"><b>ク</b><code>char t;</code></li><li data-k="ケ"><b>ケ</b><code>t = s[i];</code></li><li data-k="コ"><b>コ</b><code>}</code></li><li data-k="サ"><b>サ</b><code>s[n-1-i] = t;</code></li><li data-k="シ"><b>シ</b><code>int i, n = 0;</code></li><li data-k="ス"><b>ス</b><code>for(i = 0; s[i] != '\0'; ++i) {</code></li><li data-k="セ"><b>セ</b><code>d[i] = s[i];</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アエクオケキサココ</b>　または　<b class="kg">アクエオケキサココ</b></p><p class="alt">ほかの並べ方：<b class="kg">アエオクケキサココ</b></p><pre class="code"><code>void revstr(char s[]) {
     int i, n = strlen(s);
     char t;
     for(i = 0; i &lt; n / 2; ++i) {
@@ -692,8 +687,8 @@ int main(void) {
         s[i] = s[n-1-i];
         s[n-1-i] = t;
     }
-}</code></pre></details></article></section>
-<section class="dz" id="d19"><h3 id="sx-19">文字列ライブラリを使う</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-19">第15回 文字列の入力、文字列ライブラリ、文字列から数値への変換</a></p><p>与えられるコード（問題の前提として最初から書かれている）</p><pre class="code"><code>bool getl(char s[], int lim) {
+}</code></pre></details></div></details></section>
+<section class="dz" id="d19"><h3 id="sx-19">文字列ライブラリを使う</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-19">第15回 文字列の入力、文字列ライブラリ、文字列から数値への変換</a></p><details class="q" id="q52" data-lv="中" data-ans="アケセスコサカタキクキ アケスセコサカタキクキ"><summary><span class="lv lv1">中</span><span class="qn">問題 52（A）</span><b class="gy">2行読み込んで同じ文字列か調べる</b></summary><div class="qb"><p>与えられるコード（問題の前提として最初から書かれている）</p><pre class="code"><code>bool getl(char s[], int lim) {
     int c, i = 0;
     for(c = getchar(); c != EOF &amp;&amp; c != '\n'; c = getchar()) {
         s[i++] = c;
@@ -703,11 +698,10 @@ int main(void) {
     }
     s[i] = '\0';
     return c != EOF;
-}</code></pre><p class="ol">選択肢（同じ選択肢で下の問題をすべて解く）</p><ul class="opt"><li data-k="ア"><b>ア</b><code>int main(void) {</code></li><li data-k="イ"><b>イ</b><code>char a[100], b[100];</code></li><li data-k="ウ"><b>ウ</b><code>char a[100];</code></li><li data-k="エ"><b>エ</b><code>char buf[100];</code></li><li data-k="オ"><b>オ</b><code>int n;</code></li><li data-k="カ"><b>カ</b><code>getl(a, 100);</code></li><li data-k="キ"><b>キ</b><code>getl(b, 100);</code></li><li data-k="ク"><b>ク</b><code>getl(buf, 100);</code></li><li data-k="ケ"><b>ケ</b><code>if(strcmp(a, b) == 0) {</code></li><li data-k="コ"><b>コ</b><code>if(a == b) {</code></li><li data-k="サ"><b>サ</b><code>if(strcmp(a, b)) {</code></li><li data-k="シ"><b>シ</b><code>printf("same\n");</code></li><li data-k="ス"><b>ス</b><code>printf("different\n");</code></li><li data-k="セ"><b>セ</b><code>} else {</code></li><li data-k="ソ"><b>ソ</b><code>n = atoi(buf);</code></li><li data-k="タ"><b>タ</b><code>n = buf;</code></li><li data-k="チ"><b>チ</b><code>printf("%d\n", n * 2);</code></li><li data-k="ツ"><b>ツ</b><code>strcat(a, b);</code></li><li data-k="テ"><b>テ</b><code>strcpy(a, b);</code></li><li data-k="ト"><b>ト</b><code>printf("%s\n", a);</code></li><li data-k="ナ"><b>ナ</b><code>printf("%d\n", (int)strlen(a));</code></li><li data-k="ニ"><b>ニ</b><code>return 0;</code></li><li data-k="ヌ"><b>ヌ</b><code>}</code></li></ul>
-<article class="q" id="q52" data-lv="中" data-ans="アイカキケシセスヌニヌ アイキカケシセスヌニヌ"><h4>問題 52　文字列ライブラリを使う(A)　<span class="lv">［中］</span></h4>
-<p>getl で2行読み込み、2つが同じ文字列なら same、違えば different と表示する main を書け。</p>
+}</code></pre><p>getl で2行読み込み、2つが同じ文字列なら same、違えば different と表示する main を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アイカキケシセスヌニヌ</b></p><p class="alt">ほかの並べ方：<b class="kg">アイキカケシセスヌニヌ</b></p><pre class="code"><code>int main(void) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int main(void) {</code></li><li data-k="イ"><b>イ</b><code>char a[100];</code></li><li data-k="ウ"><b>ウ</b><code>strcpy(a, b);</code></li><li data-k="エ"><b>エ</b><code>if(strcmp(a, b)) {</code></li><li data-k="オ"><b>オ</b><code>char buf[100];</code></li><li data-k="カ"><b>カ</b><code>} else {</code></li><li data-k="キ"><b>キ</b><code>}</code></li><li data-k="ク"><b>ク</b><code>return 0;</code></li><li data-k="ケ"><b>ケ</b><code>char a[100], b[100];</code></li><li data-k="コ"><b>コ</b><code>if(strcmp(a, b) == 0) {</code></li><li data-k="サ"><b>サ</b><code>printf("same\n");</code></li><li data-k="シ"><b>シ</b><code>getl(buf, 100);</code></li><li data-k="ス"><b>ス</b><code>getl(b, 100);</code></li><li data-k="セ"><b>セ</b><code>getl(a, 100);</code></li><li data-k="ソ"><b>ソ</b><code>if(a == b) {</code></li><li data-k="タ"><b>タ</b><code>printf("different\n");</code></li><li data-k="チ"><b>チ</b><code>printf("%s\n", a);</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アケセスコサカタキクキ</b></p><p class="alt">ほかの並べ方：<b class="kg">アケスセコサカタキクキ</b></p><pre class="code"><code>int main(void) {
     char a[100], b[100];
     getl(a, 100);
     getl(b, 100);
@@ -717,54 +711,83 @@ int main(void) {
         printf("different\n");
     }
     return 0;
-}</code></pre><p>解説：a == b は2つの配列のアドレスを比べるので、中身が同じでも等しくならない。strcmp は等しいとき 0 を返す。</p></details></article>
-<article class="q" id="q53" data-lv="中" data-ans="アエオクソチニヌ アオエクソチニヌ アエクオソチニヌ"><h4>問題 53　文字列ライブラリを使う(B)　<span class="lv">［中］</span></h4>
-<p>getl で1行読み込み、そこに書かれた整数の2倍を表示する main を書け（atoi を使う）。</p>
+}</code></pre><p>解説：a == b は2つの配列のアドレスを比べるので、中身が同じでも等しくならない。strcmp は等しいとき 0 を返す。</p></details></div></details>
+<details class="q" id="q53" data-lv="中" data-ans="アケキセイシウコ アキケセイシウコ アケセキイシウコ"><summary><span class="lv lv1">中</span><span class="qn">問題 53（B）</span><b class="gy">読み込んだ整数の2倍を表示する</b></summary><div class="qb"><p>与えられるコード（問題の前提として最初から書かれている）</p><pre class="code"><code>bool getl(char s[], int lim) {
+    int c, i = 0;
+    for(c = getchar(); c != EOF &amp;&amp; c != '\n'; c = getchar()) {
+        s[i++] = c;
+        if(i+1 &gt;= lim) {
+            break;
+        }
+    }
+    s[i] = '\0';
+    return c != EOF;
+}</code></pre><p>getl で1行読み込み、そこに書かれた整数の2倍を表示する main を書け（atoi を使う）。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アエオクソチニヌ</b>　または　<b class="kg">アオエクソチニヌ</b></p><p class="alt">ほかの並べ方：<b class="kg">アエクオソチニヌ</b></p><pre class="code"><code>int main(void) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int main(void) {</code></li><li data-k="イ"><b>イ</b><code>n = atoi(buf);</code></li><li data-k="ウ"><b>ウ</b><code>return 0;</code></li><li data-k="エ"><b>エ</b><code>getl(a, 100);</code></li><li data-k="オ"><b>オ</b><code>getl(b, 100);</code></li><li data-k="カ"><b>カ</b><code>n = buf;</code></li><li data-k="キ"><b>キ</b><code>int n;</code></li><li data-k="ク"><b>ク</b><code>char a[100];</code></li><li data-k="ケ"><b>ケ</b><code>char buf[100];</code></li><li data-k="コ"><b>コ</b><code>}</code></li><li data-k="サ"><b>サ</b><code>printf("%s\n", a);</code></li><li data-k="シ"><b>シ</b><code>printf("%d\n", n * 2);</code></li><li data-k="ス"><b>ス</b><code>char a[100], b[100];</code></li><li data-k="セ"><b>セ</b><code>getl(buf, 100);</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アケキセイシウコ</b>　または　<b class="kg">アキケセイシウコ</b></p><p class="alt">ほかの並べ方：<b class="kg">アケセキイシウコ</b></p><pre class="code"><code>int main(void) {
     char buf[100];
     int n;
     getl(buf, 100);
     n = atoi(buf);
     printf("%d\n", n * 2);
     return 0;
-}</code></pre><p>解説：scanf での数の入力と getl での文字列の入力をまぜると、改行が残って困る。全部 getl で読み、atoi で数に変える。</p></details></article>
-<article class="q" id="q54" data-lv="易" data-ans="アイカキツトニヌ"><h4>問題 54　文字列ライブラリを使う(C)　<span class="lv">［易］</span></h4>
-<p>getl で2行読み込み、1行目のうしろに2行目をつなげて表示する main を書け。</p>
+}</code></pre><p>解説：scanf での数の入力と getl での文字列の入力をまぜると、改行が残って困る。全部 getl で読み、atoi で数に変える。</p></details></div></details>
+<details class="q" id="q54" data-lv="易" data-ans="アスキエサイシセ"><summary><span class="lv lv0">易</span><span class="qn">問題 54（C）</span><b class="gy">読み込んだ2行をつなげて表示する</b></summary><div class="qb"><p>与えられるコード（問題の前提として最初から書かれている）</p><pre class="code"><code>bool getl(char s[], int lim) {
+    int c, i = 0;
+    for(c = getchar(); c != EOF &amp;&amp; c != '\n'; c = getchar()) {
+        s[i++] = c;
+        if(i+1 &gt;= lim) {
+            break;
+        }
+    }
+    s[i] = '\0';
+    return c != EOF;
+}</code></pre><p>getl で2行読み込み、1行目のうしろに2行目をつなげて表示する main を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アイカキツトニヌ</b></p><pre class="code"><code>int main(void) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int main(void) {</code></li><li data-k="イ"><b>イ</b><code>printf("%s\n", a);</code></li><li data-k="ウ"><b>ウ</b><code>if(strcmp(a, b)) {</code></li><li data-k="エ"><b>エ</b><code>getl(b, 100);</code></li><li data-k="オ"><b>オ</b><code>strcpy(a, b);</code></li><li data-k="カ"><b>カ</b><code>printf("%d\n", n * 2);</code></li><li data-k="キ"><b>キ</b><code>getl(a, 100);</code></li><li data-k="ク"><b>ク</b><code>char a[100];</code></li><li data-k="ケ"><b>ケ</b><code>printf("same\n");</code></li><li data-k="コ"><b>コ</b><code>getl(buf, 100);</code></li><li data-k="サ"><b>サ</b><code>strcat(a, b);</code></li><li data-k="シ"><b>シ</b><code>return 0;</code></li><li data-k="ス"><b>ス</b><code>char a[100], b[100];</code></li><li data-k="セ"><b>セ</b><code>}</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アスキエサイシセ</b></p><pre class="code"><code>int main(void) {
     char a[100], b[100];
     getl(a, 100);
     getl(b, 100);
     strcat(a, b);
     printf("%s\n", a);
     return 0;
-}</code></pre></details></article>
-<article class="q" id="q55" data-lv="易" data-ans="アウカナニヌ"><h4>問題 55　文字列ライブラリを使う(D)　<span class="lv">［易］</span></h4>
-<p>getl で1行読み込み、その長さを表示する main を書け。</p>
+}</code></pre></details></div></details>
+<details class="q" id="q55" data-lv="易" data-ans="アウエクケイ"><summary><span class="lv lv0">易</span><span class="qn">問題 55（D）</span><b class="gy">読み込んだ行の長さを表示する</b></summary><div class="qb"><p>与えられるコード（問題の前提として最初から書かれている）</p><pre class="code"><code>bool getl(char s[], int lim) {
+    int c, i = 0;
+    for(c = getchar(); c != EOF &amp;&amp; c != '\n'; c = getchar()) {
+        s[i++] = c;
+        if(i+1 &gt;= lim) {
+            break;
+        }
+    }
+    s[i] = '\0';
+    return c != EOF;
+}</code></pre><p>getl で1行読み込み、その長さを表示する main を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アウカナニヌ</b></p><pre class="code"><code>int main(void) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int main(void) {</code></li><li data-k="イ"><b>イ</b><code>}</code></li><li data-k="ウ"><b>ウ</b><code>char a[100];</code></li><li data-k="エ"><b>エ</b><code>getl(a, 100);</code></li><li data-k="オ"><b>オ</b><code>strcpy(a, b);</code></li><li data-k="カ"><b>カ</b><code>getl(b, 100);</code></li><li data-k="キ"><b>キ</b><code>char buf[100];</code></li><li data-k="ク"><b>ク</b><code>printf("%d\n", (int)strlen(a));</code></li><li data-k="ケ"><b>ケ</b><code>return 0;</code></li><li data-k="コ"><b>コ</b><code>getl(buf, 100);</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アウエクケイ</b></p><pre class="code"><code>int main(void) {
     char a[100];
     getl(a, 100);
     printf("%d\n", (int)strlen(a));
     return 0;
-}</code></pre></details></article></section>
-<section class="dz" id="d20"><h3 id="sx-20">switch 文</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-20">第15回 完全編 switch 文</a></p><p class="ol">選択肢（同じ選択肢で下の問題をすべて解く）</p><ul class="opt"><li data-k="ア"><b>ア</b><code>int vowel(char c) {</code></li><li data-k="イ"><b>イ</b><code>int countvowel(char s[]) {</code></li><li data-k="ウ"><b>ウ</b><code>int i, k = 0;</code></li><li data-k="エ"><b>エ</b><code>for(i = 0; s[i] != '\0'; ++i) {</code></li><li data-k="オ"><b>オ</b><code>switch(c) {</code></li><li data-k="カ"><b>カ</b><code>switch(s[i]) {</code></li><li data-k="キ"><b>キ</b><code>case 'a': case 'e': case 'i': case 'o': case 'u':</code></li><li data-k="ク"><b>ク</b><code>case a: case e: case i: case o: case u:</code></li><li data-k="ケ"><b>ケ</b><code>return 1;</code></li><li data-k="コ"><b>コ</b><code>default:</code></li><li data-k="サ"><b>サ</b><code>return 0;</code></li><li data-k="シ"><b>シ</b><code>++k;</code></li><li data-k="ス"><b>ス</b><code>break;</code></li><li data-k="セ"><b>セ</b><code>return k;</code></li><li data-k="ソ"><b>ソ</b><code>}</code></li></ul>
-<article class="q" id="q56" data-lv="中" data-ans="アオキケコサソソ"><h4>問題 56　switch 文(A)　<span class="lv">［中］</span></h4>
-<p>文字 c が英小文字の母音（a, e, i, o, u）なら 1、そうでなければ 0 を返す関数 vowel を switch を使って書け。</p>
+}</code></pre></details></div></details></section>
+<section class="dz" id="d20"><h3 id="sx-20">switch 文</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-20">第15回 完全編 switch 文</a></p><details class="q" id="q56" data-lv="中" data-ans="アサキオコエクク"><summary><span class="lv lv1">中</span><span class="qn">問題 56（A）</span><b class="gy">文字が母音かどうかを switch で調べる</b></summary><div class="qb"><p>文字 c が英小文字の母音（a, e, i, o, u）なら 1、そうでなければ 0 を返す関数 vowel を switch を使って書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アオキケコサソソ</b></p><pre class="code"><code>int vowel(char c) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int vowel(char c) {</code></li><li data-k="イ"><b>イ</b><code>case a: case e: case i: case o: case u:</code></li><li data-k="ウ"><b>ウ</b><code>int i, k = 0;</code></li><li data-k="エ"><b>エ</b><code>return 0;</code></li><li data-k="オ"><b>オ</b><code>return 1;</code></li><li data-k="カ"><b>カ</b><code>switch(s[i]) {</code></li><li data-k="キ"><b>キ</b><code>case 'a': case 'e': case 'i': case 'o': case 'u':</code></li><li data-k="ク"><b>ク</b><code>}</code></li><li data-k="ケ"><b>ケ</b><code>return k;</code></li><li data-k="コ"><b>コ</b><code>default:</code></li><li data-k="サ"><b>サ</b><code>switch(c) {</code></li><li data-k="シ"><b>シ</b><code>break;</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アサキオコエクク</b></p><pre class="code"><code>int vowel(char c) {
     switch(c) {
         case 'a': case 'e': case 'i': case 'o': case 'u':
         return 1;
         default:
         return 0;
     }
-}</code></pre><p>解説：case には文字定数 'a' を書く。引用符のない a は変数名と見なされる。</p></details></article>
-<article class="q" id="q57" data-lv="難" data-ans="イウエカキシスソソセソ"><h4>問題 57　switch 文(B)　<span class="lv">［難］</span></h4>
-<p>文字列 s の中の英小文字の母音の個数を、switch を使って数えて返す関数 countvowel を書け。</p>
+}</code></pre><p>解説：case には文字定数 'a' を書く。引用符のない a は変数名と見なされる。</p></details></div></details>
+<details class="q" id="q57" data-lv="難" data-ans="アオキサケスセククカク"><summary><span class="lv lv2">難</span><span class="qn">問題 57（B）</span><b class="gy">文字列の母音の個数を switch で数える</b></summary><div class="qb"><p>文字列 s の中の英小文字の母音の個数を、switch を使って数えて返す関数 countvowel を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">イウエカキシスソソセソ</b></p><pre class="code"><code>int countvowel(char s[]) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int countvowel(char s[]) {</code></li><li data-k="イ"><b>イ</b><code>default:</code></li><li data-k="ウ"><b>ウ</b><code>return 1;</code></li><li data-k="エ"><b>エ</b><code>switch(c) {</code></li><li data-k="オ"><b>オ</b><code>int i, k = 0;</code></li><li data-k="カ"><b>カ</b><code>return k;</code></li><li data-k="キ"><b>キ</b><code>for(i = 0; s[i] != '\0'; ++i) {</code></li><li data-k="ク"><b>ク</b><code>}</code></li><li data-k="ケ"><b>ケ</b><code>case 'a': case 'e': case 'i': case 'o': case 'u':</code></li><li data-k="コ"><b>コ</b><code>return 0;</code></li><li data-k="サ"><b>サ</b><code>switch(s[i]) {</code></li><li data-k="シ"><b>シ</b><code>case a: case e: case i: case o: case u:</code></li><li data-k="ス"><b>ス</b><code>++k;</code></li><li data-k="セ"><b>セ</b><code>break;</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アオキサケスセククカク</b></p><pre class="code"><code>int countvowel(char s[]) {
     int i, k = 0;
     for(i = 0; s[i] != '\0'; ++i) {
         switch(s[i]) {
@@ -774,12 +797,11 @@ int main(void) {
         }
     }
     return k;
-}</code></pre></details></article></section>
-<section class="dz" id="d21"><h3 id="sx-21">2次元配列</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-21">第15回 完全編 多次元配列</a></p><p class="ol">選択肢（同じ選択肢で下の問題をすべて解く）</p><ul class="opt"><li data-k="ア"><b>ア</b><code>int sum2d(int a[3][4]) {</code></li><li data-k="イ"><b>イ</b><code>void rowsum(int a[3][4], int r[3]) {</code></li><li data-k="ウ"><b>ウ</b><code>int i, j, s = 0;</code></li><li data-k="エ"><b>エ</b><code>int i, j;</code></li><li data-k="オ"><b>オ</b><code>for(i = 0; i &lt; 3; ++i) {</code></li><li data-k="カ"><b>カ</b><code>for(j = 0; j &lt; 4; ++j) {</code></li><li data-k="キ"><b>キ</b><code>for(j = 0; j &lt; 3; ++j) {</code></li><li data-k="ク"><b>ク</b><code>s = s + a[i][j];</code></li><li data-k="ケ"><b>ケ</b><code>s = s + a[j][i];</code></li><li data-k="コ"><b>コ</b><code>r[i] = 0;</code></li><li data-k="サ"><b>サ</b><code>r[i] = r[i] + a[i][j];</code></li><li data-k="シ"><b>シ</b><code>return s;</code></li><li data-k="ス"><b>ス</b><code>}</code></li></ul>
-<article class="q" id="q58" data-lv="中" data-ans="アウオカクススシス アウカオクススシス"><h4>問題 58　2次元配列(A)　<span class="lv">［中］</span></h4>
-<p>3行4列の int の2次元配列 a を受け取り、全要素の合計を返す関数 sum2d を書け。</p>
+}</code></pre></details></div></details></section>
+<section class="dz" id="d21"><h3 id="sx-21">2次元配列</h3><p class="ref">まとめの節：<a href="kisopro-kimatsu-c-matome.html#rei-21">第15回 完全編 多次元配列</a></p><details class="q" id="q58" data-lv="中" data-ans="アイコウクエエカエ アイウコクエエカエ"><summary><span class="lv lv1">中</span><span class="qn">問題 58（A）</span><b class="gy">2次元配列の全要素の合計を返す</b></summary><div class="qb"><p>3行4列の int の2次元配列 a を受け取り、全要素の合計を返す関数 sum2d を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アウオカクススシス</b></p><p class="alt">ほかの並べ方：<b class="kg">アウカオクススシス</b></p><pre class="code"><code>int sum2d(int a[3][4]) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>int sum2d(int a[3][4]) {</code></li><li data-k="イ"><b>イ</b><code>int i, j, s = 0;</code></li><li data-k="ウ"><b>ウ</b><code>for(j = 0; j &lt; 4; ++j) {</code></li><li data-k="エ"><b>エ</b><code>}</code></li><li data-k="オ"><b>オ</b><code>for(j = 0; j &lt; 3; ++j) {</code></li><li data-k="カ"><b>カ</b><code>return s;</code></li><li data-k="キ"><b>キ</b><code>s = s + a[j][i];</code></li><li data-k="ク"><b>ク</b><code>s = s + a[i][j];</code></li><li data-k="ケ"><b>ケ</b><code>r[i] = 0;</code></li><li data-k="コ"><b>コ</b><code>for(i = 0; i &lt; 3; ++i) {</code></li><li data-k="サ"><b>サ</b><code>int i, j;</code></li><li data-k="シ"><b>シ</b><code>r[i] = r[i] + a[i][j];</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アイコウクエエカエ</b></p><p class="alt">ほかの並べ方：<b class="kg">アイウコクエエカエ</b></p><pre class="code"><code>int sum2d(int a[3][4]) {
     int i, j, s = 0;
     for(i = 0; i &lt; 3; ++i) {
         for(j = 0; j &lt; 4; ++j) {
@@ -787,11 +809,11 @@ int main(void) {
         }
     }
     return s;
-}</code></pre></details></article>
-<article class="q" id="q59" data-lv="難" data-ans="イエオコカサススス"><h4>問題 59　2次元配列(B)　<span class="lv">［難］</span></h4>
-<p>3行4列の2次元配列 a の各行の合計を、配列 r の r[0], r[1], r[2] に入れる関数 rowsum を書け。</p>
+}</code></pre></details></div></details>
+<details class="q" id="q59" data-lv="難" data-ans="アケシイクサエエエ"><summary><span class="lv lv2">難</span><span class="qn">問題 59（B）</span><b class="gy">2次元配列の行ごとの合計を求める</b></summary><div class="qb"><p>3行4列の2次元配列 a の各行の合計を、配列 r の r[0], r[1], r[2] に入れる関数 rowsum を書け。</p>
 <div class="wk"></div>
-<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">イエオコカサススス</b></p><pre class="code"><code>void rowsum(int a[3][4], int r[3]) {
+<div class="opt"><p class="ol">選択肢</p><ul><li data-k="ア"><b>ア</b><code>void rowsum(int a[3][4], int r[3]) {</code></li><li data-k="イ"><b>イ</b><code>r[i] = 0;</code></li><li data-k="ウ"><b>ウ</b><code>s = s + a[j][i];</code></li><li data-k="エ"><b>エ</b><code>}</code></li><li data-k="オ"><b>オ</b><code>s = s + a[i][j];</code></li><li data-k="カ"><b>カ</b><code>for(j = 0; j &lt; 3; ++j) {</code></li><li data-k="キ"><b>キ</b><code>return s;</code></li><li data-k="ク"><b>ク</b><code>for(j = 0; j &lt; 4; ++j) {</code></li><li data-k="ケ"><b>ケ</b><code>int i, j;</code></li><li data-k="コ"><b>コ</b><code>int i, j, s = 0;</code></li><li data-k="サ"><b>サ</b><code>r[i] = r[i] + a[i][j];</code></li><li data-k="シ"><b>シ</b><code>for(i = 0; i &lt; 3; ++i) {</code></li></ul></div>
+<details class="kai"><summary>答えを見る</summary><p>正解：<b class="kg">アケシイクサエエエ</b></p><pre class="code"><code>void rowsum(int a[3][4], int r[3]) {
     int i, j;
     for(i = 0; i &lt; 3; ++i) {
         r[i] = 0;
@@ -799,7 +821,7 @@ int main(void) {
             r[i] = r[i] + a[i][j];
         }
     }
-}</code></pre><p>解説：r[i] = 0; は内側のループに入る前（行ごとに1回）に置く。</p></details></article></section>
+}</code></pre><p>解説：r[i] = 0; は内側のループに入る前（行ごとに1回）に置く。</p></details></div></details></section>
 <style>
 nav.toc>ul>li{margin:.7rem 0}nav.toc>ul ul{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:0 1rem}nav.toc small{color:var(--muted);margin-left:.5rem;white-space:nowrap}
 .bar{display:flex;flex-wrap:wrap;gap:6px;margin:1rem 0}
@@ -808,10 +830,13 @@ nav.toc>ul>li{margin:.7rem 0}nav.toc>ul ul{margin:0;display:grid;grid-template-c
 .wk button:disabled{opacity:.45;cursor:default}
 .bar button:focus-visible,.wk button:focus-visible,.seq li:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .ref{font-size:.88rem;color:var(--muted)}.ol{font-weight:700;font-size:.92rem;margin-top:1rem}
-.opt{list-style:none;margin:.4rem 0 1rem;padding:.5rem .8rem;border:1px solid var(--rule);border-radius:4px;background:var(--paper);columns:2 17rem;column-gap:1.4rem}
+.q.on .opt{display:none}.opt ul{list-style:none;margin:.4rem 0 1rem;padding:.5rem .8rem;border:1px solid var(--rule);border-radius:4px;background:var(--paper);columns:2 17rem;column-gap:1.4rem}
 .opt li{break-inside:avoid;padding:.12rem 0 .12rem 1.8rem;text-indent:-1.8rem;line-height:1.6}.opt li>*{text-indent:0}.opt b,.pick b{display:inline-block;width:1.8rem;color:var(--accent)}
 .opt code,.pick code,.seq code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;overflow-wrap:anywhere}
-.q{margin:1.6rem 0 2.2rem;scroll-margin-top:12px}.q h4{font-size:1.02rem;margin:0 0 .3rem}.lv{color:var(--muted);font-weight:400;font-size:.88rem;white-space:nowrap}
+.q{margin:.5rem 0;border:1px solid var(--rule);border-radius:6px;scroll-margin-top:12px}.q>summary{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .7rem;padding:.7rem 2.2rem .7rem .8rem;min-height:48px;cursor:pointer;list-style:none;position:relative;line-height:1.5}.q>summary::-webkit-details-marker{display:none}
+.q>summary::after{content:"";position:absolute;right:1rem;top:50%;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg)}.q[open]>summary::after{transform:translateY(-20%) rotate(225deg)}.q[open]>summary{border-bottom:1px solid var(--rule)}.q>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qb{padding:.2rem .8rem .8rem}.qn{color:var(--muted);font-size:.88rem;white-space:nowrap}.gy{flex:1 1 14rem}.lv{flex:none;width:1.7rem;text-align:center;border:1px solid currentColor;border-radius:4px;font-weight:700;font-size:.85rem}.lv0{color:var(--thm)}.lv1{color:var(--note)}.lv2{color:#b3261e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lv2{color:#ff8a80}}:root[data-theme=dark] .lv2{color:#ff8a80}
 .dz,.dz h3{scroll-margin-top:12px}.dz[hidden],.q[hidden],h2[hidden]{display:none}
 .kg{letter-spacing:.08em}.kai{border:1px solid var(--rule);border-radius:4px;background:var(--paper)}.kai summary{padding:.55rem .9rem}.kai>:not(summary){margin-left:.9rem;margin-right:.9rem}
 .ansr{display:flex;align-items:center;gap:.6rem;margin:.8rem 0;font-weight:700}.ansr input{flex:1;min-width:0;min-height:44px;padding:0 .8rem;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-weight:400;font-size:1rem;letter-spacing:.08em}
@@ -828,7 +853,7 @@ nav.toc>ul>li{margin:.7rem 0}nav.toc>ul ul{margin:0;display:grid;grid-template-c
 @media (max-width:640px){.two{grid-template-columns:minmax(0,1fr)}.lft{z-index:2;top:0;background:var(--bg);padding-bottom:6px}.seq{min-height:7rem;max-height:38vh}}
 .tl{display:flex;flex-wrap:wrap;gap:6px;margin:.5rem 0}.hint{font-size:.88rem;color:var(--muted);margin:.4rem 0}
 .res{font-weight:700;margin:.5rem 0;min-height:1.8em}.res.ok{color:var(--thm)}.res.mid{color:var(--note)}
-@media print{.bar,.wk{display:none}}
+@media print{.bar,.wk{display:none}.q.on .opt{display:block}}
 </style>
 <script>
 (function(){
@@ -847,9 +872,9 @@ function tap(n,f){var x=0,y=0;n.addEventListener('pointerdown',function(e){x=e.c
  n.addEventListener('pointerup',function(e){if(e.pointerType==='mouse'||Math.abs(e.clientX-x)+Math.abs(e.clientY-y)>=6)return;lt=Date.now();f()});
  n.addEventListener('click',function(){if(!moved&&Date.now()-lt>700)f()})}
 function build(q){
- var w=q.querySelector('.wk'),S=q.closest('.dz').querySelectorAll('.opt li'),T={},A=q.dataset.ans.split(' '),seq=[],sel=-1;
+ var w=q.querySelector('.wk'),S=q.querySelectorAll('.opt li'),T={},A=q.dataset.ans.split(' '),seq=[],sel=-1;
  [].forEach.call(S,function(li){T[li.dataset.k]=li.querySelector('code').textContent});
- w.textContent='';
+ q.classList.add('on');
  var ar=el('label','ansr','解答:'),inp=el('input'),list=el('ol','seq'),pick=el('div','pick'),tl=el('div','tl'),res=el('p','res');
  inp.type='text';inp.autocomplete='off';inp.spellcheck=false;ar.appendChild(inp);res.setAttribute('role','status');
  function say(x,c,m){res.textContent='';if(m)res.appendChild(el('span','mk',m));res.appendChild(document.createTextNode(x));res.className='res'+(c?' '+c:'')}
@@ -889,7 +914,7 @@ function build(q){
  var up=btn('上へ',function(){mvs(-1)}),dn=btn('下へ',function(){mvs(1)}),
   rm=btn('消す',function(){seq.splice(sel<0?seq.length-1:sel,1);sel=-1;change()}),
   cl=btn('全部消す',function(){seq=[];sel=-1;change()}),go=btn('採点する',grade,'go'),
-  nx=btn('次の問題',function(){var L=Q.filter(function(x){return !x.hidden}),t=L[L.indexOf(q)+1];if(!t)return say('最後の問題です。');if(!t.querySelector('.seq'))build(t);t.scrollIntoView()});
+  nx=btn('次の問題',function(){var L=Q.filter(function(x){return !x.hidden}),t=L[L.indexOf(q)+1];if(!t)return say('最後の問題です。');t.open=true;t.scrollIntoView()});
  [go,up,dn,rm,cl,nx].forEach(function(b){tl.appendChild(b)});
  /* 解答欄に記号を直接打っても並ぶ（ひらがなも可） */
  function typed(){var v=inp.value.normalize('NFKC').replace(/[ぁ-ん]/g,function(c){return String.fromCharCode(c.charCodeAt(0)+96)}).replace(/[\s、,・]/g,'').split(''),bad=v.filter(function(c){return !T[c]});
@@ -901,14 +926,15 @@ function build(q){
  w.appendChild(ar);w.appendChild(two);w.appendChild(el('p','hint','選択肢の行をドラッグしてコード領域に置きます（スマホでは左端の記号をつまむか、行を押すだけでも入ります）。同じ行を何度でも使えます。消すときは選択肢の領域に戻します。解答欄に「アエタ」のように記号を打っても並びます。'));draw();
 }
 var Q=[].slice.call(document.querySelectorAll('.q'));
-Q.forEach(function(q){q.querySelector('.wk').appendChild(btn('この問題を解く',function(){build(q);q.querySelector('.pick button').focus({preventScroll:true})},'go'))});
+function rdy(q){if(q.open&&!q.querySelector('.seq'))build(q)}
+Q.forEach(function(q){q.addEventListener('toggle',function(){rdy(q)});rdy(q)});
 var B=[].slice.call(document.querySelectorAll('.bar [data-f]')),lv='';
 function filt(f){lv=f;B.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f)});Q.forEach(function(q){q.hidden=!!f&&q.dataset.lv!==f});
  var h=null,on=false;[].forEach.call(document.querySelectorAll('main>h2,.dz'),function(x){if(x.tagName==='H2'){if(h)h.hidden=!on;h=x;on=false}else{x.hidden=!x.querySelector('.q:not([hidden])');if(!x.hidden)on=true}});if(h)h.hidden=!on}
 B.forEach(function(b){b.addEventListener('click',function(){filt(b.dataset.f)})});
-document.querySelector('.rnd').addEventListener('click',function(){var L=Q.filter(function(q){return !lv||q.dataset.lv===lv}),q=L[Math.floor(Math.random()*L.length)];q.scrollIntoView();if(!q.querySelector('.seq'))build(q)});
-function hash(){var e=null;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(x){}if(e&&(e.hidden||e.closest('[hidden]'))){filt('')}if(e)e.scrollIntoView()}
-addEventListener('hashchange',hash);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&lv){var t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.hidden)filt('')}});hash();
+document.querySelector('.rnd').addEventListener('click',function(){var L=Q.filter(function(q){return !lv||q.dataset.lv===lv}),q=L[Math.floor(Math.random()*L.length)];q.open=true;q.scrollIntoView()});
+function hash(){var e=null;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(x){}if(e&&(e.hidden||e.closest('[hidden]'))){filt('')}if(e&&e.classList.contains('q'))e.open=true;if(e)e.scrollIntoView()}
+addEventListener('hashchange',hash);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&lv){var t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.hidden)filt('');if(t&&t.classList.contains('q'))t.open=true}});hash();
 })();
 </script>
 
