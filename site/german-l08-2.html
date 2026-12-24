@@ -67,10 +67,6 @@ header.hero{padding-bottom:22px;border-bottom:1px solid var(--line);margin-botto
 .tbtn[aria-pressed="false"]{color:var(--muted);border-style:dashed}
 .tbtn:hover{border-color:var(--accent)}
 .tbtn:focus-visible,.say:focus-visible,summary:focus-visible,.term:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.prog{display:flex;align-items:center;gap:12px;margin:14px 0 0;font-family:var(--f-head);font-size:13px;color:var(--muted);flex-wrap:wrap}
-.prog .bar{flex:1 1 120px;height:6px;background:var(--line);overflow:hidden;max-width:240px}
-.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
-.prog b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lead{font-size:15px;line-height:1.9}
 
 /* 凡例 */
@@ -131,7 +127,7 @@ table.zut td:nth-child(3) .de{font-weight:700}
 .say svg{width:11px;height:11px}
 /* 指で押す所は 44px 以上（ui-ux-pro-max: touch-target-size） */
 @media (pointer:coarse){.say{width:44px;height:44px}.tbtn{min-height:44px}.hero .quick a{min-height:44px;display:inline-flex;align-items:center}nav.toc-m a{min-height:44px;display:flex;align-items:center}}
-button,summary,.done,.term{touch-action:manipulation}
+button,summary,.term{touch-action:manipulation}
 
 /* 品詞分解の表 */
 table.pos{font-size:14.5px}
@@ -176,16 +172,12 @@ details.exr[open]>summary{position:sticky;top:env(safe-area-inset-top,0px);z-ind
 .exr .no{font-family:var(--f-head);font-weight:700;font-size:15px;color:var(--accent);white-space:nowrap}
 .exr .tt{font-size:15.5px;line-height:1.6;min-width:0}
 .exr .tt small{display:block;font-size:12.5px;color:var(--muted);font-style:italic}
-.exr.is-done .tt{color:var(--muted)}
 .exr .chev{width:16px;height:16px;color:var(--muted);align-self:center;transition:transform .2s}
 details.exr[open] .chev{transform:rotate(180deg)}
-.done{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-head);font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none;align-self:center}
-.done input{width:15px;height:15px;margin:0;accent-color:var(--accent);cursor:pointer}
 @media (max-width:640px){
   details.exr>summary{grid-template-columns:minmax(0,1fr) auto auto;gap:2px 10px;padding:10px 4px}
   .exr .no{grid-column:1;grid-row:1;font-size:13.5px}
   .exr .tt{grid-column:1;grid-row:2}
-  .exr .done{grid-column:2;grid-row:1/3;padding:10px;margin:-10px}
   .exr .chev{grid-column:3;grid-row:1/3}
 }
 .exr .body{padding:6px 8px 36px}
@@ -268,7 +260,6 @@ footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-si
     <button type="button" class="tbtn" id="kanaBtn" aria-pressed="true">読みを表示中</button>
     <button type="button" class="tbtn" id="glBtn" aria-pressed="true">品詞・格を表示中</button>
   </div>
-  <div class="prog"><span>Übung の進み具合</span><span class="bar"><i id="progBar"></i></span><b id="progTxt">0 / 12</b></div>
 </header>
 
 <nav class="toc-m" aria-label="目次"><details><summary>目次</summary><ol>
@@ -383,12 +374,12 @@ footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-si
 <!-- ===== 第3部 ===== -->
 <section class="part-head" id="tasks">
   <h2 id="sx-3">第3部　Übung</h2>
-  <p>各問を押すと開きます。どの問題も、例文（1語ずつの読みと品詞・格）、和訳、考察の順に載せ、全単語の品詞分解の表は折りたたんであります。終わった問題には「済」の印を付けられます。</p>
+  <p>各問を押すと開きます。どの問題も、例文（1語ずつの読みと品詞・格）、和訳、考察の順に載せ、全単語の品詞分解の表は折りたたんであります。</p>
 </section>
 
 <h3 id="s-u1">Übung 1 <span class="sec">p.33</span></h3>
 <details class="exr" id="u1">
-<summary><span class="no">Übung 1</span><span class="tt"><span class="de">Wir werden alt, wenn die Erinnerung uns zu freuen beginnt. Wir sind alt, wenn sie uns schmerzt.</span><small>Peter Sirius</small></span><label class="done"><input type="checkbox" id="done-u1" data-key="de-l08t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<summary><span class="no">Übung 1</span><span class="tt"><span class="de">Wir werden alt, wenn die Erinnerung uns zu freuen beginnt. Wir sind alt, wenn sie uns schmerzt.</span><small>Peter Sirius</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
 <div class="body">
 <div class="mondai"><div class="mh">問題<span>次の文を見て、（　）に日本語を、＿＿にドイツ語を補い、和訳しよう。</span></div><p class="small">赤い下線の部分が答えです。</p><p class="item"><b>a.</b> 第1文の副文の定動詞は <u>beginnt</u> である。この動詞は、自動詞としても他動詞としても使用されるが、ここでは、zu不定詞句が目的語にあたる働きをするので、（<u>他</u>）動詞として使用されている。なお、目的語にあたる zu不定詞句は <u>uns zu freuen</u> である。</p><p class="item"><b>b.</b> 第1文と第2文とでは、主文の定動詞に対立が見られる。werden は（<u>変化（老いていくこと）</u>）を、sind は（<u>状態（すでに老いていること）</u>）を表わしている。</p></div>
 <div class="lbl">例文</div>
@@ -404,7 +395,7 @@ footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-si
 
 <h3 id="s-u2">Übung 2 <span class="sec">p.33</span></h3>
 <details class="exr" id="u2">
-<summary><span class="no">Übung 2</span><span class="tt"><span class="de">Es gehört Mut dazu, sich seiner Angst zu stellen und sie auszuhalten.</span><small>Hoimar von Ditfurth</small></span><label class="done"><input type="checkbox" id="done-u2" data-key="de-l08t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<summary><span class="no">Übung 2</span><span class="tt"><span class="de">Es gehört Mut dazu, sich seiner Angst zu stellen und sie auszuhalten.</span><small>Hoimar von Ditfurth</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
 <div class="body">
 <div class="mondai"><div class="mh">問題<span>次の文を見て、（　）に日本語を、＿＿にドイツ語を補い、和訳しよう。</span></div><p class="small">赤い下線の部分が答えです。</p><p class="item"><b>a.</b> この文の定動詞は、非分離動詞 <u>gehört</u>（不定詞 gehören）である。</p><p class="item"><b>b.</b> dazu は前つづりではなく、（<u>前置</u>）詞 <u>zu</u> の融合形である。dazu の da- は、後続する zu（<u>不定詞句</u>）を指している。</p><p class="item"><b>c.</b> 再帰動詞 sich⁴ et³ stellen が見つかるはずである。これは（<u>〜に立ち向かう</u>）などと訳する。</p><p class="item"><b>d.</b> 主語は <u>Mut</u> であり、<u>Es</u> は文頭の欠落を避けるために使われている。</p></div>
 <div class="lbl">例文</div>
@@ -420,7 +411,7 @@ footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-si
 
 <h3 id="s-u3">Übung 3　和訳しよう <span class="sec">p.33</span></h3>
 <details class="exr" id="u3-1">
-<summary><span class="no">Übung 3-1</span><span class="tt"><span class="de">Vergeude keine Energie, verwerte und veredle sie.</span><small>Wilhelm Ostwald</small></span><label class="done"><input type="checkbox" id="done-u3-1" data-key="de-l08t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<summary><span class="no">Übung 3-1</span><span class="tt"><span class="de">Vergeude keine Energie, verwerte und veredle sie.</span><small>Wilhelm Ostwald</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
 <div class="body">
 
 <div class="lbl">例文</div>
@@ -434,7 +425,7 @@ footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-si
 </details>
 </div></details>
 <details class="exr" id="u3-2">
-<summary><span class="no">Übung 3-2</span><span class="tt"><span class="de">Hilf dir selbst, so hilft dir Gott!</span><small>諺</small></span><label class="done"><input type="checkbox" id="done-u3-2" data-key="de-l08t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<summary><span class="no">Übung 3-2</span><span class="tt"><span class="de">Hilf dir selbst, so hilft dir Gott!</span><small>諺</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
 <div class="body">
 
 <div class="lbl">例文</div>
@@ -448,7 +439,7 @@ footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-si
 </details>
 </div></details>
 <details class="exr" id="u3-3">
-<summary><span class="no">Übung 3-3</span><span class="tt"><span class="de">Willst du den Charakter eines Menschen erkennen, so gib ihm Macht.</span><small>Lincoln</small></span><label class="done"><input type="checkbox" id="done-u3-3" data-key="de-l08t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<summary><span class="no">Übung 3-3</span><span class="tt"><span class="de">Willst du den Charakter eines Menschen erkennen, so gib ihm Macht.</span><small>Lincoln</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
 <div class="body">
 
 <div class="lbl">例文</div>
@@ -462,7 +453,7 @@ footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-si
 </details>
 </div></details>
 <details class="exr" id="u3-4">
-<summary><span class="no">Übung 3-4</span><span class="tt"><span class="de">Darin besteht des Lebens Wert, nicht für sich allein zu leben.</span><small>Menander</small></span><label class="done"><input type="checkbox" id="done-u3-4" data-key="de-l08t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<summary><span class="no">Übung 3-4</span><span class="tt"><span class="de">Darin besteht des Lebens Wert, nicht für sich allein zu leben.</span><small>Menander</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
 <div class="body">
 
 <div class="lbl">例文</div>
@@ -476,7 +467,7 @@ footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-si
 </details>
 </div></details>
 <details class="exr" id="u3-5">
-<summary><span class="no">Übung 3-5</span><span class="tt"><span class="de">In der Politik geht es nicht darum, recht zu haben, sondern recht zu behalten.</span><small>Konrad Adenauer</small></span><label class="done"><input type="checkbox" id="done-u3-5" data-key="de-l08t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<summary><span class="no">Übung 3-5</span><span class="tt"><span class="de">In der Politik geht es nicht darum, recht zu haben, sondern recht zu behalten.</span><small>Konrad Adenauer</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
 <div class="body">
 
 <div class="lbl">例文</div>
@@ -490,7 +481,7 @@ footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-si
 </details>
 </div></details>
 <details class="exr" id="u3-6">
-<summary><span class="no">Übung 3-6</span><span class="tt"><span class="de">Ich bin zu schwach, um mich beugen zu können.</span><small>Charles de Gaulle</small></span><label class="done"><input type="checkbox" id="done-u3-6" data-key="de-l08t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<summary><span class="no">Übung 3-6</span><span class="tt"><span class="de">Ich bin zu schwach, um mich beugen zu können.</span><small>Charles de Gaulle</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
 <div class="body">
 
 <div class="lbl">例文</div>
@@ -504,7 +495,7 @@ footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-si
 </details>
 </div></details>
 <details class="exr" id="u3-7">
-<summary><span class="no">Übung 3-7</span><span class="tt"><span class="de">Habe den Mut, deinen Ehrgeiz und deine Träume zu erfüllen: Denn Mut ist stark genug, Wunder zu bewirken.</span><small>Goethe</small></span><label class="done"><input type="checkbox" id="done-u3-7" data-key="de-l08t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<summary><span class="no">Übung 3-7</span><span class="tt"><span class="de">Habe den Mut, deinen Ehrgeiz und deine Träume zu erfüllen: Denn Mut ist stark genug, Wunder zu bewirken.</span><small>Goethe</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
 <div class="body">
 
 <div class="lbl">例文</div>
@@ -518,7 +509,7 @@ footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-si
 </details>
 </div></details>
 <details class="exr" id="u3-8">
-<summary><span class="no">Übung 3-8</span><span class="tt"><span class="de">Versuche gerade im Unglück Gleichmut zu bewahren.</span><small>Horaz</small></span><label class="done"><input type="checkbox" id="done-u3-8" data-key="de-l08t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<summary><span class="no">Übung 3-8</span><span class="tt"><span class="de">Versuche gerade im Unglück Gleichmut zu bewahren.</span><small>Horaz</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
 <div class="body">
 
 <div class="lbl">例文</div>
@@ -532,7 +523,7 @@ footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-si
 </details>
 </div></details>
 <details class="exr" id="u3-9">
-<summary><span class="no">Übung 3-9</span><span class="tt"><span class="de">Es ist gefährlich, über einen Witz zu lachen. Man bekommt ihn dann immer wieder zu hören.</span><small>Danny Kaye</small></span><label class="done"><input type="checkbox" id="done-u3-9" data-key="de-l08t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<summary><span class="no">Übung 3-9</span><span class="tt"><span class="de">Es ist gefährlich, über einen Witz zu lachen. Man bekommt ihn dann immer wieder zu hören.</span><small>Danny Kaye</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
 <div class="body">
 
 <div class="lbl">例文</div>
@@ -546,7 +537,7 @@ footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-si
 </details>
 </div></details>
 <details class="exr" id="u3-10">
-<summary><span class="no">Übung 3-10</span><span class="tt"><span class="de">Auch wenn die Kräfte fehlen, ist doch der Wille zu loben.</span><small>Ovid</small></span><label class="done"><input type="checkbox" id="done-u3-10" data-key="de-l08t2-done"> 済</label><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+<summary><span class="no">Übung 3-10</span><span class="tt"><span class="de">Auch wenn die Kräfte fehlen, ist doch der Wille zu loben.</span><small>Ovid</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
 <div class="body">
 
 <div class="lbl">例文</div>
@@ -569,7 +560,7 @@ footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-si
 
 <script>
 (function(){
-  var root=document.documentElement, KEY='de-l08t2-done';
+  var root=document.documentElement;
   function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 
@@ -590,20 +581,6 @@ footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-si
     b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
       try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(b.dataset.say);u.lang='de-DE';u.rate=.88;speechSynthesis.speak(u)}catch(err){}});
   });
-
-  // 済と進み具合
-  var boxes=[].slice.call(document.querySelectorAll('.done input'));
-  var st={};try{st=JSON.parse(get(KEY)||'{}')}catch(e){st={}}
-  function prog(){var n=boxes.filter(function(x){return x.checked}).length;
-    var bar=document.getElementById('progBar'),t=document.getElementById('progTxt');
-    if(bar)bar.style.width=(boxes.length?n/boxes.length*100:0)+'%'; if(t)t.textContent=n+' / '+boxes.length}
-  boxes.forEach(function(x){
-    var ex=x.closest('details.exr');
-    x.checked=!!st[x.id]; if(ex)ex.classList.toggle('is-done',x.checked);
-    x.closest('label').addEventListener('click',function(e){e.stopPropagation()});
-    x.addEventListener('change',function(){st[x.id]=x.checked;set(KEY,JSON.stringify(st));if(ex)ex.classList.toggle('is-done',x.checked);prog()});
-  });
-  prog();
 
   // 演習の最後に「閉じる」
   document.querySelectorAll('details.exr>.body').forEach(function(b){

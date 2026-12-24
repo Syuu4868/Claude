@@ -67,10 +67,6 @@ header.hero{padding-bottom:22px;border-bottom:1px solid var(--line);margin-botto
 .tbtn[aria-pressed="false"]{color:var(--muted);border-style:dashed}
 .tbtn:hover{border-color:var(--accent)}
 .tbtn:focus-visible,.say:focus-visible,summary:focus-visible,.term:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.prog{display:flex;align-items:center;gap:12px;margin:14px 0 0;font-family:var(--f-head);font-size:13px;color:var(--muted);flex-wrap:wrap}
-.prog .bar{flex:1 1 120px;height:6px;background:var(--line);overflow:hidden;max-width:240px}
-.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
-.prog b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lead{font-size:15px;line-height:1.9}
 
 /* 凡例 */
@@ -131,7 +127,7 @@ table.zut td:nth-child(3) .de{font-weight:700}
 .say svg{width:11px;height:11px}
 /* 指で押す所は 44px 以上（ui-ux-pro-max: touch-target-size） */
 @media (pointer:coarse){.say{width:44px;height:44px}.tbtn{min-height:44px}.hero .quick a{min-height:44px;display:inline-flex;align-items:center}nav.toc-m a{min-height:44px;display:flex;align-items:center}}
-button,summary,.done,.term{touch-action:manipulation}
+button,summary,.term{touch-action:manipulation}
 
 /* 品詞分解の表 */
 table.pos{font-size:14.5px}
@@ -176,16 +172,12 @@ details.exr[open]>summary{position:sticky;top:env(safe-area-inset-top,0px);z-ind
 .exr .no{font-family:var(--f-head);font-weight:700;font-size:15px;color:var(--accent);white-space:nowrap}
 .exr .tt{font-size:15.5px;line-height:1.6;min-width:0}
 .exr .tt small{display:block;font-size:12.5px;color:var(--muted);font-style:italic}
-.exr.is-done .tt{color:var(--muted)}
 .exr .chev{width:16px;height:16px;color:var(--muted);align-self:center;transition:transform .2s}
 details.exr[open] .chev{transform:rotate(180deg)}
-.done{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-head);font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none;align-self:center}
-.done input{width:15px;height:15px;margin:0;accent-color:var(--accent);cursor:pointer}
 @media (max-width:640px){
   details.exr>summary{grid-template-columns:minmax(0,1fr) auto auto;gap:2px 10px;padding:10px 4px}
   .exr .no{grid-column:1;grid-row:1;font-size:13.5px}
   .exr .tt{grid-column:1;grid-row:2}
-  .exr .done{grid-column:2;grid-row:1/3;padding:10px;margin:-10px}
   .exr .chev{grid-column:3;grid-row:1/3}
 }
 .exr .body{padding:6px 8px 36px}
@@ -262,13 +254,10 @@ button.cell.masked::after{content:"？";position:absolute;inset:3px 0;display:fl
 button.cell:not(.masked) .in{animation:pop .18s ease-out}
 @keyframes pop{from{opacity:.2}to{opacity:1}}
 .set{scroll-margin-top:80px}
-.set.is-done .tbl{opacity:.55}
 .set .sethead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:40px 0 10px}
 .set .sethead h3{all:unset;font-family:var(--f-head);font-weight:700;font-size:18px;line-height:1.45;flex:1 1 16em}
 .set .sethead .tag{font-size:12.5px;color:var(--muted);font-family:var(--f-head)}
 .set .sethead .mini{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.set .done{font-family:var(--f-head);font-size:13px;display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 8px;border:1px solid var(--line);border-radius:2px;cursor:pointer}
-.set .done input{width:16px;height:16px;accent-color:var(--accent)}
 .set .note{font-size:13.5px;color:var(--muted);margin:-4px 0 18px}
 .hidekana .kana{display:none}
 .empty{color:var(--muted);padding:20px 0}

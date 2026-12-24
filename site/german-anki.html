@@ -588,7 +588,7 @@ a.card:hover{background:var(--sunken)}
     var dn=sets.filter(function(s){return st.done[s.dataset.id]}).length;
     document.getElementById('cnt').textContent='表示 '+n+'表・覚えた '+dn+' / '+sets.length;
     var ol=document.getElementById('atoc'); ol.innerHTML='';
-    visible().forEach(function(s){var li=document.createElement('li'),x=document.createElement('a');x.href='#'+s.id;x.textContent=s.querySelector('h3').textContent+(st.done[s.dataset.id]?'（済）':'');li.appendChild(x);ol.appendChild(li)});
+    visible().forEach(function(s){var li=document.createElement('li'),x=document.createElement('a');x.href='#'+s.id;x.textContent=s.querySelector('h3').textContent+(st.done[s.dataset.id]?'（覚えた）':'');li.appendChild(x);ol.appendChild(li)});
     syncLk(a,b);
     st.from=from.value; st.to=to.value; st.skip=skip.checked; save();
   }

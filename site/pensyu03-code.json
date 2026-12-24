@@ -1,42 +1,42 @@
 [
 [
 "pensyu03/c1.rb",
-"def vec_norm(arr)\n  s = 0\n  arr.each do |x|\n    s = s + x * x\n  end\n  Math.sqrt(s)\nend\n"
+"def vec_norm(arr)  # 配列 arr を受け取る\n  s = 0            # 2乗の和を入れる変数\n  arr.each do |x|  # 要素を1つずつ x に入れて繰り返す\n    s = s + x * x  # x の2乗を足す\n  end              # 繰り返しの終わり\n  Math.sqrt(s)     # 和の平方根が戻り値になる\nend                # メソッドの終わり\n"
 ],
 [
 "pensyu03/c1-betsu.rb",
-"def vec_norm(arr)\n  s = 0.0\n  i = 0\n  while i < arr.length do\n    s = s + arr[i] ** 2\n    i = i + 1\n  end\n  Math.sqrt(s)\nend\n"
+"def vec_norm(arr)          # 配列 arr を受け取る\n  s = 0.0                  # 2乗の和（実数で始める）\n  i = 0                    # 添字\n  while i < arr.length do  # 最後の要素まで\n    s = s + arr[i] ** 2    # i 番目の要素の2乗を足す\n    i = i + 1              # 次の要素へ\n  end                      # 繰り返しの終わり\n  Math.sqrt(s)             # 和の平方根を返す\nend                        # メソッドの終わり\n"
 ],
 [
 "pensyu03/c2.rb",
-"def prefix_sum(a)\n  b = []\n  s = 0\n  a.each do |x|\n    s = s + x\n    b.push(s)\n  end\n  b\nend\n"
+"def prefix_sum(a)  # 配列 a を受け取る\n  b = []           # 答えの配列（最初は空）\n  s = 0            # ここまでの和\n  a.each do |x|    # 要素を先頭から1つずつ x に\n    s = s + x      # 和に x を足す\n    b.push(s)      # 今の和を b の末尾に加える\n  end              # 繰り返しの終わり\n  b                # 配列 b が戻り値になる\nend                # メソッドの終わり\n"
 ],
 [
 "pensyu03/c2-betsu.rb",
-"def prefix_sum(a)\n  n = a.length\n  b = Array.new(n, 0)\n  b[0] = a[0]\n  i = 1\n  while i < n do\n    b[i] = b[i - 1] + a[i]\n    i = i + 1\n  end\n  b\nend\n"
+"def prefix_sum(a)           # 配列 a を受け取る\n  n = a.length              # 要素の数\n  b = Array.new(n, 0)       # 長さ n の配列（中身は 0）\n  b[0] = a[0]               # 最初は a[0] そのもの\n  i = 1                     # 2番目から\n  while i < n do            # 最後の要素まで\n    b[i] = b[i - 1] + a[i]  # 1つ前までの和に a[i] を足す\n    i = i + 1               # 次へ\n  end                       # 繰り返しの終わり\n  b                         # 配列 b を返す\nend                         # メソッドの終わり\n"
 ],
 [
 "pensyu03/c3.rb",
-"def has_duplicates?(arr)\n  n = arr.length\n  i = 0\n  while i < n do\n    j = i + 1\n    while j < n do\n      if arr[i] + arr[j] == 0\n        return true\n      end\n      j = j + 1\n    end\n    i = i + 1\n  end\n  false\nend\n"
+"def has_duplicates?(arr)       # 配列 arr を受け取る\n  n = arr.length               # 要素の数\n  i = 0                        # 1つ目の数の添字\n  while i < n do               # 1つ目を順に選ぶ\n    j = i + 1                  # 2つ目は i より後ろから選ぶ\n    while j < n do             # 2つ目を順に選ぶ\n      if arr[i] + arr[j] == 0  # 足して 0 になったら\n        return true            # その場で true を返して終わる\n      end                      # if の終わり\n      j = j + 1                # 次の2つ目へ\n    end                        # 内側の繰り返しの終わり\n    i = i + 1                  # 次の1つ目へ\n  end                          # 外側の繰り返しの終わり\n  false                        # 最後まで見つからなければ false\nend                            # メソッドの終わり\n"
 ],
 [
 "pensyu03/c3-betsu.rb",
-"def has_duplicates?(arr)\n  seen = Array.new(201, false)\n  arr.each do |x|\n    if seen[-x + 100]\n      return true\n    end\n    seen[x + 100] = true\n  end\n  false\nend\n"
+"def has_duplicates?(arr)        # 配列 arr を受け取る\n  seen = Array.new(201, false)  # -100〜100 が出たかの表\n  arr.each do |x|               # 要素を先頭から1つずつ x に\n    if seen[-x + 100]           # 相手の -x がもう出ていれば\n      return true               # 足して 0 になる2数がある\n    end                         # if の終わり\n    seen[x + 100] = true        # x が出たことを記録する\n  end                           # 繰り返しの終わり\n  false                         # 最後まで見つからなければ false\nend                             # メソッドの終わり\n"
 ],
 [
 "pensyu03/c4.rb",
-"def regression(n, xarr, yarr)\n  sx = 0.0\n  sy = 0.0\n  sxx = 0.0\n  sxy = 0.0\n  i = 0\n  while i < n do\n    sx = sx + xarr[i]\n    sy = sy + yarr[i]\n    sxx = sxx + xarr[i] * xarr[i]\n    sxy = sxy + xarr[i] * yarr[i]\n    i = i + 1\n  end\n  d = n * sxx - sx * sx\n  a = (n * sxy - sx * sy) / d\n  b = (sxx * sy - sxy * sx) / d\n  printf(\"%.3f %.3f\\n\", a, b)\nend\n"
+"def regression(n, xarr, yarr)     # データの個数と2つの配列\n  sx = 0.0                        # x の和\n  sy = 0.0                        # y の和\n  sxx = 0.0                       # x の2乗の和\n  sxy = 0.0                       # x × y の和\n  i = 0                           # 添字\n  while i < n do                  # n 個のデータを順に\n    sx = sx + xarr[i]             # x を足す\n    sy = sy + yarr[i]             # y を足す\n    sxx = sxx + xarr[i] * xarr[i]  # x の2乗を足す\n    sxy = sxy + xarr[i] * yarr[i]  # x × y を足す\n    i = i + 1                     # 次のデータへ\n  end                             # 繰り返しの終わり\n  d = n * sxx - sx * sx           # a と b に共通の分母\n  a = (n * sxy - sx * sy) / d     # 傾き\n  b = (sxx * sy - sxy * sx) / d   # 切片\n  printf(\"%.3f %.3f\\n\", a, b)     # 3桁ずつ、空白1つ、最後に改行\nend                               # メソッドの終わり\n"
 ],
 [
 "pensyu03/c4-betsu.rb",
-"def regression(n, xarr, yarr)\n  sx = 0.0\n  sy = 0.0\n  sxx = 0.0\n  sxy = 0.0\n  i = 0\n  while i < n do\n    sx = sx + xarr[i]\n    sy = sy + yarr[i]\n    sxx = sxx + xarr[i] * xarr[i]\n    sxy = sxy + xarr[i] * yarr[i]\n    i = i + 1\n  end\n  a = (n * sxy - sx * sy) / (n * sxx - sx * sx)\n  b = (sy - a * sx) / n\n  printf(\"%.3f %.3f\\n\", a, b)\nend\n"
+"def regression(n, xarr, yarr)     # データの個数と2つの配列\n  sx = 0.0                        # x の和\n  sy = 0.0                        # y の和\n  sxx = 0.0                       # x の2乗の和\n  sxy = 0.0                       # x × y の和\n  i = 0                           # 添字\n  while i < n do                  # n 個のデータを順に\n    sx = sx + xarr[i]             # x を足す\n    sy = sy + yarr[i]             # y を足す\n    sxx = sxx + xarr[i] * xarr[i]  # x の2乗を足す\n    sxy = sxy + xarr[i] * yarr[i]  # x × y を足す\n    i = i + 1                     # 次のデータへ\n  end                             # 繰り返しの終わり\n  a = (n * sxy - sx * sy) / (n * sxx - sx * sx)  # 傾き\n  b = (sy - a * sx) / n           # 平均の点を通るように切片を決める\n  printf(\"%.3f %.3f\\n\", a, b)     # 3桁ずつ、空白1つ、最後に改行\nend                               # メソッドの終わり\n"
 ],
 [
 "pensyu03/c5.rb",
-"def janken(n, arr1, arr2)\n  win = 0\n  loss = 0\n  draw = 0\n  i = 0\n  while i < n do\n    d = (arr2[i] - arr1[i] + 3) % 3\n    if d == 0\n      draw = draw + 1\n    elsif d == 1\n      win = win + 1\n    else\n      loss = loss + 1\n    end\n    i = i + 1\n  end\n  printf(\"Total: %d, Win: %d, Loss: %d, Draw: %d\\n\", n, win, loss, draw)\nend\n"
+"def janken(n, arr1, arr2)         # 回数と2人の手の配列\n  win = 0                         # 第1プレイヤーの勝ち数\n  loss = 0                        # 負け数\n  draw = 0                        # あいこの数\n  i = 0                           # 何回目か（添字）\n  while i < n do                  # n 回分を順に\n    d = (arr2[i] - arr1[i] + 3) % 3  # 2人の手の差（0, 1, 2）\n    if d == 0                     # 同じ手なら\n      draw = draw + 1             # あいこ\n    elsif d == 1                  # 相手が1つ先の手なら\n      win = win + 1               # 第1プレイヤーの勝ち\n    else                          # そうでなければ（d が 2）\n      loss = loss + 1             # 第1プレイヤーの負け\n    end                           # if の終わり\n    i = i + 1                     # 次の回へ\n  end                             # 繰り返しの終わり\n  printf(\"Total: %d, Win: %d, Loss: %d, Draw: %d\\n\", n, win, loss, draw)  # 形式どおりに出力\nend                               # メソッドの終わり\n"
 ],
 [
 "pensyu03/c5-betsu.rb",
-"def janken(n, arr1, arr2)\n  win = 0\n  draw = 0\n  i = 0\n  while i < n do\n    p1 = arr1[i]\n    p2 = arr2[i]\n    if p1 == p2\n      draw = draw + 1\n    elsif (p1 == 0 && p2 == 1) || (p1 == 1 && p2 == 2) || (p1 == 2 && p2 == 0)\n      win = win + 1\n    end\n    i = i + 1\n  end\n  loss = n - win - draw\n  puts(\"Total: \" + n.to_s + \", Win: \" + win.to_s + \", Loss: \" + loss.to_s + \", Draw: \" + draw.to_s)\nend\n"
+"def janken(n, arr1, arr2)         # 回数と2人の手の配列\n  win = 0                         # 第1プレイヤーの勝ち数\n  draw = 0                        # あいこの数\n  i = 0                           # 何回目か（添字）\n  while i < n do                  # n 回分を順に\n    p1 = arr1[i]                  # 第1プレイヤーの手\n    p2 = arr2[i]                  # 第2プレイヤーの手\n    if p1 == p2                   # 同じ手なら\n      draw = draw + 1             # あいこ\n    elsif (p1 == 0 && p2 == 1) || (p1 == 1 && p2 == 2) || (p1 == 2 && p2 == 0)  # 勝つ3通り\n      win = win + 1               # 勝ち\n    end                           # if の終わり\n    i = i + 1                     # 次の回へ\n  end                             # 繰り返しの終わり\n  loss = n - win - draw           # 残りは負け\n  puts(\"Total: \" + n.to_s + \", Win: \" + win.to_s + \", Loss: \" + loss.to_s + \", Draw: \" + draw.to_s)  # 文字列をつないで出力\nend                               # メソッドの終わり\n"
 ]
 ]

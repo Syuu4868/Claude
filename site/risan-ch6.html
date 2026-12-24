@@ -151,7 +151,6 @@ details.exr>summary:hover{background:var(--sunken)}
 .exr .tt{font-family:var(--f-head);font-weight:700;font-size:16px;line-height:1.55}
 .exr .tt small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
 .exr .tt{text-wrap:balance}
-.exr .done{align-self:center}
 /* 開いている演習の見出し行は、読み進めても上に残す */
 details.exr[open]>summary{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 details.exr[open]>summary:hover{background:var(--sunken)}
@@ -159,7 +158,6 @@ details.exr[open]>summary:hover{background:var(--sunken)}
   details.exr>summary{grid-template-columns:minmax(0,1fr) auto auto;gap:0 10px;padding:10px 4px 12px}
   .exr .no{grid-column:1;grid-row:1;font-size:13.5px;min-width:0;line-height:1.5}
   .exr .tt{grid-column:1;grid-row:2}
-  .exr .done{grid-column:2;grid-row:1/3}
   .exr .chev{grid-column:3;grid-row:1/3}
 }
 /* 大問の見出し（3a・4a・5a・6a の前に1回だけ） */
@@ -219,15 +217,6 @@ footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-si
 .gpop{position:absolute;z-index:20;max-width:min(320px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--ink);font-size:13.5px;line-height:1.7;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .gpop b{display:block;font-family:var(--f-head);font-size:13.5px;margin-bottom:2px}
 
-/* 済 */
-.done{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-head);font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none}
-.done input{width:14px;height:14px;margin:0;accent-color:var(--accent);cursor:pointer}
-.done:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
-details.exr.is-done>summary .tt{color:var(--muted)}
-.prog{display:flex;align-items:center;gap:12px;margin:4px 0 16px;font-family:var(--f-head);font-size:13px;color:var(--muted)}
-.prog .bar{flex:1 1 auto;height:6px;background:var(--line);overflow:hidden;max-width:240px}
-.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
-.prog b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums}
 
 /* 印刷 */
 @media print{
@@ -330,8 +319,6 @@ strong.def{font-weight:700;color:var(--ink)}
 .tdef-d .sub-h{font-family:var(--f-head);font-weight:700;font-size:13.5px;color:var(--muted);margin:16px 0 4px;letter-spacing:.04em}
 .tdef-d ul,.tdef-d ol{margin-bottom:8px}
 .tdef-d li{margin-bottom:2px}
-.prog small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
-.prog b{white-space:nowrap}
 pre.io .io-in .c{font-weight:400}
 @media (max-width:640px){.prog{flex-wrap:wrap;row-gap:6px}.prog>span:first-child{flex-basis:100%}.prog .bar{max-width:none}}
 /* ===== 見出し番号と演算子の表（Version 25） ===== */
@@ -453,7 +440,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
     <li class="sub"><a href="#ex-g3">問題 6.3</a></li>
 </ol></details></nav>
 
-<p class="lead">第1部は教科書の本文を節ごとにまとめたもの、第2部はこの章で初めて出てきた用語と記号の一覧、第3部は章末の演習問題の解答と解説です。<span class="screen-only">点線の下線が付いた用語は、触れると説明が出ます。演習問題は1問ずつ開閉でき、「済」に印を付けると進み具合が記録されます（このブラウザの中だけ）。</span></p>
+<p class="lead">第1部は教科書の本文を節ごとにまとめたもの、第2部はこの章で初めて出てきた用語と記号の一覧、第3部は章末の演習問題の解答と解説です。<span class="screen-only">点線の下線が付いた用語は、触れると説明が出ます。演習問題は1問ずつ開閉できます。</span></p>
 
 <!-- ======================= 第1部 ======================= -->
 <section class="part-head" id="lesson">
@@ -680,7 +667,6 @@ x \in \overline{\textstyle\bigcup_i A_i} &\iff \neg\exists i\,(x \in A_i)\\
   <h2 id="sx-3">第3部　演習問題</h2>
   <p>教科書 p.47–48 の演習問題です。小問ごとに、問題文、解答（教科書の付録A p.105 にもとづく）、解説、補足を載せました。</p>
 </section>
-<div class="prog" id="prog"><span>取り組んだ問題</span><span class="bar"><i></i></span><b>0 / 0</b></div>
 
 <h4 class="exg" id="ex-g1">問題 6.1 <span>直積の部分集合を外延的記法で表す（p.47）</span></h4>
 <p class="aside">付録Aの前置き：\(S = \{1, 2\}\)、\(T = \{8, 9\}\) である。</p>
@@ -959,33 +945,6 @@ var GLOSS={
   document.addEventListener('click',function(e){if(!termOf(e)&&!pop.contains(e.target))hideT();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')hideT();});
   window.addEventListener('resize',hideT);
-})();
-
-/* ---------- 5. 取り組み済みの印 ---------- */
-(function(){
-  var KEY='dm06-done',done={};
-  try{done=JSON.parse(store(KEY)||'{}')||{};}catch(e){done={};}
-  var all=[].slice.call(document.querySelectorAll('details.exr'));
-  var prog=document.getElementById('prog');
-  function update(){
-    var n=all.filter(function(d){return d.classList.contains('is-done');}).length;
-    if(prog){prog.querySelector('b').textContent=n+' / '+all.length;prog.querySelector('.bar i').style.width=(100*n/all.length)+'%';}
-  }
-  all.forEach(function(d){
-    var id=d.querySelector('.no').textContent.trim();
-    var lab=el('label','done'),cb=el('input');cb.type='checkbox';cb.id='done-'+id;
-    cb.setAttribute('aria-label',id+' に取り組んだ');
-    lab.append(cb,el('span',null,'済'));
-    var chev=d.querySelector('summary .chev');chev.parentNode.insertBefore(lab,chev);
-    if(done[id]){cb.checked=true;d.classList.add('is-done');}
-    lab.addEventListener('click',function(e){e.stopPropagation();});
-    cb.addEventListener('change',function(){
-      d.classList.toggle('is-done',cb.checked);
-      if(cb.checked)done[id]=1;else delete done[id];
-      store(KEY,JSON.stringify(done));update();
-    });
-  });
-  update();
 })();
 
 /* ---------- 6. 印刷のときは演習と考察を全部開く（印刷後は元に戻す。元から開いていたものは開いたまま） ---------- */

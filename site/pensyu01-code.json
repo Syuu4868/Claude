@@ -1,34 +1,34 @@
 [
 [
 "pensyu01/a1.rb",
-"def ken2m(x)\n  printf(\"%.3f\", x * 6 * 0.303)\nend\n"
+"def ken2m(x)\n  printf(\"%.3f\", x * 6 * 0.303)  # 1間 = 6尺 = 6 * 0.303 m、改行は付けない\nend\n"
 ],
 [
 "pensyu01/a2.rb",
-"def distance(x1, x2, y1, y2)\n  d = Math.sqrt((x1 - y1) ** 2 + (x2 - y2) ** 2)\n  printf(\"%.3f\", d)\nend\n"
+"def distance(x1, x2, y1, y2)\n  d = Math.sqrt((x1 - y1) ** 2 + (x2 - y2) ** 2)\n  printf(\"%.3f\", d)  # 小数点以下3桁、改行は付けない\nend\n"
 ],
 [
 "pensyu01/a3.rb",
-"def table(i, j)\n  print((i * i + j * j + 2 * i * j - 3 * i - j + 2) / 2)\nend\n"
+"def table(i, j)\n  print((i * i + j * j + 2 * i * j - 3 * i - j + 2) / 2)  # 改行は付けない\nend\n"
 ],
 [
 "pensyu01/a3-betsu.rb",
-"def table(i, j)\n  d = i + j - 1\n  print(d * (d - 1) / 2 + j)\nend\n"
+"def table(i, j)\n  d = i + j - 1          # 左下から右上への斜めの列の番号\n  print(d * (d - 1) / 2 + j)  # 手前の斜め列にある数の個数 + その列の中で何番目か\nend\n"
 ],
 [
 "pensyu01/a4.rb",
-"def digits(n)\n  printf(\"%d %d %d\\n\", n / 100, n / 10 % 10, n % 10)\nend\n"
+"def digits(n)  # 3桁の数 n を受け取る\n  printf(\"%d %d %d\\n\", n / 100, n / 10 % 10, n % 10)  # 百の位、十の位、一の位の順に空白で区切って出す\nend\n"
 ],
 [
 "pensyu01/a4-betsu.rb",
-"def digits(n)\n  puts(\"#{n / 100} #{n / 10 % 10} #{n % 10}\")\nend\n"
+"def digits(n)  # 3桁の数 n を受け取る\n  puts(\"#{n / 100} #{n / 10 % 10} #{n % 10}\")  # #{ } の中の計算結果を文字列に埋め込んで出す\nend\n"
 ],
 [
 "pensyu01/a5.rb",
-"def missing_number(a1, a2, a3, a4, a5, a6, a7, a8, a9)\n  puts(45 - (a1 + a2 + a3 + a4 + a5 + a6 + a7 + a8 + a9))\nend\n"
+"def missing_number(a1, a2, a3, a4, a5, a6, a7, a8, a9)\n  puts(45 - (a1 + a2 + a3 + a4 + a5 + a6 + a7 + a8 + a9))  # 0+1+…+9 = 45\nend\n"
 ],
 [
 "pensyu01/a5-betsu.rb",
-"def missing_number(a1, a2, a3, a4, a5, a6, a7, a8, a9)\n  a = [a1, a2, a3, a4, a5, a6, a7, a8, a9]\n  0.step(9) do |k|\n    if not a.include?(k)\n      puts(k)\n    end\n  end\nend\n"
+"def missing_number(a1, a2, a3, a4, a5, a6, a7, a8, a9)  # 9個の数を受け取る\n  a = [a1, a2, a3, a4, a5, a6, a7, a8, a9]  # 9個の数を配列にまとめる\n  0.step(9) do |k|  # 0 から 9 まで順に調べる\n    if not a.include?(k)  # k が配列に入っていなければ\n      puts(k)  # k が抜けている数なので出す\n    end\n  end\nend\n"
 ]
 ]

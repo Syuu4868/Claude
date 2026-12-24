@@ -1,6 +1,5 @@
 /* 授業ノート共通の部品。どのページにも同じものが入る。
-   右下の「メニュー」（検索・このページの目次・この科目の一覧）と、続きから読むための記録。
-   記録はこのブラウザの中（localStorage の note-visits）だけに残る。 */
+   右下の「メニュー」（検索・このページの目次・この科目の一覧）。読んだページの記録は残さない。 */
 (function(){
 'use strict';
 const slug=(location.pathname.split('/').pop()||'index.html').replace(/\.html$/,'')||'index';
@@ -54,7 +53,8 @@ function bindSearch(input,box,after){
   input.addEventListener('focus',()=>{getJSON('pages.json').catch(()=>{});getJSON('search.json').catch(()=>{})},{once:true});
   if(input.value)run();
 }
-try{localStorage.removeItem('note-done')}catch(e){}
+/* 前の版が残した既読・「済」の記録を消す */
+try{Object.keys(localStorage).filter(k=>k==='note-visits'||/^(note|fp\d+|pensyu(-[a-z])?|suen\d+|suen-k\d+m|dm\d+|dmsum|biseki\d*|de-l\d+t\d)-done$/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
 window.Note={slug,store,getJSON,search,bindSearch,el};
 
 /* 折りたたみの中へのリンクは、開いてから移動する */
@@ -65,16 +65,10 @@ function reveal(){let id='';try{id=decodeURIComponent(location.hash.slice(1))}ca
 addEventListener('hashchange',reveal);
 if(slug==='index'){reveal();return}
 
-/* 続きから読むための記録（最後に見ていた見出しも残す） */
 const heads=()=>[...document.querySelectorAll('main h2[id],main h3[id],.wrap h2[id],.wrap h3[id]')].filter((h,i,a)=>a.indexOf(h)===i&&!h.closest('#nm,.pgn'));
-function visit(){const v=store.get('note-visits',{});let at='',hd='';
-  if(scrollY>400)for(const h of heads()){if(h.getClientRects().length&&h.getBoundingClientRect().top<140){at=h.id;hd=h.textContent.trim().replace(/\s+/g,' ').slice(0,40)}}
-  v[slug]={t:Date.now(),at,h:hd};const k=Object.keys(v).sort((a,b)=>v[b].t-v[a].t).slice(0,30);const n={};k.forEach(x=>n[x]=v[x]);store.set('note-visits',n)}
-let vt=0;const later=()=>{clearTimeout(vt);vt=setTimeout(visit,800)};
-addEventListener('scroll',later,{passive:true});addEventListener('pagehide',visit);
 
 function ready(){
-  reveal();visit();
+  reveal();
   /* メニュー */
   const open=el('button',{type:'button',id:'nm-open','aria-haspopup':'dialog'},'メニュー');
   const dlg=el('dialog',{id:'nm','aria-label':'メニュー'});
