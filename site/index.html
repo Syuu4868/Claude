@@ -7,12 +7,12 @@
 <link rel="stylesheet" href="site.css">
 <style>
 :root{color-scheme:light;--bg:#fff;--sunken:#f2f4f7;--ink:#1b1f27;--muted:#535b67;--line:#d7dbe2;--band:#1d3a63;--band-ink:#fff;--band-mut:#cfdcee;
---accent:#23406b;--de:#8a5a12;--pg:#23406b;--pe:#2f6b4f;--ka:#7a3e6e;--su:#a8432a;--bi:#1f5e7a;--ri:#5b4a8a;--err:#9b2d2d;
+--accent:#23406b;--de:#8a5a12;--pg:#23406b;--pe:#2f6b4f;--ka:#7a3e6e;--su:#a8432a;--bi:#1f5e7a;--ri:#5b4a8a;--li:#2a6f6b;--err:#9b2d2d;
 --fh:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#16181c;--sunken:#22252b;--ink:#e4e6ea;--muted:#a6acb6;--line:#383c44;--band:#1a2c47;--band-ink:#eef2f8;--band-mut:#b3c3da;
---accent:#9fb8dc;--de:#e2b76e;--pg:#9fb8dc;--pe:#8fcba9;--ka:#d9a3cc;--su:#ee9d84;--bi:#86c3da;--ri:#b7a6e0;--err:#e39a9a}}
+--accent:#9fb8dc;--de:#e2b76e;--pg:#9fb8dc;--pe:#8fcba9;--ka:#d9a3cc;--su:#ee9d84;--bi:#86c3da;--ri:#b7a6e0;--li:#85cdc6;--err:#e39a9a}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#16181c;--sunken:#22252b;--ink:#e4e6ea;--muted:#a6acb6;--line:#383c44;--band:#1a2c47;--band-ink:#eef2f8;--band-mut:#b3c3da;
---accent:#9fb8dc;--de:#e2b76e;--pg:#9fb8dc;--pe:#8fcba9;--ka:#d9a3cc;--su:#ee9d84;--bi:#86c3da;--ri:#b7a6e0;--err:#e39a9a}
+--accent:#9fb8dc;--de:#e2b76e;--pg:#9fb8dc;--pe:#8fcba9;--ka:#d9a3cc;--su:#ee9d84;--bi:#86c3da;--ri:#b7a6e0;--li:#85cdc6;--err:#e39a9a}
 :root{padding:0}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -36,7 +36,7 @@ header p{margin:6px 0 16px;font-size:15px;color:var(--band-mut)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:22px 0 14px}
 .chips button{min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:22px;background:none;color:var(--ink);font:inherit;font-size:14.5px;cursor:pointer}
 .chips button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--bg);font-weight:700}
-.c-de{--c:var(--de)}.c-pg{--c:var(--pg)}.c-pe{--c:var(--pe)}.c-ka{--c:var(--ka)}.c-su{--c:var(--su)}.c-bi{--c:var(--bi)}.c-ri{--c:var(--ri)}.c-li{--c:var(--muted)}
+.c-de{--c:var(--de)}.c-pg{--c:var(--pg)}.c-pe{--c:var(--pe)}.c-ka{--c:var(--ka)}.c-su{--c:var(--su)}.c-bi{--c:var(--bi)}.c-ri{--c:var(--ri)}.c-li{--c:var(--li)}
 .part{border-top:1px solid var(--line)}
 .idx>.part:last-child{border-bottom:1px solid var(--line)}
 summary{list-style:none;cursor:pointer}
@@ -75,7 +75,7 @@ footer button{min-height:44px;padding:0 14px;border:1.5px solid var(--line);bord
 </style></head><body>
 <header><div class="w">
 <h1>授業ノートのホーム</h1>
-<p><!-- cnt -->8科目・127ページ<!-- /cnt --></p>
+<p><!-- cnt -->9科目・131ページ<!-- /cnt --></p>
 <input type="search" id="q" placeholder="全ノートから探す（例: 対偶）" aria-label="全ノートから探す" autocomplete="off" enterkeyhint="search">
 </div></header>
 <div class="keep" role="note"><div class="w">
@@ -112,13 +112,22 @@ footer button{min-height:44px;padding:0 14px;border:1.5px solid var(--line);bord
 </details>
 
 <!-- 線形代数 -->
-<div class="part soon c-li"><div class="soon-h"><h2>線形代数</h2><span class="meta">乞うご期待</span></div></div>
+<details class="part c-li" id="senkei">
+<summary><h2>線形代数</h2><span class="meta">第7回・第10回</span></summary>
+<div class="inner">
+<h3 class="grp">ノート<small>各回</small></h3>
+<ol class="rounds">
+<li><div class="no">第7回</div><div class="body"><a class="tt" href="senkei-07.html">和空間の次元と直和</a><span class="pp">§19・11/26</span><p>和空間と次元の公式、共通部分の基底、直和の言い換え、生成系で表された空間を N(A) の形に直す手順</p></div></li>
+<li><div class="no">第10回</div><div class="body"><a class="tt" href="senkei-10.html">基底の変換と表現行列</a><span class="pp">§23・12/24</span><p>基底の変換行列、座標の変換、B = Q⁻¹AP の証明、表現行列を求める手順と例題</p></div></li>
+</ol>
+</div>
+</details>
 
 <!-- 解析学1クラス -->
 <details class="part c-ka" id="kaiseki1">
-<summary><h2>解析学1クラス</h2><span class="meta">第1〜6回・中間と期末のテスト対策</span></summary>
+<summary><h2>解析学1クラス</h2><span class="meta">第1〜6回・第8〜9回・中間と期末のテスト対策</span></summary>
 <div class="inner">
-<p class="sub">上限・数列・級数・整級数（教科書6章）の授業ノートの内容と、レポート問題の解答をまとめたノートです。</p>
+<p class="sub">上限・数列・級数・整級数（教科書6章）と微分方程式の授業ノートの内容と、レポート問題の解答をまとめたノートです。</p>
 <h3 class="grp">ノート<small>各回</small></h3>
 <ol class="rounds">
 <li><div class="no">第1回</div><div class="body"><a class="tt" href="kaiseki1-01.html">上限・数列・ε論法</a><p>上限（sup）、上に有界な単調増加数列、ε論法、レポート 問2 の解答</p></div></li>
@@ -127,14 +136,16 @@ footer button{min-height:44px;padding:0 14px;border:1.5px solid var(--line);bord
 <li><div class="no">第4回</div><div class="body"><a class="tt" href="kaiseki1-04.html">コーシーとダランベールの判定法</a><span class="pp">p.146 問題6.1 3・4</span><p>収束判定法、整級数と収束半径の定義、レポート 3(1)(2)・4(3)(4) の解答</p></div></li>
 <li><div class="no">第5回</div><div class="body"><a class="tt" href="kaiseki1-05.html">整級数と収束半径</a><span class="pp">p.157 問題6.2</span><p>収束半径の定義、定理Ⅰ・Ⅱ、収束半径の求め方、項別積分・項別微分、レポート 1(1)〜(4) の解答</p></div></li>
 <li><div class="no">第6回</div><div class="body"><a class="tt" href="kaiseki1-06.html">整級数展開と2項展開</a><span class="pp">11/17</span><p>log(1+x)・Tan⁻¹x の展開、マクローリン展開、2項展開の一般化、レポート 問2・問5 の解答</p></div></li>
+<li><div class="no">第8回</div><div class="body"><a class="tt" href="kaiseki1-08.html">微分方程式の入門</a><span class="pp">8.1〜8.3</span><p>人口の数学モデル、一般解と特殊解、n回積分で解く形、変数分離形、レポート 問3 の解答</p></div></li>
+<li><div class="no">第9回</div><div class="body"><a class="tt" href="kaiseki1-09.html">同次形の DE と1階線形 DE</a><span class="pp">9.1〜9.2・12/11</span><p>同次形の解き方、1階線形の解き方、問1・問2 の解答、斉次な線形 DE の線形性の証明</p></div></li>
 </ol>
 <details class="grpd"><summary><h3 class="grp">中間テスト対策<small>教科書 p.141〜158</small></h3></summary>
 <ol class="rounds">
 <li><div class="no">対策</div><div class="body"><a class="tt" href="kaiseki1-taisaku.html">解析学1 中間テスト対策</a><p>定義・判定法・収束半径・展開表の要点まとめと、過去問（問題1〜7）の模範解答と解説</p></div></li>
 </ol></details>
-<details class="grpd"><summary><h3 class="grp">期末テスト対策<small>第8章 8.1〜8.3</small></h3></summary>
+<details class="grpd"><summary><h3 class="grp">期末テスト対策<small>微分方程式・級数と整級数</small></h3></summary>
 <ol class="rounds">
-<li><div class="no">期末</div><div class="body"><a class="tt" href="kaiseki1-kimatsu.html">解析学1 期末テスト対策</a><p>微分方程式の用語、n回積分で解く形、変数分離形の手順とつまずきやすい点、例題と解答、よく使う積分の表</p></div></li>
+<li><div class="no">期末</div><div class="body"><a class="tt" href="kaiseki1-kimatsu.html">解析学1 期末テスト対策</a><p>変数分離形・同次形・1階線形の手順と例題、解き方の選び方、級数の判定法、収束半径、マクローリン展開、教科書 問題6.1・6.2 の解答</p></div></li>
 </ol></details>
 </div>
 </details>
