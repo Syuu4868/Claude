@@ -23,7 +23,6 @@
 #nm .nm-l .s a{padding-left:24px;color:var(--n-mut);font-size:14px}
 #nm .nm-l .no{display:inline-block;min-width:5.2em;margin-right:8px;color:var(--n-mut);font-size:13px}
 #nm .nm-l a[aria-current]{background:var(--n-sunk);font-weight:700}
-#nm .dn{margin-left:8px;color:var(--n-mut);font-size:12.5px;white-space:nowrap}
 .ns-msg{margin:10px 0;font-size:14px;color:var(--n-mut)}
 .ns-res{list-style:none;margin:0;padding:0}
 .ns-res li{margin:0;padding:0;border-top:1px solid var(--n-line)}
@@ -35,9 +34,6 @@
 .ns-res .ns-x{font-size:13.5px;line-height:1.6;color:var(--n-mut)}
 .ns-res mark{background:var(--n-mark);color:inherit;padding:0 1px}
 .pgn{margin:48px 0 72px;padding-top:20px;border-top:1px solid var(--n-line);font-size:15px;line-height:1.6;color:var(--n-ink)}
-.pgn #pg-done{display:block;width:100%;min-height:48px;margin:0 0 14px;padding:8px 16px;border:1.5px solid var(--n-ac);border-radius:6px;background:none;color:var(--n-ac);font-size:15px;font-weight:700;cursor:pointer}
-.pgn #pg-done[hidden]{display:none}
-.pgn #pg-done[aria-pressed="true"]{background:var(--n-sunk);border-color:var(--n-line);color:var(--n-mut)}
 .pgn .pg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .pgn .pg2 a{display:block;padding:12px 14px;border-radius:6px;background:var(--n-sunk);color:var(--n-ac);text-decoration:none;font-weight:700;overflow-wrap:anywhere}
 .pgn .pg2 a:hover{text-decoration:underline}

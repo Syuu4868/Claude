@@ -14,7 +14,7 @@
 function strip(l){var q=null,st=[];for(var i=0;i<l.length;i++){var c=l[i];
  if(q){if(c==='\\'){i++;continue;}if(q==='"'&&c==='#'&&l[i+1]==='{'){st.push('"');q=null;i++;continue;}if(c===q)q=null;continue;}
  if(c==='"'||c==="'"){q=c;continue;}if(c==='{'){st.push('{');continue;}if(c==='}'){if(st.pop()==='"')q='"';continue;}
- if(c==='#')return{s:l.slice(0,i).replace(/\s+$/,''),c:true};}
+ if(c==='#'&&!/^#\s*(include|define)\b/.test(l.slice(i)))return{s:l.slice(0,i).replace(/\s+$/,''),c:true};}
  return{s:l.replace(/\s+$/,''),c:false};}
 function clean(ls){var o=[];ls.forEach(function(l){var r=strip(l);if(r.c&&!r.s.trim())return;o.push(r.s);});return o.join('\n').replace(/^\n+|\s+$/g,'')+'\n';}
 function textOf(pre){

@@ -1,0 +1,1892 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>期末対策まとめ　Ruby（第1〜10回）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+:root{--bg:#f7f8f6;--paper:#fff;--fg:#1d2321;--muted:#5c6764;--rule:#d9dfdc;--accent:#1f6f62;
+--def:#2f5f9e;--defbg:#eef3fa;--thm:#2e7d4f;--thmbg:#edf6f0;--note:#9a5409;--notebg:#fbf3e8;--ex:#5f6673;--exbg:#f2f3f4;--proc:#6b4fa0;--procbg:#f3effa;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141917;--paper:#1b211f;--fg:#e4e9e6;--muted:#9aa6a2;--rule:#2e3734;--accent:#6cc2b1;
+--def:#86aee6;--defbg:#1b2533;--thm:#7cc79a;--thmbg:#1a2a20;--note:#e9a55a;--notebg:#2e2418;--ex:#a8b0ba;--exbg:#22262a;--proc:#b9a3e6;--procbg:#241f30;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141917;--paper:#1b211f;--fg:#e4e9e6;--muted:#9aa6a2;--rule:#2e3734;--accent:#6cc2b1;
+--def:#86aee6;--defbg:#1b2533;--thm:#7cc79a;--thmbg:#1a2a20;--note:#e9a55a;--notebg:#2e2418;--ex:#a8b0ba;--exbg:#22262a;--proc:#b9a3e6;--procbg:#241f30;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.85;padding:0 16px}
+main{max-width:46rem;margin:0 auto;padding-block:1.2rem 4rem}
+.home{display:inline-block;font-weight:700;font-size:1.25em;margin:.2rem 0 .8rem;color:var(--accent)}
+header{border-bottom:2px solid var(--fg);padding-bottom:.8rem;margin-bottom:1.2rem}
+header .meta{color:var(--muted);font-size:.85rem;letter-spacing:.06em}
+h1{font-size:1.75rem;margin:.2rem 0;text-wrap:balance;line-height:1.4}
+h2{font-size:1.35rem;margin:2.6rem 0 1rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule);text-wrap:balance}
+h3{font-size:1.05rem;margin:1.8rem 0 .4rem;color:var(--accent)}
+p{margin:.5rem 0}
+.box{border-left:4px solid var(--c);background:var(--b);padding:.6rem 1rem;margin:.9rem 0;border-radius:2px}
+.box .lbl{font-weight:700;font-size:.85rem;color:var(--c);letter-spacing:.04em}
+.box.def{--c:var(--def);--b:var(--defbg)} .box.thm{--c:var(--thm);--b:var(--thmbg)} .box.note{--c:var(--note);--b:var(--notebg)}
+.box.ex{--c:var(--ex);--b:var(--exbg)} .box.proc{--c:var(--proc);--b:var(--procbg)}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.8rem;color:var(--muted);margin-top:.5rem}
+.legend span::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.3rem;vertical-align:-1px;background:var(--c)}
+.eq{overflow-x:auto;overflow-y:hidden;padding:.15rem 0;max-width:100%}
+mjx-container{color:var(--fg)} mjx-container[display="true"]{margin:.4rem 0!important}
+mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;margin:.3rem 0;max-width:100%}
+.stp{margin:1.1rem 0;padding:.2rem 0 .4rem 1rem;border-left:2px solid var(--rule)}
+.sh{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.ans{border:1.5px solid var(--accent);border-radius:4px;padding:.3rem .8rem;margin:.6rem 0;overflow-x:auto}
+.hw{margin-top:1.4rem;padding:.5rem 1rem;border:1px dashed var(--rule);color:var(--muted);font-size:.92rem}
+details{margin:.6rem 0} summary{cursor:pointer;color:var(--accent);font-weight:700}
+a{color:var(--accent)}
+pre.code{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:.7rem .9rem;overflow-x:auto;font-size:.86rem;line-height:1.6;margin:.6rem 0}
+pre.code code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+h4{font-size:.98rem;margin:1.4rem 0 .3rem}
+.imgnote{color:var(--muted);font-size:.88rem;margin:.6rem 0}
+.tw{overflow-x:auto;margin:.8rem 0}.tw table{border-collapse:collapse;min-width:34rem;font-size:.95rem;line-height:1.7}.tw th,.tw td{border:1px solid var(--rule);padding:.45rem .7rem;text-align:left;vertical-align:middle}.tw th{background:var(--exbg);white-space:nowrap}
+nav.toc{background:var(--paper);padding:.7rem 1rem;border-radius:4px;margin-bottom:1rem;font-size:.92rem}
+nav.toc ul{list-style:none;margin:.3rem 0;padding:0}nav.toc li.t3{padding-left:1.2em}nav.toc a{display:inline-block;padding:.2rem 0}
+nav.toc ol{margin:.2rem 0;padding-left:1.2rem}
+</style><style id="MJX-SVG-styles">
+mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+  min-height: 1px;
+  min-width: 1px;
+}
+
+mjx-container[jax="SVG"] > svg a {
+  fill: blue;
+  stroke: blue;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][display="true"][width="full"] {
+  display: flex;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line], svg[data-table] > g > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame], svg[data-table] > g > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed, svg[data-table] > g > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted, svg[data-table] > g > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > g > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
+  stroke-width: 3;
+}
+</style></head><body><main>
+<a class="home" href="index.html">ホームページへ</a>
+<header><div class="meta">基礎プログラミングおよび演習　期末試験対策（教科書 基本編・完全編 #1〜#10 の ex の節）</div><h1>期末対策まとめ　Ruby（第1〜10回）</h1>
+<div class="legend"><span style="--c:var(--note)">注意・補足</span><span style="--c:var(--ex)">例</span></div></header>
+<nav class="toc" aria-label="目次"><b>目次</b><ul><li><a href="#h1">試験直前に見る一覧</a></li><li class="t3"><a href="#h2">構文の早見表</a></li><li class="t3"><a href="#h3">よく使う演算子とメソッド</a></li><li class="t3"><a href="#h4">並べ替え問題で間違えやすい所</a></li><li><a href="#h5">第1章　第1〜6回</a></li><li class="t3"><a href="#h6">第1回　整数と実数・さまざまな誤差（#1）</a></li><li class="t3"><a href="#h7">第2回　枝分かれと繰り返し（#2）</a></li><li class="t3"><a href="#h8">第3回　制御構造の組み合わせと配列（#3）</a></li><li class="t3"><a href="#h9">第4回　手続きと再帰（#4）</a></li><li class="t3"><a href="#h10">第5・6回　2次元配列・レコード・画像（#5、#6）</a></li><li><a href="#h11">第2章　第7〜10回</a></li><li class="t3"><a href="#h12">第7回　整列アルゴリズム（#7）</a></li><li class="t3"><a href="#h13">第8回　時間計算量と乱数（#8）</a></li><li class="t3"><a href="#h14">第9回　オブジェクト指向（#9）</a></li><li class="t3"><a href="#h15">第10回　単連結リスト（#10）</a></li><li class="t3"><a href="#h16">発展（完全編）</a></li></ul></nav>
+
+<p>期末試験は、全問が「選択肢の行を並べ替えてプログラムを作る」形式です。正解のどれかに一致すれば2点、そこから1か所の挿入・削除・変更・隣どうしの入れ替えで作れる答えなら部分点1点です。難しさには幅があり、易しい問題から先に解くことが勧められています。試験中はテキストの PDF を見られ、問題の順番は人ごとにランダムです（出典：FP26 Students' GUIDE「期末試験について」）。</p>
+<p>このページは、教科書で ex（試験範囲の必須内容）が付いた節を回ごとにまとめたものです。各回の「例」は模擬試験の問題の完成コードと、それを実際に動かしたときの表示です。</p>
+<h2 id="h1">試験直前に見る一覧</h2>
+<h3 id="h2">構文の早見表</h3>
+<ul>
+<li>メソッドの定義：<code>def 名前(パラメタ, …)</code> … <code>end</code>、値を返すのは <code>return 式</code></li>
+<li>枝分かれ：<code>if 条件</code> … <code>elsif 条件</code> … <code>else</code> … <code>end</code></li>
+<li>条件つきの繰り返し：<code>while 条件 do</code> … <code>end</code></li>
+<li>n 回の繰り返し：<code>n.times do |i|</code> … <code>end</code>（i は 0 から n-1 まで）</li>
+<li>範囲の繰り返し：<code>1.step(n) do |i|</code> … <code>end</code>（1 から n まで）、<code>i.step(j, d)</code> は d ずつ、<code>step(1, -1)</code> は1ずつ減らす</li>
+<li>配列の添字の繰り返し：<code>a.each_index do |i|</code> … <code>end</code>（0 から a.length-1 まで）</li>
+<li>配列を作る：<code>[1, 2, 3]</code>、<code>Array.new(n, 0)</code>、<code>Array.new(n) do |i| 式 end</code>、2次元は <code>Array.new(m) do Array.new(n, 0) end</code></li>
+<li>レコード：<code>Pixel = Struct.new(:r, :g, :b)</code>、<code>Pixel.new(255, 0, 0)</code>、<code>p.r</code>、<code>p.r = 値</code></li>
+<li>クラス：<code>class 名前</code> … <code>end</code>、<code>def initialize(…)</code> は <code>名前.new(…)</code> で呼ばれる、<code>@変数</code> はインスタンス変数</li>
+<li>単連結リスト：<code>Cell = Struct.new(:data, :next)</code>、終わりは <code>nil</code>、次へ進むのは <code>p = p.next</code></li>
+</ul>
+<h3 id="h3">よく使う演算子とメソッド</h3>
+<ul>
+<li>算術：<code>+</code> <code>-</code> <code>*</code> <code>/</code>（整数どうしは切り捨て）、<code>%</code>（余り）、<code>**</code>（べき乗）</li>
+<li>比較と論理：<code>==</code> <code>!=</code> <code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code>、<code>&amp;&amp;</code>（かつ）、<code>||</code>（または）、<code>!</code>（でない）</li>
+<li>数：<code>x.to_f</code>（実数に）、<code>x.to_i</code>（整数に）、<code>x.abs</code>、<code>Math.sqrt(x)</code>、<code>rand</code>（0 以上 1 未満の実数）、<code>rand(n)</code>（0〜n-1 の整数）</li>
+<li>表示：<code>puts(x)</code>（改行つき）、<code>print(x)</code>（改行なし）、<code>p x</code>（中身が分かる形）、<code>printf("%.3f\n", x)</code>（書式つき）</li>
+<li>配列：<code>a.length</code>、<code>a[i]</code>、<code>a.push(x)</code>（末尾に追加）</li>
+</ul>
+<h3 id="h4">並べ替え問題で間違えやすい所</h3>
+<div class="box note"><div class="lbl">注意</div><ul>
+<li><code>/</code> は整数どうしだと切り捨てになる。実数にしたいときは <code>2.0</code> で割るか <code>to_f</code> を使う。<code>(a / b).to_f</code> は切り捨てた後なので手遅れ。</li>
+<li><code>=</code> は代入、<code>==</code> は比較。</li>
+<li><code>0 &lt; x &lt; 10</code> とは書けない。<code>0 &lt; x &amp;&amp; x &lt; 10</code> と書く。<code>&amp;&amp;</code> と <code>||</code> の取り違えに注意。</li>
+<li><code>def</code>・<code>if</code>・<code>while</code>・<code>do</code>・<code>class</code> には、それぞれ対応する <code>end</code> が1つずつ要る。</li>
+<li>配列の添字は 0 から <code>a.length-1</code> まで。隣どうし <code>a[i]</code> と <code>a[i+1]</code> を比べるループは <code>a.length-2</code> まで。</li>
+<li>最大値・最小値の初期値は <code>a[0]</code>。0 にすると、全部が負の配列などで間違える。</li>
+<li>合計の初期値は 0、積（階乗など）の初期値は 1。</li>
+<li>「なければ -1 を返す」の <code>return -1</code> は、ループが全部終わった後に置く。</li>
+<li>再帰には「自分を呼ばずに終わる場合」を必ず書き、呼ぶたびに問題が小さくなるようにする。</li>
+<li>インスタンス変数は <code>@</code>、広域変数は <code>$</code> を付ける。付けないとそのメソッドの中だけの変数になる。</li>
+</ul></div>
+<h2 id="h5">第1章　第1〜6回</h2>
+<p>第1〜6回は、メソッド・枝分かれ・繰り返し・配列・再帰・レコードといった、プログラムの部品を一通り学ぶ回です。第5・6回はそれを使って画像を作ります。</p>
+<h3 id="h6">第1回　整数と実数・さまざまな誤差（#1）</h3>
+<p>Ruby ではメソッドを <code>def 名前(パラメタ)</code> … <code>end</code> で定義し、<code>return</code> で値を返します。値には整数（Integer）と実数（Float）の区別があり、整数どうしの演算の結果は整数になります。特に割り算 <code>/</code> は商だけが求まり（切り捨て）、余りは <code>%</code> で求めます。</p>
+<p>実数はコンピュータの中で有限の桁の2進数として表されるため、誤差が出ます。10進数の 0.1 のように2進数で割り切れない数は途中で丸められます（丸め誤差）。大きさがかけ離れた数を足すと小さい方の下の桁が捨てられます（情報落ち）。近い値どうしを引き算すると上の桁が打ち消し合い、残った有効数字が少なくなります（桁落ち）。2次方程式の解の公式で <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="1.958ex" height="1.912ex" role="img" focusable="false" viewBox="0 -833.9 865.6 844.9" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mi"><use data-c="1D44F" xlink:href="#MJX-TEX-I-1D44F"></use></g><g data-mml-node="mn" transform="translate(462,363) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g></g></g></svg></mjx-container> が <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="3.308ex" height="1.557ex" role="img" focusable="false" viewBox="0 -677 1462 688" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><use data-c="34" xlink:href="#MJX-TEX-N-34"></use></g><g data-mml-node="mi" transform="translate(500,0)"><use data-c="1D44E" xlink:href="#MJX-TEX-I-1D44E"></use></g><g data-mml-node="mi" transform="translate(1029,0)"><use data-c="1D450" xlink:href="#MJX-TEX-I-1D450"></use></g></g></g></svg></mjx-container> より非常に大きいときに桁落ちが起きる、というのが教科書の例です。</p>
+<div class="box note"><div class="lbl">注意</div><ul>
+<li><code>w * h / 2</code> は w, h が整数だと切り捨てになる。<code>/ 2.0</code> で割る。</li>
+<li><code>/ 2*a</code> は <code>(… / 2) * a</code> と計算される。分母は <code>(2*a)</code> とかっこでくくる。</li>
+<li>実数どうしを <code>==</code> で比べると、誤差のせいで等しくならないことがある。</li>
+</ul></div>
+<details class="box ex" id="rei-1"><summary class="lbl">例　実数の表示と割り算（模擬試験の問題の完成コード）</summary><p>(A)　実数 x を受け取り、小数点以下3桁で表示して改行するメソッド show3 を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q1">問題 1 を解く</a></p>
+<pre class="code"><code>def show3(x)
+  printf("%.3f\n", x)
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>show3(3.14159)
+show3(2.0)</code></pre>
+<p>表示</p>
+<pre class="code"><code>3.142
+2.000</code></pre>
+<p>(B)　整数 a, b（b は 0 でない）を受け取り、a ÷ b を実数で（切り捨てずに）返すメソッド fdiv を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q2">問題 2 を解く</a></p>
+<pre class="code"><code>def fdiv(a, b)
+  return a.to_f / b
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p fdiv(7, 2)
+p fdiv(1, 4)</code></pre>
+<p>表示</p>
+<pre class="code"><code>3.5
+0.25</code></pre>
+<p>(C)　0.0 から始めて 0.1 を10回足した値 s を作り、s を表示したあと、s が 1.0 と等しいかどうか（true か false）を表示するメソッド sum01 を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q3">問題 3 を解く</a></p>
+<pre class="code"><code>def sum01
+  s = 0.0
+  10.times do
+    s = s + 0.1
+  end
+  puts(s)
+  puts(s == 1.0)
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>sum01</code></pre>
+<p>表示</p>
+<pre class="code"><code>0.9999999999999999
+false</code></pre></details>
+
+<details class="box ex" id="rei-2"><summary class="lbl">例　2次方程式の解（模擬試験の問題の完成コード）</summary><p>(A)　2次方程式 <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="16.403ex" height="2.072ex" role="img" focusable="false" viewBox="0 -833.9 7250 915.9" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D44E" xlink:href="#MJX-TEX-I-1D44E"></use></g><g data-mml-node="msup" transform="translate(529,0)"><g data-mml-node="mi"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g><g data-mml-node="mn" transform="translate(605,363) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g><g data-mml-node="mo" transform="translate(1759.8,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="mi" transform="translate(2760,0)"><use data-c="1D44F" xlink:href="#MJX-TEX-I-1D44F"></use></g><g data-mml-node="mi" transform="translate(3189,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g><g data-mml-node="mo" transform="translate(3983.2,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="mi" transform="translate(4983.4,0)"><use data-c="1D450" xlink:href="#MJX-TEX-I-1D450"></use></g><g data-mml-node="mo" transform="translate(5694.2,0)"><use data-c="3D" xlink:href="#MJX-TEX-N-3D"></use></g><g data-mml-node="mn" transform="translate(6750,0)"><use data-c="30" xlink:href="#MJX-TEX-N-30"></use></g></g></g></svg></mjx-container>（<mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.09ex;" xmlns="http://www.w3.org/2000/svg" width="5.345ex" height="1.597ex" role="img" focusable="false" viewBox="0 -666 2362.6 706" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D44E" xlink:href="#MJX-TEX-I-1D44E"></use></g><g data-mml-node="mo" transform="translate(806.8,0)"><use data-c="3E" xlink:href="#MJX-TEX-N-3E"></use></g><g data-mml-node="mn" transform="translate(1862.6,0)"><use data-c="30" xlink:href="#MJX-TEX-N-30"></use></g></g></g></svg></mjx-container>、実数解が2つある）の係数を受け取り、大きい方の解を返すメソッド solve1 を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q4">問題 4 を解く</a></p>
+<pre class="code"><code>def solve1(a, b, c)
+  d = b**2 - 4*a*c
+  return (-b + Math.sqrt(d)) / (2*a)
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p solve1(2, -6, 4)
+p solve1(1, -3, 2)</code></pre>
+<p>表示</p>
+<pre class="code"><code>2.0
+2.0</code></pre>
+<p>(B)　(A) と同じ条件で、小さい方の解を返すメソッド solve2 を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q5">問題 5 を解く</a></p>
+<pre class="code"><code>def solve2(a, b, c)
+  d = b**2 - 4*a*c
+  return (-b - Math.sqrt(d)) / (2*a)
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p solve2(2, -6, 4)
+p solve2(1, -3, 2)</code></pre>
+<p>表示</p>
+<pre class="code"><code>1.0
+1.0</code></pre>
+<p>(C)　<mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.09ex;" xmlns="http://www.w3.org/2000/svg" width="5.119ex" height="1.661ex" role="img" focusable="false" viewBox="0 -694 2262.6 734" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D44F" xlink:href="#MJX-TEX-I-1D44F"></use></g><g data-mml-node="mo" transform="translate(706.8,0)"><use data-c="3E" xlink:href="#MJX-TEX-N-3E"></use></g><g data-mml-node="mn" transform="translate(1762.6,0)"><use data-c="30" xlink:href="#MJX-TEX-N-30"></use></g></g></g></svg></mjx-container> のとき、桁落ちを起こさずに絶対値の小さい方の解を返すメソッド solve3 を書け。まず桁落ちしない方の解 x を求め、解と係数の関係 <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="10.888ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 4812.7 1000" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="mi"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g><g data-mml-node="mn" transform="translate(605,-150) scale(0.707)"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use></g></g><g data-mml-node="msub" transform="translate(1008.6,0)"><g data-mml-node="mi"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g><g data-mml-node="mn" transform="translate(605,-150) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g><g data-mml-node="mo" transform="translate(2294.9,0)"><use data-c="3D" xlink:href="#MJX-TEX-N-3D"></use></g><g data-mml-node="mi" transform="translate(3350.7,0)"><use data-c="1D450" xlink:href="#MJX-TEX-I-1D450"></use></g><g data-mml-node="TeXAtom" data-mjx-texclass="ORD" transform="translate(3783.7,0)"><g data-mml-node="mo"><use data-c="2F" xlink:href="#MJX-TEX-N-2F"></use></g></g><g data-mml-node="mi" transform="translate(4283.7,0)"><use data-c="1D44E" xlink:href="#MJX-TEX-I-1D44E"></use></g></g></g></svg></mjx-container> を使うこと。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q6">問題 6 を解く</a></p>
+<pre class="code"><code>def solve3(a, b, c)
+  d = b**2 - 4*a*c
+  x = (-b - Math.sqrt(d)) / (2*a)
+  return c / (a*x)
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p solve3(1.0, 1.0e8, 1.0)
+p solve3(2.0, 10.0, 12.0)
+p solve3(1.0, 5.0, 6.0)</code></pre>
+<p>表示</p>
+<pre class="code"><code>-1.0e-08
+-2.0
+-2.0</code></pre></details>
+
+<details class="box ex" id="rei-3"><summary class="lbl">例　面積と体積（模擬試験の問題の完成コード）</summary><p>(A)　底辺 w と高さ h（整数のこともある）を受け取り、三角形の面積を実数で返すメソッド triarea を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q7">問題 7 を解く</a></p>
+<pre class="code"><code>def triarea(w, h)
+  return w * h / 2.0
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p triarea(3, 5)</code></pre>
+<p>表示</p>
+<pre class="code"><code>7.5</code></pre>
+<p>(B)　3辺の長さ a, b, c（整数のこともある）を受け取り、ヘロンの公式 <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -1.552ex;" xmlns="http://www.w3.org/2000/svg" width="13.752ex" height="4.652ex" role="img" focusable="false" viewBox="0 -1370 6078.4 2056" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D460" xlink:href="#MJX-TEX-I-1D460"></use></g><g data-mml-node="mo" transform="translate(746.8,0)"><use data-c="3D" xlink:href="#MJX-TEX-N-3D"></use></g><g data-mml-node="mstyle" transform="translate(1802.6,0)"><g data-mml-node="mfrac"><g data-mml-node="mrow" transform="translate(220,676)"><g data-mml-node="mi"><use data-c="1D44E" xlink:href="#MJX-TEX-I-1D44E"></use></g><g data-mml-node="mo" transform="translate(751.2,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="mi" transform="translate(1751.4,0)"><use data-c="1D44F" xlink:href="#MJX-TEX-I-1D44F"></use></g><g data-mml-node="mo" transform="translate(2402.7,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="mi" transform="translate(3402.9,0)"><use data-c="1D450" xlink:href="#MJX-TEX-I-1D450"></use></g></g><g data-mml-node="mn" transform="translate(1887.9,-686)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g><rect width="4035.9" height="60" x="120" y="220"></rect></g></g></g></g></svg></mjx-container>、<mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.639ex;" xmlns="http://www.w3.org/2000/svg" width="27.753ex" height="2.851ex" role="img" focusable="false" viewBox="0 -977.5 12266.9 1260" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D446" xlink:href="#MJX-TEX-I-1D446"></use></g><g data-mml-node="mo" transform="translate(922.8,0)"><use data-c="3D" xlink:href="#MJX-TEX-N-3D"></use></g><g data-mml-node="msqrt" transform="translate(1978.6,0)"><g transform="translate(1020,0)"><g data-mml-node="mi"><use data-c="1D460" xlink:href="#MJX-TEX-I-1D460"></use></g><g data-mml-node="mo" transform="translate(469,0)"><use data-c="28" xlink:href="#MJX-TEX-N-28"></use></g><g data-mml-node="mi" transform="translate(858,0)"><use data-c="1D460" xlink:href="#MJX-TEX-I-1D460"></use></g><g data-mml-node="mo" transform="translate(1549.2,0)"><use data-c="2212" xlink:href="#MJX-TEX-N-2212"></use></g><g data-mml-node="mi" transform="translate(2549.4,0)"><use data-c="1D44E" xlink:href="#MJX-TEX-I-1D44E"></use></g><g data-mml-node="mo" transform="translate(3078.4,0)"><use data-c="29" xlink:href="#MJX-TEX-N-29"></use></g><g data-mml-node="mo" transform="translate(3467.4,0)"><use data-c="28" xlink:href="#MJX-TEX-N-28"></use></g><g data-mml-node="mi" transform="translate(3856.4,0)"><use data-c="1D460" xlink:href="#MJX-TEX-I-1D460"></use></g><g data-mml-node="mo" transform="translate(4547.7,0)"><use data-c="2212" xlink:href="#MJX-TEX-N-2212"></use></g><g data-mml-node="mi" transform="translate(5547.9,0)"><use data-c="1D44F" xlink:href="#MJX-TEX-I-1D44F"></use></g><g data-mml-node="mo" transform="translate(5976.9,0)"><use data-c="29" xlink:href="#MJX-TEX-N-29"></use></g><g data-mml-node="mo" transform="translate(6365.9,0)"><use data-c="28" xlink:href="#MJX-TEX-N-28"></use></g><g data-mml-node="mi" transform="translate(6754.9,0)"><use data-c="1D460" xlink:href="#MJX-TEX-I-1D460"></use></g><g data-mml-node="mo" transform="translate(7446.1,0)"><use data-c="2212" xlink:href="#MJX-TEX-N-2212"></use></g><g data-mml-node="mi" transform="translate(8446.3,0)"><use data-c="1D450" xlink:href="#MJX-TEX-I-1D450"></use></g><g data-mml-node="mo" transform="translate(8879.3,0)"><use data-c="29" xlink:href="#MJX-TEX-N-29"></use></g></g><g data-mml-node="mo" transform="translate(0,67.5)"><use data-c="221A" xlink:href="#MJX-TEX-SO-221A"></use></g><rect width="9268.3" height="60" x="1020" y="857.5"></rect></g></g></g></svg></mjx-container> で三角形の面積を返すメソッド heron を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q8">問題 8 を解く</a></p>
+<pre class="code"><code>def heron(a, b, c)
+  s = (a + b + c) / 2.0
+  return Math.sqrt(s * (s-a) * (s-b) * (s-c))
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p heron(3, 4, 5)
+p heron(1, 1, 1)</code></pre>
+<p>表示</p>
+<pre class="code"><code>6.0
+0.4330127018922193</code></pre>
+<p>(C)　半径 r と高さ h を受け取り、円周率を 3.14159 として円柱の体積を返すメソッド cylvol を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q9">問題 9 を解く</a></p>
+<pre class="code"><code>def cylvol(r, h)
+  return 3.14159 * r**2 * h
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>printf("%.5f\n", cylvol(3, 3))</code></pre>
+<p>表示</p>
+<pre class="code"><code>84.82293</code></pre></details>
+<h3 id="h7">第2回　枝分かれと繰り返し（#2）</h3>
+<p>プログラムの基本的な制御構造は、順に実行する「順次」、条件で分かれる「枝分かれ」、くり返す「繰り返し」の3つです。枝分かれは <code>if</code> … <code>elsif</code> … <code>else</code> … <code>end</code>、条件が成り立つ間のくり返しは <code>while 条件 do</code> … <code>end</code>、回数が決まったくり返し（計数ループ）は <code>times</code> や <code>step</code> で書きます。</p>
+<p>繰り返しの定石は「入れ物を初期化してから、くり返しの中で少しずつ更新する」形です。合計なら <code>s = 0</code> から <code>s = s + i</code>、階乗なら <code>s = 1</code> から <code>s = s * i</code> です。while で数えるときは、カウンタを増やす <code>i = i + 1</code> を忘れると終わらなくなります。</p>
+<div class="box note"><div class="lbl">注意</div><ul>
+<li><code>n.times do |i|</code> の i は 0 から始まる。1 から n までにしたいなら <code>i + 1</code> を使うか <code>1.step(n)</code> にする。</li>
+<li>3つの中の最大は「x &gt; y かつ x &gt; z」。<code>||</code> にすると間違える。</li>
+<li>fizzbuzz では 15 の倍数の判定を最初に置く。</li>
+</ul></div>
+<details class="box ex" id="rei-4"><summary class="lbl">例　最大値と最小値（模擬試験の問題の完成コード）</summary><p>(A)　2つの数 x, y を受け取り、大きい方を返すメソッド max2 を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q10">問題 10 を解く</a></p>
+<pre class="code"><code>def max2(x, y)
+  if x &gt; y
+    return x
+  else
+    return y
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p max2(3, 8)
+p max2(9, 2)
+p max2(4, 4)</code></pre>
+<p>表示</p>
+<pre class="code"><code>8
+9
+4</code></pre>
+<p>(B)　3つの数 x, y, z を受け取り、最も大きいものを返すメソッド max3 を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q11">問題 11 を解く</a></p>
+<pre class="code"><code>def max3(x, y, z)
+  if x &gt; y &amp;&amp; x &gt; z
+    return x
+  elsif y &gt; z
+    return y
+  else
+    return z
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p max3(1, 2, 3)
+p max3(3, 2, 1)
+p max3(2, 3, 1)
+p max3(5, 5, 1)
+p max3(3, 2, 5)</code></pre>
+<p>表示</p>
+<pre class="code"><code>3
+3
+3
+5
+5</code></pre>
+<p>(C)　2つの数 x, y を受け取り、小さい方を返すメソッド min2 を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q12">問題 12 を解く</a></p>
+<pre class="code"><code>def min2(x, y)
+  if x &lt; y
+    return x
+  else
+    return y
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p min2(3, 8)
+p min2(9, 2)</code></pre>
+<p>表示</p>
+<pre class="code"><code>3
+2</code></pre></details>
+
+<details class="box ex" id="rei-5"><summary class="lbl">例　絶対値と符号（模擬試験の問題の完成コード）</summary><p>(A)　数 x を受け取り、その絶対値を返すメソッド abs1 を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q13">問題 13 を解く</a></p>
+<pre class="code"><code>def abs1(x)
+  if x &lt; 0
+    return -x
+  else
+    return x
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p abs1(-3)
+p abs1(5)
+p abs1(0)</code></pre>
+<p>表示</p>
+<pre class="code"><code>3
+5
+0</code></pre>
+<p>(B)　数 x を受け取り、正なら 1、負なら -1、0 なら 0 を返すメソッド sign を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q14">問題 14 を解く</a></p>
+<pre class="code"><code>def sign(x)
+  if x &gt; 0
+    return 1
+  elsif x &lt; 0
+    return -1
+  else
+    return 0
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p sign(5)
+p sign(-2)
+p sign(0)</code></pre>
+<p>表示</p>
+<pre class="code"><code>1
+-1
+0</code></pre></details>
+
+<details class="box ex" id="rei-6"><summary class="lbl">例　while による繰り返し（模擬試験の問題の完成コード）</summary><p>(A)　正の整数 n を受け取り、1 から n までの和を返すメソッド sum1 を while を使って書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q15">問題 15 を解く</a></p>
+<pre class="code"><code>def sum1(n)
+  s = 0
+  i = 1
+  while i &lt;= n do
+    s = s + i
+    i = i + 1
+  end
+  return s
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p sum1(10)
+p sum1(1)</code></pre>
+<p>表示</p>
+<pre class="code"><code>55
+1</code></pre>
+<p>(B)　0 以上の整数 n を受け取り、n の階乗 <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="1.986ex" height="1.645ex" role="img" focusable="false" viewBox="0 -716 878 727" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D45B" xlink:href="#MJX-TEX-I-1D45B"></use></g><g data-mml-node="mo" transform="translate(600,0)"><use data-c="21" xlink:href="#MJX-TEX-N-21"></use></g></g></g></svg></mjx-container> を返すメソッド fact を while を使って書け（<mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="5.908ex" height="1.805ex" role="img" focusable="false" viewBox="0 -716 2611.6 798" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><use data-c="30" xlink:href="#MJX-TEX-N-30"></use></g><g data-mml-node="mo" transform="translate(500,0)"><use data-c="21" xlink:href="#MJX-TEX-N-21"></use></g><g data-mml-node="mo" transform="translate(1055.8,0)"><use data-c="3D" xlink:href="#MJX-TEX-N-3D"></use></g><g data-mml-node="mn" transform="translate(2111.6,0)"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use></g></g></g></svg></mjx-container>）。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q16">問題 16 を解く</a></p>
+<pre class="code"><code>def fact(n)
+  s = 1
+  i = 1
+  while i &lt;= n do
+    s = s * i
+    i = i + 1
+  end
+  return s
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p fact(5)
+p fact(0)</code></pre>
+<p>表示</p>
+<pre class="code"><code>120
+1</code></pre>
+<p>(C)　正の整数 n を受け取り、<mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="17.532ex" height="2.072ex" role="img" focusable="false" viewBox="0 -833.9 7749 915.9" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mn"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use></g><g data-mml-node="mn" transform="translate(533,363) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g><g data-mml-node="mo" transform="translate(1158.8,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="msup" transform="translate(2159,0)"><g data-mml-node="mn"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g><g data-mml-node="mn" transform="translate(533,363) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g><g data-mml-node="mo" transform="translate(3317.8,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="mo" transform="translate(4318,0)"><use data-c="22EF" xlink:href="#MJX-TEX-N-22EF"></use></g><g data-mml-node="mo" transform="translate(5712.2,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="msup" transform="translate(6712.4,0)"><g data-mml-node="mi"><use data-c="1D45B" xlink:href="#MJX-TEX-I-1D45B"></use></g><g data-mml-node="mn" transform="translate(633,363) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g></g></g></svg></mjx-container> を返すメソッド sumsq を while を使って書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q17">問題 17 を解く</a></p>
+<pre class="code"><code>def sumsq(n)
+  s = 0
+  i = 1
+  while i &lt;= n do
+    s = s + i**2
+    i = i + 1
+  end
+  return s
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p sumsq(3)
+p sumsq(10)</code></pre>
+<p>表示</p>
+<pre class="code"><code>14
+385</code></pre>
+<p>(D)　正の整数 n を受け取り、n 以下の正の奇数の和 <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="14.342ex" height="1.692ex" role="img" focusable="false" viewBox="0 -666 6339.3 748" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use></g><g data-mml-node="mo" transform="translate(722.2,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="mn" transform="translate(1722.4,0)"><use data-c="33" xlink:href="#MJX-TEX-N-33"></use></g><g data-mml-node="mo" transform="translate(2444.7,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="mn" transform="translate(3444.9,0)"><use data-c="35" xlink:href="#MJX-TEX-N-35"></use></g><g data-mml-node="mo" transform="translate(4167.1,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="mo" transform="translate(5167.3,0)"><use data-c="22EF" xlink:href="#MJX-TEX-N-22EF"></use></g></g></g></svg></mjx-container> を返すメソッド sumodd を while を使って書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q18">問題 18 を解く</a></p>
+<pre class="code"><code>def sumodd(n)
+  s = 0
+  i = 1
+  while i &lt;= n do
+    s = s + i
+    i = i + 2
+  end
+  return s
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p sumodd(9)
+p sumodd(10)</code></pre>
+<p>表示</p>
+<pre class="code"><code>25
+25</code></pre></details>
+
+<details class="box ex" id="rei-7"><summary class="lbl">例　計数ループと数値積分（模擬試験の問題の完成コード）</summary><p>(A)　正の整数 n を受け取り、1 から n までの和を返すメソッド sum2 を times を使って書け（times のブロックの i は 0 から始まる）。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q19">問題 19 を解く</a></p>
+<pre class="code"><code>def sum2(n)
+  s = 0
+  n.times do |i|
+    s = s + (i + 1)
+  end
+  return s
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p sum2(10)</code></pre>
+<p>表示</p>
+<pre class="code"><code>55</code></pre>
+<p>(B)　(A) と同じ働きのメソッド sum3 を step を使って書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q20">問題 20 を解く</a></p>
+<pre class="code"><code>def sum3(n)
+  s = 0
+  1.step(n) do |i|
+    s = s + i
+  end
+  return s
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p sum3(10)</code></pre>
+<p>表示</p>
+<pre class="code"><code>55</code></pre>
+<p>(C)　区間 [a, b] を n 等分した長方形近似で <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -2.044ex;" xmlns="http://www.w3.org/2000/svg" width="8.674ex" height="5.616ex" role="img" focusable="false" viewBox="0 -1578.8 3834 2482.2" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mstyle"><g data-mml-node="msubsup"><g data-mml-node="mo" transform="translate(0 1)"><use data-c="222B" xlink:href="#MJX-TEX-LO-222B"></use></g><g data-mml-node="mi" transform="translate(1046.4,1088.1) scale(0.707)"><use data-c="1D44F" xlink:href="#MJX-TEX-I-1D44F"></use></g><g data-mml-node="mi" transform="translate(589,-896.4) scale(0.707)"><use data-c="1D44E" xlink:href="#MJX-TEX-I-1D44E"></use></g></g><g data-mml-node="msup" transform="translate(1566.4,0)"><g data-mml-node="mi"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g><g data-mml-node="mn" transform="translate(605,413) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g><g data-mml-node="mstyle" transform="translate(2575,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="mi" transform="translate(2742,0)"><use data-c="1D451" xlink:href="#MJX-TEX-I-1D451"></use></g><g data-mml-node="mi" transform="translate(3262,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g></g></g></g></svg></mjx-container> を求めるメソッド integ2 を書け。i 番目の長方形の左端を <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="11.903ex" height="1.756ex" role="img" focusable="false" viewBox="0 -694 5261 776" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g><g data-mml-node="mo" transform="translate(849.8,0)"><use data-c="3D" xlink:href="#MJX-TEX-N-3D"></use></g><g data-mml-node="mi" transform="translate(1905.6,0)"><use data-c="1D44E" xlink:href="#MJX-TEX-I-1D44E"></use></g><g data-mml-node="mo" transform="translate(2656.8,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="mi" transform="translate(3657,0)"><use data-c="1D456" xlink:href="#MJX-TEX-I-1D456"></use></g><g data-mml-node="mstyle" transform="translate(4002,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="mi" transform="translate(4169,0)"><use data-c="1D451" xlink:href="#MJX-TEX-I-1D451"></use></g><g data-mml-node="mi" transform="translate(4689,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g></g></g></svg></mjx-container> とする。a, b, n は整数で渡される。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q21">問題 21 を解く</a></p>
+<pre class="code"><code>def integ2(a, b, n)
+  dx = (b - a).to_f / n
+  s = 0.0
+  n.times do |i|
+    x = a + i * dx
+    s = s + x**2 * dx
+  end
+  return s
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>printf("%.4f\n", integ2(0, 1, 1000))
+printf("%.4f\n", integ2(1, 2, 1000))</code></pre>
+<p>表示</p>
+<pre class="code"><code>0.3328
+2.3318</code></pre></details>
+
+<details class="box ex" id="rei-8"><summary class="lbl">例　fizzbuzz と倍数（模擬試験の問題の完成コード）</summary><p>(A)　1 から n まで順に、3 と 5 の両方の倍数なら fizzbuzz、3 の倍数なら fizz、5 の倍数なら buzz、それ以外は数そのものを1行ずつ表示するメソッド fizz2 を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q22">問題 22 を解く</a></p>
+<pre class="code"><code>def fizz2(n)
+  1.step(n) do |i|
+    if i % 15 == 0
+      puts('fizzbuzz')
+    elsif i % 3 == 0
+      puts('fizz')
+    elsif i % 5 == 0
+      puts('buzz')
+    else
+      puts(i)
+    end
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>fizz2(15)</code></pre>
+<p>表示</p>
+<pre class="code"><code>1
+2
+fizz
+4
+buzz
+fizz
+7
+8
+fizz
+buzz
+11
+fizz
+13
+14
+fizzbuzz</code></pre>
+<p>(B)　n 以下の正の整数のうち、3 の倍数または 5 の倍数であるものの和を返すメソッド sum35 を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q23">問題 23 を解く</a></p>
+<pre class="code"><code>def sum35(n)
+  s = 0
+  1.step(n) do |i|
+    if i % 3 == 0 || i % 5 == 0
+      s = s + i
+    end
+  end
+  return s
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p sum35(10)</code></pre>
+<p>表示</p>
+<pre class="code"><code>33</code></pre>
+<p>(C)　n 以下の正の整数のうち、3 の倍数の個数を返すメソッド count3 を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q24">問題 24 を解く</a></p>
+<pre class="code"><code>def count3(n)
+  s = 0
+  1.step(n) do |i|
+    if i % 3 == 0
+      s = s + 1
+    end
+  end
+  return s
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p count3(10)
+p count3(2)</code></pre>
+<p>表示</p>
+<pre class="code"><code>3
+0</code></pre></details>
+<h3 id="h8">第3回　制御構造の組み合わせと配列（#3）</h3>
+<p>ループの中に if やループを入れると、より複雑な処理が書けます（2重ループ、素数判定など）。</p>
+<p>配列は値を番号（添字）で並べたデータ構造です。<code>[値, …]</code> や <code>Array.new(要素数, 初期値)</code> で作り、<code>a.length</code> で要素数、<code>a[i]</code> で i 番目を参照・代入します。先頭は 0 番なので、使える添字は 0 から <code>a.length-1</code> までです。配列の全要素を調べるには <code>a.each_index do |i|</code> … <code>end</code> を使い、繰り返しの中で添字 i を1つずつ変えるのが定石です。</p>
+<div class="box note"><div class="lbl">注意</div><ul>
+<li>合計・平均は <code>m = 0.0</code> から、最大値・最小値は <code>m = a[0]</code> から始める。</li>
+<li>最大値の位置を返すとき、<code>&gt;</code> なら最初の位置、<code>&gt;=</code> なら最後の位置が残る。</li>
+<li>探索で見つからないときの <code>return -1</code> は、ループの外（後）に置く。</li>
+</ul></div>
+<details class="box ex" id="rei-9"><summary class="lbl">例　入れ子のループ（模擬試験の問題の完成コード）</summary><p>(A)　正の整数 n を受け取り、1行目に * を1個、2行目に2個、…、n 行目に n 個表示するメソッド triangle を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q25">問題 25 を解く</a></p>
+<pre class="code"><code>def triangle(n)
+  n.times do |i|
+    (i + 1).times do |j|
+      print('*')
+    end
+    puts
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>triangle(3)</code></pre>
+<p>表示</p>
+<pre class="code"><code>*
+**
+***</code></pre>
+<p>(B)　m 行 n 列に * を並べた長方形を表示するメソッド rect を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q26">問題 26 を解く</a></p>
+<pre class="code"><code>def rect(m, n)
+  m.times do |i|
+    n.times do |j|
+      print('*')
+    end
+    puts
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>rect(2, 3)</code></pre>
+<p>表示</p>
+<pre class="code"><code>***
+***</code></pre>
+<p>(C)　九九の表（9行、各行に i×1 から i×9 までを3文字幅で）を表示するメソッド kuku を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q27">問題 27 を解く</a></p>
+<pre class="code"><code>def kuku
+  1.step(9) do |i|
+    1.step(9) do |j|
+      printf('%3d', i * j)
+    end
+    puts
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>kuku</code></pre>
+<p>表示</p>
+<pre class="code"><code>  1  2  3  4  5  6  7  8  9
+  2  4  6  8 10 12 14 16 18
+  3  6  9 12 15 18 21 24 27
+  4  8 12 16 20 24 28 32 36
+  5 10 15 20 25 30 35 40 45
+  6 12 18 24 30 36 42 48 54
+  7 14 21 28 35 42 49 56 63
+  8 16 24 32 40 48 56 64 72
+  9 18 27 36 45 54 63 72 81</code></pre></details>
+
+<details class="box ex" id="rei-10"><summary class="lbl">例　配列を参照するプログラム（模擬試験の問題の完成コード）</summary><p>(A)　0でない実数値のみから成る配列を受け取り、値の合計を返すメソッドexamineを書け。配列は空ではないとしてよい。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q28">問題 28 を解く</a></p>
+<pre class="code"><code>def examine(a)
+  m = 0.0
+  a.each_index do |i|
+    m = m + a[i]
+  end
+  return m
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p examine([2.0, -1.0, 4.0, 0.5])</code></pre>
+<p>表示</p>
+<pre class="code"><code>5.5</code></pre>
+<p>(B)　0でない実数値のみから成る配列を受け取り、値の平均を返すメソッドexamineを書け。配列は空ではないとしてよい。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q29">問題 29 を解く</a></p>
+<pre class="code"><code>def examine(a)
+  m = 0.0
+  a.each_index do |i|
+    m = m + a[i]
+  end
+  m = m / a.length
+  return m
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p examine([2.0, -1.0, 4.0, 0.5])</code></pre>
+<p>表示</p>
+<pre class="code"><code>1.375</code></pre>
+<p>(C)　0でない実数値のみから成る配列を受け取り、最大値を返すメソッドexamineを書け。配列は空ではないとしてよい。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q30">問題 30 を解く</a></p>
+<pre class="code"><code>def examine(a)
+  m = a[0]
+  a.each_index do |i|
+    if a[i] &gt; m
+      m = a[i]
+    end
+  end
+  return m
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p examine([2.0, -1.0, 4.0, 0.5])
+p examine([-3.0, -2.0])</code></pre>
+<p>表示</p>
+<pre class="code"><code>4.0
+-2.0</code></pre>
+<p>(D)　0でない実数値のみから成る配列を受け取り、最小値を返すメソッドexamineを書け。配列は空ではないとしてよい。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q31">問題 31 を解く</a></p>
+<pre class="code"><code>def examine(a)
+  m = a[0]
+  a.each_index do |i|
+    if a[i] &lt; m
+      m = a[i]
+    end
+  end
+  return m
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p examine([2.0, -1.0, 4.0, 0.5])
+p examine([3.0, 2.0])
+p examine([1.0, 5.0, -2.0])</code></pre>
+<p>表示</p>
+<pre class="code"><code>-1.0
+2.0
+-2.0</code></pre>
+<p>(E)　0でない実数値のみから成る配列を受け取り、値の2乗の合計を返すメソッドexamineを書け。配列は空ではないとしてよい。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q32">問題 32 を解く</a></p>
+<pre class="code"><code>def examine(a)
+  m = 0.0
+  a.each_index do |i|
+    m = m + a[i]**2
+  end
+  return m
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p examine([2.0, -1.0, 4.0, 0.5])</code></pre>
+<p>表示</p>
+<pre class="code"><code>21.25</code></pre>
+<p>(F)　0でない実数値のみから成る配列を受け取り、値の逆数の合計を返すメソッドexamineを書け。配列は空ではないとしてよい。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q33">問題 33 を解く</a></p>
+<pre class="code"><code>def examine(a)
+  m = 0.0
+  a.each_index do |i|
+    m = m + (1.0/a[i])
+  end
+  return m
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p examine([2.0, -1.0, 4.0, 0.5])</code></pre>
+<p>表示</p>
+<pre class="code"><code>1.75</code></pre></details>
+
+<details class="box ex" id="rei-11"><summary class="lbl">例　最大値の位置と探索（模擬試験の問題の完成コード）</summary><p>(A)　空でない数の配列を受け取り、最大値が入っている位置（添字）を返すメソッド maxpos を書け。最大値が複数あるときは最初の位置を返す。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q34">問題 34 を解く</a></p>
+<pre class="code"><code>def maxpos(a)
+  k = 0
+  a.each_index do |i|
+    if a[i] &gt; a[k]
+      k = i
+    end
+  end
+  return k
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p maxpos([3, 7, 2, 7])
+p maxpos([9, 1])
+p maxpos([1, 3, 9])</code></pre>
+<p>表示</p>
+<pre class="code"><code>1
+0
+2</code></pre>
+<p>(B)　(A) と同じだが、最大値が複数あるときは最後の位置を返すメソッド lastmaxpos を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q35">問題 35 を解く</a></p>
+<pre class="code"><code>def lastmaxpos(a)
+  k = 0
+  a.each_index do |i|
+    if a[i] &gt;= a[k]
+      k = i
+    end
+  end
+  return k
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p lastmaxpos([3, 7, 2, 7])
+p lastmaxpos([9, 1])</code></pre>
+<p>表示</p>
+<pre class="code"><code>3
+0</code></pre>
+<p>(C)　配列 a と値 x を受け取り、x が最初に現れる位置を返し、x がなければ -1 を返すメソッド search を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q36">問題 36 を解く</a></p>
+<pre class="code"><code>def search(a, x)
+  a.each_index do |i|
+    if a[i] == x
+      return i
+    end
+  end
+  return -1
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p search([5, 3, 8, 3], 3)
+p search([5, 3, 8, 3], 4)</code></pre>
+<p>表示</p>
+<pre class="code"><code>1
+-1</code></pre>
+<p>(D)　配列 a と値 x を受け取り、a の中に x がいくつあるかを返すメソッド count を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q37">問題 37 を解く</a></p>
+<pre class="code"><code>def count(a, x)
+  c = 0
+  a.each_index do |i|
+    if a[i] == x
+      c = c + 1
+    end
+  end
+  return c
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p count([5, 3, 8, 3], 3)
+p count([5, 3, 8, 3], 4)</code></pre>
+<p>表示</p>
+<pre class="code"><code>2
+0</code></pre></details>
+
+<details class="box ex" id="rei-12"><summary class="lbl">例　素数と約数（模擬試験の問題の完成コード）</summary><p>(A)　正の整数 n を受け取り、素数なら true、そうでなければ false を返すメソッド isprime を書け（1 は素数ではない）。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q38">問題 38 を解く</a></p>
+<pre class="code"><code>def isprime(n)
+  if n &lt; 2
+    return false
+  end
+  2.step(n-1) do |i|
+    if n % i == 0
+      return false
+    end
+  end
+  return true
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p isprime(1)
+p isprime(2)
+p isprime(9)
+p isprime(13)</code></pre>
+<p>表示</p>
+<pre class="code"><code>false
+true
+false
+true</code></pre>
+<p>(B)　正の整数 n を受け取り、n の約数の個数を返すメソッド divcount を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q39">問題 39 を解く</a></p>
+<pre class="code"><code>def divcount(n)
+  c = 0
+  1.step(n) do |i|
+    if n % i == 0
+      c = c + 1
+    end
+  end
+  return c
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p divcount(12)
+p divcount(1)</code></pre>
+<p>表示</p>
+<pre class="code"><code>6
+1</code></pre>
+<p>(C)　正の整数 n を受け取り、n の約数の和を返すメソッド divsum を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q40">問題 40 を解く</a></p>
+<pre class="code"><code>def divsum(n)
+  c = 0
+  1.step(n) do |i|
+    if n % i == 0
+      c = c + i
+    end
+  end
+  return c
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p divsum(12)</code></pre>
+<p>表示</p>
+<pre class="code"><code>28</code></pre>
+<p>(D)　(A) の isprime はできているものとする。正の整数 n を受け取り、n 以下の素数の個数を返すメソッド primecount を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q41">問題 41 を解く</a></p>
+<pre class="code"><code>def primecount(n)
+  c = 0
+  1.step(n) do |i|
+    if isprime(i)
+      c = c + 1
+    end
+  end
+  return c
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p primecount(20)
+p primecount(19)</code></pre>
+<p>表示</p>
+<pre class="code"><code>8
+8</code></pre></details>
+
+<details class="box ex" id="rei-13"><summary class="lbl">例　配列を作る（模擬試験の問題の完成コード）</summary><p>(A)　正の整数 n を受け取り、1 が n 個並んだ配列を返すメソッド ones を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q42">問題 42 を解く</a></p>
+<pre class="code"><code>def ones(n)
+  a = Array.new(n, 1)
+  return a
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p ones(3)</code></pre>
+<p>表示</p>
+<pre class="code"><code>[1, 1, 1]</code></pre>
+<p>(B)　正の整数 n を受け取り、[0, 1, 4, 9, …]（i 番目が i の2乗）の n 要素の配列を返すメソッド squares を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q43">問題 43 を解く</a></p>
+<pre class="code"><code>def squares(n)
+  a = Array.new(n) do |i| i**2 end
+  return a
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p squares(4)</code></pre>
+<p>表示</p>
+<pre class="code"><code>[0, 1, 4, 9]</code></pre>
+<p>(C)　正の整数 n を受け取り、0, 1, 0, 1, … と交互に並んだ n 要素の配列を返すメソッド alt01 を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q44">問題 44 を解く</a></p>
+<pre class="code"><code>def alt01(n)
+  a = Array.new(n, 0)
+  1.step(n-1, 2) do |i|
+    a[i] = 1
+  end
+  return a
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p alt01(5)
+p alt01(4)</code></pre>
+<p>表示</p>
+<pre class="code"><code>[0, 1, 0, 1, 0]
+[0, 1, 0, 1]</code></pre>
+<p>(D)　正の整数 n を受け取り、1, 0, 1, 0, … と交互に並んだ n 要素の配列を返すメソッド alt10 を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q45">問題 45 を解く</a></p>
+<pre class="code"><code>def alt10(n)
+  a = Array.new(n, 0)
+  0.step(n-1, 2) do |i|
+    a[i] = 1
+  end
+  return a
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p alt10(5)</code></pre>
+<p>表示</p>
+<pre class="code"><code>[1, 0, 1, 0, 1]</code></pre></details>
+<h3 id="h9">第4回　手続きと再帰（#4）</h3>
+<p>処理をメソッドにまとめると、中身を気にせず名前で使えるようになります（抽象化）。メソッドが値を返す以外に、呼び出した側から見える変化を起こすことを副作用と言います。広域変数（<code>$x</code> のように <code>$</code> を付けた変数）を書き換えることや、パラメタで受け取った配列を書き換えることが副作用です。配列を渡すと同じ配列そのものが渡るので、メソッドの中での書き換えは呼び出し側にも見えます。</p>
+<p>再帰呼び出しは、メソッドが自分自身を呼ぶことです。「簡単な場合（n が 0 など）はそのまま答えを返す」「そうでなければ、1回り小さい問題を自分で解いてもらい、それを使って答えを作る」という形で書きます。</p>
+<div class="box note"><div class="lbl">注意</div><ul>
+<li>再帰では <code>n * fact(n)</code> のように問題が小さくならない呼び方をすると終わらない。<code>fact(n-1)</code> のように小さくする。</li>
+<li>配列を逆順にするとき、入れ替えは半分（n / 2 回）だけ。</li>
+<li>元の配列を変えずに結果を返したいときは、新しい配列 <code>b</code> を作ってそちらに入れる。</li>
+</ul></div>
+<details class="box ex" id="rei-14"><summary class="lbl">例　配列を書き換えるメソッド（模擬試験の問題の完成コード）</summary><p>(A)　数の配列を受け取り、全要素を2倍に書き換えるメソッド double を書け（返り値は使わない）。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q46">問題 46 を解く</a></p>
+<pre class="code"><code>def double(a)
+  a.each_index do |i|
+    a[i] = a[i] * 2
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>a = [1, 2, 3]
+double(a)
+p a</code></pre>
+<p>表示</p>
+<pre class="code"><code>[2, 4, 6]</code></pre>
+<p>(B)　数の配列を受け取り、負の要素をすべて符号を変えて正にする（配列を書き換える）メソッド absarray を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q47">問題 47 を解く</a></p>
+<pre class="code"><code>def absarray(a)
+  a.each_index do |i|
+    if a[i] &lt; 0
+      a[i] = -a[i]
+    end
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>a = [-1, 2, -3]
+absarray(a)
+p a</code></pre>
+<p>表示</p>
+<pre class="code"><code>[1, 2, 3]</code></pre>
+<p>(C)　配列を受け取り、要素の並びを逆順に書き換えるメソッド reverse を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q48">問題 48 を解く</a></p>
+<pre class="code"><code>def reverse(a)
+  n = a.length
+  (n / 2).times do |i|
+    x = a[i]
+    a[i] = a[n-1-i]
+    a[n-1-i] = x
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>a = [1, 2, 3, 4, 5]
+reverse(a)
+p a
+b = [1, 2, 3, 4]
+reverse(b)
+p b</code></pre>
+<p>表示</p>
+<pre class="code"><code>[5, 4, 3, 2, 1]
+[4, 3, 2, 1]</code></pre>
+<p>(D)　数の配列 a を受け取り、a は書き換えずに、各要素を2乗した新しい配列を返すメソッド squares2 を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q49">問題 49 を解く</a></p>
+<pre class="code"><code>def squares2(a)
+  b = Array.new(a.length)
+  a.each_index do |i|
+    b[i] = a[i]**2
+  end
+  return b
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>a = [1, 2, 3]
+p squares2(a)
+p a</code></pre>
+<p>表示</p>
+<pre class="code"><code>[1, 4, 9]
+[1, 2, 3]</code></pre></details>
+
+<details class="box ex" id="rei-15"><summary class="lbl">例　再帰呼び出し（模擬試験の問題の完成コード）</summary><p>(A)　0 以上の整数 n を受け取り、n の階乗を再帰で計算して返すメソッド fact を書け（<mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="5.908ex" height="1.805ex" role="img" focusable="false" viewBox="0 -716 2611.6 798" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><use data-c="30" xlink:href="#MJX-TEX-N-30"></use></g><g data-mml-node="mo" transform="translate(500,0)"><use data-c="21" xlink:href="#MJX-TEX-N-21"></use></g><g data-mml-node="mo" transform="translate(1055.8,0)"><use data-c="3D" xlink:href="#MJX-TEX-N-3D"></use></g><g data-mml-node="mn" transform="translate(2111.6,0)"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use></g></g></g></svg></mjx-container>）。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q50">問題 50 を解く</a></p>
+<pre class="code"><code>def fact(n)
+  if n == 0
+    return 1
+  else
+    return n * fact(n-1)
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p fact(5)
+p fact(0)</code></pre>
+<p>表示</p>
+<pre class="code"><code>120
+1</code></pre>
+<p>(B)　教科書と同じく fib(0) = fib(1) = 1、fib(n) = fib(n-1) + fib(n-2) で定めるフィボナッチ数を再帰で返すメソッド fib を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q51">問題 51 を解く</a></p>
+<pre class="code"><code>def fib(n)
+  if n &lt;= 1
+    return 1
+  else
+    return fib(n-1) + fib(n-2)
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p fib(5)
+p fib(10)</code></pre>
+<p>表示</p>
+<pre class="code"><code>8
+89</code></pre>
+<p>(C)　0 以上の整数 n を受け取り、0 から n までの和を再帰で返すメソッド sum_r を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q52">問題 52 を解く</a></p>
+<pre class="code"><code>def sum_r(n)
+  if n == 0
+    return 0
+  else
+    return n + sum_r(n-1)
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p sum_r(10)
+p sum_r(0)</code></pre>
+<p>表示</p>
+<pre class="code"><code>55
+0</code></pre>
+<p>(D)　数 x と 0 以上の整数 n を受け取り、<mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="2.442ex" height="1.553ex" role="img" focusable="false" viewBox="0 -675.5 1079.3 686.5" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mi"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g><g data-mml-node="mi" transform="translate(605,363) scale(0.707)"><use data-c="1D45B" xlink:href="#MJX-TEX-I-1D45B"></use></g></g></g></g></svg></mjx-container> を再帰で返すメソッド power を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q53">問題 53 を解く</a></p>
+<pre class="code"><code>def power(x, n)
+  if n == 0
+    return 1
+  else
+    return x * power(x, n-1)
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p power(2, 10)
+p power(3, 0)</code></pre>
+<p>表示</p>
+<pre class="code"><code>1024
+1</code></pre>
+<p>(E)　正の整数 x, y を受け取り、ユークリッドの互除法（y が 0 なら x、そうでなければ gcd(y, x を y で割った余り)）で最大公約数を返すメソッド gcd を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q54">問題 54 を解く</a></p>
+<pre class="code"><code>def gcd(x, y)
+  if y == 0
+    return x
+  else
+    return gcd(y, x % y)
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p gcd(48, 18)
+p gcd(7, 5)</code></pre>
+<p>表示</p>
+<pre class="code"><code>6
+1</code></pre></details>
+
+<details class="box ex" id="rei-16"><summary class="lbl">例　広域変数と副作用（模擬試験の問題の完成コード）</summary><p>前提のコード</p>
+<pre class="code"><code>$x = 0</code></pre>
+<p>(A)　広域変数 $x に値 v を加え、加えた後の $x を返すメソッド sum を書け（$x は最初に 0 にしてある）。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q55">問題 55 を解く</a></p>
+<pre class="code"><code>def sum(v)
+  $x = $x + v
+  return $x
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p sum(3)
+p sum(4)</code></pre>
+<p>表示</p>
+<pre class="code"><code>3
+7</code></pre>
+<p>(B)　広域変数 $x から値 v を引き、引いた後の $x を返すメソッド dec を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q56">問題 56 を解く</a></p>
+<pre class="code"><code>def dec(v)
+  $x = $x - v
+  return $x
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>$x = 10
+p dec(3)</code></pre>
+<p>表示</p>
+<pre class="code"><code>7</code></pre>
+<p>(C)　広域変数 $x を 0 に戻すメソッド reset を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q57">問題 57 を解く</a></p>
+<pre class="code"><code>def reset
+  $x = 0
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>$x = 5
+reset
+p $x</code></pre>
+<p>表示</p>
+<pre class="code"><code>0</code></pre></details>
+<h3 id="h10">第5・6回　2次元配列・レコード・画像（#5、#6）</h3>
+<p>2次元配列は「配列の配列」で、<code>a[i][j]</code> で i 行 j 列目を表します。作るときは <code>Array.new(m) do Array.new(n, 0) end</code> のようにブロックを使い、行ごとに別の配列を作ります。</p>
+<p>レコードは、名前の付いた欄をいくつか持つデータです。<code>Pixel = Struct.new(:r, :g, :b)</code> でレコードの型を作り、<code>Pixel.new(255, 255, 255)</code> で1つ作り、<code>p.r</code> で欄を読み、<code>p.r = 値</code> で書き換えます。画像は Pixel の2次元配列で表し、pset で点の色を設定して、ppm 形式のファイルに書き出します。</p>
+<p>図形を塗るには、画像の全画素を2重ループで調べ、図形の内側にある点だけを pset で塗ります。円なら「中心からの距離の2乗が半径の2乗以下」、長方形なら「x と y がそれぞれ範囲内」が条件です。凸多角形は、頂点を左回りに並べ、どの辺に対しても点が右側（外積が負）にないことで内側と判定します（#6）。</p>
+<div class="box note"><div class="lbl">注意</div><ul>
+<li><code>Array.new(m, Array.new(n, 0))</code> は同じ行を使い回すので、1か所書き換えると全部の行が変わる。</li>
+<li>円の条件は <code>&lt;= rad**2</code>（2乗どうしで比べる）。</li>
+<li>凸多角形の辺は ax.length-1 本（最後に最初の点を重ねて入れてあるため）。</li>
+</ul></div>
+<details class="box ex" id="rei-17"><summary class="lbl">例　2次元配列（模擬試験の問題の完成コード）</summary><p>(A)　m 行 n 列で全要素が 0 の2次元配列を返すメソッド zeros2 を書け。どこか1つの要素を書き換えても、ほかの行は変わらないようにすること。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q58">問題 58 を解く</a></p>
+<pre class="code"><code>def zeros2(m, n)
+  a = Array.new(m) do Array.new(n, 0) end
+  return a
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>a = zeros2(2, 3)
+a[0][1] = 5
+p a</code></pre>
+<p>表示</p>
+<pre class="code"><code>[[0, 5, 0], [0, 0, 0]]</code></pre>
+<p>(B)　9 行 9 列の2次元配列で、a[i][j] に (i+1)×(j+1) が入ったもの（九九の表）を返すメソッド kuku2 を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q59">問題 59 を解く</a></p>
+<pre class="code"><code>def kuku2
+  a = Array.new(9) do Array.new(9, 0) end
+  9.times do |i|
+    9.times do |j|
+      a[i][j] = (i + 1) * (j + 1)
+    end
+  end
+  return a
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p kuku2[2][3]
+p kuku2[8][8]</code></pre>
+<p>表示</p>
+<pre class="code"><code>12
+81</code></pre>
+<p>(C)　数の2次元配列を受け取り、全要素の合計を返すメソッド sum2d を書け（行ごとに長さが違ってもよい）。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q60">問題 60 を解く</a></p>
+<pre class="code"><code>def sum2d(a)
+  s = 0
+  a.each_index do |i|
+    a[i].each_index do |j|
+      s = s + a[i][j]
+    end
+  end
+  return s
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p sum2d([[1, 2], [3, 4], [5, 6]])
+p sum2d([[1], [2, 3, 4]])</code></pre>
+<p>表示</p>
+<pre class="code"><code>21
+10</code></pre></details>
+
+<details class="box ex" id="rei-18"><summary class="lbl">例　レコード型（模擬試験の問題の完成コード）</summary><p>前提のコード</p>
+<pre class="code"><code>Pixel = Struct.new(:r, :g, :b)</code></pre>
+<p>(A)　Pixel を受け取り、r, g, b の平均を実数で返すメソッド bright を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q61">問題 61 を解く</a></p>
+<pre class="code"><code>def bright(p)
+  return (p.r + p.g + p.b) / 3.0
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>printf("%.2f\n", bright(Pixel.new(10, 20, 40)))</code></pre>
+<p>表示</p>
+<pre class="code"><code>23.33</code></pre>
+<p>(B)　Pixel を受け取り、r, g, b をすべてその平均（整数に切り捨て）に書き換えるメソッド gray を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q62">問題 62 を解く</a></p>
+<pre class="code"><code>def gray(p)
+  v = (p.r + p.g + p.b) / 3
+  p.r = v
+  p.g = v
+  p.b = v
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>q = Pixel.new(10, 20, 40)
+gray(q)
+p q.to_a</code></pre>
+<p>表示</p>
+<pre class="code"><code>[23, 23, 23]</code></pre>
+<p>(C)　白（r, g, b がすべて 255）の Pixel を作って返すメソッド white を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q63">問題 63 を解く</a></p>
+<pre class="code"><code>def white
+  return Pixel.new(255, 255, 255)
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p white.to_a</code></pre>
+<p>表示</p>
+<pre class="code"><code>[255, 255, 255]</code></pre></details>
+
+<details class="box ex" id="rei-19"><summary class="lbl">例　図形の内側の条件（模擬試験の問題の完成コード）</summary><p>(A)　点 (x, y) が中心 (x0, y0)、半径 rad の円の内側（周上を含む）にあれば true を返すメソッド incircle を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q64">問題 64 を解く</a></p>
+<pre class="code"><code>def incircle(x, y, x0, y0, rad)
+  return (x-x0)**2 + (y-y0)**2 &lt;= rad**2
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p incircle(3, 4, 0, 0, 5)
+p incircle(4, 4, 0, 0, 5)</code></pre>
+<p>表示</p>
+<pre class="code"><code>true
+false</code></pre>
+<p>(B)　点 (x, y) が左上 (x0, y0)、幅 w、高さ h の長方形の内側（辺上を含む）にあれば true を返すメソッド inrect を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q65">問題 65 を解く</a></p>
+<pre class="code"><code>def inrect(x, y, x0, y0, w, h)
+  return x0 &lt;= x &amp;&amp; x &lt;= x0 + w &amp;&amp; y0 &lt;= y &amp;&amp; y &lt;= y0 + h
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p inrect(5, 5, 0, 0, 10, 10)
+p inrect(11, 5, 0, 0, 10, 10)
+p inrect(5, -1, 0, 0, 10, 10)</code></pre>
+<p>表示</p>
+<pre class="code"><code>true
+false
+false</code></pre>
+<p>(C)　点 (x, y) が中心 (x0, y0)、内側の半径 r1、外側の半径 r2 のドーナツ形（境界を含む）の上にあれば true を返すメソッド indonut を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q66">問題 66 を解く</a></p>
+<pre class="code"><code>def indonut(x, y, x0, y0, r1, r2)
+  d = (x-x0)**2 + (y-y0)**2
+  return r1**2 &lt;= d &amp;&amp; d &lt;= r2**2
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p indonut(3, 0, 0, 0, 2, 4)
+p indonut(1, 0, 0, 0, 2, 4)
+p indonut(5, 0, 0, 0, 2, 4)</code></pre>
+<p>表示</p>
+<pre class="code"><code>true
+false
+false</code></pre></details>
+
+<details class="box ex" id="rei-20"><summary class="lbl">例　図形を塗るメソッド（模擬試験の問題の完成コード）</summary><p>(A)　幅 300、高さ 200 の画像の全画素を調べ、中心 (x0, y0)、半径 rad の円の内側の点を pset(x, y, r, g, b) で塗るメソッド fillcircle を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q67">問題 67 を解く</a></p>
+<pre class="code"><code>def fillcircle(x0, y0, rad, r, g, b)
+  200.times do |y|
+    300.times do |x|
+      if (x-x0)**2 + (y-y0)**2 &lt;= rad**2
+        pset(x, y, r, g, b)
+      end
+    end
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code># pset を「塗った点の数」と「x 座標の合計」を数えるだけのものに置き換えて確かめた
+fillcircle(150, 50, 10, 255, 0, 0)</code></pre>
+<p>表示</p>
+<pre class="code"><code>塗った点の数 317、x 座標の合計 47550（＝150 × 317、中心の x が 150 なので）</code></pre>
+<p>(B)　同じ画像で、左上 (x0, y0)、幅 w、高さ h の長方形（辺上を含む）を塗るメソッド fillrect を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q68">問題 68 を解く</a></p>
+<pre class="code"><code>def fillrect(x0, y0, w, h, r, g, b)
+  200.times do |y|
+    300.times do |x|
+      if x0 &lt;= x &amp;&amp; x &lt;= x0 + w &amp;&amp; y0 &lt;= y &amp;&amp; y &lt;= y0 + h
+        pset(x, y, r, g, b)
+      end
+    end
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code># 同じく pset を数えるだけのものに置き換えた
+fillrect(10, 20, 3, 2, 0, 0, 255)</code></pre>
+<p>表示</p>
+<pre class="code"><code>塗った点の数 12（x が 10〜13 の4通り × y が 20〜22 の3通り）</code></pre></details>
+
+<details class="box ex" id="rei-21"><summary class="lbl">例　凸多角形の内側の判定（模擬試験の問題の完成コード）</summary><p>(A)　2つのベクトル (a, b) と (c, d) の外積 <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="7.089ex" height="1.756ex" role="img" focusable="false" viewBox="0 -694 3133.4 776" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D44E" xlink:href="#MJX-TEX-I-1D44E"></use></g><g data-mml-node="mi" transform="translate(529,0)"><use data-c="1D451" xlink:href="#MJX-TEX-I-1D451"></use></g><g data-mml-node="mo" transform="translate(1271.2,0)"><use data-c="2212" xlink:href="#MJX-TEX-N-2212"></use></g><g data-mml-node="mi" transform="translate(2271.4,0)"><use data-c="1D44F" xlink:href="#MJX-TEX-I-1D44F"></use></g><g data-mml-node="mi" transform="translate(2700.4,0)"><use data-c="1D450" xlink:href="#MJX-TEX-I-1D450"></use></g></g></g></svg></mjx-container> を返すメソッド oprod を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q69">問題 69 を解く</a></p>
+<pre class="code"><code>def oprod(a, b, c, d)
+  return a*d - b*c
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p oprod(10, 0, 5, 5)
+p oprod(0, 10, 5, 5)
+p oprod(1, 2, 3, 4)</code></pre>
+<p>表示</p>
+<pre class="code"><code>50
+-50
+-2</code></pre>
+<p>(B)　oprod はできているものとする。凸多角形の頂点の X 座標の配列 ax、Y 座標の配列 ay（左回りで、最後に最初の点をもう一度入れてある）を受け取り、点 (x, y) がどれかの辺の右側（外積が負）にあれば false、そうでなければ true を返すメソッド isinside を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q70">問題 70 を解く</a></p>
+<pre class="code"><code>def isinside(x, y, ax, ay)
+  (ax.length-1).times do |i|
+    if oprod(ax[i+1]-ax[i], ay[i+1]-ay[i], x-ax[i], y-ay[i]) &lt; 0
+      return false
+    end
+  end
+  return true
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>ax = [0, 10, 10, 0, 0]
+ay = [0, 0, 10, 10, 0]
+p isinside(15, 5, ax, ay)
+p isinside(5, 5, ax, ay)
+p isinside(5, -1, ax, ay)
+p isinside(10, 10, ax, ay)</code></pre>
+<p>表示</p>
+<pre class="code"><code>false
+true
+false
+true</code></pre></details>
+<h2 id="h11">第2章　第7〜10回</h2>
+<p>第7〜10回は、整列・計算量・乱数・オブジェクト指向・単連結リストと、アルゴリズムとデータ構造の考え方を学ぶ回です。</p>
+<h3 id="h12">第7回　整列アルゴリズム（#7）</h3>
+<p>バブルソートは、隣どうしを比べて順番が逆なら入れ替えることを、入れ替えが1回も起きなくなるまでくり返します。選択ソートは、まだ並べていない範囲から最小値を選び、その範囲の先頭と入れ替えることをくり返します。どちらも比較の回数はおよそ <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: 0;" xmlns="http://www.w3.org/2000/svg" width="3.119ex" height="1.887ex" role="img" focusable="false" viewBox="0 -833.9 1378.8 833.9" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mi"><use data-c="1D441" xlink:href="#MJX-TEX-I-1D441"></use></g><g data-mml-node="mn" transform="translate(975.3,363) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g></g></g></svg></mjx-container> に比例します。</p>
+<p>マージソートは、配列を半分に分けてそれぞれを（再帰で）整列し、整列済みの2つの列を先頭から小さい順に取り出して1つにまとめます（マージ）。比較の回数はおよそ <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.466ex;" xmlns="http://www.w3.org/2000/svg" width="7.664ex" height="2.036ex" role="img" focusable="false" viewBox="0 -694 3387.3 900" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D441" xlink:href="#MJX-TEX-I-1D441"></use></g><g data-mml-node="mi" transform="translate(1054.7,0)"><use data-c="6C" xlink:href="#MJX-TEX-N-6C"></use><use data-c="6F" xlink:href="#MJX-TEX-N-6F" transform="translate(278,0)"></use><use data-c="67" xlink:href="#MJX-TEX-N-67" transform="translate(778,0)"></use></g><g data-mml-node="mo" transform="translate(2332.7,0)"><use data-c="2061" xlink:href="#MJX-TEX-N-2061"></use></g><g data-mml-node="mi" transform="translate(2499.3,0)"><use data-c="1D441" xlink:href="#MJX-TEX-I-1D441"></use></g></g></g></svg></mjx-container> に比例し、N が大きいときはずっと速くなります。</p>
+<div class="box note"><div class="lbl">注意</div><ul>
+<li>入れ替え（swap）はいったん別の変数にしまってから行う。</li>
+<li>バブルソートの比較のループは <code>0.step(a.length-2)</code>。</li>
+<li>マージは「どちらかの列が残っている間」（<code>||</code>）くり返す。結果は <code>a[i+m]</code> に書き戻す。</li>
+</ul></div>
+<details class="box ex" id="rei-22"><summary class="lbl">例　交換とバブルソート（模擬試験の問題の完成コード）</summary><p>(A)　配列 a の i 番目と j 番目の要素を入れ替えるメソッド swap を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q71">問題 71 を解く</a></p>
+<pre class="code"><code>def swap(a, i, j)
+  x = a[i]
+  a[i] = a[j]
+  a[j] = x
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>a = [1, 2, 3]
+swap(a, 0, 2)
+p a</code></pre>
+<p>表示</p>
+<pre class="code"><code>[3, 2, 1]</code></pre>
+<p>(B)　swap はできているものとする。配列 a をバブルソートで小さい順に並べるメソッド bubblesort を書け（交換が1回も起きなくなったら終わる）。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q72">問題 72 を解く</a></p>
+<pre class="code"><code>def bubblesort(a)
+  done = false
+  while !done do
+    done = true
+    0.step(a.length-2) do |i|
+      if a[i] &gt; a[i+1]
+        swap(a, i, i+1)
+        done = false
+      end
+    end
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>a = [5, 1, 4, 2, 3]
+bubblesort(a)
+p a
+b = [3, 2, 1, 4]
+bubblesort(b)
+p b</code></pre>
+<p>表示</p>
+<pre class="code"><code>[1, 2, 3, 4, 5]
+[1, 2, 3, 4]</code></pre>
+<p>(C)　(B) と同じだが、大きい順に並べるメソッド bubblesort2 を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q73">問題 73 を解く</a></p>
+<pre class="code"><code>def bubblesort2(a)
+  done = false
+  while !done do
+    done = true
+    0.step(a.length-2) do |i|
+      if a[i] &lt; a[i+1]
+        swap(a, i, i+1)
+        done = false
+      end
+    end
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>a = [5, 1, 4, 2, 3]
+bubblesort2(a)
+p a
+b = [2, 3, 4, 1]
+bubblesort2(b)
+p b</code></pre>
+<p>表示</p>
+<pre class="code"><code>[5, 4, 3, 2, 1]
+[4, 3, 2, 1]</code></pre></details>
+
+<details class="box ex" id="rei-23"><summary class="lbl">例　選択ソートと挿入ソート（模擬試験の問題の完成コード）</summary><p>(A)　配列 a の i 番目から j 番目までの範囲で、最小値がある位置を返すメソッド arrayminrange を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q74">問題 74 を解く</a></p>
+<pre class="code"><code>def arrayminrange(a, i, j)
+  p = i
+  min = a[p]
+  i.step(j) do |k|
+    if min &gt; a[k]
+      p = k
+      min = a[k]
+    end
+  end
+  return p
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p arrayminrange([5, 3, 8, 1, 4], 0, 4)
+p arrayminrange([5, 3, 8, 1, 4], 0, 2)
+p arrayminrange([1, 5, 3], 0, 2)</code></pre>
+<p>表示</p>
+<pre class="code"><code>3
+1
+0</code></pre>
+<p>(B)　swap と arrayminrange はできているものとする。配列 a を選択ソートで小さい順に並べるメソッド selectionsort を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q75">問題 75 を解く</a></p>
+<pre class="code"><code>def selectionsort(a)
+  0.step(a.length-2) do |i|
+    k = arrayminrange(a, i, a.length-1)
+    swap(a, i, k)
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>a = [5, 3, 8, 1, 4]
+selectionsort(a)
+p a</code></pre>
+<p>表示</p>
+<pre class="code"><code>[1, 3, 4, 5, 8]</code></pre>
+<p>(C)　配列 a の位置 i が空いているものとして、位置 i より前にある x より大きい要素を1つずつ後ろへずらし、最後に空いた位置を返すメソッド shiftlarger を書け（完全編 演習4a）。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q76">問題 76 を解く</a></p>
+<pre class="code"><code>def shiftlarger(a, i, x)
+  while i &gt; 0 &amp;&amp; a[i-1] &gt; x do
+    a[i] = a[i-1]
+    i = i - 1
+  end
+  return i
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>a = [2, 5, 7, 3]
+k = shiftlarger(a, 3, 3)
+p k
+p a</code></pre>
+<p>表示</p>
+<pre class="code"><code>1
+[2, 5, 5, 7]</code></pre>
+<p>(D)　shiftlarger はできているものとする。配列 a を挿入ソートで小さい順に並べるメソッド insertionsort を書け（完全編 演習4b）。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q77">問題 77 を解く</a></p>
+<pre class="code"><code>def insertionsort(a)
+  1.step(a.length-1) do |i|
+    x = a[i]
+    k = shiftlarger(a, i, x)
+    a[k] = x
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>a = [18, 13, 20, 12, 15, 14]
+insertionsort(a)
+p a</code></pre>
+<p>表示</p>
+<pre class="code"><code>[12, 13, 14, 15, 18, 20]</code></pre></details>
+
+<details class="box ex" id="rei-24"><summary class="lbl">例　マージソート（模擬試験の問題の完成コード）</summary><p>(A)　整列済みの範囲 a1[i1..j1] と a2[i2..j2] を受け取り、2つを合わせて小さい順に並べた新しい配列を返すメソッド merge を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q78">問題 78 を解く</a></p>
+<pre class="code"><code>def merge(a1, i1, j1, a2, i2, j2)
+  b = []
+  while i1 &lt;= j1 || i2 &lt;= j2 do
+    if i1 &gt; j1
+      b.push(a2[i2])
+      i2 = i2 + 1
+    elsif i2 &gt; j2
+      b.push(a1[i1])
+      i1 = i1 + 1
+    elsif a1[i1] &gt; a2[i2]
+      b.push(a2[i2])
+      i2 = i2 + 1
+    else
+      b.push(a1[i1])
+      i1 = i1 + 1
+    end
+  end
+  return b
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p merge([1, 4, 9], 0, 2, [2, 3, 10], 0, 2)
+p merge([5, 6], 0, 1, [1], 0, 0)
+p merge([1], 0, 0, [2, 3], 0, 1)</code></pre>
+<p>表示</p>
+<pre class="code"><code>[1, 2, 3, 4, 9, 10]
+[1, 5, 6]
+[1, 2, 3]</code></pre>
+<p>(B)　merge はできているものとする。配列 a の i 番目から j 番目までをマージソートで整列するメソッド mergesort を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q79">問題 79 を解く</a></p>
+<pre class="code"><code>def mergesort(a, i = 0, j = a.length-1)
+  if i &lt; j
+    k = (i + j) / 2
+    mergesort(a, i, k)
+    mergesort(a, k+1, j)
+    b = merge(a, i, k, a, k+1, j)
+    b.length.times do |m|
+      a[i+m] = b[m]
+    end
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>a = [3, 20, 4, 9, 12, 7, 1]
+mergesort(a)
+p a</code></pre>
+<p>表示</p>
+<pre class="code"><code>[1, 3, 4, 7, 9, 12, 20]</code></pre></details>
+<h3 id="h13">第8回　時間計算量と乱数（#8）</h3>
+<p>時間計算量は、データの大きさ N が増えたとき実行時間がどう増えるかを表したものです。ループが1重なら N に比例、2重なら <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: 0;" xmlns="http://www.w3.org/2000/svg" width="3.119ex" height="1.887ex" role="img" focusable="false" viewBox="0 -833.9 1378.8 833.9" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mi"><use data-c="1D441" xlink:href="#MJX-TEX-I-1D441"></use></g><g data-mml-node="mn" transform="translate(975.3,363) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g></g></g></svg></mjx-container> に比例、3重なら <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: 0;" xmlns="http://www.w3.org/2000/svg" width="3.119ex" height="1.885ex" role="img" focusable="false" viewBox="0 -833.2 1378.8 833.2" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mi"><use data-c="1D441" xlink:href="#MJX-TEX-I-1D441"></use></g><g data-mml-node="mn" transform="translate(975.3,363) scale(0.707)"><use data-c="33" xlink:href="#MJX-TEX-N-33"></use></g></g></g></g></svg></mjx-container> に比例します。N が10倍になると、<mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: 0;" xmlns="http://www.w3.org/2000/svg" width="3.119ex" height="1.887ex" role="img" focusable="false" viewBox="0 -833.9 1378.8 833.9" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mi"><use data-c="1D441" xlink:href="#MJX-TEX-I-1D441"></use></g><g data-mml-node="mn" transform="translate(975.3,363) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g></g></g></svg></mjx-container> のアルゴリズムは約100倍、<mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: 0;" xmlns="http://www.w3.org/2000/svg" width="3.119ex" height="1.885ex" role="img" focusable="false" viewBox="0 -833.2 1378.8 833.2" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mi"><use data-c="1D441" xlink:href="#MJX-TEX-I-1D441"></use></g><g data-mml-node="mn" transform="translate(975.3,363) scale(0.707)"><use data-c="33" xlink:href="#MJX-TEX-N-33"></use></g></g></g></g></svg></mjx-container> なら約1000倍の時間がかかります。</p>
+<p>コンピュータの乱数は、決まった計算で作られる「乱数のように見える数の列」で、擬似乱数と呼びます。<code>rand</code> は 0 以上 1 未満の実数、<code>rand(n)</code> は 0 から n-1 までの整数を返します。乱数を使って面積や確率を近似的に求める方法をモンテカルロ法と言い、正方形の中にばらまいた点が四分円に入る割合から円周率を求めるのが代表例です。</p>
+<div class="box note"><div class="lbl">注意</div><ul>
+<li>割合を求めるときは <code>count.to_f / n</code> のように実数にしてから割る。</li>
+<li>サイコロは <code>rand(6) + 1</code>。<code>rand(6)</code> は 0〜5。</li>
+</ul></div>
+<details class="box ex" id="rei-26"><summary class="lbl">例　繰り返しの回数を数える（模擬試験の問題の完成コード）</summary><p>(A)　2重ループで c を1ずつ増やし、<mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="2.345ex" height="1.912ex" role="img" focusable="false" viewBox="0 -833.9 1036.6 844.9" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mi"><use data-c="1D45B" xlink:href="#MJX-TEX-I-1D45B"></use></g><g data-mml-node="mn" transform="translate(633,363) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g></g></g></svg></mjx-container> を返すメソッド count2 を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q84">問題 84 を解く</a></p>
+<pre class="code"><code>def count2(n)
+  c = 0
+  n.times do |i|
+    n.times do |j|
+      c = c + 1
+    end
+  end
+  return c
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p count2(10)</code></pre>
+<p>表示</p>
+<pre class="code"><code>100</code></pre>
+<p>(B)　3重ループで c を1ずつ増やし、<mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="2.345ex" height="1.91ex" role="img" focusable="false" viewBox="0 -833.2 1036.6 844.2" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mi"><use data-c="1D45B" xlink:href="#MJX-TEX-I-1D45B"></use></g><g data-mml-node="mn" transform="translate(633,363) scale(0.707)"><use data-c="33" xlink:href="#MJX-TEX-N-33"></use></g></g></g></g></svg></mjx-container> を返すメソッド count3 を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q85">問題 85 を解く</a></p>
+<pre class="code"><code>def count3(n)
+  c = 0
+  n.times do |i|
+    n.times do |j|
+      n.times do |k|
+        c = c + 1
+      end
+    end
+  end
+  return c
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p count3(10)</code></pre>
+<p>表示</p>
+<pre class="code"><code>1000</code></pre>
+<p>(C)　0 ≦ i &lt; j ≦ n-1 となる組 (i, j) の個数 <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -1.552ex;" xmlns="http://www.w3.org/2000/svg" width="9.368ex" height="4.855ex" role="img" focusable="false" viewBox="0 -1460 4140.4 2146" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mstyle"><g data-mml-node="mfrac"><g data-mml-node="mrow" transform="translate(220,710)"><g data-mml-node="mi"><use data-c="1D45B" xlink:href="#MJX-TEX-I-1D45B"></use></g><g data-mml-node="mo" transform="translate(600,0)"><use data-c="28" xlink:href="#MJX-TEX-N-28"></use></g><g data-mml-node="mi" transform="translate(989,0)"><use data-c="1D45B" xlink:href="#MJX-TEX-I-1D45B"></use></g><g data-mml-node="mo" transform="translate(1811.2,0)"><use data-c="2212" xlink:href="#MJX-TEX-N-2212"></use></g><g data-mml-node="mn" transform="translate(2811.4,0)"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use></g><g data-mml-node="mo" transform="translate(3311.4,0)"><use data-c="29" xlink:href="#MJX-TEX-N-29"></use></g></g><g data-mml-node="mn" transform="translate(1820.2,-686)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g><rect width="3900.4" height="60" x="120" y="220"></rect></g></g></g></g></svg></mjx-container> を、2重ループで数えて返すメソッド countpair を書け（バブルソートや選択ソートの比較回数と同じ形）。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q86">問題 86 を解く</a></p>
+<pre class="code"><code>def countpair(n)
+  c = 0
+  n.times do |i|
+    (i+1).step(n-1) do |j|
+      c = c + 1
+    end
+  end
+  return c
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p countpair(10)</code></pre>
+<p>表示</p>
+<pre class="code"><code>45</code></pre></details>
+
+<details class="box ex" id="rei-25"><summary class="lbl">例　乱数とモンテカルロ法（模擬試験の問題の完成コード）</summary><p>(A)　[0, 1) の実数乱数で点 (x, y) を n 個作り、<mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.464ex;" xmlns="http://www.w3.org/2000/svg" width="11.292ex" height="2.351ex" role="img" focusable="false" viewBox="0 -833.9 4991.1 1038.9" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mi"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g><g data-mml-node="mn" transform="translate(605,363) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g><g data-mml-node="mo" transform="translate(1230.8,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="msup" transform="translate(2231,0)"><g data-mml-node="mi"><use data-c="1D466" xlink:href="#MJX-TEX-I-1D466"></use></g><g data-mml-node="mn" transform="translate(523,363) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g><g data-mml-node="mo" transform="translate(3435.3,0)"><use data-c="3C" xlink:href="#MJX-TEX-N-3C"></use></g><g data-mml-node="mn" transform="translate(4491.1,0)"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use></g></g></g></svg></mjx-container> となった割合を4倍して円周率の近似値（実数）を返すメソッド pirandom を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q80">問題 80 を解く</a></p>
+<pre class="code"><code>def pirandom(n)
+  count = 0
+  n.times do
+    x = rand
+    y = rand
+    if x**2 + y**2 &lt; 1.0
+      count = count + 1
+    end
+  end
+  return 4 * count.to_f / n
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p pirandom(100000)</code></pre>
+<p>表示</p>
+<pre class="code"><code>3.14… の近くの実数（乱数なので毎回少し違う。確かめたときは 3.1 と 3.2 の間に入った）</code></pre>
+<p>(B)　1 から 6 までの整数を等しい確率で返すメソッド dice を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q81">問題 81 を解く</a></p>
+<pre class="code"><code>def dice
+  return rand(6) + 1
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p dice</code></pre>
+<p>表示</p>
+<pre class="code"><code>1〜6 のどれか（6000 回振って最小 1、最大 6 を確かめた）</code></pre>
+<p>(C)　コインを10回投げて表（rand(2) が 1）が出た回数を返すメソッド toss10 を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q82">問題 82 を解く</a></p>
+<pre class="code"><code>def toss10
+  sum = 0
+  10.times do
+    sum = sum + rand(2)
+  end
+  return sum
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p toss10</code></pre>
+<p>表示</p>
+<pre class="code"><code>0〜10 のどれか（2000 回の平均がほぼ 5 になることを確かめた）</code></pre>
+<p>(D)　dice はできているものとする。サイコロを n 回振って 1 の目が出た回数を返すメソッド count1 を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q83">問題 83 を解く</a></p>
+<pre class="code"><code>def count1(n)
+  count = 0
+  n.times do
+    if dice == 1
+      count = count + 1
+    end
+  end
+  return count
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p count1(60000)</code></pre>
+<p>表示</p>
+<pre class="code"><code>10000 前後（60000 回の 1/6）</code></pre></details>
+<h3 id="h14">第9回　オブジェクト指向（#9）</h3>
+<p>オブジェクト指向では、データとそれを扱う手続き（メソッド）をひとまとめにしたものをオブジェクトとして扱います。オブジェクトの種類をクラス、クラスから作った1つ1つをインスタンスと呼びます。</p>
+<p>Ruby では <code>class 名前</code> … <code>end</code> の中にメソッドを定義します。<code>クラス名.new(…)</code> でインスタンスを作ると、まず <code>initialize</code> が呼ばれ、new に渡した値がそのまま渡されます。<code>@</code> で始まるインスタンス変数は、そのインスタンスの中のどのメソッドからも使えます。</p>
+<div class="box note"><div class="lbl">注意</div><ul>
+<li>インスタンス変数は <code>@name</code>。<code>name</code> だと initialize の中だけの変数になり、ほかのメソッドから見えない。</li>
+<li>有理数の足し算は <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -1.577ex;" xmlns="http://www.w3.org/2000/svg" width="18.232ex" height="4.676ex" role="img" focusable="false" viewBox="0 -1370 8058.4 2067" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mstyle"><g data-mml-node="mfrac"><g data-mml-node="mi" transform="translate(220,676)"><use data-c="1D44E" xlink:href="#MJX-TEX-I-1D44E"></use></g><g data-mml-node="mi" transform="translate(270,-686)"><use data-c="1D44F" xlink:href="#MJX-TEX-I-1D44F"></use></g><rect width="729" height="60" x="120" y="220"></rect></g></g><g data-mml-node="mo" transform="translate(1191.2,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="mstyle" transform="translate(2191.4,0)"><g data-mml-node="mfrac"><g data-mml-node="mi" transform="translate(263.5,676)"><use data-c="1D450" xlink:href="#MJX-TEX-I-1D450"></use></g><g data-mml-node="mi" transform="translate(220,-686)"><use data-c="1D451" xlink:href="#MJX-TEX-I-1D451"></use></g><rect width="720" height="60" x="120" y="220"></rect></g></g><g data-mml-node="mo" transform="translate(3429.2,0)"><use data-c="3D" xlink:href="#MJX-TEX-N-3D"></use></g><g data-mml-node="mstyle" transform="translate(4485,0)"><g data-mml-node="mfrac"><g data-mml-node="mrow" transform="translate(220,676)"><g data-mml-node="mi"><use data-c="1D44E" xlink:href="#MJX-TEX-I-1D44E"></use></g><g data-mml-node="mi" transform="translate(529,0)"><use data-c="1D451" xlink:href="#MJX-TEX-I-1D451"></use></g><g data-mml-node="mo" transform="translate(1271.2,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="mi" transform="translate(2271.4,0)"><use data-c="1D44F" xlink:href="#MJX-TEX-I-1D44F"></use></g><g data-mml-node="mi" transform="translate(2700.4,0)"><use data-c="1D450" xlink:href="#MJX-TEX-I-1D450"></use></g></g><g data-mml-node="mrow" transform="translate(1312.2,-686)"><g data-mml-node="mi"><use data-c="1D44F" xlink:href="#MJX-TEX-I-1D44F"></use></g><g data-mml-node="mi" transform="translate(429,0)"><use data-c="1D451" xlink:href="#MJX-TEX-I-1D451"></use></g></g><rect width="3333.4" height="60" x="120" y="220"></rect></g></g></g></g></svg></mjx-container>。</li>
+</ul></div>
+<details class="box ex" id="rei-28"><summary class="lbl">例　クラスの定義（模擬試験の問題の完成コード）</summary><p>(A)　名前を受け取って覚え、talk で「my name is 名前」と表示するクラス Dog を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q88">問題 88 を解く</a></p>
+<pre class="code"><code>class Dog
+  def initialize(name)
+    @name = name
+  end
+  def talk
+    puts('my name is ' + @name)
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>d = Dog.new('pochi')
+puts('--')
+d.talk</code></pre>
+<p>表示</p>
+<pre class="code"><code>--
+my name is pochi</code></pre>
+<p>(B)　0 から始まる数を持ち、up で1増やし、get でその値を返すクラス Counter を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q89">問題 89 を解く</a></p>
+<pre class="code"><code>class Counter
+  def initialize
+    @count = 0
+  end
+  def up
+    @count = @count + 1
+  end
+  def get
+    return @count
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>c = Counter.new
+c.up
+c.up
+p c.get
+d = Counter.new
+p d.get</code></pre>
+<p>表示</p>
+<pre class="code"><code>2
+0</code></pre></details>
+
+<details class="box ex" id="rei-29"><summary class="lbl">例　有理数クラスの演算（模擬試験の問題の完成コード）</summary><p>前提のコード</p>
+<pre class="code"><code>class Ratio
+  def initialize(a, b = 1)
+    @a = a
+    @b = b
+    if b == 0
+      @a = 1
+      return
+    end
+    if a == 0
+      @b = 1
+      return
+    end
+    if b &lt; 0
+      @a = -a
+      @b = -b
+    end
+    g = gcd(a.abs, b.abs)
+    @a = @a / g
+    @b = @b / g
+  end
+  def getDivisor
+    return @b
+  end
+  def getDividend
+    return @a
+  end
+  def to_s
+    return "#{@a}/#{@b}"
+  end
+  def gcd(x, y)
+    while true do
+      if x &gt; y
+        x = x % y
+        if x == 0
+          return y
+        end
+      else
+        y = y % x
+        if y == 0
+          return x
+        end
+      end
+    end
+  end
+end</code></pre>
+<p>(A)　与えられた Ratio クラス（@a が分子、@b が分母、作るときに約分される）に、足し算のメソッド + を追加せよ（class Ratio … end で追加する）。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q90">問題 90 を解く</a></p>
+<pre class="code"><code>class Ratio
+  def +(r)
+    c = r.getDividend
+    d = r.getDivisor
+    return Ratio.new(@a*d + @b*c, @b*d)
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>puts((Ratio.new(1, 2) + Ratio.new(1, 3)).to_s)
+puts((Ratio.new(1, 6) + Ratio.new(1, 3)).to_s)
+puts((Ratio.new(1, 2) + Ratio.new(2, 3)).to_s)</code></pre>
+<p>表示</p>
+<pre class="code"><code>5/6
+1/2
+7/6</code></pre>
+<p>(B)　同じ Ratio クラスに、かけ算のメソッド * を追加せよ。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q91">問題 91 を解く</a></p>
+<pre class="code"><code>class Ratio
+  def *(r)
+    c = r.getDividend
+    d = r.getDivisor
+    return Ratio.new(@a*c, @b*d)
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>puts((Ratio.new(1, 2) * Ratio.new(2, 3)).to_s)
+puts((Ratio.new(3, 4) * Ratio.new(2, 5)).to_s)</code></pre>
+<p>表示</p>
+<pre class="code"><code>1/3
+3/10</code></pre>
+<p>(C)　同じ Ratio クラスに、引き算のメソッド - を追加せよ。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q92">問題 92 を解く</a></p>
+<pre class="code"><code>class Ratio
+  def -(r)
+    c = r.getDividend
+    d = r.getDivisor
+    return Ratio.new(@a*d - @b*c, @b*d)
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>puts((Ratio.new(1, 2) - Ratio.new(1, 3)).to_s)
+puts((Ratio.new(1, 3) - Ratio.new(1, 2)).to_s)
+puts((Ratio.new(1, 2) - Ratio.new(2, 3)).to_s)</code></pre>
+<p>表示</p>
+<pre class="code"><code>1/6
+-1/6
+-1/6</code></pre></details>
+<h3 id="h15">第10回　単連結リスト（#10）</h3>
+<p>単連結リストは、データ（data）と次のセルへの参照（next）を持つセルをつないだもので、最後のセルの next は nil です。<code>Cell = Struct.new(:data, :next)</code> で表します。配列と違って、途中に要素を入れたり削ったりしやすく、必要な分だけセルを作れるのが特徴です（動的データ構造）。</p>
+<p>リストをたどるループは「<code>while p != nil do</code> … <code>p = p.next</code> … <code>end</code>」の形が基本です。再帰で書くときは「p が nil なら空の場合の答え、そうでなければ残り <code>p.next</code> についての答えを使う」形になります。リストを作るときは <code>p = Cell.new(値, p)</code> で先頭にセルを足していくので、作った順と逆の並びになります。</p>
+<div class="box note"><div class="lbl">注意</div><ul>
+<li><code>while p.next != nil</code> にすると最後のセルを処理せず、空のリストではエラーになる。</li>
+<li>逆順の表示は、残りを先に表示（再帰）してから自分の data を表示する。</li>
+</ul></div>
+<details class="box ex" id="rei-30"><summary class="lbl">例　リストをたどる（模擬試験の問題の完成コード）</summary><p>前提のコード</p>
+<pre class="code"><code>Cell = Struct.new(:data, :next)</code></pre>
+<p>(A)　単連結リストの先頭 p を受け取り、セルの個数を while で数えて返すメソッド listlen を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q93">問題 93 を解く</a></p>
+<pre class="code"><code>def listlen(p)
+  len = 0
+  while p != nil do
+    len = len + 1
+    p = p.next
+  end
+  return len
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p listlen(Cell.new(1, Cell.new(2, Cell.new(3, nil))))
+p listlen(nil)</code></pre>
+<p>表示</p>
+<pre class="code"><code>3
+0</code></pre>
+<p>(B)　data に数が入った単連結リストを受け取り、data の合計を while で求めて返すメソッド listsum を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q94">問題 94 を解く</a></p>
+<pre class="code"><code>def listsum(p)
+  s = 0
+  while p != nil do
+    s = s + p.data
+    p = p.next
+  end
+  return s
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p listsum(Cell.new(1, Cell.new(2, Cell.new(3, nil))))</code></pre>
+<p>表示</p>
+<pre class="code"><code>6</code></pre>
+<p>(C)　(A) と同じ働きのメソッド listlen_r を再帰で書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q95">問題 95 を解く</a></p>
+<pre class="code"><code>def listlen_r(p)
+  if p == nil
+    return 0
+  else
+    return listlen_r(p.next) + 1
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p listlen_r(Cell.new(1, Cell.new(2, Cell.new(3, nil))))
+p listlen_r(nil)</code></pre>
+<p>表示</p>
+<pre class="code"><code>3
+0</code></pre>
+<p>(D)　(B) と同じ働きのメソッド listsum_r を再帰で書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q96">問題 96 を解く</a></p>
+<pre class="code"><code>def listsum_r(p)
+  if p == nil
+    return 0
+  else
+    return listsum_r(p.next) + p.data
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p listsum_r(Cell.new(1, Cell.new(2, Cell.new(3, nil))))</code></pre>
+<p>表示</p>
+<pre class="code"><code>6</code></pre>
+<p>(E)　data に数が入った単連結リストを受け取り、1番目、3番目、5番目、…（奇数番目）のセルの data だけを合計して返すメソッド listoddsum を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q97">問題 97 を解く</a></p>
+<pre class="code"><code>def listoddsum(p)
+  s = 0
+  while p != nil do
+    s = s + p.data
+    p = p.next
+    if p != nil
+      p = p.next
+    end
+  end
+  return s
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>q = Cell.new(1, Cell.new(2, Cell.new(3, Cell.new(4, Cell.new(5, nil)))))
+p listoddsum(q)
+p listoddsum(Cell.new(1, Cell.new(2, nil)))</code></pre>
+<p>表示</p>
+<pre class="code"><code>9
+1</code></pre></details>
+
+<details class="box ex" id="rei-31"><summary class="lbl">例　リストを作る・使う（模擬試験の問題の完成コード）</summary><p>前提のコード</p>
+<pre class="code"><code>Cell = Struct.new(:data, :next)</code></pre>
+<p>(A)　整数 n を受け取り、data が n-1, n-2, …, 0 の順に並ぶリストをループで作って返すメソッド nlist1 を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q98">問題 98 を解く</a></p>
+<pre class="code"><code>def nlist1(n)
+  p = nil
+  n.times do |i|
+    p = Cell.new(i, p)
+  end
+  return p
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>q = nlist1(3)
+while q != nil do
+  print(q.data)
+  q = q.next
+end
+puts</code></pre>
+<p>表示</p>
+<pre class="code"><code>210</code></pre>
+<p>(B)　整数 n を受け取り、data が n, n-1, …, 1 の順に並ぶリストを再帰で作って返すメソッド nlist1_r を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q99">問題 99 を解く</a></p>
+<pre class="code"><code>def nlist1_r(n)
+  if n &lt;= 0
+    return nil
+  else
+    return Cell.new(n, nlist1_r(n-1))
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>q = nlist1_r(3)
+while q != nil do
+  print(q.data)
+  q = q.next
+end
+puts</code></pre>
+<p>表示</p>
+<pre class="code"><code>321</code></pre>
+<p>(C)　単連結リストを受け取り、各セルの data を順に並べた配列を返すメソッド ltoa を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q100">問題 100 を解く</a></p>
+<pre class="code"><code>def ltoa(p)
+  a = []
+  while p != nil do
+    a.push(p.data)
+    p = p.next
+  end
+  return a
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>p ltoa(Cell.new(1, Cell.new(2, Cell.new(3, nil))))
+p ltoa(nil)</code></pre>
+<p>表示</p>
+<pre class="code"><code>[1, 2, 3]
+[]</code></pre>
+<p>(D)　単連結リストを受け取り、data を最後のセルから逆順に1行ずつ表示するメソッド revprint_r を再帰で書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q101">問題 101 を解く</a></p>
+<pre class="code"><code>def revprint_r(p)
+  if p != nil
+    revprint_r(p.next)
+    puts(p.data)
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>revprint_r(Cell.new('A', Cell.new('B', Cell.new('C', nil))))</code></pre>
+<p>表示</p>
+<pre class="code"><code>C
+B
+A</code></pre></details>
+<h3 id="h16">発展（完全編）</h3>
+<p>完全編にも試験範囲があります（Students' GUIDE）。完全編で ex が付いている節のうち Ruby の分は、#1 の「printf による表示の制御」「桁落ちに関する検討」と、#7 の「基本的な整列アルゴリズム：挿入ソート」です。挿入ソートの問題は第7回の「選択ソートと挿入ソート」の (C)(D) に入れました。ここでは、完全編の例題から作ったシャッフルの問題を載せます。</p>
+<p>挿入ソートは、先頭から順に要素を取り出し、それより前の整列済みの部分の正しい位置に入れていく方法です。入れる位置より後ろの要素は1つずつ後ろにずらします。シャッフルは、配列の後ろから順に「i 番目」と「0〜i 番目からランダムに選んだもの」を入れ替える方法です。</p>
+<details class="box ex" id="rei-27"><summary class="lbl">例　シャッフル（模擬試験の問題の完成コード）</summary><p>前提のコード</p>
+<pre class="code"><code>def swap(a, i, j)
+  x = a[i]
+  a[i] = a[j]
+  a[j] = x
+end</code></pre>
+<p>(A)　swap はできているものとする。配列 a を後ろから順に、i 番目と「0〜i 番目のどれか（乱数で選ぶ）」を入れ替えてシャッフルするメソッド shuffle を書け。 <a class="tq" href="kisopro-kimatsu-ruby-mondai.html#q87">問題 87 を解く</a></p>
+<pre class="code"><code>def shuffle(a)
+  (a.length-1).step(1, -1) do |i|
+    swap(a, i, rand(i+1))
+  end
+end</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>a = [1, 2, 3, 4, 5]
+shuffle(a)
+p a</code></pre>
+<p>表示</p>
+<pre class="code"><code>[1, 2, 3, 4, 5] を並べ替えたもの（毎回違う。10000 回試して、5 が最後に残る割合がほぼ 1/5 になることを確かめた）</code></pre></details>
+
+<style>details.box.ex{padding:0}details.box.ex>summary{padding:.7rem 1rem}details.box.ex>:not(summary){margin-left:1rem;margin-right:1rem}details.box.ex[open]{padding-bottom:.6rem}.tq{display:inline-block;font-size:.88rem;padding:.1rem 0}.box.ex .cpw+p,.box.ex pre+p{margin-top:.8rem}details.box{scroll-margin-top:12px}</style>
+<script>(function(){function go(){var e=null;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(x){}for(var q=e;q;q=q.parentElement)if(q.tagName==='DETAILS')q.open=true;if(e)e.scrollIntoView()}addEventListener('hashchange',go);go()})();</script>
+
+<!-- pgn --><nav class="pgn" aria-label="前後のノート"><div class="pg2"><a class="pv" href="kisopro-15.html"><small>前　第15回</small>C言語の文字列操作</a><a class="nx" href="kisopro-kimatsu-ruby-mondai.html"><small>次　Ruby</small>期末対策 模擬試験の問題集 Ruby</a></div></nav><!-- /pgn --></main>
+<!-- site --><link rel="stylesheet" href="site.css"><script src="site.js"></script><!-- /site -->
+<script>
+function fitMath(){document.querySelectorAll('p mjx-container:not([display]),li mjx-container:not([display]),.sh mjx-container:not([display]),td mjx-container:not([display])').forEach(function(m){m.classList.remove('wide');var s=m.firstElementChild,p=m.parentElement;if(s&&s.getBoundingClientRect().width>p.clientWidth)m.classList.add('wide');});}
+fitMath();addEventListener('resize',fitMath);
+</script><!-- copybtn -->
+<style>
+.cpw{position:relative}
+.cpw>pre.code{padding-right:4.2rem}
+.cpb{position:absolute;top:6px;right:6px;font:inherit;font-size:11.5px;line-height:1;padding:5px 8px;border-radius:3px;border:1px solid var(--rule);background:var(--bg);color:var(--muted);cursor:pointer}
+.cpb:hover,.cpb:focus-visible{color:var(--fg);border-color:var(--muted)}
+.cpb:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media (max-width:640px){.cpw{display:flex;flex-direction:column}.cpw>pre.code{padding-right:.9rem}.cpb{position:static;order:-1;align-self:flex-end;min-height:36px;padding:0 12px;margin:0 0 4px}}
+@media print{.cpb{display:none}}
+</style>
+<script>
+(function(){
+/* # から行末までのメモはコピーしない。文字列の中の # と #{ } は残す。メモだけの行は行ごと外す */
+function strip(l){var q=null,st=[];for(var i=0;i<l.length;i++){var c=l[i];
+ if(q){if(c==='\\'){i++;continue;}if(q==='"'&&c==='#'&&l[i+1]==='{'){st.push('"');q=null;i++;continue;}if(c===q)q=null;continue;}
+ if(c==='"'||c==="'"){q=c;continue;}if(c==='{'){st.push('{');continue;}if(c==='}'){if(st.pop()==='"')q='"';continue;}
+ if(c==='#'&&!/^#\s*(include|define)\b/.test(l.slice(i)))return{s:l.slice(0,i).replace(/\s+$/,''),c:true};}
+ return{s:l.replace(/\s+$/,''),c:false};}
+function clean(ls){var o=[];ls.forEach(function(l){var r=strip(l);if(r.c&&!r.s.trim())return;o.push(r.s);});return o.join('\n').replace(/^\n+|\s+$/g,'')+'\n';}
+function textOf(pre){
+ var ls=pre.textContent.split('\n');
+ if(ls.some(function(l){return /^irb[>*] /.test(l);}))return {t:clean(ls.filter(function(l){return /^irb[>*] /.test(l);}).map(function(l){return l.slice(5);})),irb:true};
+ if(ls.every(function(l){return !l.trim()||/^% /.test(l);}))return {t:ls.filter(function(l){return l.trim();}).map(function(l){return l.slice(2);}).join('\n')+'\n',irb:false};
+ return {t:clean(ls),irb:false};}
+document.querySelectorAll('pre.code').forEach(function(pre){
+ var w=document.createElement('div');w.className='cpw';pre.parentNode.insertBefore(w,pre);w.appendChild(pre);
+ var info=textOf(pre),label=info.irb?'入力をコピー':'コピー';
+ var b=document.createElement('button');b.type='button';b.className='cpb';b.textContent=label;
+ b.setAttribute('aria-label',info.irb?'irb に打ち込む行をコピー（メモなし）':'このコードをコピー（メモなし）');
+ b.addEventListener('click',function(){
+  var t=textOf(pre).t,ok=function(m){b.textContent=m;setTimeout(function(){b.textContent=label;},1600);};
+  var sel=function(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);ok('選択しました');};
+  try{navigator.clipboard.writeText(t).then(function(){ok('コピーしました');},sel);}catch(e){sel();}
+ });
+ w.appendChild(b);});
+})();
+</script>
+<!-- /copybtn -->
+<svg style="display: none;" id="MJX-SVG-global-cache"><defs><path id="MJX-TEX-I-1D44F" d="M73 647Q73 657 77 670T89 683Q90 683 161 688T234 694Q246 694 246 685T212 542Q204 508 195 472T180 418L176 399Q176 396 182 402Q231 442 283 442Q345 442 383 396T422 280Q422 169 343 79T173 -11Q123 -11 82 27T40 150V159Q40 180 48 217T97 414Q147 611 147 623T109 637Q104 637 101 637H96Q86 637 83 637T76 640T73 647ZM336 325V331Q336 405 275 405Q258 405 240 397T207 376T181 352T163 330L157 322L136 236Q114 150 114 114Q114 66 138 42Q154 26 178 26Q211 26 245 58Q270 81 285 114T318 219Q336 291 336 325Z"></path><path id="MJX-TEX-N-32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"></path><path id="MJX-TEX-N-34" d="M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z"></path><path id="MJX-TEX-I-1D44E" d="M33 157Q33 258 109 349T280 441Q331 441 370 392Q386 422 416 422Q429 422 439 414T449 394Q449 381 412 234T374 68Q374 43 381 35T402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487Q506 153 506 144Q506 138 501 117T481 63T449 13Q436 0 417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157ZM351 328Q351 334 346 350T323 385T277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q217 26 254 59T298 110Q300 114 325 217T351 328Z"></path><path id="MJX-TEX-I-1D450" d="M34 159Q34 268 120 355T306 442Q362 442 394 418T427 355Q427 326 408 306T360 285Q341 285 330 295T319 325T330 359T352 380T366 386H367Q367 388 361 392T340 400T306 404Q276 404 249 390Q228 381 206 359Q162 315 142 235T121 119Q121 73 147 50Q169 26 205 26H209Q321 26 394 111Q403 121 406 121Q410 121 419 112T429 98T420 83T391 55T346 25T282 0T202 -11Q127 -11 81 37T34 159Z"></path><path id="MJX-TEX-I-1D465" d="M52 289Q59 331 106 386T222 442Q257 442 286 424T329 379Q371 442 430 442Q467 442 494 420T522 361Q522 332 508 314T481 292T458 288Q439 288 427 299T415 328Q415 374 465 391Q454 404 425 404Q412 404 406 402Q368 386 350 336Q290 115 290 78Q290 50 306 38T341 26Q378 26 414 59T463 140Q466 150 469 151T485 153H489Q504 153 504 145Q504 144 502 134Q486 77 440 33T333 -11Q263 -11 227 52Q186 -10 133 -10H127Q78 -10 57 16T35 71Q35 103 54 123T99 143Q142 143 142 101Q142 81 130 66T107 46T94 41L91 40Q91 39 97 36T113 29T132 26Q168 26 194 71Q203 87 217 139T245 247T261 313Q266 340 266 352Q266 380 251 392T217 404Q177 404 142 372T93 290Q91 281 88 280T72 278H58Q52 284 52 289Z"></path><path id="MJX-TEX-N-2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path><path id="MJX-TEX-N-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path><path id="MJX-TEX-N-30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"></path><path id="MJX-TEX-N-3E" d="M84 520Q84 528 88 533T96 539L99 540Q106 540 253 471T544 334L687 265Q694 260 694 250T687 235Q685 233 395 96L107 -40H101Q83 -38 83 -20Q83 -19 83 -17Q82 -10 98 -1Q117 9 248 71Q326 108 378 132L626 250L378 368Q90 504 86 509Q84 513 84 520Z"></path><path id="MJX-TEX-N-31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path id="MJX-TEX-N-2F" d="M423 750Q432 750 438 744T444 730Q444 725 271 248T92 -240Q85 -250 75 -250Q68 -250 62 -245T56 -231Q56 -221 230 257T407 740Q411 750 423 750Z"></path><path id="MJX-TEX-I-1D460" d="M131 289Q131 321 147 354T203 415T300 442Q362 442 390 415T419 355Q419 323 402 308T364 292Q351 292 340 300T328 326Q328 342 337 354T354 372T367 378Q368 378 368 379Q368 382 361 388T336 399T297 405Q249 405 227 379T204 326Q204 301 223 291T278 274T330 259Q396 230 396 163Q396 135 385 107T352 51T289 7T195 -10Q118 -10 86 19T53 87Q53 126 74 143T118 160Q133 160 146 151T160 120Q160 94 142 76T111 58Q109 57 108 57T107 55Q108 52 115 47T146 34T201 27Q237 27 263 38T301 66T318 97T323 122Q323 150 302 164T254 181T195 196T148 231Q131 256 131 289Z"></path><path id="MJX-TEX-I-1D446" d="M308 24Q367 24 416 76T466 197Q466 260 414 284Q308 311 278 321T236 341Q176 383 176 462Q176 523 208 573T273 648Q302 673 343 688T407 704H418H425Q521 704 564 640Q565 640 577 653T603 682T623 704Q624 704 627 704T632 705Q645 705 645 698T617 577T585 459T569 456Q549 456 549 465Q549 471 550 475Q550 478 551 494T553 520Q553 554 544 579T526 616T501 641Q465 662 419 662Q362 662 313 616T263 510Q263 480 278 458T319 427Q323 425 389 408T456 390Q490 379 522 342T554 242Q554 216 546 186Q541 164 528 137T492 78T426 18T332 -20Q320 -22 298 -22Q199 -22 144 33L134 44L106 13Q83 -14 78 -18T65 -22Q52 -22 52 -14Q52 -11 110 221Q112 227 130 227H143Q149 221 149 216Q149 214 148 207T144 186T142 153Q144 114 160 87T203 47T255 29T308 24Z"></path><path id="MJX-TEX-SO-221A" d="M263 249Q264 249 315 130T417 -108T470 -228L725 302Q981 837 982 839Q989 850 1001 850Q1008 850 1013 844T1020 832V826L741 243Q645 43 540 -176Q479 -303 469 -324T453 -348Q449 -350 436 -350L424 -349L315 -96Q206 156 205 156L171 130Q138 104 137 104L111 130L263 249Z"></path><path id="MJX-TEX-N-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path><path id="MJX-TEX-N-2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"></path><path id="MJX-TEX-N-29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path><path id="MJX-TEX-I-1D45B" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z"></path><path id="MJX-TEX-N-21" d="M78 661Q78 682 96 699T138 716T180 700T199 661Q199 654 179 432T158 206Q156 198 139 198Q121 198 119 206Q118 209 98 431T78 661ZM79 61Q79 89 97 105T141 121Q164 119 181 104T198 61Q198 31 181 16T139 1Q114 1 97 16T79 61Z"></path><path id="MJX-TEX-N-22EF" d="M78 250Q78 274 95 292T138 310Q162 310 180 294T199 251Q199 226 182 208T139 190T96 207T78 250ZM525 250Q525 274 542 292T585 310Q609 310 627 294T646 251Q646 226 629 208T586 190T543 207T525 250ZM972 250Q972 274 989 292T1032 310Q1056 310 1074 294T1093 251Q1093 226 1076 208T1033 190T990 207T972 250Z"></path><path id="MJX-TEX-N-33" d="M127 463Q100 463 85 480T69 524Q69 579 117 622T233 665Q268 665 277 664Q351 652 390 611T430 522Q430 470 396 421T302 350L299 348Q299 347 308 345T337 336T375 315Q457 262 457 175Q457 96 395 37T238 -22Q158 -22 100 21T42 130Q42 158 60 175T105 193Q133 193 151 175T169 130Q169 119 166 110T159 94T148 82T136 74T126 70T118 67L114 66Q165 21 238 21Q293 21 321 74Q338 107 338 175V195Q338 290 274 322Q259 328 213 329L171 330L168 332Q166 335 166 348Q166 366 174 366Q202 366 232 371Q266 376 294 413T322 525V533Q322 590 287 612Q265 626 240 626Q208 626 181 615T143 592T132 580H135Q138 579 143 578T153 573T165 566T175 555T183 540T186 520Q186 498 172 481T127 463Z"></path><path id="MJX-TEX-N-35" d="M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z"></path><path id="MJX-TEX-LO-222B" d="M114 -798Q132 -824 165 -824H167Q195 -824 223 -764T275 -600T320 -391T362 -164Q365 -143 367 -133Q439 292 523 655T645 1127Q651 1145 655 1157T672 1201T699 1257T733 1306T777 1346T828 1360Q884 1360 912 1325T944 1245Q944 1220 932 1205T909 1186T887 1183Q866 1183 849 1198T832 1239Q832 1287 885 1296L882 1300Q879 1303 874 1307T866 1313Q851 1323 833 1323Q819 1323 807 1311T775 1255T736 1139T689 936T633 628Q574 293 510 -5T410 -437T355 -629Q278 -862 165 -862Q125 -862 92 -831T55 -746Q55 -711 74 -698T112 -685Q133 -685 150 -700T167 -741Q167 -789 114 -798Z"></path><path id="MJX-TEX-I-1D451" d="M366 683Q367 683 438 688T511 694Q523 694 523 686Q523 679 450 384T375 83T374 68Q374 26 402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487H491Q506 153 506 145Q506 140 503 129Q490 79 473 48T445 8T417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157Q33 205 53 255T101 341Q148 398 195 420T280 442Q336 442 364 400Q369 394 369 396Q370 400 396 505T424 616Q424 629 417 632T378 637H357Q351 643 351 645T353 664Q358 683 366 683ZM352 326Q329 405 277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q233 26 290 98L298 109L352 326Z"></path><path id="MJX-TEX-I-1D456" d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z"></path><path id="MJX-TEX-I-1D441" d="M234 637Q231 637 226 637Q201 637 196 638T191 649Q191 676 202 682Q204 683 299 683Q376 683 387 683T401 677Q612 181 616 168L670 381Q723 592 723 606Q723 633 659 637Q635 637 635 648Q635 650 637 660Q641 676 643 679T653 683Q656 683 684 682T767 680Q817 680 843 681T873 682Q888 682 888 672Q888 650 880 642Q878 637 858 637Q787 633 769 597L620 7Q618 0 599 0Q585 0 582 2Q579 5 453 305L326 604L261 344Q196 88 196 79Q201 46 268 46H278Q284 41 284 38T282 19Q278 6 272 0H259Q228 2 151 2Q123 2 100 2T63 2T46 1Q31 1 31 10Q31 14 34 26T39 40Q41 46 62 46Q130 49 150 85Q154 91 221 362L289 634Q287 635 234 637Z"></path><path id="MJX-TEX-N-6C" d="M42 46H56Q95 46 103 60V68Q103 77 103 91T103 124T104 167T104 217T104 272T104 329Q104 366 104 407T104 482T104 542T103 586T103 603Q100 622 89 628T44 637H26V660Q26 683 28 683L38 684Q48 685 67 686T104 688Q121 689 141 690T171 693T182 694H185V379Q185 62 186 60Q190 52 198 49Q219 46 247 46H263V0H255L232 1Q209 2 183 2T145 3T107 3T57 1L34 0H26V46H42Z"></path><path id="MJX-TEX-N-6F" d="M28 214Q28 309 93 378T250 448Q340 448 405 380T471 215Q471 120 407 55T250 -10Q153 -10 91 57T28 214ZM250 30Q372 30 372 193V225V250Q372 272 371 288T364 326T348 362T317 390T268 410Q263 411 252 411Q222 411 195 399Q152 377 139 338T126 246V226Q126 130 145 91Q177 30 250 30Z"></path><path id="MJX-TEX-N-67" d="M329 409Q373 453 429 453Q459 453 472 434T485 396Q485 382 476 371T449 360Q416 360 412 390Q410 404 415 411Q415 412 416 414V415Q388 412 363 393Q355 388 355 386Q355 385 359 381T368 369T379 351T388 325T392 292Q392 230 343 187T222 143Q172 143 123 171Q112 153 112 133Q112 98 138 81Q147 75 155 75T227 73Q311 72 335 67Q396 58 431 26Q470 -13 470 -72Q470 -139 392 -175Q332 -206 250 -206Q167 -206 107 -175Q29 -140 29 -75Q29 -39 50 -15T92 18L103 24Q67 55 67 108Q67 155 96 193Q52 237 52 292Q52 355 102 398T223 442Q274 442 318 416L329 409ZM299 343Q294 371 273 387T221 404Q192 404 171 388T145 343Q142 326 142 292Q142 248 149 227T179 192Q196 182 222 182Q244 182 260 189T283 207T294 227T299 242Q302 258 302 292T299 343ZM403 -75Q403 -50 389 -34T348 -11T299 -2T245 0H218Q151 0 138 -6Q118 -15 107 -34T95 -74Q95 -84 101 -97T122 -127T170 -155T250 -167Q319 -167 361 -139T403 -75Z"></path><path id="MJX-TEX-N-2061" d=""></path><path id="MJX-TEX-I-1D466" d="M21 287Q21 301 36 335T84 406T158 442Q199 442 224 419T250 355Q248 336 247 334Q247 331 231 288T198 191T182 105Q182 62 196 45T238 27Q261 27 281 38T312 61T339 94Q339 95 344 114T358 173T377 247Q415 397 419 404Q432 431 462 431Q475 431 483 424T494 412T496 403Q496 390 447 193T391 -23Q363 -106 294 -155T156 -205Q111 -205 77 -183T43 -117Q43 -95 50 -80T69 -58T89 -48T106 -45Q150 -45 150 -87Q150 -107 138 -122T115 -142T102 -147L99 -148Q101 -153 118 -160T152 -167H160Q177 -167 186 -165Q219 -156 247 -127T290 -65T313 -9T321 21L315 17Q309 13 296 6T270 -6Q250 -11 231 -11Q185 -11 150 11T104 82Q103 89 103 113Q103 170 138 262T173 379Q173 380 173 381Q173 390 173 393T169 400T158 404H154Q131 404 112 385T82 344T65 302T57 280Q55 278 41 278H27Q21 284 21 287Z"></path><path id="MJX-TEX-N-3C" d="M694 -11T694 -19T688 -33T678 -40Q671 -40 524 29T234 166L90 235Q83 240 83 250Q83 261 91 266Q664 540 678 540Q681 540 687 534T694 519T687 505Q686 504 417 376L151 250L417 124Q686 -4 687 -5Q694 -11 694 -19Z"></path></defs></svg></body></html>

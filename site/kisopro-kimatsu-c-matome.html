@@ -1,0 +1,1306 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>期末対策まとめ　C言語（第11〜15回）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+:root{--bg:#f7f8f6;--paper:#fff;--fg:#1d2321;--muted:#5c6764;--rule:#d9dfdc;--accent:#1f6f62;
+--def:#2f5f9e;--defbg:#eef3fa;--thm:#2e7d4f;--thmbg:#edf6f0;--note:#9a5409;--notebg:#fbf3e8;--ex:#5f6673;--exbg:#f2f3f4;--proc:#6b4fa0;--procbg:#f3effa;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141917;--paper:#1b211f;--fg:#e4e9e6;--muted:#9aa6a2;--rule:#2e3734;--accent:#6cc2b1;
+--def:#86aee6;--defbg:#1b2533;--thm:#7cc79a;--thmbg:#1a2a20;--note:#e9a55a;--notebg:#2e2418;--ex:#a8b0ba;--exbg:#22262a;--proc:#b9a3e6;--procbg:#241f30;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141917;--paper:#1b211f;--fg:#e4e9e6;--muted:#9aa6a2;--rule:#2e3734;--accent:#6cc2b1;
+--def:#86aee6;--defbg:#1b2533;--thm:#7cc79a;--thmbg:#1a2a20;--note:#e9a55a;--notebg:#2e2418;--ex:#a8b0ba;--exbg:#22262a;--proc:#b9a3e6;--procbg:#241f30;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.85;padding:0 16px}
+main{max-width:46rem;margin:0 auto;padding-block:1.2rem 4rem}
+.home{display:inline-block;font-weight:700;font-size:1.25em;margin:.2rem 0 .8rem;color:var(--accent)}
+header{border-bottom:2px solid var(--fg);padding-bottom:.8rem;margin-bottom:1.2rem}
+header .meta{color:var(--muted);font-size:.85rem;letter-spacing:.06em}
+h1{font-size:1.75rem;margin:.2rem 0;text-wrap:balance;line-height:1.4}
+h2{font-size:1.35rem;margin:2.6rem 0 1rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule);text-wrap:balance}
+h3{font-size:1.05rem;margin:1.8rem 0 .4rem;color:var(--accent)}
+p{margin:.5rem 0}
+.box{border-left:4px solid var(--c);background:var(--b);padding:.6rem 1rem;margin:.9rem 0;border-radius:2px}
+.box .lbl{font-weight:700;font-size:.85rem;color:var(--c);letter-spacing:.04em}
+.box.def{--c:var(--def);--b:var(--defbg)} .box.thm{--c:var(--thm);--b:var(--thmbg)} .box.note{--c:var(--note);--b:var(--notebg)}
+.box.ex{--c:var(--ex);--b:var(--exbg)} .box.proc{--c:var(--proc);--b:var(--procbg)}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.8rem;color:var(--muted);margin-top:.5rem}
+.legend span::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.3rem;vertical-align:-1px;background:var(--c)}
+.eq{overflow-x:auto;overflow-y:hidden;padding:.15rem 0;max-width:100%}
+mjx-container{color:var(--fg)} mjx-container[display="true"]{margin:.4rem 0!important}
+mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;margin:.3rem 0;max-width:100%}
+.stp{margin:1.1rem 0;padding:.2rem 0 .4rem 1rem;border-left:2px solid var(--rule)}
+.sh{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.ans{border:1.5px solid var(--accent);border-radius:4px;padding:.3rem .8rem;margin:.6rem 0;overflow-x:auto}
+.hw{margin-top:1.4rem;padding:.5rem 1rem;border:1px dashed var(--rule);color:var(--muted);font-size:.92rem}
+details{margin:.6rem 0} summary{cursor:pointer;color:var(--accent);font-weight:700}
+a{color:var(--accent)}
+pre.code{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:.7rem .9rem;overflow-x:auto;font-size:.86rem;line-height:1.6;margin:.6rem 0}
+pre.code code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+h4{font-size:.98rem;margin:1.4rem 0 .3rem}
+.imgnote{color:var(--muted);font-size:.88rem;margin:.6rem 0}
+.tw{overflow-x:auto;margin:.8rem 0}.tw table{border-collapse:collapse;min-width:34rem;font-size:.95rem;line-height:1.7}.tw th,.tw td{border:1px solid var(--rule);padding:.45rem .7rem;text-align:left;vertical-align:middle}.tw th{background:var(--exbg);white-space:nowrap}
+nav.toc{background:var(--paper);padding:.7rem 1rem;border-radius:4px;margin-bottom:1rem;font-size:.92rem}
+nav.toc ul{list-style:none;margin:.3rem 0;padding:0}nav.toc li.t3{padding-left:1.2em}nav.toc a{display:inline-block;padding:.2rem 0}
+nav.toc ol{margin:.2rem 0;padding-left:1.2rem}
+</style><style id="MJX-SVG-styles">
+mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+  min-height: 1px;
+  min-width: 1px;
+}
+
+mjx-container[jax="SVG"] > svg a {
+  fill: blue;
+  stroke: blue;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][display="true"][width="full"] {
+  display: flex;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line], svg[data-table] > g > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame], svg[data-table] > g > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed, svg[data-table] > g > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted, svg[data-table] > g > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > g > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
+  stroke-width: 3;
+}
+</style></head><body><main>
+<a class="home" href="index.html">ホームページへ</a>
+<header><div class="meta">基礎プログラミングおよび演習　期末試験対策（教科書 基本編・完全編 #11〜#15 の ex の節）</div><h1>期末対策まとめ　C言語（第11〜15回）</h1>
+<div class="legend"><span style="--c:var(--note)">注意・補足</span><span style="--c:var(--ex)">例</span></div></header>
+<nav class="toc" aria-label="目次"><b>目次</b><ul><li><a href="#h1">試験直前に見る一覧</a></li><li class="t3"><a href="#h2">プログラムの形</a></li><li class="t3"><a href="#h3">printf と scanf の書式</a></li><li class="t3"><a href="#h4">Ruby と C の対比</a></li><li class="t3"><a href="#h5">並べ替え問題で間違えやすい所</a></li><li><a href="#h6">第11〜15回</a></li><li class="t3"><a href="#h7">第11回　C言語入門・型と宣言（#11）</a></li><li class="t3"><a href="#h8">第12回　アドレスとポインタ・配列（#12）</a></li><li class="t3"><a href="#h9">第13回　構造体とファイルの分割（#13）</a></li><li class="t3"><a href="#h10">第14回　チームによるソフトウェア開発（#14）</a></li><li class="t3"><a href="#h11">第15回　C 言語の文字列操作（#15）</a></li></ul></nav>
+
+<p>期末試験は、全問が「選択肢の行を並べ替えてプログラムを作る」形式です。正解のどれかに一致すれば2点、そこから1か所の挿入・削除・変更・隣どうしの入れ替えで作れる答えなら部分点1点です。難しさには幅があり、易しい問題から先に解くことが勧められています。試験中はテキストの PDF を見られ、問題の順番は人ごとにランダムです（出典：FP26 Students' GUIDE「期末試験について」）。</p>
+<p>このページは、教科書で ex（試験範囲の必須内容）が付いた節を回ごとにまとめたものです。各回の「例」は模擬試験の問題の完成コードと、それを実際に動かしたときの表示です（gcc 13 でコンパイルして確かめた）。</p>
+<h2 id="h1">試験直前に見る一覧</h2>
+<h3 id="h2">プログラムの形</h3>
+<pre class="code"><code>#include &lt;stdio.h&gt;
+
+int triarea(…) {     ← 本題の関数（main より前に書くか、プロトタイプ宣言を置く）
+    …
+}
+
+int main(void) {
+    変数の宣言;
+    入力（scanf など）;
+    関数を呼ぶ;
+    printf で出力;
+    return 0;
+}</code></pre>
+<p>コンパイルは <code>gcc ファイル名.c</code>、実行は <code>./a.out</code>。数学関数（sqrt など）を使うときは <code>#include &lt;math.h&gt;</code> を書き、<code>gcc ファイル名.c -lm</code> とする。文字列の関数は <code>&lt;string.h&gt;</code>、<code>atoi</code> などは <code>&lt;stdlib.h&gt;</code>、<code>bool</code> は <code>&lt;stdbool.h&gt;</code>。</p>
+<h3 id="h3">printf と scanf の書式</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>書式</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%d</code></td>
+<td>int（整数）</td>
+</tr>
+<tr>
+<td><code>%f</code></td>
+<td>printf で double を表示（小数点以下6桁）</td>
+</tr>
+<tr>
+<td><code>%lf</code></td>
+<td>scanf で double を読む（scanf の %f は float 用なので double には使わない）</td>
+</tr>
+<tr>
+<td><code>%g</code></td>
+<td>実数を短い形で表示（7.5 や 3.5 など）</td>
+</tr>
+<tr>
+<td><code>%c</code></td>
+<td>1文字（char）</td>
+</tr>
+<tr>
+<td><code>%s</code></td>
+<td>文字列（char の配列の先頭アドレスを渡す）</td>
+</tr>
+<tr>
+<td><code>%3d</code></td>
+<td>3文字幅で右にそろえて表示</td>
+</tr>
+<tr>
+<td><code>%.3f</code></td>
+<td>小数点以下3桁で表示</td>
+</tr>
+<tr>
+<td><code>\n</code></td>
+<td>改行</td>
+</tr>
+</tbody>
+</table></div>
+<p>scanf には変数のアドレスを渡す（<code>scanf("%d", &amp;x);</code>）。配列の要素は <code>&amp;a[i]</code> または <code>a+i</code>。</p>
+<h3 id="h4">Ruby と C の対比</h3>
+<ul>
+<li>変数：Ruby は宣言なしで <code>x = 1</code> ／ C は型を宣言して <code>int x = 1;</code>（使う前に宣言が必要）</li>
+<li>文の終わり：Ruby は改行 ／ C は <code>;</code>。かたまりは Ruby が <code>end</code>、C が <code>{</code> … <code>}</code></li>
+<li>関数：Ruby <code>def f(x)</code> … <code>end</code> ／ C <code>int f(int x) {</code> … <code>}</code>（返り値と引数に型を書く、返り値がなければ <code>void</code>）</li>
+<li>枝分かれ：Ruby <code>if 条件</code> … <code>elsif</code> … <code>else</code> … <code>end</code> ／ C <code>if(条件) {</code> … <code>} else if(条件) {</code> … <code>} else {</code> … <code>}</code></li>
+<li>繰り返し：Ruby <code>while 条件 do</code> … <code>end</code> ／ C <code>while(条件) {</code> … <code>}</code></li>
+<li>回数の決まった繰り返し：Ruby <code>1.step(n) do |i|</code> … <code>end</code> ／ C <code>for(i = 1; i &lt;= n; ++i) {</code> … <code>}</code></li>
+<li>割り算：どちらも整数どうしは切り捨て。C で実数にするときは <code>2.0</code> で割るか <code>(double)s / n</code></li>
+<li>べき乗：Ruby <code>x**2</code> ／ C は <code>x * x</code>（<code>^</code> はべき乗ではない）、平方根はどちらも sqrt（Ruby <code>Math.sqrt</code>）</li>
+<li>配列：Ruby <code>Array.new(100, 0)</code>、長さは <code>a.length</code> ／ C <code>int a[100];</code>、長さは分からないので要素数 n を一緒に渡す</li>
+<li>文字列：Ruby は文字列オブジェクト ／ C は char の配列で、最後にナル文字 <code>'\0'</code> が置かれる</li>
+<li>文字列の比較：Ruby <code>a == b</code> ／ C <code>strcmp(a, b) == 0</code></li>
+<li>レコード：Ruby <code>Pixel = Struct.new(:r, :g, :b)</code>、<code>p.r</code> ／ C <code>struct color { unsigned char r, g, b; };</code>、<code>c.r</code>、ポインタなら <code>p-&gt;r</code></li>
+<li>何もない：Ruby <code>nil</code> ／ C <code>NULL</code>。真偽は Ruby <code>true</code>・<code>false</code> ／ C は 0 が偽、0 以外が真（<code>&lt;stdbool.h&gt;</code> で <code>bool</code>・<code>true</code>・<code>false</code>）</li>
+<li>1増やす：Ruby <code>i = i + 1</code> ／ C は <code>i = i + 1</code> のほかに <code>++i</code>、<code>i++</code></li>
+</ul>
+<h3 id="h5">並べ替え問題で間違えやすい所</h3>
+<div class="box note"><div class="lbl">注意</div><ul>
+<li>文の終わりの <code>;</code> を忘れない。プロトタイプ宣言にも <code>;</code> が付く。関数の本体の <code>{</code> の後ろには付けない。</li>
+<li>double を scanf で読むときは <code>%lf</code>。scanf には <code>&amp;x</code> のようにアドレスを渡す。</li>
+<li><code>(a + b) / 2</code> は int どうしなら切り捨て。<code>(double)(s / n)</code> は切り捨ててから実数にするだけ。</li>
+<li><code>^</code> はべき乗ではない。2乗は <code>x * x</code>。</li>
+<li>配列の添字は 0 から n-1。<code>for(i = 0; i &lt;= n; ++i)</code> だと配列の外を読む。</li>
+<li>ポインタ p の指す先の値は <code>*p</code>。<code>p = q;</code> はアドレスを付け替えるだけで中身は変わらない。</li>
+<li>構造体の欄は、構造体そのものなら <code>c.r</code>、構造体へのポインタなら <code>p-&gt;r</code>。</li>
+<li>文字列の終わりは <code>'\0'</code>（ナル文字）。<code>'0'</code> は数字の 0 の文字で別物。</li>
+<li>文字列を <code>==</code> で比べるとアドレスの比較になる。<code>strcmp</code> を使う。</li>
+<li>自作のヘッダは <code>#include "color.h"</code>、標準のヘッダは <code>#include &lt;stdio.h&gt;</code>。</li>
+</ul></div>
+<h2 id="h6">第11〜15回</h2>
+<p>C 言語の回は、まず Ruby と同じことを C で書く方法（第11回）を学び、次に C に特有のポインタ・配列・構造体・文字列（第12〜15回）を学びます。第14回はチームでの開発の総合実習です。</p>
+<h3 id="h7">第11回　C言語入門・型と宣言（#11）</h3>
+<p>C 言語はコンパイルしてから実行する言語です。すべての変数に型があり、使う前に宣言します。主な型は int（整数）、double（実数）、char（文字）です。関数は「返り値の型　名前(型 引数, …) { … }」の形で書き、返り値がなければ void とします。プログラムは main 関数から実行されます。</p>
+<p>演算子は Ruby とほぼ同じですが、整数どうしの割り算は切り捨てで、<code>%</code> が余りです。<code>++i</code> は i を1増やします。<code>(double)s</code> のように型名をかっこで書くと値の型を変えられます（キャスト）。<code>条件 ? 値1 : 値2</code> は、条件が成り立てば値1、そうでなければ値2 になる式です。</p>
+<p>繰り返しには while と for があります。<code>for(初期設定; 条件; 更新) { 本体 }</code> は「初期設定を1回行い、条件を調べて成り立てば本体と更新を実行する、をくり返す」という意味です。</p>
+<div class="box note"><div class="lbl">注意</div><ul>
+<li>合計を入れる変数は <code>int i, s = 0;</code> のように宣言と同時に 0 にしておく。</li>
+<li><code>n - 1;</code> は計算するだけで n は変わらない。<code>n = n - 1;</code> と書く。</li>
+<li>区間2分法では、f(c) &lt; 0 なら解は c より右にあるので a = c、そうでなければ b = c とする（完全編）。</li>
+</ul></div>
+<details class="box ex" id="rei-1"><summary class="lbl">例　最初の C の関数（模擬試験の問題の完成コード）</summary><p>(A)　底辺 w と高さ h（実数）を受け取り、三角形の面積を double で返す関数 triarea を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q1">問題 1 を解く</a></p>
+<pre class="code"><code>double triarea(double w, double h) {
+    return w * h / 2.0;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    printf("%g\n", triarea(3, 5));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>7.5</code></pre>
+<p>(B)　整数 a, b を受け取り、その平均を double で（切り捨てずに）返す関数 average を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q2">問題 2 を解く</a></p>
+<pre class="code"><code>double average(int a, int b) {
+    return (a + b) / 2.0;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    printf("%g\n", average(3, 4));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>3.5</code></pre></details>
+
+<details class="box ex" id="rei-2"><summary class="lbl">例　main で入力して表示する（模擬試験の問題の完成コード）</summary><p>前提のコード</p>
+<pre class="code"><code>double triarea(double w, double h) {
+    return w * h / 2.0;
+}
+double average(int a, int b) {
+    return (a + b) / 2.0;
+}</code></pre>
+<p>(A)　上の triarea を使い、w、h の順に実数を2つ読み込んで三角形の面積を表示する main を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q3">問題 3 を解く</a></p>
+<pre class="code"><code>int main(void) {
+    double w, h;
+    scanf("%lf", &amp;w);
+    scanf("%lf", &amp;h);
+    printf("%g\n", triarea(w, h));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>（入力）3 5
+7.5</code></pre>
+<p>(B)　上の average を使い、a、b の順に整数を2つ読み込んで平均を表示する main を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q4">問題 4 を解く</a></p>
+<pre class="code"><code>int main(void) {
+    int a, b;
+    scanf("%d", &amp;a);
+    scanf("%d", &amp;b);
+    printf("%g\n", average(a, b));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>（入力）3 4
+3.5</code></pre></details>
+
+<details class="box ex" id="rei-3"><summary class="lbl">例　if 文（模擬試験の問題の完成コード）</summary><p>(A)　整数 a の絶対値を返す関数 iabs1 を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q5">問題 5 を解く</a></p>
+<pre class="code"><code>int iabs1(int a) {
+    if(a &lt; 0) {
+        return -a;
+    } else {
+        return a;
+    }
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    printf("%d %d %d\n", iabs1(-3), iabs1(5), iabs1(0));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>3 5 0</code></pre>
+<p>(B)　整数 a, b の大きい方を返す関数 max2 を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q6">問題 6 を解く</a></p>
+<pre class="code"><code>int max2(int a, int b) {
+    if(a &gt; b) {
+        return a;
+    } else {
+        return b;
+    }
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    printf("%d %d %d\n", max2(3, 8), max2(9, 2), max2(4, 4));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>8 9 4</code></pre>
+<p>(C)　整数 a, b, c のうち最大のものを返す関数 max3 を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q7">問題 7 を解く</a></p>
+<pre class="code"><code>int max3(int a, int b, int c) {
+    if(a &gt; b &amp;&amp; a &gt; c) {
+        return a;
+    } else if(b &gt; c) {
+        return b;
+    } else {
+        return c;
+    }
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    printf("%d %d %d %d %d\n", max3(1, 2, 3), max3(3, 2, 1), max3(2, 3, 1), max3(5, 5, 1), max3(3, 2, 5));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>3 3 3 5 5</code></pre>
+<p>(D)　整数 a が正なら 1、負なら -1、0 なら 0 を返す関数 sign を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q8">問題 8 を解く</a></p>
+<pre class="code"><code>int sign(int a) {
+    if(a &gt; 0) {
+        return 1;
+    } else if(a &lt; 0) {
+        return -1;
+    } else {
+        return 0;
+    }
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    printf("%d %d %d\n", sign(5), sign(-2), sign(0));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>1 -1 0</code></pre></details>
+
+<details class="box ex" id="rei-4"><summary class="lbl">例　for 文（模擬試験の問題の完成コード）</summary><p>(A)　正の整数 n を受け取り、1 から n までの和を返す関数 sum1 を for を使って書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q9">問題 9 を解く</a></p>
+<pre class="code"><code>int sum1(int n) {
+    int i, s = 0;
+    for(i = 1; i &lt;= n; ++i) {
+        s = s + i;
+    }
+    return s;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    printf("%d %d\n", sum1(10), sum1(1));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>55 1</code></pre>
+<p>(B)　0 以上の整数 n を受け取り、n の階乗を返す関数 fact を for を使って書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q10">問題 10 を解く</a></p>
+<pre class="code"><code>int fact(int n) {
+    int i, s = 1;
+    for(i = 1; i &lt;= n; ++i) {
+        s = s * i;
+    }
+    return s;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    printf("%d %d\n", fact(5), fact(0));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>120 1</code></pre>
+<p>(C)　正の整数 n を受け取り、<mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="17.532ex" height="2.072ex" role="img" focusable="false" viewBox="0 -833.9 7749 915.9" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mn"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use></g><g data-mml-node="mn" transform="translate(533,363) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g><g data-mml-node="mo" transform="translate(1158.8,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="msup" transform="translate(2159,0)"><g data-mml-node="mn"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g><g data-mml-node="mn" transform="translate(533,363) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g><g data-mml-node="mo" transform="translate(3317.8,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="mo" transform="translate(4318,0)"><use data-c="22EF" xlink:href="#MJX-TEX-N-22EF"></use></g><g data-mml-node="mo" transform="translate(5712.2,0)"><use data-c="2B" xlink:href="#MJX-TEX-N-2B"></use></g><g data-mml-node="msup" transform="translate(6712.4,0)"><g data-mml-node="mi"><use data-c="1D45B" xlink:href="#MJX-TEX-I-1D45B"></use></g><g data-mml-node="mn" transform="translate(633,363) scale(0.707)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g></g></g></g></svg></mjx-container> を返す関数 sumsq を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q11">問題 11 を解く</a></p>
+<pre class="code"><code>int sumsq(int n) {
+    int i, s = 0;
+    for(i = 1; i &lt;= n; ++i) {
+        s = s + i * i;
+    }
+    return s;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    printf("%d %d\n", sumsq(3), sumsq(10));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>14 385</code></pre>
+<p>(D)　正の整数 n を受け取り、n 以下の正の奇数の和を返す関数 sumodd を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q12">問題 12 を解く</a></p>
+<pre class="code"><code>int sumodd(int n) {
+    int i, s = 0;
+    for(i = 1; i &lt;= n; i = i + 2) {
+        s = s + i;
+    }
+    return s;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    printf("%d %d\n", sumodd(9), sumodd(10));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>25 25</code></pre>
+<p>(E)　1 から n までを3文字幅で横に並べて表示し、20個ごとと最後に改行する関数 times1 を書け（教科書の例題）。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q13">問題 13 を解く</a></p>
+<pre class="code"><code>void times1(int n) {
+    int i;
+    for(i = 1; i &lt;= n; ++i) {
+        printf("%3d", i);
+        if(i % 20 == 0 || i == n) { printf("\n"); }
+    }
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    times1(25);
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20
+ 21 22 23 24 25</code></pre></details>
+
+<details class="box ex" id="rei-5"><summary class="lbl">例　while 文と Ruby からの書き換え（模擬試験の問題の完成コード）</summary><p>(A)　正の整数 x, y を受け取り、「大きい方から小さい方を引く」ことを x と y が等しくなるまで繰り返して最大公約数を返す関数 gcd を書け（教科書 #4 の gcd を while にしたもの）。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q14">問題 14 を解く</a></p>
+<pre class="code"><code>int gcd(int x, int y) {
+    while(x != y) {
+        if(x &gt; y) {
+            x = x - y;
+        } else {
+            y = y - x;
+        }
+    }
+    return x;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    printf("%d %d\n", gcd(48, 18), gcd(7, 5));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>6 1</code></pre>
+<p>(B)　正の整数 n を受け取り、n, n-1, …, 1 を1行ずつ表示する関数 countdown を書け（教科書 #2 の countdown の sleep を除いたもの）。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q15">問題 15 を解く</a></p>
+<pre class="code"><code>void countdown(int n) {
+    while(n &gt; 0) {
+        printf("%d\n", n);
+        n = n - 1;
+    }
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    countdown(3);
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>3
+2
+1</code></pre></details>
+
+<details class="box ex" id="rei-6"><summary class="lbl">例　演算子と型変換（模擬試験の問題の完成コード）</summary><p>(A)　正の整数 n を受け取り、各けたの数字の和を返す関数 digitsum を書け（例: 1234 なら 10）。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q16">問題 16 を解く</a></p>
+<pre class="code"><code>int digitsum(int n) {
+    int s = 0;
+    while(n &gt; 0) {
+        s = s + n % 10;
+        n = n / 10;
+    }
+    return s;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    printf("%d %d\n", digitsum(1234), digitsum(7));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>10 7</code></pre>
+<p>(B)　合計 s と個数 n（どちらも int）を受け取り、平均を切り捨てずに double で返す関数 mean2 を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q17">問題 17 を解く</a></p>
+<pre class="code"><code>double mean2(int s, int n) {
+    return (double)s / n;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    printf("%g\n", mean2(7, 2));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>3.5</code></pre>
+<p>(C)　整数 n が偶数なら 1、奇数なら 0 を返す関数 iseven を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q18">問題 18 を解く</a></p>
+<pre class="code"><code>int iseven(int n) {
+    return n % 2 == 0;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    printf("%d %d\n", iseven(4), iseven(7));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>1 0</code></pre></details>
+
+<details class="box ex" id="rei-7"><summary class="lbl">例　区間2分法（模擬試験の問題の完成コード）</summary><p>前提のコード</p>
+<pre class="code"><code>double f(double x) {
+    return x * x - 2.0;
+}</code></pre>
+<p>(A)　関数 f は区間 [a, b] で単調増加、f(a) &lt; 0、f(b) &gt; 0 とする。区間2分法で f(x) = 0 の解を求めて返す関数 bisect を書け（区間の幅が <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.05ex;" xmlns="http://www.w3.org/2000/svg" width="5.295ex" height="2.005ex" role="img" focusable="false" viewBox="0 -864 2340.2 886" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mn"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use><use data-c="30" xlink:href="#MJX-TEX-N-30" transform="translate(500,0)"></use></g><g data-mml-node="TeXAtom" transform="translate(1033,393.1) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mo"><use data-c="2212" xlink:href="#MJX-TEX-N-2212"></use></g><g data-mml-node="mn" transform="translate(778,0)"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use><use data-c="30" xlink:href="#MJX-TEX-N-30" transform="translate(500,0)"></use></g></g></g></g></g></svg></mjx-container> 以下になったら止める）。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q19">問題 19 を解く</a></p>
+<pre class="code"><code>double bisect(double a, double b) {
+    double c;
+    while(b - a &gt; 1e-10) {
+        c = (a + b) / 2.0;
+        if(f(c) &lt; 0) {
+            a = c;
+        } else {
+            b = c;
+        }
+    }
+    return (a + b) / 2.0;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    printf("%.6f\n", bisect(0.0, 2.0));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>1.414214</code></pre></details>
+<h3 id="h8">第12回　アドレスとポインタ・配列（#12）</h3>
+<p>変数はメモリ上のどこかに置かれていて、その場所をアドレスと言います。<code>&amp;x</code> で変数 x のアドレスが得られ、アドレスを入れる変数をポインタと呼びます（<code>int *p;</code>）。<code>*p</code> で p が指している場所の中身を読み書きできます。関数に変数のアドレスを渡せば、関数の中から呼び出し側の変数を書き換えられます（教科書の sort2）。</p>
+<p>配列は <code>int a[100];</code> のように型と要素数を書いて宣言し、<code>= { 1, 2, 3 }</code> で初期値を入れられます。配列の名前は先頭の要素のアドレスを表し、<code>a+i</code> は「i 個先の要素のアドレス」、<code>*(a+i)</code> は <code>a[i]</code> と同じです（ポインタ演算）。関数に配列を渡すと先頭のアドレスが渡されるので、要素数を一緒に渡し、関数の中で書き換えると呼び出し側の配列が変わります。</p>
+<div class="box note"><div class="lbl">注意</div><ul>
+<li>入れ替えは <code>int t = *p; *p = *q; *q = t;</code> の3行。</li>
+<li>関数を呼ぶ側は <code>swap(&amp;x, &amp;y);</code> とアドレスを渡す。</li>
+<li>最大値の初期値は <code>a[0]</code>。fib[30] まで使う配列の要素数は 31。</li>
+</ul></div>
+<details class="box ex" id="rei-8"><summary class="lbl">例　ポインタを渡す関数（模擬試験の問題の完成コード）</summary><p>(A)　2つの int 変数のアドレスを受け取り、その中身を入れ替える関数 swap を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q20">問題 20 を解く</a></p>
+<pre class="code"><code>void swap(int *p, int *q) {
+    int t = *p;
+    *p = *q;
+    *q = t;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    int x = 1, y = 2;
+    swap(&amp;x, &amp;y);
+    printf("%d %d\n", x, y);
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>2 1</code></pre>
+<p>(B)　整数 a, b と、結果を入れる変数のアドレス p, q を受け取り、小さい方を *p に、大きい方を *q に入れる関数 sort2 を書け（教科書の sort2 の int 版）。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q21">問題 21 を解く</a></p>
+<pre class="code"><code>void sort2(int a, int b, int *p, int *q) {
+    if(a &lt; b) {
+        *p = a;
+        *q = b;
+    } else {
+        *p = b;
+        *q = a;
+    }
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    int x, y;
+    sort2(5, 3, &amp;x, &amp;y);
+    printf("%d %d\n", x, y);
+    sort2(1, 4, &amp;x, &amp;y);
+    printf("%d %d\n", x, y);
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>3 5
+1 4</code></pre>
+<p>(C)　整数 a, b を受け取り、商を *q に、余りを *r に入れる関数 divmod を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q22">問題 22 を解く</a></p>
+<pre class="code"><code>void divmod(int a, int b, int *q, int *r) {
+    *q = a / b;
+    *r = a % b;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    int q, r;
+    divmod(17, 5, &amp;q, &amp;r);
+    printf("%d %d\n", q, r);
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>3 2</code></pre></details>
+
+<details class="box ex" id="rei-9"><summary class="lbl">例　アドレスを渡して呼び出す（模擬試験の問題の完成コード）</summary><p>前提のコード</p>
+<pre class="code"><code>void swap(int *p, int *q) {
+    int t = *p;
+    *p = *q;
+    *q = t;
+}
+void divmod(int a, int b, int *q, int *r) {
+    *q = a / b;
+    *r = a % b;
+}</code></pre>
+<p>(A)　上の swap を使い、x = 3、y = 7 を入れ替えてから「7 3」と表示する main を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q23">問題 23 を解く</a></p>
+<pre class="code"><code>int main(void) {
+    int x = 3, y = 7;
+    swap(&amp;x, &amp;y);
+    printf("%d %d\n", x, y);
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>7 3</code></pre>
+<p>(B)　上の divmod を使い、17 を 5 で割った商と余りを「3 2」と表示する main を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q24">問題 24 を解く</a></p>
+<pre class="code"><code>int main(void) {
+    int q, r;
+    divmod(17, 5, &amp;q, &amp;r);
+    printf("%d %d\n", q, r);
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>3 2</code></pre></details>
+
+<details class="box ex" id="rei-10"><summary class="lbl">例　配列を受け取る関数（模擬試験の問題の完成コード）</summary><p>(A)　要素数 n と int の配列 a を受け取り、要素の合計を返す関数 iarraysum を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q25">問題 25 を解く</a></p>
+<pre class="code"><code>int iarraysum(int n, int a[]) {
+    int i, s = 0;
+    for(i = 0; i &lt; n; ++i) {
+        s = s + a[i];
+    }
+    return s;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    int a[5] = { 3, 7, 2, 7, 5 };
+    printf("%d\n", iarraysum(5, a));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>24</code></pre>
+<p>(B)　要素数 n（1 以上）と int の配列 a を受け取り、最大値を返す関数 iarraymax を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q26">問題 26 を解く</a></p>
+<pre class="code"><code>int iarraymax(int n, int a[]) {
+    int i, m = a[0];
+    for(i = 1; i &lt; n; ++i) {
+        if(a[i] &gt; m) {
+            m = a[i];
+        }
+    }
+    return m;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    int a[5] = { 3, 7, 2, 7, 5 };
+    int b[2] = { -4, -9 };
+    printf("%d %d\n", iarraymax(5, a), iarraymax(2, b));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>7 -4</code></pre>
+<p>(C)　配列 a の中で値 x が最初に現れる位置を返し、なければ -1 を返す関数 iindex を書け（教科書の演習）。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q27">問題 27 を解く</a></p>
+<pre class="code"><code>int iindex(int n, int a[], int x) {
+    int i;
+    for(i = 0; i &lt; n; ++i) {
+        if(a[i] == x) {
+            return i;
+        }
+    }
+    return -1;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    int a[5] = { 3, 7, 2, 7, 5 };
+    printf("%d %d %d\n", iindex(5, a, 7), iindex(5, a, 4), iindex(5, a, 3));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>1 -1 0</code></pre>
+<p>(D)　配列 a の中に値 x がいくつあるかを返す関数 icount を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q28">問題 28 を解く</a></p>
+<pre class="code"><code>int icount(int n, int a[], int x) {
+    int i, c = 0;
+    for(i = 0; i &lt; n; ++i) {
+        if(a[i] == x) {
+            c = c + 1;
+        }
+    }
+    return c;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    int a[5] = { 3, 7, 2, 7, 5 };
+    printf("%d %d %d\n", icount(5, a, 7), icount(5, a, 4), icount(5, a, 3));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>2 0 1</code></pre>
+<p>(E)　配列 a の要素の平均を double で返す関数 iarrayavg を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q29">問題 29 を解く</a></p>
+<pre class="code"><code>double iarrayavg(int n, int a[]) {
+    int i, s = 0;
+    for(i = 0; i &lt; n; ++i) {
+        s = s + a[i];
+    }
+    return (double)s / n;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    int a[5] = { 3, 7, 2, 7, 5 };
+    printf("%g\n", iarrayavg(5, a));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>4.8</code></pre>
+<p>(F)　配列 a の全要素を2倍に書き換える関数 idouble を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q30">問題 30 を解く</a></p>
+<pre class="code"><code>void idouble(int n, int a[]) {
+    int i;
+    for(i = 0; i &lt; n; ++i) {
+        a[i] = a[i] * 2;
+    }
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    int a[5] = { 3, 7, 2, 7, 5 };
+    idouble(5, a);
+    printf("%d %d %d %d %d\n", a[0], a[1], a[2], a[3], a[4]);
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>6 14 4 14 10</code></pre></details>
+
+<details class="box ex" id="rei-11"><summary class="lbl">例　配列を並べ替える関数（模擬試験の問題の完成コード）</summary><p>(A)　要素数 n の配列 a の並びを逆順に書き換える関数 ireverse を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q31">問題 31 を解く</a></p>
+<pre class="code"><code>void ireverse(int n, int a[]) {
+    int i, t;
+    for(i = 0; i &lt; n / 2; ++i) {
+        t = a[i];
+        a[i] = a[n-1-i];
+        a[n-1-i] = t;
+    }
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    int a[5] = { 1, 2, 3, 4, 5 };
+    int b[4] = { 1, 2, 3, 4 };
+    ireverse(5, a);
+    ireverse(4, b);
+    printf("%d %d %d %d %d\n", a[0], a[1], a[2], a[3], a[4]);
+    printf("%d %d %d %d\n", b[0], b[1], b[2], b[3]);
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>5 4 3 2 1
+4 3 2 1</code></pre>
+<p>(B)　要素数 n（1 以上）の配列 a で、最小値が最初に現れる位置を返す関数 iminpos を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q32">問題 32 を解く</a></p>
+<pre class="code"><code>int iminpos(int n, int a[]) {
+    int i, k = 0;
+    for(i = 0; i &lt; n; ++i) {
+        if(a[i] &lt; a[k]) {
+            k = i;
+        }
+    }
+    return k;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    int a[5] = { 3, 1, 2, 1, 5 };
+    int b[5] = { 5, 4, 3, 2, 1 };
+    printf("%d %d\n", iminpos(5, a), iminpos(5, b));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>1 4</code></pre></details>
+
+<details class="box ex" id="rei-12"><summary class="lbl">例　配列の入出力とポインタ演算（模擬試験の問題の完成コード）</summary><p>(A)　配列 a の n 個の要素を2文字幅（前に空白1つ）で横に並べ、10個ごとと最後に改行して表示する関数 piarray を書け（教科書の例題）。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q33">問題 33 を解く</a></p>
+<pre class="code"><code>void piarray(int n, int a[]) {
+    int i;
+    for(i = 0; i &lt; n; ++i) {
+        printf(" %2d", a[i]);
+        if(i % 10 == 9 || i == n-1) { printf("\n"); }
+    }
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    int a[12] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+    piarray(12, a);
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>  1  2  3  4  5  6  7  8  9 10
+ 11 12</code></pre>
+<p>(B)　「番号&gt; 」と表示してから整数を1つ読み込むことを n 回くり返し、配列 a に入れる関数 riarray を書け（教科書の例題）。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q34">問題 34 を解く</a></p>
+<pre class="code"><code>void riarray(int n, int a[]) {
+    int i;
+    for(i = 0; i &lt; n; ++i) {
+        printf("%d&gt; ", i+1);
+        scanf("%d", a+i);
+    }
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    int a[3];
+    riarray(3, a);
+    printf("\n%d %d %d\n", a[0], a[1], a[2]);
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>（入力）4 5 6
+1&gt; 2&gt; 3&gt; 
+4 5 6</code></pre>
+<p>(C)　要素数 n と配列の先頭を指すポインタ a を受け取り、*(a + i) の形で要素を読んで合計を返す関数 psum を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q35">問題 35 を解く</a></p>
+<pre class="code"><code>int psum(int n, int *a) {
+    int i, s = 0;
+    for(i = 0; i &lt; n; ++i) {
+        s = s + *(a + i);
+    }
+    return s;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    int a[4] = { 10, 20, 30, 40 };
+    printf("%d\n", psum(4, a));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>100</code></pre></details>
+
+<details class="box ex" id="rei-13"><summary class="lbl">例　配列で記録する（動的計画法）（模擬試験の問題の完成コード）</summary><p>(A)　fib[0] = fib[1] = 1、fib[i] = fib[i-1] + fib[i-2] として fib[30] までを配列に順に計算し、fib[30] を表示する main を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q36">問題 36 を解く</a></p>
+<pre class="code"><code>int main(void) {
+    int i, fib[31] = { 1, 1 };
+    for(i = 2; i &lt;= 30; ++i) {
+        fib[i] = fib[i-1] + fib[i-2];
+    }
+    printf("%d\n", fib[30]);
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>1346269</code></pre></details>
+<h3 id="h9">第13回　構造体とファイルの分割（#13）</h3>
+<p>構造体は、いくつかの欄（フィールド）をまとめた型です。<code>struct color { unsigned char r, g, b; };</code> のように定義し、<code>struct color c = { 100, 200, 50 };</code> で変数を作り、<code>c.r</code> で欄を使います。構造体は値として関数に渡したり返したりでき、そのときは中身がコピーされます。関数の中から呼び出し側の構造体を書き換えたいときは、構造体へのポインタを渡し、<code>p-&gt;r</code> で欄を使います（<code>(*p).r</code> と同じ）。</p>
+<p>大きなプログラムはファイルに分けます。関数の本体は .c ファイルに、ほかのファイルから使うための構造体の定義と関数のプロトタイプ宣言（「型　名前(引数の型);」）はヘッダファイル（.h）に書き、使う側で <code>#include "color.h"</code> とします。コンパイルは <code>gcc main.c color.c</code> のようにすべての .c を並べます。</p>
+<div class="box note"><div class="lbl">注意</div><ul>
+<li>値で受け取った構造体を関数の中で書き換えても、呼び出し側は変わらない。</li>
+<li>ヘッダには本体（<code>{</code> … <code>}</code>）を書かず、プロトタイプは <code>;</code> で終える。</li>
+</ul></div>
+<details class="box ex" id="rei-14"><summary class="lbl">例　構造体 color（模擬試験の問題の完成コード）</summary><p>前提のコード</p>
+<pre class="code"><code>struct color { unsigned char r, g, b; };</code></pre>
+<p>(A)　struct color を受け取り、r, g, b の値を空白で区切って1行に表示する関数 showcolor を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q37">問題 37 を解く</a></p>
+<pre class="code"><code>void showcolor(struct color c) {
+    printf("%d %d %d\n", c.r, c.g, c.b);
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    struct color c = { 10, 200, 30 };
+    showcolor(c);
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>10 200 30</code></pre>
+<p>(B)　2つの色を受け取り、r, g, b それぞれの平均（整数）を持つ色を返す関数 mixcolor を書け（教科書の例題）。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q38">問題 38 を解く</a></p>
+<pre class="code"><code>struct color mixcolor(struct color c, struct color d) {
+    struct color ret = { (c.r+d.r)/2, (c.g+d.g)/2, (c.b+d.b)/2 };
+    return ret;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    struct color w = { 255, 255, 255 };
+    struct color c1 = { 10, 100, 120 };
+    struct color m = mixcolor(w, c1);
+    printf("%d %d %d\n", m.r, m.g, m.b);
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>132 177 187</code></pre>
+<p>(C)　色を指すポインタを受け取り、r, g, b をすべて半分（整数）にする関数 makedarker を書け（教科書の例題）。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q39">問題 39 を解く</a></p>
+<pre class="code"><code>void makedarker(struct color *p) {
+    p-&gt;r = p-&gt;r / 2;
+    p-&gt;g = p-&gt;g / 2;
+    p-&gt;b = p-&gt;b / 2;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    struct color c = { 100, 51, 7 };
+    makedarker(&amp;c);
+    printf("%d %d %d\n", c.r, c.g, c.b);
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>50 25 3</code></pre></details>
+
+<details class="box ex" id="rei-15"><summary class="lbl">例　構造体 person（模擬試験の問題の完成コード）</summary><p>前提のコード</p>
+<pre class="code"><code>struct person { char *name; int age; double weight, height; };</code></pre>
+<p>(A)　struct person を値で受け取り、BMI（体重 ÷ 身長の2乗、身長はメートル）を返す関数 bmi を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q40">問題 40 を解く</a></p>
+<pre class="code"><code>double bmi(struct person p) {
+    return p.weight / (p.height * p.height);
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    struct person kn = { "kuno", 20, 55.0, 1.83 };
+    printf("%.2f\n", bmi(kn));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>16.42</code></pre>
+<p>(B)　(A) と同じだが、struct person へのポインタを受け取る関数 bmip を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q41">問題 41 を解く</a></p>
+<pre class="code"><code>double bmip(struct person *p) {
+    return p-&gt;weight / (p-&gt;height * p-&gt;height);
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    struct person kn = { "kuno", 20, 55.0, 1.83 };
+    printf("%.2f\n", bmip(&amp;kn));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>16.42</code></pre>
+<p>(C)　struct person へのポインタを受け取り、年齢 age を1増やす関数 birthday を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q42">問題 42 を解く</a></p>
+<pre class="code"><code>void birthday(struct person *p) {
+    p-&gt;age = p-&gt;age + 1;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    struct person kn = { "kuno", 20, 55.0, 1.83 };
+    birthday(&amp;kn);
+    printf("%d\n", kn.age);
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>21</code></pre></details>
+
+<details class="box ex" id="rei-16"><summary class="lbl">例　ヘッダファイル（模擬試験の問題の完成コード）</summary><p>(A)　関数の本体は color.c に書いてある。構造体 color の定義と、showcolor・makedarker・mixcolor の3つのプロトタイプ宣言だけを持つヘッダファイル color.h の中身を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q43">問題 43 を解く</a></p>
+<pre class="code"><code>struct color { unsigned char r, g, b; };
+void showcolor(struct color c);
+void makedarker(struct color *p);
+struct color mixcolor(struct color c, struct color d);</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>#include &lt;stdio.h&gt;
+#include "color.h"
+int main(void) {
+    struct color c1 = { 100, 200, 50 };
+    makedarker(&amp;c1);
+    showcolor(c1);
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>50 100 25</code></pre>
+<p>(B)　color.h と color.c はできているものとする。色 (100, 200, 50) を makedarker で暗くしてから showcolor で表示する main.c を書け（#include の行も含める）。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q44">問題 44 を解く</a></p>
+<pre class="code"><code>#include &lt;stdio.h&gt;
+#include "color.h"
+int main(void) {
+    struct color c1 = { 100, 200, 50 };
+    makedarker(&amp;c1);
+    showcolor(c1);
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>50 100 25</code></pre></details>
+<h3 id="h10">第14回　チームによるソフトウェア開発（#14）</h3>
+<p>ex の節は「C 言語の機能と共同作業」です。プログラムは大きさが2倍になると、作ったり理解したりする手間が4倍くらいになります。どの部分もほかの部分と関わる可能性があるためです。そこで、プログラムを互いにほとんど関係しない部分に分け、部分ごとの独立性を高めることが大切です。</p>
+<p>C 言語では、特定の用途の機能の集まりを1つのファイルにまとめるのが定石です。ほかのファイルから使ってほしくない広域変数や関数には <code>static</code> を付け、そのファイルの中だけで使えるようにします。ほかのファイルから呼んでほしい関数のプロトタイプ宣言は、そのファイルに対応するヘッダファイルに用意します。ある機能をほかから呼び出すときに使う関数の集まりを API と呼びます。</p>
+<p>この回は総合実習なので、模擬試験の問題は入れていません。ヘッダファイルの書き方は第13回の問題で練習できます。</p>
+<h3 id="h11">第15回　C 言語の文字列操作（#15）</h3>
+<p>char は1文字を表す型で、中身は文字コード（ASCII）という整数です。<code>'A'</code> のように一重引用符で書くと文字定数、<code>"abc"</code> のように二重引用符で書くと文字列です。C の文字列は char の配列で、最後にナル文字 <code>'\0'</code>（文字コード 0）が置かれ、そこで終わりと分かります。そのため文字列を処理するループは <code>s[i] != '\0'</code> の間くり返す形になり、要素数を渡す必要はありません。</p>
+<p>文字は数として計算できるので、<code>s[i] - 'a' + 'A'</code> で小文字を大文字に、<code>s[i] - '0'</code> で数字の文字を数に変えられます。文字列ライブラリ（<code>&lt;string.h&gt;</code>）には、長さを返す strlen、コピーする strcpy、後ろにつなげる strcat、比べる strcmp（等しければ 0）などがあります。</p>
+<p>1行の入力には教科書の getl を使います。scanf で数を読んだ後に文字列を読むと、残った改行が読まれてしまうので、入力はすべて文字列で読み、<code>atoi</code>（整数に）や <code>atof</code>（実数に）で数に変えます（<code>&lt;stdlib.h&gt;</code>）。</p>
+<div class="box note"><div class="lbl">注意</div><ul>
+<li>文字列をコピーしたら、最後に <code>'\0'</code> を入れる。</li>
+<li><code>printf("%s", s+i)</code> は i 文字目から後ろを表示する。<code>s[i]</code> は1文字なので <code>%s</code> に渡せない。</li>
+<li>文字列の比較は <code>strcmp(a, b) == 0</code>。</li>
+<li>switch の case には文字定数 <code>'a'</code> を書く。break を書かないと次の case に続けて進む（完全編）。</li>
+</ul></div>
+<details class="box ex" id="rei-17"><summary class="lbl">例　文字列を1文字ずつ調べる（模擬試験の問題の完成コード）</summary><p>(A)　文字列 s を受け取り、その長さ（ナル文字の前までの文字数）を返す関数 mystrlen を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q45">問題 45 を解く</a></p>
+<pre class="code"><code>int mystrlen(char s[]) {
+    int i = 0;
+    while(s[i] != '\0') {
+        ++i;
+    }
+    return i;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    printf("%d %d\n", mystrlen("hello"), mystrlen(""));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>5 0</code></pre>
+<p>(B)　文字列 s と文字 c を受け取り、s の中に c が何個あるかを返す関数 countc を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q46">問題 46 を解く</a></p>
+<pre class="code"><code>int countc(char s[], char c) {
+    int i, k = 0;
+    for(i = 0; s[i] != '\0'; ++i) {
+        if(s[i] == c) {
+            ++k;
+        }
+    }
+    return k;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    printf("%d %d\n", countc("banana", 'a'), countc("banana", 'z'));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>3 0</code></pre>
+<p>(C)　文字列を「先頭から」「1つ先から」「2つ先から」…とナル文字に来るまで1行ずつ表示する関数 printtriangle を書け（教科書の例題）。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q47">問題 47 を解く</a></p>
+<pre class="code"><code>void printtriangle(char s[]) {
+    int i = 0;
+    while(s[i] != '\0') {
+        printf("%s\n", s+i);
+        ++i;
+    }
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    printtriangle("abcd");
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>abcd
+bcd
+cd
+d</code></pre>
+<p>(D)　文字列 s の中の英小文字をすべて大文字に書き換える関数 toupper2 を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q48">問題 48 を解く</a></p>
+<pre class="code"><code>void toupper2(char s[]) {
+    int i;
+    for(i = 0; s[i] != '\0'; ++i) {
+        if('a' &lt;= s[i] &amp;&amp; s[i] &lt;= 'z') {
+            s[i] = s[i] - 'a' + 'A';
+        }
+    }
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    char s[] = "Hello, World1";
+    toupper2(s);
+    printf("%s\n", s);
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>HELLO, WORLD1</code></pre></details>
+
+<details class="box ex" id="rei-18"><summary class="lbl">例　文字列を作る・変換する（模擬試験の問題の完成コード）</summary><p>(A)　文字列 s を配列 d にコピーする（最後にナル文字も入れる）関数 mystrcpy を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q49">問題 49 を解く</a></p>
+<pre class="code"><code>void mystrcpy(char d[], char s[]) {
+    int i;
+    for(i = 0; s[i] != '\0'; ++i) {
+        d[i] = s[i];
+    }
+    d[i] = '\0';
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    char d[100] = "zzzzzz";
+    mystrcpy(d, "abc");
+    printf("%s %d\n", d, (int)strlen(d));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>abc 3</code></pre>
+<p>(B)　数字だけから成る文字列 s を受け取り、それが表す整数を返す関数 myatoi を書け（atoi と同じ働き）。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q50">問題 50 を解く</a></p>
+<pre class="code"><code>int myatoi(char s[]) {
+    int i, n = 0;
+    for(i = 0; s[i] != '\0'; ++i) {
+        n = n * 10 + (s[i] - '0');
+    }
+    return n;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    printf("%d %d\n", myatoi("1234"), myatoi("0"));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>1234 0</code></pre>
+<p>(C)　文字列 s を逆順に書き換える関数 revstr を書け（strlen を使ってよい）。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q51">問題 51 を解く</a></p>
+<pre class="code"><code>void revstr(char s[]) {
+    int i, n = strlen(s);
+    char t;
+    for(i = 0; i &lt; n / 2; ++i) {
+        t = s[i];
+        s[i] = s[n-1-i];
+        s[n-1-i] = t;
+    }
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    char s[] = "abcde";
+    char u[] = "abcd";
+    revstr(s);
+    revstr(u);
+    printf("%s %s\n", s, u);
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>edcba dcba</code></pre></details>
+
+<details class="box ex" id="rei-19"><summary class="lbl">例　文字列ライブラリを使う（模擬試験の問題の完成コード）</summary><p>前提のコード</p>
+<pre class="code"><code>bool getl(char s[], int lim) {
+    int c, i = 0;
+    for(c = getchar(); c != EOF &amp;&amp; c != '\n'; c = getchar()) {
+        s[i++] = c;
+        if(i+1 &gt;= lim) {
+            break;
+        }
+    }
+    s[i] = '\0';
+    return c != EOF;
+}</code></pre>
+<p>(A)　getl で2行読み込み、2つが同じ文字列なら same、違えば different と表示する main を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q52">問題 52 を解く</a></p>
+<pre class="code"><code>int main(void) {
+    char a[100], b[100];
+    getl(a, 100);
+    getl(b, 100);
+    if(strcmp(a, b) == 0) {
+        printf("same\n");
+    } else {
+        printf("different\n");
+    }
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>（入力）abc ／ abc
+same</code></pre>
+<p>(B)　getl で1行読み込み、そこに書かれた整数の2倍を表示する main を書け（atoi を使う）。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q53">問題 53 を解く</a></p>
+<pre class="code"><code>int main(void) {
+    char buf[100];
+    int n;
+    getl(buf, 100);
+    n = atoi(buf);
+    printf("%d\n", n * 2);
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>（入力）21
+42</code></pre>
+<p>(C)　getl で2行読み込み、1行目のうしろに2行目をつなげて表示する main を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q54">問題 54 を解く</a></p>
+<pre class="code"><code>int main(void) {
+    char a[100], b[100];
+    getl(a, 100);
+    getl(b, 100);
+    strcat(a, b);
+    printf("%s\n", a);
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>（入力）ab ／ cd
+abcd</code></pre>
+<p>(D)　getl で1行読み込み、その長さを表示する main を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q55">問題 55 を解く</a></p>
+<pre class="code"><code>int main(void) {
+    char a[100];
+    getl(a, 100);
+    printf("%d\n", (int)strlen(a));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>（入力）hello
+5</code></pre></details>
+
+<details class="box ex" id="rei-20"><summary class="lbl">例　switch 文（模擬試験の問題の完成コード）</summary><p>(A)　文字 c が英小文字の母音（a, e, i, o, u）なら 1、そうでなければ 0 を返す関数 vowel を switch を使って書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q56">問題 56 を解く</a></p>
+<pre class="code"><code>int vowel(char c) {
+    switch(c) {
+        case 'a': case 'e': case 'i': case 'o': case 'u':
+        return 1;
+        default:
+        return 0;
+    }
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    printf("%d %d\n", vowel('e'), vowel('x'));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>1 0</code></pre>
+<p>(B)　文字列 s の中の英小文字の母音の個数を、switch を使って数えて返す関数 countvowel を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q57">問題 57 を解く</a></p>
+<pre class="code"><code>int countvowel(char s[]) {
+    int i, k = 0;
+    for(i = 0; s[i] != '\0'; ++i) {
+        switch(s[i]) {
+            case 'a': case 'e': case 'i': case 'o': case 'u':
+            ++k;
+            break;
+        }
+    }
+    return k;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    printf("%d\n", countvowel("education"));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>5</code></pre></details>
+
+<details class="box ex" id="rei-21"><summary class="lbl">例　2次元配列（模擬試験の問題の完成コード）</summary><p>(A)　3行4列の int の2次元配列 a を受け取り、全要素の合計を返す関数 sum2d を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q58">問題 58 を解く</a></p>
+<pre class="code"><code>int sum2d(int a[3][4]) {
+    int i, j, s = 0;
+    for(i = 0; i &lt; 3; ++i) {
+        for(j = 0; j &lt; 4; ++j) {
+            s = s + a[i][j];
+        }
+    }
+    return s;
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    int a[3][4] = { { 1, 2, 3, 4 }, { 5, 6, 7, 8 }, { 9, 10, 11, 12 } };
+    printf("%d\n", sum2d(a));
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>78</code></pre>
+<p>(B)　3行4列の2次元配列 a の各行の合計を、配列 r の r[0], r[1], r[2] に入れる関数 rowsum を書け。 <a class="tq" href="kisopro-kimatsu-c-mondai.html#q59">問題 59 を解く</a></p>
+<pre class="code"><code>void rowsum(int a[3][4], int r[3]) {
+    int i, j;
+    for(i = 0; i &lt; 3; ++i) {
+        r[i] = 0;
+        for(j = 0; j &lt; 4; ++j) {
+            r[i] = r[i] + a[i][j];
+        }
+    }
+}</code></pre>
+<p>動かすコード</p>
+<pre class="code"><code>int main(void) {
+    int a[3][4] = { { 1, 2, 3, 4 }, { 5, 6, 7, 8 }, { 9, 10, 11, 12 } };
+    int r[3] = { 7, 7, 7 };
+    rowsum(a, r);
+    printf("%d %d %d\n", r[0], r[1], r[2]);
+    return 0;
+}</code></pre>
+<p>表示</p>
+<pre class="code"><code>10 26 42</code></pre></details>
+
+<style>details.box.ex{padding:0}details.box.ex>summary{padding:.7rem 1rem}details.box.ex>:not(summary){margin-left:1rem;margin-right:1rem}details.box.ex[open]{padding-bottom:.6rem}.tq{display:inline-block;font-size:.88rem;padding:.1rem 0}.box.ex .cpw+p,.box.ex pre+p{margin-top:.8rem}details.box{scroll-margin-top:12px}</style>
+<script>(function(){function go(){var e=null;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(x){}for(var q=e;q;q=q.parentElement)if(q.tagName==='DETAILS')q.open=true;if(e)e.scrollIntoView()}addEventListener('hashchange',go);go()})();</script>
+
+<!-- pgn --><nav class="pgn" aria-label="前後のノート"><div class="pg2"><a class="pv" href="kisopro-kimatsu-ruby-mondai.html"><small>前　Ruby</small>期末対策 模擬試験の問題集 Ruby</a><a class="nx" href="kisopro-kimatsu-c-mondai.html"><small>次　C</small>期末対策 模擬試験の問題集 C言語</a></div></nav><!-- /pgn --></main>
+<!-- site --><link rel="stylesheet" href="site.css"><script src="site.js"></script><!-- /site -->
+<script>
+function fitMath(){document.querySelectorAll('p mjx-container:not([display]),li mjx-container:not([display]),.sh mjx-container:not([display]),td mjx-container:not([display])').forEach(function(m){m.classList.remove('wide');var s=m.firstElementChild,p=m.parentElement;if(s&&s.getBoundingClientRect().width>p.clientWidth)m.classList.add('wide');});}
+fitMath();addEventListener('resize',fitMath);
+</script><!-- copybtn -->
+<style>
+.cpw{position:relative}
+.cpw>pre.code{padding-right:4.2rem}
+.cpb{position:absolute;top:6px;right:6px;font:inherit;font-size:11.5px;line-height:1;padding:5px 8px;border-radius:3px;border:1px solid var(--rule);background:var(--bg);color:var(--muted);cursor:pointer}
+.cpb:hover,.cpb:focus-visible{color:var(--fg);border-color:var(--muted)}
+.cpb:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media (max-width:640px){.cpw{display:flex;flex-direction:column}.cpw>pre.code{padding-right:.9rem}.cpb{position:static;order:-1;align-self:flex-end;min-height:36px;padding:0 12px;margin:0 0 4px}}
+@media print{.cpb{display:none}}
+</style>
+<script>
+(function(){
+/* # から行末までのメモはコピーしない。文字列の中の # と #{ } は残す。メモだけの行は行ごと外す */
+function strip(l){var q=null,st=[];for(var i=0;i<l.length;i++){var c=l[i];
+ if(q){if(c==='\\'){i++;continue;}if(q==='"'&&c==='#'&&l[i+1]==='{'){st.push('"');q=null;i++;continue;}if(c===q)q=null;continue;}
+ if(c==='"'||c==="'"){q=c;continue;}if(c==='{'){st.push('{');continue;}if(c==='}'){if(st.pop()==='"')q='"';continue;}
+ if(c==='#'&&!/^#\s*(include|define)\b/.test(l.slice(i)))return{s:l.slice(0,i).replace(/\s+$/,''),c:true};}
+ return{s:l.replace(/\s+$/,''),c:false};}
+function clean(ls){var o=[];ls.forEach(function(l){var r=strip(l);if(r.c&&!r.s.trim())return;o.push(r.s);});return o.join('\n').replace(/^\n+|\s+$/g,'')+'\n';}
+function textOf(pre){
+ var ls=pre.textContent.split('\n');
+ if(ls.some(function(l){return /^irb[>*] /.test(l);}))return {t:clean(ls.filter(function(l){return /^irb[>*] /.test(l);}).map(function(l){return l.slice(5);})),irb:true};
+ if(ls.every(function(l){return !l.trim()||/^% /.test(l);}))return {t:ls.filter(function(l){return l.trim();}).map(function(l){return l.slice(2);}).join('\n')+'\n',irb:false};
+ return {t:clean(ls),irb:false};}
+document.querySelectorAll('pre.code').forEach(function(pre){
+ var w=document.createElement('div');w.className='cpw';pre.parentNode.insertBefore(w,pre);w.appendChild(pre);
+ var info=textOf(pre),label=info.irb?'入力をコピー':'コピー';
+ var b=document.createElement('button');b.type='button';b.className='cpb';b.textContent=label;
+ b.setAttribute('aria-label',info.irb?'irb に打ち込む行をコピー（メモなし）':'このコードをコピー（メモなし）');
+ b.addEventListener('click',function(){
+  var t=textOf(pre).t,ok=function(m){b.textContent=m;setTimeout(function(){b.textContent=label;},1600);};
+  var sel=function(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);ok('選択しました');};
+  try{navigator.clipboard.writeText(t).then(function(){ok('コピーしました');},sel);}catch(e){sel();}
+ });
+ w.appendChild(b);});
+})();
+</script>
+<!-- /copybtn -->
+<svg style="display: none;" id="MJX-SVG-global-cache"><defs><path id="MJX-TEX-N-31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path id="MJX-TEX-N-32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"></path><path id="MJX-TEX-N-2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path><path id="MJX-TEX-N-22EF" d="M78 250Q78 274 95 292T138 310Q162 310 180 294T199 251Q199 226 182 208T139 190T96 207T78 250ZM525 250Q525 274 542 292T585 310Q609 310 627 294T646 251Q646 226 629 208T586 190T543 207T525 250ZM972 250Q972 274 989 292T1032 310Q1056 310 1074 294T1093 251Q1093 226 1076 208T1033 190T990 207T972 250Z"></path><path id="MJX-TEX-I-1D45B" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z"></path><path id="MJX-TEX-N-30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"></path><path id="MJX-TEX-N-2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"></path></defs></svg></body></html>

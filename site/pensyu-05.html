@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
 <style>
 :root{--bg:#f7f8f6;--paper:#fff;--fg:#1d2321;--muted:#5c6764;--rule:#d9dfdc;--accent:#1f6f62;
---def:#2f5f9e;--defbg:#eef3fa;--thm:#2e7d4f;--thmbg:#edf6f0;--note:#b8650f;--notebg:#fbf3e8;--ex:#6b7280;--exbg:#f2f3f4;--proc:#6b4fa0;--procbg:#f3effa;}
+--def:#2f5f9e;--defbg:#eef3fa;--thm:#2e7d4f;--thmbg:#edf6f0;--note:#9a5409;--notebg:#fbf3e8;--ex:#5f6673;--exbg:#f2f3f4;--proc:#6b4fa0;--procbg:#f3effa;}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141917;--paper:#1b211f;--fg:#e4e9e6;--muted:#9aa6a2;--rule:#2e3734;--accent:#6cc2b1;
 --def:#86aee6;--defbg:#1b2533;--thm:#7cc79a;--thmbg:#1a2a20;--note:#e9a55a;--notebg:#2e2418;--ex:#a8b0ba;--exbg:#22262a;--proc:#b9a3e6;--procbg:#241f30;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#141917;--paper:#1b211f;--fg:#e4e9e6;--muted:#9aa6a2;--rule:#2e3734;--accent:#6cc2b1;
@@ -809,7 +809,7 @@ irb&gt; pp move_othello 2, 6, 6
 <p>盤面の外に出たかの確かめ（0 &lt;= y &amp;&amp; y &lt; 8 &amp;&amp; 0 &lt;= x &amp;&amp; x &lt; 8）は、E2 と同じ理由で必要です。−1 は反対側の端を読んでしまい、8 は nil になってエラーになります。&amp;&amp; は左から順に調べて、偽になった所で止まるので、範囲の確かめを $board[y][x] より前に書いておけば、範囲外を読むことはありません。</p>
 
 
-<!-- pgn --><nav class="pgn" aria-label="前後のノート"><button type="button" id="pg-done" hidden></button><div class="pg2"><a class="pv" href="pensyu-04.html"><small>前　第4回</small>課題D Ruby：広域変数</a></div></nav><!-- /pgn --></main>
+<!-- pgn --><nav class="pgn" aria-label="前後のノート"><div class="pg2"><a class="pv" href="pensyu-04.html"><small>前　第4回</small>課題D Ruby：広域変数</a></div></nav><!-- /pgn --></main>
 <!-- site --><link rel="stylesheet" href="site.css"><script src="site.js"></script><!-- /site -->
 <script>
 function fitMath(){document.querySelectorAll('p mjx-container:not([display]),li mjx-container:not([display]),.sh mjx-container:not([display]),td mjx-container:not([display])').forEach(function(m){m.classList.remove('wide');var s=m.firstElementChild,p=m.parentElement;if(s&&s.getBoundingClientRect().width>p.clientWidth)m.classList.add('wide');});}

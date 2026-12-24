@@ -1,6 +1,6 @@
 /* 授業ノート共通の部品。どのページにも同じものが入る。
-   右下の「メニュー」（検索・このページの目次・この科目の一覧）、読み終えた印、続きから読むための記録。
-   記録はこのブラウザの中（localStorage の note-visits / note-done）だけに残る。 */
+   右下の「メニュー」（検索・このページの目次・この科目の一覧）と、続きから読むための記録。
+   記録はこのブラウザの中（localStorage の note-visits）だけに残る。 */
 (function(){
 'use strict';
 const slug=(location.pathname.split('/').pop()||'index.html').replace(/\.html$/,'')||'index';
@@ -54,8 +54,8 @@ function bindSearch(input,box,after){
   input.addEventListener('focus',()=>{getJSON('pages.json').catch(()=>{});getJSON('search.json').catch(()=>{})},{once:true});
   if(input.value)run();
 }
-const done=()=>store.get('note-done',{});
-window.Note={slug,store,getJSON,search,bindSearch,el,done};
+try{localStorage.removeItem('note-done')}catch(e){}
+window.Note={slug,store,getJSON,search,bindSearch,el};
 
 /* 折りたたみの中へのリンクは、開いてから移動する */
 function reveal(){let id='';try{id=decodeURIComponent(location.hash.slice(1))}catch(e){}
@@ -75,10 +75,6 @@ addEventListener('scroll',later,{passive:true});addEventListener('pagehide',visi
 
 function ready(){
   reveal();visit();
-  /* 読み終えた印 */
-  const b=document.getElementById('pg-done');
-  if(b){const show=()=>{const on=!!done()[slug];b.setAttribute('aria-pressed',on);b.textContent=on?'読み終えました（押すと取り消し）':'このページを読み終えた'};
-    b.hidden=false;show();b.addEventListener('click',()=>{const d=done();d[slug]?delete d[slug]:d[slug]=Date.now();store.set('note-done',d);show()})}
   /* メニュー */
   const open=el('button',{type:'button',id:'nm-open','aria-haspopup':'dialog'},'メニュー');
   const dlg=el('dialog',{id:'nm','aria-label':'メニュー'});
@@ -97,9 +93,9 @@ function ready(){
           a.addEventListener('click',()=>{dlg.close();setTimeout(reveal,0)});ul.append(el('li',{class:h.tagName==='H3'?'s':''},a))});
         rest.append(el('h2',{},'このページの目次'),ul)}
       const sib=el('div');rest.append(sib);
-      getJSON('pages.json').then(ps=>{const me=ps.find(p=>p.f===slug);if(!me)return;const d=done(),ul=el('ul',{class:'nm-l'});
+      getJSON('pages.json').then(ps=>{const me=ps.find(p=>p.f===slug);if(!me)return;const ul=el('ul',{class:'nm-l'});
         ps.filter(p=>p.s===me.s).forEach(p=>{const a=el('a',{href:p.f+'.html'},el('span',{class:'no'},p.n),p.t);if(p.f===slug)a.setAttribute('aria-current','page');
-          const li=el('li',{},a);if(d[p.f])a.append(el('span',{class:'dn'},'読了'));ul.append(li)});
+          ul.append(el('li',{},a))});
         sib.append(el('h2',{},me.s+'のノート'),ul)}).catch(()=>{});
     }
     dlg.showModal?dlg.showModal():dlg.setAttribute('open','');dlg.scrollTop=0});

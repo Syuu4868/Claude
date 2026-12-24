@@ -1,6 +1,6 @@
 """使い方: python3 tools/build_site.py
 site/index.html の並びを正として、全ページに共通の部品を入れ、一覧と検索のデータを作り直す。何度実行しても同じ結果になる。
-  - 各ページ: site.css / site.js の読み込み、ページの終わりの「読み終えた」と前後のノートへのリンク、id の無い見出しへの id
+  - 各ページ: site.css / site.js の読み込み、ページの終わりの前後のノートへのリンク、id の無い見出しへの id
   - site/pages.json（科目・番号・題名の一覧）、site/search.json（見出しごとの本文）
   - site/index.html の科目数・ページ数
 ノートを足したら index.html に1行足して、これを実行する。"""
@@ -31,6 +31,9 @@ for i,p in enumerate(pages):
     s=rd(p['f']+'.html')
     s=re.sub(r'\n?<!-- site -->.*?<!-- /site -->','',s,flags=re.S)
     s=re.sub(r'\n?<!-- pgn -->.*?<!-- /pgn -->','',s,flags=re.S)
+    # 言語・文字コード・スマホ幅の指定が抜けていたら足す
+    if 'lang="ja"' not in s[:4000]: s=re.sub(r'<html(?=[ >])','<html lang="ja"',s,count=1)
+    if not re.search(r'<meta charset',s[:900],re.I) or not re.search(r'name="?viewport',s[:900]): sys.exit(f'{p["f"]}: charset か viewport が無い')
     # 見出しの id（script・style の中は触らない）
     n=0
     def hid(m):
@@ -44,7 +47,7 @@ for i,p in enumerate(pages):
     nxt=pages[i+1] if i+1<len(pages) and pages[i+1]['s']==p['s'] else None
     e=lambda x:html.escape(x,quote=False); cell=lambda q,c,l:f'<a class="{c}" href="{q["f"]}.html"><small>{l}　{e(q["n"])}</small>{e(q["t"])}</a>' if q else ''
     pg='' if 'class="pager"' in s or not(prev or nxt) else '<div class="pg2">'+cell(prev,'pv','前')+cell(nxt,'nx','次')+'</div>'
-    nav=f'\n<!-- pgn --><nav class="pgn" aria-label="前後のノート"><button type="button" id="pg-done" hidden></button>{pg}</nav><!-- /pgn -->'
+    nav=f'\n<!-- pgn --><nav class="pgn" aria-label="前後のノート">{pg}</nav><!-- /pgn -->' if pg else ''
     k=s.rindex('</main>'); s=s[:k]+nav+s[k:]
     k=s.index('</body>') if '</body>' in s else len(s)
     k=s.rindex('</main>')+7
